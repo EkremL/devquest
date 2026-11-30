@@ -30,6 +30,8 @@ import { IssuanceClaims, IssuanceRelease, IssuanceTrace, RecipientPolicy, TokenR
 import { DecoderTrace, ValidationProfile, ValidationRelease, ValidationTriage, ValidationWindow } from './AccessValidationLab'
 import { BearerCarrier, BearerCleanup, BearerDispatch, BearerGrants, BearerProof } from './BearerFlowLab'
 import { DispatchMatrix, FilterEvidence, FilterHandoff, FilterOrdering, FilterReview } from './OnceFilterLab'
+import { ResourceConverter, ResourceOwnership, ResourceRelease, ResourceWire, ResourceWiring } from './ResourceServerLab'
+import { StatelessFreshness, StatelessLogout, StatelessRevocation, StatelessStorage, StatelessTrace } from './StatelessSessionLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -458,6 +460,16 @@ const activities = {
   'handoff-once-filter-context': FilterHandoff,
   'order-once-filter-boundary': FilterOrdering,
   'review-once-filter-design': FilterReview,
+  'wire-resource-server': ResourceWiring,
+  'map-resource-authorities': ResourceConverter,
+  'audit-resource-rejections': ResourceWire,
+  'compare-resource-owners': ResourceOwnership,
+  'release-resource-defaults': ResourceRelease,
+  'trace-stateless-requests': StatelessTrace,
+  'inspect-stateless-storage': StatelessStorage,
+  'compare-stateless-logout': StatelessLogout,
+  'choose-stateless-revocation': StatelessRevocation,
+  'test-stateless-freshness': StatelessFreshness,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

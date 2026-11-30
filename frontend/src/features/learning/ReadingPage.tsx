@@ -134,6 +134,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'trace-access-validation' ? 'Trace decoder failures, test claim boundaries and compose verifier policy' :
     missions[0] === 'inspect-bearer-carrier' ? 'Trace bearer evidence to the controller and audit the request boundary' :
     missions[0] === 'inspect-once-dispatch' ? 'Inspect servlet dispatches and repair a custom filter chain' :
+    missions[0] === 'wire-resource-server' ? 'Connect a Resource Server and test its authority and failure contracts' :
+    missions[0] === 'trace-stateless-requests' ? 'Trace request identity, revoke access, and diagnose stale account state' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

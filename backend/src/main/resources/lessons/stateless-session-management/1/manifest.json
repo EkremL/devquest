@@ -1,0 +1,136 @@
+{
+  "key": "stateless-session-management",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 4 — JWT Authentication",
+    "sessionTitle": "Session 4.8 — Stateless Session Management"
+  },
+  "objectives": {
+    "measure-stateless-requests": "Distinguish session policy from request-scoped authentication.",
+    "separate-storage-from-session": "Identify independent sources of user and business state.",
+    "compare-logout-and-refresh": "Compare independent access-token and refresh-token outcomes.",
+    "choose-revocation-policy": "Balance early denial, dependency failure and operational guarantees.",
+    "test-state-freshness": "Reconcile cached eligibility and revocation with the stated freshness contract."
+  },
+  "sections": [
+    {
+      "anchor": "measure-stateless-requests",
+      "title": "Trace two requests",
+      "objectives": [
+        "measure-stateless-requests"
+      ]
+    },
+    {
+      "anchor": "separate-storage-from-session",
+      "title": "Separate session and application storage",
+      "objectives": [
+        "separate-storage-from-session"
+      ]
+    },
+    {
+      "anchor": "compare-logout-and-refresh",
+      "title": "Observe logout and refresh state",
+      "objectives": [
+        "compare-logout-and-refresh"
+      ]
+    },
+    {
+      "anchor": "choose-revocation-policy",
+      "title": "Choose a revocation boundary",
+      "objectives": [
+        "choose-revocation-policy"
+      ]
+    },
+    {
+      "anchor": "test-state-freshness",
+      "title": "Investigate stale user state",
+      "objectives": [
+        "test-state-freshness"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 488,
+      "sourceLabel": "`SessionCreationPolicy`",
+      "passages": [
+        "study-stateless-policy"
+      ],
+      "objectives": [
+        "measure-stateless-requests"
+      ]
+    },
+    {
+      "sourceLine": 489,
+      "sourceLabel": "Stateless request authentication",
+      "passages": [
+        "study-stateless-request-auth"
+      ],
+      "objectives": [
+        "measure-stateless-requests"
+      ]
+    },
+    {
+      "sourceLine": 490,
+      "sourceLabel": "Security context per request",
+      "passages": [
+        "study-stateless-context"
+      ],
+      "objectives": [
+        "measure-stateless-requests"
+      ]
+    },
+    {
+      "sourceLine": 491,
+      "sourceLabel": "Why a database can still be used",
+      "passages": [
+        "study-stateless-database"
+      ],
+      "objectives": [
+        "separate-storage-from-session"
+      ]
+    },
+    {
+      "sourceLine": 492,
+      "sourceLabel": "Why refresh-token storage introduces state",
+      "passages": [
+        "study-stateless-refresh"
+      ],
+      "objectives": [
+        "compare-logout-and-refresh"
+      ]
+    },
+    {
+      "sourceLine": 493,
+      "sourceLabel": "Logout limitations for pure self-contained tokens",
+      "passages": [
+        "study-stateless-logout"
+      ],
+      "objectives": [
+        "compare-logout-and-refresh"
+      ]
+    },
+    {
+      "sourceLine": 494,
+      "sourceLabel": "Revocation trade-offs",
+      "passages": [
+        "study-stateless-revocation"
+      ],
+      "objectives": [
+        "choose-revocation-policy"
+      ]
+    },
+    {
+      "sourceLine": 495,
+      "sourceLabel": "Caching and user-state trade-offs",
+      "passages": [
+        "study-stateless-cache"
+      ],
+      "objectives": [
+        "test-state-freshness"
+      ]
+    }
+  ]
+}

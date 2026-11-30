@@ -283,7 +283,8 @@ class LearningIT {
                         session("Session 3.5 — Username and Password Authentication"), session("Session 3.6 — Exception Handling and Validation"),
                         session("Session 4.1 — Token Design"), session("Session 4.2 — Cryptographic Keys and Algorithms"),
                         session("Session 4.3 — Access-Token Generation"), session("Session 4.4 — Access-Token Validation"),
-                        session("Session 4.5 — Bearer Authentication Flow"), session("Session 4.6 — Custom `OncePerRequestFilter`"))));
+                        session("Session 4.5 — Bearer Authentication Flow"), session("Session 4.6 — Custom `OncePerRequestFilter`"),
+                        session("Session 4.7 — Spring Resource Server Approach"), session("Session 4.8 — Stateless Session Management"))));
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
         assertThat(lesson.body()).contains("http-401-and-403", "predict-the-response",
@@ -344,7 +345,8 @@ class LearningIT {
                 session("Session 3.5 — Username and Password Authentication"), session("Session 3.6 — Exception Handling and Validation"),
                 session("Session 4.1 — Token Design"), session("Session 4.2 — Cryptographic Keys and Algorithms"),
                 session("Session 4.3 — Access-Token Generation"), session("Session 4.4 — Access-Token Validation"),
-                session("Session 4.5 — Bearer Authentication Flow"), session("Session 4.6 — Custom `OncePerRequestFilter`"));
+                session("Session 4.5 — Bearer Authentication Flow"), session("Session 4.6 — Custom `OncePerRequestFilter`"),
+                session("Session 4.7 — Spring Resource Server Approach"), session("Session 4.8 — Stateless Session Management"));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
         assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":1", "\"readingRelease\":4")
@@ -456,7 +458,7 @@ class LearningIT {
 
     @Test @Transactional void identicalLabelInAnotherSessionDoesNotAcquireLink() {
         UUID id = pilotSession();
-        UUID other = session("Session 4.7 — Spring Resource Server Approach");
+        UUID other = session("Session 5.1 — Authorization Models");
         jdbc.update("""
                 UPDATE devquest.source_item_mapping m SET label='Meaning of 401 Unauthorized', source_line=257
                 FROM devquest.curriculum_node n WHERE n.id=m.node_id AND n.stable_id=? AND m.position=0
@@ -591,7 +593,11 @@ class LearningIT {
             "Session 4.5 — Bearer Authentication Flow, bearer-authentication-flow, 1, Session 4.4 — Access-Token Validation, "
                     + "question-1, a, bearer-header;extract-bearer-header;missing-bearer-header;wrong-bearer-scheme;empty-bearer-value;validate-bearer-evidence;create-bearer-identity;bearer-authority-mapping;bearer-context;bearer-controller;bearer-cleanup",
             "Session 4.6 — Custom `OncePerRequestFilter`, custom-once-per-request-filter, 1, Session 4.5 — Bearer Authentication Flow, "
-                    + "question-1, a, once-filter-purpose;once-filter-guarantees;once-filter-skip;once-filter-extract;once-filter-validate;once-filter-user;once-filter-authentication;once-filter-context;once-filter-chain;once-filter-double;once-filter-failure;once-filter-order;once-filter-risk"
+                    + "question-1, a, once-filter-purpose;once-filter-guarantees;once-filter-skip;once-filter-extract;once-filter-validate;once-filter-user;once-filter-authentication;once-filter-context;once-filter-chain;once-filter-double;once-filter-failure;once-filter-order;once-filter-risk",
+            "Session 4.7 — Spring Resource Server Approach, spring-resource-server-approach, 1, Session 4.6 — Custom `OncePerRequestFilter`, "
+                    + "question-1, a, resource-starter;resource-decoder;resource-bearer-chain;resource-converter;resource-authority;resource-errors;resource-validators;resource-comparison;resource-defaults;resource-reuse",
+            "Session 4.8 — Stateless Session Management, stateless-session-management, 1, Session 4.7 — Spring Resource Server Approach, "
+                    + "question-1, a, stateless-policy;stateless-request-auth;stateless-context;stateless-database;stateless-refresh;stateless-logout;stateless-revocation;stateless-cache"
     })
     void servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(String title, String key, int readingRelease, String otherTitle,
             String question, String option, String anchors) throws Exception {
@@ -697,7 +703,7 @@ class LearningIT {
 
     @Test void readsAllInteractiveReleasesAndRejectsInvalidMissionMutations() throws Exception {
         var catalog = new tools.jackson.databind.ObjectMapper().readTree(get("/catalog").body());
-        assertThat(catalog.size()).isEqualTo(27);
+        assertThat(catalog.size()).isEqualTo(29);
         for (var id : catalog) {
             var lesson = readResponse(get("/sessions/" + id.asString() + "/lesson"), 200);
             var snapshot = readResponse(get(missionPath(UUID.fromString(id.asString()), lesson.get("release").asInt())), 200);

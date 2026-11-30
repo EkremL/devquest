@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "stateless-session-management",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Stateless Session Management",
+    "context": "Review fictional stateless resource endpoints and an issuer that stores refresh grant state.",
+    "objectives": {
+      "measure-stateless-requests": "Distinguish session policy from request-scoped authentication.",
+      "separate-storage-from-session": "Identify independent sources of user and business state.",
+      "compare-logout-and-refresh": "Compare independent access-token and refresh-token outcomes.",
+      "choose-revocation-policy": "Balance early denial, dependency failure and operational guarantees.",
+      "test-state-freshness": "Reconcile cached eligibility and revocation with the stated freshness contract."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "measure-stateless-requests",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What does STATELESS control in the documented security chain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use of HTTP sessions for the security context",
+          "b": "Whether the service can use a database",
+          "c": "Whether an issuer can store refresh grants",
+          "d": "Whether a controller can set response cookies"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "measure-stateless-requests",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The first stateless request succeeded. The next protected request carries no evidence. What should the next request assume?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The earlier caller remains authenticated",
+          "b": "The new request must satisfy its own authentication requirements",
+          "c": "The controller can reconstruct the old subject from its URL",
+          "d": "The last token is automatically cached in the session"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "measure-stateless-requests",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A verified caller is visible to authorization during a stateless call. Is this a contradiction?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Yes, stateless requests cannot have context",
+          "b": "Yes, any Authentication requires a session",
+          "c": "No, request-local context can hold the verified result",
+          "d": "No, it proves the context is globally shared"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "separate-storage-from-session",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Can an authenticated stateless endpoint read the current account eligibility from the database?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only if it first stores the identity in a session",
+          "b": "Only after controller access is already granted",
+          "c": "Never, because reading creates a security session",
+          "d": "Yes, the account lookup is independent of security-context persistence"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "compare-logout-and-refresh",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What state can refresh rotation require at the issuer?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A resource-server session for every access token",
+          "b": "Records of active and used refresh credentials",
+          "c": "A copy of every raw bearer token in logs",
+          "d": "A database of cached controller responses"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "compare-logout-and-refresh",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A browser logs out and the issuer revokes refresh. A different holder has an access token still accepted by purely local checks. What should the contract say?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The locally verified access credential is immediately revoked",
+          "b": "Key discovery always detects logout",
+          "c": "The token can remain acceptable until its configured validity ends",
+          "d": "The token automatically becomes a refresh credential"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "choose-revocation-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The service promises immediate denial after revocation. Which design can enforce that promise in the stated model?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Check authoritative revocation state and reject if it cannot be verified",
+          "b": "Shorten token life and describe the result as instantaneous",
+          "c": "Trust a remembered positive result without invalidation",
+          "d": "Keep the old key indefinitely and rely on local decoding"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "test-state-freshness",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An account is disabled after a cache hit. What does a ten-minute TTL alone guarantee?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Instant status propagation",
+          "b": "That every replica has current status",
+          "c": "That existing tokens are revoked",
+          "d": "An upper bound on how long that cached result is retained under the stated cache model"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "measure-stateless-requests",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "What distinction matters when comparing NEVER and STATELESS?",
+        "sample": "http.sessionManagement(session -> session.sessionCreationPolicy(policy));",
+        "language": "java",
+        "choices": {
+          "a": "Both force all stores to be transient",
+          "b": "NEVER can use an existing HTTP session while STATELESS avoids it for context",
+          "c": "STATELESS always creates an empty session",
+          "d": "NEVER disables request-scoped Authentication"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "test-state-freshness",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An authorization-only outcome is permitted to remain stale for two minutes. Which engineering check gives the strongest evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only assert that a cached lookup is fast",
+          "b": "Review the Auth header syntax",
+          "c": "Test disablement, invalidation timing and stale-source behavior under the declared budget",
+          "d": "Set a longer TTL in every service"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "choose-revocation-policy",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "During revocation-store downtime the service accepts a JWT from local checks. What must the public guarantee disclose?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "All access ends when the client clears its memory",
+          "b": "The current request can never create a context",
+          "c": "The store is unnecessary because signatures hide claims",
+          "d": "Early revocation is not guaranteed during fallback"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "test-state-freshness",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design a resource-server continuity and logout policy for access tokens, refresh rotation and prompt account disablement. Explain how the service handles state-store failure and stale caches.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-stateless-policy",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The policy governs the security session.",
+        "b": "Domain persistence is separate.",
+        "c": "Refresh grants belong to the issuer.",
+        "d": "Cookie behavior elsewhere depends on configuration."
+      },
+      "reason": "The policy governs the security session.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-policy"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-stateless-request-auth",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "No security session restores the caller in this model.",
+        "b": "Each request independently establishes proof.",
+        "c": "A path does not prove identity.",
+        "d": "No token is implicitly restored."
+      },
+      "reason": "Each request independently establishes proof.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-request-auth"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-stateless-context",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Authentication can be request-scoped.",
+        "b": "Sessions are not required for the current call.",
+        "c": "The current request can carry a trusted identity.",
+        "d": "Sharing across requests is unsafe."
+      },
+      "reason": "The current request can carry a trusted identity.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-context"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-stateless-database",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "No session is required for a lookup.",
+        "b": "Eligibility may be needed before access.",
+        "c": "Persistence and authentication continuity are separate.",
+        "d": "The database can enforce fresh application policy."
+      },
+      "reason": "The database can enforce fresh application policy.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-database"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-stateless-refresh",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Resource security sessions are separate.",
+        "b": "Issuer lifecycle state supports invalidating old refresh credentials.",
+        "c": "Raw credentials are sensitive.",
+        "d": "Controller cache is unrelated."
+      },
+      "reason": "Issuer lifecycle state supports invalidating old refresh credentials.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-refresh"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-stateless-logout",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "No revocation event reaches a purely local check.",
+        "b": "Key discovery is separate from individual logout.",
+        "c": "Existing access may survive refresh revocation.",
+        "d": "Credential purposes are distinct."
+      },
+      "reason": "Existing access may survive refresh revocation.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-logout"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-stateless-revocation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Denial requires a current available check or a fail-closed policy.",
+        "b": "A shorter lifetime still has a window.",
+        "c": "A remembered result can be stale.",
+        "d": "Local integrity cannot identify individual revocation."
+      },
+      "reason": "Denial requires a current available check or a fail-closed policy.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-revocation"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-stateless-cache",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "TTL is not immediate invalidation.",
+        "b": "Replicas have separate freshness behavior.",
+        "c": "A cache record does not revoke a signed token.",
+        "d": "A cached value can remain until its time to live expires."
+      },
+      "reason": "A cached value can remain until its time to live expires.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-cache"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-stateless-policy",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The setting concerns security sessions.",
+        "b": "The policies differ in whether an existing session can be used.",
+        "c": "A stateless security context is not restored from a session.",
+        "d": "Current-request identity may still be available."
+      },
+      "reason": "The policies differ in whether an existing session can be used.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-policy"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-stateless-cache",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Speed does not establish freshness.",
+        "b": "Syntax is unrelated to propagation.",
+        "c": "Test both the deadline and source freshness.",
+        "d": "Longer TTLs increase the stale window."
+      },
+      "reason": "Test both the deadline and source freshness.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-cache"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-stateless-revocation",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A deleted client copy does not affect another holder.",
+        "b": "Current request authentication can still exist.",
+        "c": "Signatures do not provide confidentiality.",
+        "d": "Fail-open behavior changes the promised security boundary."
+      },
+      "reason": "Fail-open behavior changes the promised security boundary.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-revocation"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-stateless-cache",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use request-local identity with explicit stateless session handling. Keep refresh rotation state at the issuer and explain local access-token longevity after logout. If prompt disablement is required, check trusted current state within a tested freshness bound and specify dependency failures. Exercise second requests, claim expiry, disabled users, cache invalidation and unavailable stores with separated audit outcomes.",
+      "rubric": [
+        "Separate request identity, security sessions and domain stores.",
+        "Explain refresh and access-token guarantees.",
+        "Choose an explicit revocation and outage policy.",
+        "Test cache freshness and expiration boundaries."
+      ],
+      "topics": [
+        "study-stateless-cache"
+      ]
+    }
+  }
+}

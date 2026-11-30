@@ -28,6 +28,8 @@ export const missionIds = [
   'trace-access-validation', 'test-access-time-validation', 'validate-access-profile', 'triage-access-rejection', 'compose-access-validators',
   'inspect-bearer-carrier', 'trace-bearer-verification', 'map-bearer-grants', 'deliver-bearer-context', 'audit-bearer-cleanup',
   'inspect-once-dispatch', 'route-once-filter-evidence', 'handoff-once-filter-context', 'order-once-filter-boundary', 'review-once-filter-design',
+  'wire-resource-server', 'map-resource-authorities', 'audit-resource-rejections', 'compare-resource-owners', 'release-resource-defaults',
+  'trace-stateless-requests', 'inspect-stateless-storage', 'compare-stateless-logout', 'choose-stateless-revocation', 'test-stateless-freshness',
 ] as const
 
 export type MissionId = typeof missionIds[number]
