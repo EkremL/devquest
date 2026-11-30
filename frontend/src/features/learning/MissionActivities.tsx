@@ -26,6 +26,8 @@ import { AccountGate, ContextContinuity, LoginAudit, LoginCommand, ManagerTrace 
 import { CredentialContracts, ErrorCorrelation, ErrorOwner, ErrorRelease, ProblemResponse } from './ApiErrorsLab'
 import { RevocationTrace, TokenClaims, TokenClock, TokenContractReview, TokenPurpose } from './TokenDesignLab'
 import { KeyCapabilities, KeyPolicy, KeyProvision, RotationTimeline, VerificationRelease } from './CryptoKeysLab'
+import { IssuanceClaims, IssuanceRelease, IssuanceTrace, RecipientPolicy, TokenResponse } from './AccessIssuanceLab'
+import { DecoderTrace, ValidationProfile, ValidationRelease, ValidationTriage, ValidationWindow } from './AccessValidationLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -434,6 +436,16 @@ const activities = {
   'prepare-jwt-key-material': KeyProvision,
   'rotate-jwt-keyset': RotationTimeline,
   'enforce-jwt-algorithm-boundary': VerificationRelease,
+  'assemble-access-token': IssuanceTrace,
+  'shape-access-claims': IssuanceClaims,
+  'bind-access-recipient': RecipientPolicy,
+  'project-access-response': TokenResponse,
+  'review-access-issuance': IssuanceRelease,
+  'trace-access-validation': DecoderTrace,
+  'test-access-time-validation': ValidationWindow,
+  'validate-access-profile': ValidationProfile,
+  'triage-access-rejection': ValidationTriage,
+  'compose-access-validators': ValidationRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

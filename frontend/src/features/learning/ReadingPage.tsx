@@ -130,6 +130,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'shape-api-problems' ? 'Route failures, compare public responses and correlate internal evidence' :
     missions[0] === 'review-token-purpose' ? 'Design a JWT trust contract, test clock boundaries and inspect logout behavior' :
     missions[0] === 'compare-jwt-signing-roles' ? 'Trace signing authority, rehearse a key rollover and enforce verifier policy' :
+    missions[0] === 'assemble-access-token' ? 'Trace the signing boundary and build a minimal bearer response' :
+    missions[0] === 'trace-access-validation' ? 'Trace decoder failures, test claim boundaries and compose verifier policy' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

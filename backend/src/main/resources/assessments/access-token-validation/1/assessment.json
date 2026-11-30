@@ -1,0 +1,398 @@
+{
+  "paper": {
+    "key": "access-token-validation",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Access-Token Validation",
+    "context": "Review a fictional protected support API that verifies signed JWTs under configured issuer trust and explicit recipient and claims policy.",
+    "objectives": {
+      "trace-access-decoder": "Separate compact parsing, trusted key verification and claims policy.",
+      "evaluate-access-time": "Make the expiry and not-before rules observable at precise boundaries.",
+      "evaluate-access-profile": "Validate issuer, audience membership and required claim schema.",
+      "triage-access-validation": "Classify failures internally while preserving a safe public bearer contract.",
+      "compose-access-validation": "Keep the default checks and add required application rules."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "trace-access-decoder",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A utility renders a JWT's body as JSON. What does that establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only that the representation can be parsed",
+          "b": "That issuer and recipient are trusted",
+          "c": "That the signature checks out",
+          "d": "That it is safe to use all claims as authorities"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "trace-access-decoder",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What should determine the public key used for signature verification?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Any key in the request body",
+          "b": "A trusted key bound to configured issuer and algorithm",
+          "c": "The value of a private claim",
+          "d": "The resource owner's username"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "evaluate-access-time",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "This fixture uses zero skew. What happens if now equals exp?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "It passes within the same clock tick",
+          "b": "It passes when nbf is absent",
+          "c": "It fails at the exclusive expiration boundary",
+          "d": "It fails only when a new key was published"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "evaluate-access-time",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The configured nbf is 102 and the allowed clock disagreement is 2 seconds. In the lesson's fixture, which instant first passes the lower bound?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "99",
+          "b": "102",
+          "c": "104",
+          "d": "100"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "evaluate-access-profile",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The signature validates under a key associated with the configured issuer, but the payload has a different iss. What does policy require?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Rewrite iss before mapping the user",
+          "b": "Reject the issuer mismatch",
+          "c": "Use the token's iss as the new provider origin",
+          "d": "Accept whenever the expected audience is present"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "evaluate-access-profile",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A normalized aud contains support-api and audit-api. The support profile requires membership of support-api and allows additional audiences. What follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reject because audience is not a string",
+          "b": "Require the subject to equal support-api",
+          "c": "The audience check passes; other checks still apply",
+          "d": "Treat both values as authorities"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "evaluate-access-profile",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A signed token omits sub. The support profile requires a stable account subject. How should the service proceed?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reject before authority mapping",
+          "b": "Substitute the issuer identifier",
+          "c": "Copy a subject from the current HTTP request",
+          "d": "Map scopes and accept without an identity"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "triage-access-validation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Compact parsing cannot produce a token. What diagnostic is appropriate for operators?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Store the original bearer string in the event",
+          "b": "Keep the full request body for retries",
+          "c": "Expose parser text in the HTTP response",
+          "d": "Record a bounded malformed category with a correlation ID"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "triage-access-validation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The signature check fails but the decoded claims look plausible. What mechanism must stop further policy use?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Auditing the apparent subject then continuing",
+          "b": "Reject before consuming the claims for authorization",
+          "c": "Compare expiry and accept if it passes",
+          "d": "Add an anonymous authority and use parsed scope"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "triage-access-validation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An access token expired, but its key was found. What is the correct recovery boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The resource API silently moves exp forward",
+          "b": "The verifier removes skew checks",
+          "c": "The client obtains a fresh credential through the authorized acquisition path",
+          "d": "The API issues a fresh token using its public verification key"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "triage-access-validation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Which response fits an invalid supplied token in the lesson's protected bearer API?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "HTTP 200 with guest scope from the parsed claims",
+          "b": "HTTP 500 with decoder diagnostics",
+          "c": "HTTP 403 naming the signature key",
+          "d": "HTTP 401 with a generic Bearer invalid_token challenge"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "compose-access-validation",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A resource server replaces its default validator with one audience check and returns detailed decoder failures to clients. Describe how to restore safety and verify boundaries.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-jwt-decoder",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Parsing is only one stage.",
+        "b": "Issuer and recipient require policy checks.",
+        "c": "No configured verification has occurred.",
+        "d": "Authority mapping requires a validated result."
+      },
+      "reason": "Parsing is only one stage.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-decoder"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-access-signature",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The request cannot establish its own keys.",
+        "b": "The verifier owns the trust root and approved algorithms.",
+        "c": "Claims are untrusted until verified.",
+        "d": "Resource policy is a later step."
+      },
+      "reason": "The verifier owns the trust root and approved algorithms.",
+      "rubric": [],
+      "topics": [
+        "study-access-signature"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-validate-expiry",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The interval ends at exp.",
+        "b": "Optional nbf cannot repair an expired token.",
+        "c": "The end is exclusive.",
+        "d": "Keys do not change time validity."
+      },
+      "reason": "The end is exclusive.",
+      "rubric": [],
+      "topics": [
+        "study-validate-expiry"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-validate-not-before",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "It is earlier than nbf minus skew.",
+        "b": "This instant works but is not the earliest.",
+        "c": "Adding skew moves in the wrong direction.",
+        "d": "The inclusive lower bound is 100."
+      },
+      "reason": "The inclusive lower bound is 100.",
+      "rubric": [],
+      "topics": [
+        "study-validate-not-before"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-validate-issuer",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Verification does not authorize rewriting claims.",
+        "b": "The configured identity remains a separate check.",
+        "c": "Token data cannot expand configured trust.",
+        "d": "Audience cannot repair a different issuer."
+      },
+      "reason": "The configured identity remains a separate check.",
+      "rubric": [],
+      "topics": [
+        "study-validate-issuer"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-validate-audience",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "An array is a valid representation under this profile.",
+        "b": "Subject describes identity.",
+        "c": "The intended resource is included.",
+        "d": "Audience names recipients."
+      },
+      "reason": "The intended resource is included.",
+      "rubric": [],
+      "topics": [
+        "study-validate-audience"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-validate-required",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The token is incomplete for the intended profile.",
+        "b": "Issuer is not a subject.",
+        "c": "Request input does not provide trusted identity.",
+        "d": "Scopes cannot replace a required identity."
+      },
+      "reason": "The token is incomplete for the intended profile.",
+      "rubric": [],
+      "topics": [
+        "study-validate-required"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-reject-malformed",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Bearer strings are credentials.",
+        "b": "Collecting raw requests expands exposure.",
+        "c": "Parser details stay internal.",
+        "d": "Useful diagnosis can be correlated without raw input."
+      },
+      "reason": "Useful diagnosis can be correlated without raw input.",
+      "rubric": [],
+      "topics": [
+        "study-reject-malformed"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-reject-signature",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Do not consume unverified identity.",
+        "b": "The integrity gate is mandatory before trusting claims.",
+        "c": "Time checks cannot repair failed integrity.",
+        "d": "Parsed scope remains untrusted."
+      },
+      "reason": "The integrity gate is mandatory before trusting claims.",
+      "rubric": [],
+      "topics": [
+        "study-reject-signature"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-reject-expired",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Claim validation still applies.",
+        "b": "Weakening clock checks is not credential renewal.",
+        "c": "Only authorized issuance can supply fresh credentials.",
+        "d": "The resource verifier does not own signing authority."
+      },
+      "reason": "Only authorized issuance can supply fresh credentials.",
+      "rubric": [],
+      "topics": [
+        "study-reject-expired"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-safe-access-errors",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Failed evidence creates no identity.",
+        "b": "Authentication failure is expected and details stay internal.",
+        "c": "403 and key details do not fit this invalid-token contract.",
+        "d": "Use the documented challenge and keep internal causes private."
+      },
+      "reason": "Use the documented challenge and keep internal causes private.",
+      "rubric": [],
+      "topics": [
+        "study-safe-access-errors"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-validator-composition",
+      "correct": [],
+      "feedback": {},
+      "reason": "Pin signature algorithm and issuer verification material. Keep default issuer and time validators in the composition, then enforce audience and required claims. Reject malformed data and failed verification without using claims. Use fixed-clock tests for exp and nbf, and verify malformed, invalid-signature and expired cases. Map invalid bearer tokens to a generic challenge and log only bounded internal evidence.",
+      "rubric": [
+        "Separate parsing, trusted verification and policy.",
+        "Preserve framework defaults when adding validators.",
+        "Test time, issuer, recipient and schema independently.",
+        "Check failure mapping, header and sanitized diagnostics.",
+        "Use only controlled fixture keys and data."
+      ],
+      "topics": [
+        "study-validator-composition"
+      ]
+    }
+  }
+}

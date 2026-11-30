@@ -24,6 +24,8 @@ export const missionIds = [
   'shape-api-problems', 'compare-api-credential-errors', 'route-api-error-owner', 'trace-api-error-id', 'seal-api-error-contract',
   'review-token-purpose', 'minimize-token-claims', 'probe-token-time', 'trace-token-trust', 'approve-token-contract',
   'compare-jwt-signing-roles', 'audit-jwt-key-policy', 'prepare-jwt-key-material', 'rotate-jwt-keyset', 'enforce-jwt-algorithm-boundary',
+  'assemble-access-token', 'shape-access-claims', 'bind-access-recipient', 'project-access-response', 'review-access-issuance',
+  'trace-access-validation', 'test-access-time-validation', 'validate-access-profile', 'triage-access-rejection', 'compose-access-validators',
 ] as const
 
 export type MissionId = typeof missionIds[number]

@@ -1,0 +1,176 @@
+{
+  "key": "access-token-validation",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 4 — JWT Authentication",
+    "sessionTitle": "Session 4.4 — Access-Token Validation"
+  },
+  "objectives": {
+    "trace-access-decoder": "Separate compact parsing, trusted key verification and claims policy.",
+    "evaluate-access-time": "Make the expiry and not-before rules observable at precise boundaries.",
+    "evaluate-access-profile": "Validate issuer, audience membership and required claim schema.",
+    "triage-access-validation": "Classify failures internally while preserving a safe public bearer contract.",
+    "compose-access-validation": "Keep the default checks and add required application rules."
+  },
+  "sections": [
+    {
+      "anchor": "trace-access-decoder",
+      "title": "Follow the decoder boundary",
+      "objectives": [
+        "trace-access-decoder"
+      ]
+    },
+    {
+      "anchor": "evaluate-access-time",
+      "title": "Test the acceptance window",
+      "objectives": [
+        "evaluate-access-time"
+      ]
+    },
+    {
+      "anchor": "evaluate-access-profile",
+      "title": "Enforce the recipient contract",
+      "objectives": [
+        "evaluate-access-profile"
+      ]
+    },
+    {
+      "anchor": "triage-access-validation",
+      "title": "Separate incident diagnosis from the wire response",
+      "objectives": [
+        "triage-access-validation"
+      ]
+    },
+    {
+      "anchor": "compose-access-validation",
+      "title": "Approve the complete validation chain",
+      "objectives": [
+        "compose-access-validation"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 430,
+      "sourceLabel": "JWT decoder",
+      "passages": [
+        "study-jwt-decoder"
+      ],
+      "objectives": [
+        "trace-access-decoder"
+      ]
+    },
+    {
+      "sourceLine": 431,
+      "sourceLabel": "Signature validation",
+      "passages": [
+        "study-access-signature"
+      ],
+      "objectives": [
+        "trace-access-decoder"
+      ]
+    },
+    {
+      "sourceLine": 432,
+      "sourceLabel": "Expiration validation",
+      "passages": [
+        "study-validate-expiry"
+      ],
+      "objectives": [
+        "evaluate-access-time"
+      ]
+    },
+    {
+      "sourceLine": 433,
+      "sourceLabel": "Not-before validation",
+      "passages": [
+        "study-validate-not-before"
+      ],
+      "objectives": [
+        "evaluate-access-time"
+      ]
+    },
+    {
+      "sourceLine": 434,
+      "sourceLabel": "Issuer validation",
+      "passages": [
+        "study-validate-issuer"
+      ],
+      "objectives": [
+        "evaluate-access-profile"
+      ]
+    },
+    {
+      "sourceLine": 435,
+      "sourceLabel": "Audience validation",
+      "passages": [
+        "study-validate-audience"
+      ],
+      "objectives": [
+        "evaluate-access-profile"
+      ]
+    },
+    {
+      "sourceLine": 436,
+      "sourceLabel": "Required-claim validation",
+      "passages": [
+        "study-validate-required"
+      ],
+      "objectives": [
+        "evaluate-access-profile"
+      ]
+    },
+    {
+      "sourceLine": 437,
+      "sourceLabel": "Malformed token handling",
+      "passages": [
+        "study-reject-malformed"
+      ],
+      "objectives": [
+        "triage-access-validation"
+      ]
+    },
+    {
+      "sourceLine": 438,
+      "sourceLabel": "Invalid-signature handling",
+      "passages": [
+        "study-reject-signature"
+      ],
+      "objectives": [
+        "triage-access-validation"
+      ]
+    },
+    {
+      "sourceLine": 439,
+      "sourceLabel": "Expired-token handling",
+      "passages": [
+        "study-reject-expired"
+      ],
+      "objectives": [
+        "triage-access-validation"
+      ]
+    },
+    {
+      "sourceLine": 440,
+      "sourceLabel": "Safe error responses",
+      "passages": [
+        "study-safe-access-errors"
+      ],
+      "objectives": [
+        "triage-access-validation"
+      ]
+    },
+    {
+      "sourceLine": 441,
+      "sourceLabel": "Validator composition",
+      "passages": [
+        "study-validator-composition"
+      ],
+      "objectives": [
+        "compose-access-validation"
+      ]
+    }
+  ]
+}

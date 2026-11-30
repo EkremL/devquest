@@ -1,0 +1,4 @@
+.access-issue { --mx-accent: #75e1ee; background: radial-gradient(ellipse at 94% 0, #153849 0, transparent 63%), var(--mx-shell); }
+.access-verify { --mx-accent: #c7b0ff; background: radial-gradient(ellipse at 3% 0, #2d2547 0, transparent 64%), var(--mx-shell); }
+.access-issue .ir-code { border-inline-start: 3px solid var(--mx-accent); }
+.access-verify .m3-lanes > div { border-inline-start-color: var(--mx-accent); }
