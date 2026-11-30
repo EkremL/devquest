@@ -1,0 +1,136 @@
+{
+  "key": "roles-and-authorities-in-spring-security",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 5 — Authorization",
+    "sessionTitle": "Session 5.2 — Roles and Authorities in Spring Security"
+  },
+  "objectives": {
+    "inspect-authentication-grants": "Separate the verified principal, incoming source values and effective GrantedAuthority entries.",
+    "evaluate-authority-rules": "Explain how the default role helper transforms an argument and how exact matching can deny a verified caller.",
+    "project-job-permissions": "Make role-to-grant projection explicit and test the least-privilege result.",
+    "compare-authority-sources": "Map two independently trusted producers to the same authority contract without accepting unknown inputs.",
+    "diagnose-authority-drift": "Fix naming drift at the source and verify authentication, authorization, and unknown-grant boundaries."
+  },
+  "sections": [
+    {
+      "anchor": "inspect-authentication-grants",
+      "title": "Inspect the Authentication snapshot",
+      "objectives": [
+        "inspect-authentication-grants"
+      ]
+    },
+    {
+      "anchor": "evaluate-authority-rules",
+      "title": "Step through the exact rule",
+      "objectives": [
+        "evaluate-authority-rules"
+      ]
+    },
+    {
+      "anchor": "project-job-permissions",
+      "title": "Build the approved permission bundle",
+      "objectives": [
+        "project-job-permissions"
+      ]
+    },
+    {
+      "anchor": "compare-authority-sources",
+      "title": "Reconcile JWT and database inputs",
+      "objectives": [
+        "compare-authority-sources"
+      ]
+    },
+    {
+      "anchor": "diagnose-authority-drift",
+      "title": "Run the authorization release check",
+      "objectives": [
+        "diagnose-authority-drift"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 526,
+      "sourceLabel": "`GrantedAuthority`",
+      "passages": [
+        "study-spring-granted-authority"
+      ],
+      "objectives": [
+        "inspect-authentication-grants"
+      ]
+    },
+    {
+      "sourceLine": 527,
+      "sourceLabel": "Role prefix conventions",
+      "passages": [
+        "study-spring-role-prefix"
+      ],
+      "objectives": [
+        "evaluate-authority-rules"
+      ]
+    },
+    {
+      "sourceLine": 528,
+      "sourceLabel": "`hasRole`",
+      "passages": [
+        "study-spring-has-role"
+      ],
+      "objectives": [
+        "evaluate-authority-rules"
+      ]
+    },
+    {
+      "sourceLine": 529,
+      "sourceLabel": "`hasAuthority`",
+      "passages": [
+        "study-spring-has-authority"
+      ],
+      "objectives": [
+        "evaluate-authority-rules"
+      ]
+    },
+    {
+      "sourceLine": 530,
+      "sourceLabel": "Role-to-permission mapping",
+      "passages": [
+        "study-spring-role-permissions"
+      ],
+      "objectives": [
+        "project-job-permissions"
+      ]
+    },
+    {
+      "sourceLine": 531,
+      "sourceLabel": "JWT authority claims",
+      "passages": [
+        "study-spring-jwt-grants"
+      ],
+      "objectives": [
+        "compare-authority-sources"
+      ]
+    },
+    {
+      "sourceLine": 532,
+      "sourceLabel": "Database authority mapping",
+      "passages": [
+        "study-spring-db-grants"
+      ],
+      "objectives": [
+        "compare-authority-sources"
+      ]
+    },
+    {
+      "sourceLine": 533,
+      "sourceLabel": "Avoiding inconsistent authority names",
+      "passages": [
+        "study-spring-authority-names"
+      ],
+      "objectives": [
+        "diagnose-authority-drift"
+      ]
+    }
+  ]
+}

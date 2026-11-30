@@ -1,0 +1,166 @@
+{
+  "key": "authorization-models",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 5 — Authorization",
+    "sessionTitle": "Session 5.1 — Authorization Models"
+  },
+  "objectives": {
+    "compare-model-policies": "Distinguish role membership from an exact action grant.",
+    "check-resource-relationships": "Combine an action grant with authoritative ownership or team scope.",
+    "evaluate-contextual-policy": "Use trusted subject, record, action and environment attributes to evaluate a rule.",
+    "trace-enforcement-boundary": "Identify who computes a policy decision and who prevents the protected action.",
+    "review-policy-rollout": "Design stable action names, narrow grants and a safe fallback without proliferating roles."
+  },
+  "sections": [
+    {
+      "anchor": "compare-model-policies",
+      "title": "Audit the operations matrix",
+      "objectives": [
+        "compare-model-policies"
+      ]
+    },
+    {
+      "anchor": "check-resource-relationships",
+      "title": "Find the applicable relationship",
+      "objectives": [
+        "check-resource-relationships"
+      ]
+    },
+    {
+      "anchor": "evaluate-contextual-policy",
+      "title": "Test the contextual release rule",
+      "objectives": [
+        "evaluate-contextual-policy"
+      ]
+    },
+    {
+      "anchor": "trace-enforcement-boundary",
+      "title": "Trace decision to enforcement",
+      "objectives": [
+        "trace-enforcement-boundary"
+      ]
+    },
+    {
+      "anchor": "review-policy-rollout",
+      "title": "Ship a least-privilege change",
+      "objectives": [
+        "review-policy-rollout"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 512,
+      "sourceLabel": "Role-based access control",
+      "passages": [
+        "study-authz-rbac"
+      ],
+      "objectives": [
+        "compare-model-policies"
+      ]
+    },
+    {
+      "sourceLine": 513,
+      "sourceLabel": "Permission-based access control",
+      "passages": [
+        "study-authz-permission"
+      ],
+      "objectives": [
+        "compare-model-policies"
+      ]
+    },
+    {
+      "sourceLine": 514,
+      "sourceLabel": "Resource ownership",
+      "passages": [
+        "study-authz-owner"
+      ],
+      "objectives": [
+        "check-resource-relationships"
+      ]
+    },
+    {
+      "sourceLine": 515,
+      "sourceLabel": "Team-based access",
+      "passages": [
+        "study-authz-team"
+      ],
+      "objectives": [
+        "check-resource-relationships"
+      ]
+    },
+    {
+      "sourceLine": 516,
+      "sourceLabel": "Introductory attribute-based access control",
+      "passages": [
+        "study-authz-abac"
+      ],
+      "objectives": [
+        "evaluate-contextual-policy"
+      ]
+    },
+    {
+      "sourceLine": 517,
+      "sourceLabel": "Policy decision",
+      "passages": [
+        "study-authz-decision"
+      ],
+      "objectives": [
+        "trace-enforcement-boundary"
+      ]
+    },
+    {
+      "sourceLine": 518,
+      "sourceLabel": "Policy enforcement",
+      "passages": [
+        "study-authz-enforcement"
+      ],
+      "objectives": [
+        "trace-enforcement-boundary"
+      ]
+    },
+    {
+      "sourceLine": 519,
+      "sourceLabel": "Least privilege",
+      "passages": [
+        "study-authz-least"
+      ],
+      "objectives": [
+        "review-policy-rollout"
+      ]
+    },
+    {
+      "sourceLine": 520,
+      "sourceLabel": "Deny by default",
+      "passages": [
+        "study-authz-default"
+      ],
+      "objectives": [
+        "review-policy-rollout"
+      ]
+    },
+    {
+      "sourceLine": 521,
+      "sourceLabel": "Role explosion",
+      "passages": [
+        "study-authz-explosion"
+      ],
+      "objectives": [
+        "review-policy-rollout"
+      ]
+    },
+    {
+      "sourceLine": 522,
+      "sourceLabel": "Permission naming",
+      "passages": [
+        "study-authz-naming"
+      ],
+      "objectives": [
+        "review-policy-rollout"
+      ]
+    }
+  ]
+}

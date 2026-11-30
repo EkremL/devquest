@@ -32,6 +32,8 @@ import { BearerCarrier, BearerCleanup, BearerDispatch, BearerGrants, BearerProof
 import { DispatchMatrix, FilterEvidence, FilterHandoff, FilterOrdering, FilterReview } from './OnceFilterLab'
 import { ResourceConverter, ResourceOwnership, ResourceRelease, ResourceWire, ResourceWiring } from './ResourceServerLab'
 import { StatelessFreshness, StatelessLogout, StatelessRevocation, StatelessStorage, StatelessTrace } from './StatelessSessionLab'
+import { ModelMatrix, ModelRelationship, ModelAttributes, ModelEnforcement, ModelRollout } from './AuthorizationModelsLab'
+import { AuthorityComparator, AuthorityRelease, AuthoritySnapshot, AuthoritySources, RolePermissionProjection } from './SpringAuthoritiesLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -470,6 +472,16 @@ const activities = {
   'compare-stateless-logout': StatelessLogout,
   'choose-stateless-revocation': StatelessRevocation,
   'test-stateless-freshness': StatelessFreshness,
+  'inspect-model-matrix': ModelMatrix,
+  'trace-model-relationships': ModelRelationship,
+  'evaluate-model-attributes': ModelAttributes,
+  'trace-model-enforcement': ModelEnforcement,
+  'release-model-policy': ModelRollout,
+  'inspect-authority-snapshot': AuthoritySnapshot,
+  'evaluate-authority-contract': AuthorityComparator,
+  'project-authority-roles': RolePermissionProjection,
+  'reconcile-authority-sources': AuthoritySources,
+  'release-authority-contract': AuthorityRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

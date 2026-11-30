@@ -136,6 +136,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'inspect-once-dispatch' ? 'Inspect servlet dispatches and repair a custom filter chain' :
     missions[0] === 'wire-resource-server' ? 'Connect a Resource Server and test its authority and failure contracts' :
     missions[0] === 'trace-stateless-requests' ? 'Trace request identity, revoke access, and diagnose stale account state' :
+    missions[0] === 'inspect-model-matrix' ? 'Inspect who gets access, trace the decision, and ship a narrower policy' :
+    missions[0] === 'inspect-authority-snapshot' ? 'Inspect effective authorities, reproduce a denied access decision, and repair grant mapping' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :
