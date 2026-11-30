@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { MemoryRouter, useNavigate } from 'react-router'
+import { createMemoryRouter, RouterProvider, useNavigate } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AppRoutes } from '../../App'
 import { type Curriculum, type Section, type Stats } from './api'
@@ -16,9 +16,10 @@ function fixture(): Curriculum {
   const final: Section = { id: 'final', parentId: 'root', kind: 'FINAL_COMPETENCIES', title: 'Final Competency Checklist', position: 3, children: [], items: [], statistics: { sessionTopics: empty, moduleRequirements: empty, finalCompetencies: empty } }
   return { curriculumId: 'test', revisionId: 'revision', sourceSha256: 'test-fixture', root: { id: 'root', parentId: null, kind: 'ROOT', title: 'Test roadmap', position: 0, children: [module, final], items: [], statistics: session.statistics } }
 }
-function mount(path = '/roadmap') {
+function mount(path = '/roadmap', history = false) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })
-  render(<QueryClientProvider client={client}><MemoryRouter initialEntries={[path]}><AppRoutes /></MemoryRouter></QueryClientProvider>)
+  const router = createMemoryRouter([{path:'*',element:<><AppRoutes/>{history && <HistoryControls/>}</>}], {initialEntries:[path]})
+  render(<QueryClientProvider client={client}><RouterProvider router={router}/></QueryClientProvider>)
   return client
 }
 function HistoryControls() {
@@ -73,8 +74,7 @@ describe('interactive roadmap', () => {
       return ok(fixture())
     })
     vi.stubGlobal('fetch', fetch)
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-    render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/roadmap/sessions/session-a#topic-item-1']}><AppRoutes /><HistoryControls /></MemoryRouter></QueryClientProvider>)
+    mount('/roadmap/sessions/session-a#topic-item-1',true)
     fireEvent.click(await screen.findByRole('link', { name: 'Read lesson' }))
     const heading = await screen.findByRole('heading', { name: 'Predict the response' })
     fireEvent.click(screen.getByRole('link', { name: 'Predict the response' }))
@@ -186,8 +186,7 @@ describe('interactive roadmap', () => {
       return ok(fixture())
     })
     vi.stubGlobal('fetch', fetch)
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-    render(<QueryClientProvider client={client}><MemoryRouter><AppRoutes /><HistoryControls /></MemoryRouter></QueryClientProvider>)
+    mount('/',true)
     const nav = within(screen.getByRole('navigation', { name: 'Main navigation' }))
     const link = (name: string) => nav.getByRole('link', { name })
     expect(link('Overview')).toHaveAttribute('aria-current', 'page')

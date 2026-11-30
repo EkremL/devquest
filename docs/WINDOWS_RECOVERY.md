@@ -66,6 +66,12 @@ Before first starting a backend with a new migration against your personal datab
 
 Restore the full archive to a fresh database. Use a compatible DevQuest build with the original authored package to continue an unfinished draft. Completed attempts carry a bounded snapshot of their paper, answers, guided markers, grading explanations and rubric. History reads this snapshot directly. Optional self-ratings belong to the submission. Unconfirmed edits and earlier temporary practice sessions have no historical record. Keep the repository for Reading deep links. Treat archives and restored databases as personal learning data.
 
+## Reading mission progress
+
+Full backups taken after V6 include saved formative mission states and resume locations, scoped to each immutable Reading release. Recovery manifest format 3 fingerprints these rows as well as the checklist, draft and attempt tables. Formats 1 and 2 retain their original verification scope. Verify an older archive before starting the newer backend. Flyway adds the V6 table on the recovered database, with no reconstructed mission activity from earlier visits.
+
+Keep the repository or matching DevQuest release along with the dump so saved mission identifiers resolve to the correct lesson. Markdown export carries checklist completion only. It excludes Reading mission activity, resume positions, Assessment drafts and history.
+
 ### Rehearse assessment recovery on isolated test data
 
 The test source must contain a guided draft and a completed attempt with guided, independent and written responses. Use a separately created empty database owned by the local test role. The script takes a full custom-format dump into a unique temporary file, hashes it, inspects it, restores it in one transaction and compares all manifest tables before and after. It retains the temporary archive and target database for inspection. Neither parameter accepts the personal database name.
@@ -79,3 +85,5 @@ Invoke-PgTool createdb $admin @('-w','-h','127.0.0.1','-p',"$port",'-U',$admin.U
 Invoke-PgTool psql $test @('-w','-h','127.0.0.1','-p',"$port",'-U',$test.UserName,'-d',$target,'-c',"REVOKE CONNECT ON DATABASE $target FROM PUBLIC")
 .\scripts\Test-AssessmentRecovery.ps1 -SourceDatabase $sourceTestDatabase -EmptyTarget $target
 ```
+
+For a post-V6 rehearsal, add `-RequireMissionProgress` and use an isolated source with at least one saved mission record. For a historical archive rehearsal, `-ManifestVersion 1` and `-ManifestVersion 2` exercise their original fingerprint coverage.

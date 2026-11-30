@@ -16,6 +16,8 @@ import java.net.URI;
 import java.net.http.*;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -26,6 +28,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 })
 class LearningIT {
     @Autowired LearningController learning;
+    @Autowired ReadingProgress readingProgress;
     @Test void practiceIsBoundRedactedAndStateless() throws Exception {
         var id = pilotSession();
         var before = progressSnapshot();
@@ -650,6 +653,138 @@ class LearningIT {
     private HttpResponse<String> get(String path) throws Exception {
         return HttpClient.newHttpClient().send(HttpRequest.newBuilder(
                 URI.create("http://127.0.0.1:" + port + "/api/learning" + path)).GET().build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    @Test void readsAllInteractiveReleasesAndRejectsInvalidMissionMutations() throws Exception {
+        var catalog = new tools.jackson.databind.ObjectMapper().readTree(get("/catalog").body());
+        assertThat(catalog.size()).isEqualTo(15);
+        for (var id : catalog) {
+            var lesson = readResponse(get("/sessions/" + id.asString() + "/lesson"), 200);
+            var snapshot = readResponse(get(missionPath(UUID.fromString(id.asString()), lesson.get("release").asInt())), 200);
+            assertThat(snapshot.get("missions").isObject()).isTrue();
+        }
+        var vocabulary = session("Session 1.1 — Identity and Access Vocabulary");
+        assertThat(get(missionPath(vocabulary, 4)).statusCode()).isEqualTo(404);
+        assertThat(get(missionPath(vocabulary, 999)).statusCode()).isEqualTo(404);
+        assertThat(get(missionPath(UUID.randomUUID(), 5)).statusCode()).isEqualTo(404);
+        var path = missionPath(vocabulary, 5);
+        var before = readResponse(get(path), 200);
+        for (var body : List.of(
+                missionSave(before, "absent-mission", "COMPLETED"),
+                missionSave(before, "verify-evidence", "NOT_EXPLORED"),
+                missionSave(before, "verify-evidence", "IN_PROGRESS").replace(
+                        "\"resumeMission\":\"verify-evidence\"", "\"resumeMission\":\"inspect-context\""),
+                "{\"missions\":{},\"resumeMission\":null}",
+                missionSave(before, "verify-evidence", "COMPLETED").replace("\"COMPLETED\"", "null"))) {
+            assertThat(sendMission(path, "PUT", body).statusCode()).isEqualTo(400);
+        }
+        assertThat(readResponse(get(path), 200)).isEqualTo(before);
+    }
+
+    @Test void mergesConcurrentMissionAdvancesAndMakesResetAnIdempotentBarrier() throws Exception {
+        var path = missionPath(session("Session 1.1 — Identity and Access Vocabulary"), 5);
+        var otherPath = missionPath(pilotSession(), 5);
+        var otherBefore = readResponse(get(otherPath), 200);
+        var roadmap = progressSnapshot();
+        var base = readResponse(get(path), 200);
+        var empty = readResponse(sendMission(path + "/reset", "POST", missionReset(base, UUID.randomUUID())), 200);
+        assertThat(empty.get("missions").size()).isZero();
+        var started = readResponse(sendMission(path, "PUT", missionSave(empty, "verify-evidence", "IN_PROGRESS")), 200);
+        assertThat(started.get("missions").get("verify-evidence").asString()).isEqualTo("IN_PROGRESS");
+        assertThat(started.get("updatedAt").isNull()).isFalse();
+
+        var firstBody = missionSave(started, "verify-evidence", "COMPLETED");
+        var secondBody = missionSave(started, "inspect-context", "COMPLETED");
+        var client = HttpClient.newHttpClient();
+        var first = client.sendAsync(missionRequest(path, "PUT", firstBody), HttpResponse.BodyHandlers.ofString());
+        var second = client.sendAsync(missionRequest(path, "PUT", secondBody), HttpResponse.BodyHandlers.ofString());
+        var firstResult = readResponse(first.get(), 200);
+        var secondResult = readResponse(second.get(), 200);
+        var saved = readResponse(get(path), 200);
+        assertThat(saved.get("missions").get("verify-evidence").asString()).isEqualTo("COMPLETED");
+        assertThat(saved.get("missions").get("inspect-context").asString()).isEqualTo("COMPLETED");
+        var firstCommit = firstResult.get("version").asLong() < secondResult.get("version").asLong()
+                ? firstResult : secondResult;
+        assertThat(saved.get("resumeMission")).isEqualTo(firstCommit.get("resumeMission"));
+        assertThat(readResponse(sendMission(path, "PUT", firstBody), 200)).isEqualTo(saved);
+        assertThat(readResponse(sendMission(path, "PUT", secondBody), 200)).isEqualTo(saved);
+        var older = readResponse(sendMission(path, "PUT", missionSave(started, "verify-evidence", "IN_PROGRESS")), 200);
+        assertThat(older).isEqualTo(saved);
+        assertThat(readResponse(sendMission(path + "/reset", "POST", missionReset(started, UUID.randomUUID())), 409))
+                .isEqualTo(saved);
+
+        String resetRequest = missionReset(saved, UUID.randomUUID());
+        var reset = readResponse(sendMission(path + "/reset", "POST", resetRequest), 200);
+        assertThat(reset.get("generation").asLong()).isEqualTo(saved.get("generation").asLong() + 1);
+        assertThat(reset.get("missions").size()).isZero();
+        assertThat(reset.get("resumeMission").isNull()).isTrue();
+        assertThat(readResponse(sendMission(path, "PUT", secondBody), 409)).isEqualTo(reset);
+        var newProgress = readResponse(sendMission(path, "PUT", missionSave(reset, "inspect-context", "IN_PROGRESS")), 200);
+        assertThat(readResponse(sendMission(path + "/reset", "POST", resetRequest), 200)).isEqualTo(newProgress);
+
+        var pendingBody = missionSave(newProgress, "inspect-context", "COMPLETED");
+        var concurrentSave = client.sendAsync(missionRequest(path, "PUT", pendingBody), HttpResponse.BodyHandlers.ofString());
+        var concurrentReset = client.sendAsync(missionRequest(path + "/reset", "POST",
+                missionReset(newProgress, UUID.randomUUID())), HttpResponse.BodyHandlers.ofString());
+        var saveResponse = concurrentSave.get();
+        var resetResponse = concurrentReset.get();
+        var afterRace = readResponse(get(path), 200);
+        if (resetResponse.statusCode() == 200) {
+            assertThat(readResponse(saveResponse, 409)).isEqualTo(afterRace);
+            assertThat(afterRace.get("missions").size()).isZero();
+        } else {
+            assertThat(readResponse(resetResponse, 409)).isEqualTo(readResponse(saveResponse, 200));
+            assertThat(afterRace.get("missions").get("inspect-context").asString()).isEqualTo("COMPLETED");
+        }
+        assertThat(readResponse(get(otherPath), 200)).isEqualTo(otherBefore);
+        assertThat(progressSnapshot()).isEqualTo(roadmap);
+    }
+
+    private static String missionPath(UUID session, int release) {
+        return "/sessions/" + session + "/lesson/" + release + "/mission-progress";
+    }
+
+    @Test @Transactional void storesTheSameMissionInDifferentReleaseScopesIndependently() {
+        var id = "verify-evidence";
+        var oldRelease = new ReadingProgress.Scope("mission-scope-test", 1, Set.of(id));
+        var newRelease = new ReadingProgress.Scope(oldRelease.getKey(), 2, Set.of(id));
+        var completed = new ReadingProgressController.Save(0L, 0L, Map.of(id, ReadingProgress.State.COMPLETED), id);
+        var earlier = readingProgress.save(oldRelease, completed).getSnapshot();
+        assertThat(readingProgress.get(newRelease).getMissions()).isEmpty();
+        var later = readingProgress.save(newRelease, completed).getSnapshot();
+        assertThat(earlier.getCompletedCount()).isEqualTo(1);
+        assertThat(later.getCompletedCount()).isEqualTo(1);
+        assertThat(readingProgress.reset(oldRelease,
+                new ReadingProgressController.Reset(earlier.getGeneration(), earlier.getVersion(), UUID.randomUUID()))
+                .getSnapshot().getMissions()).isEmpty();
+        assertThat(readingProgress.get(newRelease)).isEqualTo(later);
+    }
+
+    private static tools.jackson.databind.JsonNode readResponse(HttpResponse<String> response, int expected) {
+        assertThat(response.statusCode()).as(response.body()).isEqualTo(expected);
+        return new tools.jackson.databind.ObjectMapper().readTree(response.body());
+    }
+
+    private static String missionSave(tools.jackson.databind.JsonNode snapshot, String mission, String state) {
+        return """
+                {"generation":%d,"version":%d,"missions":{"%s":"%s"},"resumeMission":"%s"}
+                """.formatted(snapshot.get("generation").asLong(), snapshot.get("version").asLong(), mission, state, mission);
+    }
+
+    private static String missionReset(tools.jackson.databind.JsonNode snapshot, UUID id) {
+        return """
+                {"generation":%d,"version":%d,"operationId":"%s"}
+                """.formatted(snapshot.get("generation").asLong(), snapshot.get("version").asLong(), id);
+    }
+
+    private HttpResponse<String> sendMission(String path, String method, String payload) throws Exception {
+        return HttpClient.newHttpClient().send(missionRequest(path, method, payload), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private HttpRequest missionRequest(String path, String method, String payload) {
+        return HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/learning" + path))
+                .header("Content-Type", "application/json").header("X-DevQuest-Request", "1")
+                .method(method, HttpRequest.BodyPublishers.ofString(payload)).build();
     }
 
     private String progressSnapshot() {

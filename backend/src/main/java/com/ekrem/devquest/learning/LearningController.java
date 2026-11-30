@@ -3,8 +3,10 @@ package com.ekrem.devquest.learning;
 import lombok.RequiredArgsConstructor;
 import lombok.Value;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/learning")
@@ -74,6 +77,16 @@ class LearningController {
         return candidates.stream().flatMap(content -> resolve(content)
                 .filter(session -> session.getId().equals(sessionId))
                 .map(session -> new Lesson(session, content)).stream()).findFirst();
+    }
+
+    ReadingProgress.Scope missionScope(UUID sessionId, int release) {
+        var lesson = findLesson(sessionId, packages.releases(release))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        var missions = lesson.getSections().stream().flatMap(section -> section.getBlocks().stream())
+                .filter(block -> "mission".equals(block.getKind())).map(LessonPackage.Block::getText)
+                .collect(Collectors.toUnmodifiableSet());
+        if (missions.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        return new ReadingProgress.Scope(lesson.getKey(), release, missions);
     }
 
     // Read the baseline and its accepted successor in one consistent snapshot.

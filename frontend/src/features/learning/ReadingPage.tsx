@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, Flag, FlaskConical, Layers, Lightbulb, ListTree, LockKeyhole, MessageCircle, ShieldAlert, Target } from 'lucide-react'
@@ -8,7 +8,8 @@ import { InstructionFigure, OutcomeCards, ReadingPractice, RequestFlow } from '.
 import { CodeSample } from './CodeSample'
 import { SecurityDecisionPlayground } from './SecurityDecisionPlayground'
 import { MissionActivity, PolicyWalkthrough } from './MissionActivities'
-import { MissionProgress } from './MissionPrimitives'
+import { ReadingMissionPanel } from './ReadingMissionPanel'
+import { useReadingProgress } from './useReadingProgress'
 import { isMissionId, type MissionId, type MissionState, type ReportActivity } from './missionIds'
 import { labForLesson } from './labs/catalog'
 import './reading.css'
@@ -96,16 +97,24 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
 }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const [activity, setActivity] = useState<Partial<Record<MissionId, MissionState>>>({})
   const [replay, setReplay] = useState(0)
+  const reader = useRef<HTMLDivElement>(null)
+  const rail = useRef<HTMLElement>(null)
   const { session, sections, release, cases, outcomes, request, transport } = lesson
   const lab = labForLesson(lesson.key)
   const index = Math.max(0, sections.findIndex(section => section.anchor === visibleAnchor))
   const current = sections[index]
   const [sessionNumber, title] = session.title.split(' — ', 2)
-  const missions = sections.map(section => section.blocks.find(block => block.kind === 'mission')?.text ?? null)
-  const states = missions.map(id => (isMissionId(id) ? activity[id] : undefined) ?? 'Not explored')
-  const missionMode = missions.every(isMissionId) && missions.length > 0
+  const missions = sections.map(section => {
+    const id = section.blocks.find(block => block.kind === 'mission')?.text ?? null
+    return isMissionId(id) ? id : null
+  })
+  const missionMode = missions.every(id=>id!==null) && missions.length > 0
+  const progress = useReadingProgress(session.id, release, missionMode)
+  const states = missions.map((id): MissionState => {
+    const state = id ? progress.activity[id] : undefined
+    return state === 'COMPLETED' ? 'Activity completed' : state === 'IN_PROGRESS' ? 'In progress' : 'Not explored'
+  })
   const completed = missionMode && states.every(state => state === 'Activity completed')
   const labStyle = missions[0] === 'build-export-grants' ? 'policy' : missions[0] === 'build-http-request' ? 'http' :
     missions[0] === 'follow-session-signin' ? 'sessions' : missions[0] === 'triage-security-request' ? 'spring-trace' :
@@ -120,14 +129,19 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
           labStyle === 'token-lifecycle' ? 'Trace token issuance, expiration and withdrawal' :
             labStyle === 'jwt' ? 'Inspect a JWT and defend the verifier’s trust decisions' : labStyle === 'mechanisms' ? 'Compare authentication designs against real operating requirements' : labStyle === 'threats' ? 'Classify incident evidence and verify authentication defenses' : labStyle === 'spring-boundary' ? 'Trace the path from the Spring Security boundary to domain policy' : labStyle === 'servlet-filters' ? 'Follow servlet calls, compare filter chains and diagnose an active trace' : labStyle === 'security-context' ? 'Inspect authentication objects and trace context through requests and tasks' : labStyle === 'auth-providers' ? 'Route evidence through providers and inspect the result' : labStyle === 'initial-rest' ? 'Configure a small API and inspect its request and response contract' : labStyle === 'config-principles' ? 'Review matcher order, context policy and browser protections' : 'Trace evidence, inspect a caller and decide access'
 
-  function report(id: MissionId, done = false) {
-    setActivity(previous => {
-      const next = done ? 'Activity completed' : 'In progress'
-      return previous[id] === next || previous[id] === 'Activity completed' ? previous : { ...previous, [id]: next }
-    })
-  }
+  useLayoutEffect(()=>{
+    const panel = rail.current
+    const page = reader.current
+    if (!missionMode || !panel || !page) return
+    const measure = ()=>page.style.setProperty('--rd-mobile-rail',Math.ceil(panel.getBoundingClientRect().height+14)+'px')
+    measure()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(measure)
+    observer.observe(panel)
+    return ()=>observer.disconnect()
+  },[missionMode])
 
-  return <div className={'reading-page' + (missionMode ? ' mx-reader' : '')} data-lab={labStyle}>
+  return <div ref={reader} className={'reading-page' + (missionMode ? ' mx-reader' : '')} data-lab={labStyle}>
     <nav className="rd-crumbs" aria-label="Breadcrumb">
       <Link to="/roadmap">Roadmap</Link><ChevronRight size={13} />
       <Link to={`/roadmap/modules/${session.moduleId}`}>{session.moduleTitle.split(' — ')[0]}</Link><ChevronRight size={13} />
@@ -142,7 +156,7 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
       {request && transport && <div className="rd-endpoint"><LockKeyhole size={19}/><div><small>{transport}</small><code>{request}</code></div></div>}
     </header>
     <div className="rd-layout">
-      <aside className="rd-rail">
+      <aside ref={rail} className="rd-rail">
         <nav aria-label="Lesson path" className="rd-path">
           <h2><ListTree size={17}/> Lesson path</h2>
           <ol>{sections.map((section, i) => <li key={section.anchor}>
@@ -160,27 +174,25 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
             {missionMode && <span className="sr-only" id="current-mission-status">{states[index]}</span>}
           </label>
         </nav>
-        {missionMode && <MissionProgress states={states} onReplay={() => {
-          setActivity({})
-          setReplay(previous => previous + 1)
-        }}/>}
+        {missionMode && <ReadingMissionPanel states={states} missions={missions} sections={sections}
+          release={release} progress={progress} onReplay={()=>setReplay(previous=>previous+1)}/>}
         <div className="rd-goals" key={current.anchor}><h2><Target size={17}/> Learning objectives</h2>
           <ul>{current.objectives.map(goal => <li key={goal}>{goal}</li>)}</ul>
         </div>
         <Link className="rd-back" to={checklist}><ArrowLeft size={16}/> Back to checklist</Link>
       </aside>
-      <article className="rd-article" aria-label={session.title}>
+      <article className="rd-article" aria-label={session.title} inert={progress.resetting}>
         {missingAnchor && <p role="status">This bookmark is unavailable. Showing the first section.</p>}
         {sections.map((section, i) => {
           const id = missions[i]
-          return <LessonSection key={session.id + ':' + release + ':' + section.anchor + ':' + replay}
+          return <LessonSection key={section.anchor} experimentRun={replay + ':' + progress.resetEpoch}
             section={section} number={i + 1} total={sections.length} cases={cases} outcomes={outcomes} request={request}
-            mission={isMissionId(id) ? { id, state: states[i], report: done => report(id, done) } : undefined}/>
+            mission={id ? { id, state: states[i], report: done => progress.report(id, done ?? false) } : undefined}/>
         })}
         <section className={'rd-ending' + (missionMode ? ' mx-ending' : '')} aria-labelledby="reading-next">
           <h2 id="reading-next">{completed ? 'All mission activities complete' : 'From reading to practice'}</h2>
           {missionMode ? <>
-            <p>{completed ? `You completed ${missions.length} formative activities in this visit. Take the independent assessment to check your reasoning.` :
+            <p>{completed ? `You completed ${missions.length} formative activities. Take the independent assessment to check your reasoning.` :
               'Continue with independent practice whenever you are ready.'}</p>
             {hasAssessment && <Link className="primary-button" to={`/learn/${session.id}/assessment`}>Practice assessment <ArrowRight size={16} aria-hidden="true"/></Link>}
           </> : <>
@@ -219,21 +231,23 @@ function TeachingNote({ title, spans }: { title: string; spans: Span[] }) {
     <div><h3>{title}</h3><p><Inline spans={spans}/></p></div></aside>
 }
 
-function LessonSection({ section, number, total, cases, outcomes, request, mission }: {
+function LessonSection({ section, number, total, cases, outcomes, request, mission, experimentRun }: {
   number: number; total: number; section: ReadingSection; cases: FlowCase[] | null; outcomes: Outcome[] | null; request: string | null
   mission?: { id: MissionId; state: MissionState; report: ReportActivity }
+  experimentRun: string
 }) {
   return <section className="rd-chapter" aria-labelledby={section.anchor}>
     <div className="rd-section-meta">{mission ? 'Mission' : 'Section'} {number} / {total}
       {mission && <span className="mx-mission-state" data-state={mission.state}>{mission.state}</span>}</div>
     <h2 id={section.anchor} tabIndex={-1}>{section.title}</h2>
     {section.blocks.map((block, i) => {
+      const experimentKey = i + ':' + experimentRun
       switch (block.kind) {
         case 'outcomes': return outcomes && <OutcomeCards key={i} outcomes={outcomes}/>
-        case 'request-flow': return cases && request && <RequestFlow key={i} cases={cases} request={request}/>
-        case 'practice': return section.practice && <ReadingPractice key={i} practice={section.practice}/>
-        case 'security-decision': return <SecurityDecisionPlayground key={i}/>
-        case 'mission': return mission && <MissionActivity key={i} id={mission.id} report={mission.report}/>
+        case 'request-flow': return cases && request && <RequestFlow key={experimentKey} cases={cases} request={request}/>
+        case 'practice': return section.practice && <ReadingPractice key={experimentKey} practice={section.practice}/>
+        case 'security-decision': return <SecurityDecisionPlayground key={experimentKey}/>
+        case 'mission': return mission && <MissionActivity key={experimentKey} id={mission.id} report={mission.report}/>
         case 'visual': return block.visual && <InstructionFigure key={i} visual={block.visual}/>
         case 'evidence': return <table key={i} className="rd-evidence">
           <caption>Observed responses · hypothetical</caption>
@@ -245,7 +259,7 @@ function LessonSection({ section, number, total, cases, outcomes, request, missi
         </table>
         case 'note': return <TeachingNote key={i} title={block.text!} spans={block.spans}/>
         case 'code': return mission?.id === 'decide-access' && block.language === 'java'
-          ? <PolicyWalkthrough key={i} text={block.text!}/>
+          ? <PolicyWalkthrough key={experimentKey} text={block.text!}/>
           : <CodeSample key={i} language={block.language!} text={block.text!} wrap={!request}/>
         case 'passage': return <h3 key={i} className="rd-passage" id={block.text!} tabIndex={-1}><Inline spans={block.spans}/></h3>
         case 'heading': return <h3 key={i}><Inline spans={block.spans}/></h3>

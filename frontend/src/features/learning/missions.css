@@ -38,9 +38,21 @@
 .mx-progress-track i { flex: 1; height: 4px; border-radius: 8px; background: #3b4860; transition: background-color .2s; }
 .mx-progress-track i[data-state="In progress"] { background: var(--mx-pending); }
 .mx-progress-track i[data-state="Activity completed"] { background: var(--mx-trusted); }
-.mx-progress-foot { justify-content: space-between; }
-.mx-progress-foot small { color: var(--mx-muted); font-size: .72rem; }
+.mx-progress-foot { justify-content: flex-end; }
 .mx-progress-foot button { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: var(--mx-trusted); font-size: .78rem; padding-inline: .25rem; }
+.mx-storage { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .7rem; font-size: .75rem; }
+.mx-save-status { color: var(--mx-muted); font-size: inherit; }
+.mx-save-notice, .mx-storage-error, .mx-leave { flex-basis: 100%; color: var(--mx-pending); }
+.mx-saved-details { order: 2; flex-basis: 100%; }
+.mx-saved-details summary { color: var(--mx-muted); cursor: pointer; }
+.mx-saved-details p, .mx-storage :is(.mx-storage-error,.mx-leave) p { margin: .45rem 0; }
+.mx-storage button { font-size: .75rem; min-height: 36px; }
+.mx-resume-location { flex-basis: 100%; display: grid; gap: .15rem; }
+.mx-resume-location small { color: var(--mx-muted); }
+.mx-resume { justify-self: start; color: var(--mx-trusted); font-weight: 700; }
+.mx-replay-status { flex-basis: 100%; color: var(--mx-trusted); font-size: .78rem; }
+.mx-replay-status:empty { flex-basis: 0; position: absolute; }
+.mx-reader .mx-storage :is(summary,a):focus-visible { outline: 2px solid var(--mx-trusted); outline-offset: 3px; }
 .mx-canvas {
   --mx-accent: var(--mx-identity);
   border: 1px solid var(--mx-rule);
@@ -164,7 +176,8 @@
   .mx-progress-heading { grid-column: 1; }
   .mx-progress-track { grid-column: 1 / -1; margin-block: .06rem .38rem; }
   .mx-progress-foot { grid-column: 2; grid-row: 1; gap: .45rem; }
-  .mx-reader .rd-article :is(h2, .rd-passage) { scroll-margin-top: calc(9.7rem + env(safe-area-inset-top, 0px)); }
+  .mx-storage { grid-column: 1 / -1; padding-bottom: .3rem; }
+  .mx-reader .rd-article :is(h2, .rd-passage) { scroll-margin-top: calc(var(--rd-mobile-rail, 10.7rem) + env(safe-area-inset-top, 0px)); }
 }
 @media (max-width: 600px) {
   .mx-evidence .mx-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); }

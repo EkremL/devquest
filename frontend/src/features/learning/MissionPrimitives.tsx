@@ -46,7 +46,9 @@ export function TechnicalPath({ label, nodes, selected, onSelect }: {
   </ol>
 }
 
-export function MissionProgress({ states, onReplay }: { states: MissionState[]; onReplay: () => void }) {
+export function MissionProgress({ states, onReplay, replayDisabled, children }: {
+  states: MissionState[]; onReplay: () => void; replayDisabled: boolean; children: ReactNode
+}) {
   const complete = states.filter(state => state === 'Activity completed').length
   return <div className="mx-progress">
     <div className="mx-progress-heading"><FlaskConical size={16} aria-hidden="true"/>
@@ -56,8 +58,11 @@ export function MissionProgress({ states, onReplay }: { states: MissionState[]; 
     <div className="mx-progress-track" aria-hidden="true">
       {states.map((state, index) => <i data-state={state} key={index}/>)}
     </div>
-    <div className="mx-progress-foot"><small>This visit only</small>
-      <button type="button" onClick={onReplay}><RotateCcw size={15} aria-hidden="true"/>Replay</button>
+    <div className="mx-progress-foot">
+      <button type="button" onClick={onReplay} disabled={replayDisabled}
+        title="Restart all experiments in this lesson and keep saved progress">
+        <RotateCcw size={15} aria-hidden="true"/>Replay lesson experiments</button>
     </div>
+    {children}
   </div>
 }

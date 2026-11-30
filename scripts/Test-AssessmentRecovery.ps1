@@ -1,7 +1,9 @@
 #Requires -Version 5.1
 param(
     [Parameter(Mandatory)][ValidatePattern('^devquest_test_db_learning_[a-f0-9]{32}$')][string]$SourceDatabase,
-    [Parameter(Mandatory)][ValidatePattern('^devquest_verify_[a-f0-9]{32}$')][string]$EmptyTarget
+    [Parameter(Mandatory)][ValidatePattern('^devquest_verify_[a-f0-9]{32}$')][string]$EmptyTarget,
+    [ValidateSet(1,2,3)][int]$ManifestVersion = 3,
+    [switch]$RequireMissionProgress
 )
 . (Join-Path $PSScriptRoot 'Recovery-Common.ps1')
 $testCredential = Import-Clixml (Join-Path $installation 'test.credential.xml')
@@ -25,18 +27,21 @@ SELECT EXISTS (
 )
 "@
 if ((Invoke-TestQuery $SourceDatabase $fixture) -ne 't') { throw 'Expected a nontrivial saved draft and completed attempt.' }
-$source = @(Get-RecoverySnapshot $SourceDatabase 2 $testCredential)
+$source = @(Get-RecoverySnapshot $SourceDatabase $ManifestVersion $testCredential)
+if ($RequireMissionProgress -and !($source -match '^reading_mission_progress\|[1-9][0-9]*\|')) {
+    throw 'Expected a manifest covering nonempty reading mission progress.'
+}
 $archive = Join-Path ([IO.Path]::GetTempPath()) ('devquest-rehearsal-' + [guid]::NewGuid().ToString('N') + '.dump')
 Invoke-PgTool pg_dump $testCredential ($argsLocal + @('-Fc','-f',$archive,'-d',$SourceDatabase))
 $sha = (Get-FileHash -LiteralPath $archive).Hash
 Invoke-PgTool pg_restore $testCredential @('--list',$archive) | Out-Null
 try {
     Invoke-PgTool pg_restore $testCredential ($argsLocal + @('--single-transaction','--no-owner','--no-acl','-d',$EmptyTarget,$archive))
-    $restored = @(Get-RecoverySnapshot $EmptyTarget 2 $testCredential)
+    $restored = @(Get-RecoverySnapshot $EmptyTarget $ManifestVersion $testCredential)
     if (Compare-Object $source $restored) { throw 'Restored contents differ from the captured source snapshot.' }
     if ((Get-FileHash -LiteralPath $archive).Hash -ne $sha) { throw 'Archive changed during verification.' }
 } finally {
-    if (Compare-Object $source @(Get-RecoverySnapshot $SourceDatabase 2 $testCredential)) { throw 'Source changed during verification.' }
+    if (Compare-Object $source @(Get-RecoverySnapshot $SourceDatabase $ManifestVersion $testCredential)) { throw 'Source changed during verification.' }
 }
 Write-Host "Verified archive $archive SHA-256 $sha"
 Write-Host "Restored and retained $EmptyTarget. Source $SourceDatabase unchanged."
