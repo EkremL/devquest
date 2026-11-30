@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "ownership-checks",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Ownership Checks",
+    "context": "Review a fictional task service with exact operation grants. Unless specified, an ordinary action needs both its operation grant and authoritative ownership.",
+    "objectives": {
+      "inspect-ownership-evidence": "Use authoritative identity and stored ownership to make the object decision.",
+      "run-own-operation": "Test exact grants and ownership separately for each operation.",
+      "inspect-owner-override": "Distinguish a narrow override grant from general administrator identity.",
+      "compare-owner-boundaries": "Follow query-level and service-level decisions and choose consistent HTTP responses.",
+      "release-owner-contract": "Prove scoped writes and external responses with discriminating regression fixtures."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "inspect-ownership-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which caller value should a work service compare to its stored owner key?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The immutable account key resolved from verified Authentication",
+          "b": "The name displayed in the UI",
+          "c": "The account field in a task update body",
+          "d": "The task identifier"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "inspect-ownership-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The controller has resolved a task ID and the caller’s account key. What source establishes the task owner?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The route parameter named owner",
+          "b": "The subject’s job role",
+          "c": "The authoritative owner relationship on the stored task",
+          "d": "The title prefix of the task"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "run-own-operation",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A caller is the stored owner and has only task:read. Edit requires an exact task:edit grant. What does policy decide?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Allow whenever the caller is the owner",
+          "b": "Deny the edit",
+          "c": "Challenge for credentials",
+          "d": "Allow if the read returned successfully"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "inspect-ownership-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which regression proves the object check is enforced even if task IDs are opaque?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Check the identifier length is constant",
+          "b": "Approve all reads for authenticated accounts with an opaque ID",
+          "c": "Test with randomly malformed IDs only",
+          "d": "Check that a valid read grant succeeds on an owned fixture and denies a separately owned fixture"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "run-own-operation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A list endpoint promises only the caller’s own tasks. Which design aligns its result with the single-read policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Filter other owners out only in the rendered list",
+          "b": "Use the verified account key as an explicit owner predicate for the list",
+          "c": "Reuse the read grant as a replacement for ownership filtering",
+          "d": "Return all rows and rely on each item’s detail endpoint"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "run-own-operation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The service reads a matching owner and edits the title. Ownership can be transferred concurrently. Which implementation protects the mutation?",
+        "sample": "int changed = repository.updateTitleForOwner(id, callerKey, title);",
+        "language": "java",
+        "choices": {
+          "a": "Write with an owner predicate at the mutation boundary and check the affected count",
+          "b": "Accept the earlier match as valid indefinitely",
+          "c": "Require a longer task ID for edits",
+          "d": "Return a forbidden body after writing"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "run-own-operation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An owner has an approved edit grant and no delete grant. Both are separate operations. What should a delete test assert?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Deletion is allowed because edit is a kind of write",
+          "b": "The row may disappear if the HTTP response reports denial",
+          "c": "Deletion is denied and the stored row remains",
+          "d": "A permission error means credentials were invalid"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "inspect-owner-override",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An administrator has task:read and task:read:any, with no cross-owner edit exception. What may they do to a different owner’s task?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Edit it because any-task read grants are broader",
+          "b": "Delete it if they have the ordinary delete grant",
+          "c": "Read it only by replacing the stored owner",
+          "d": "Read it under the explicit exception and leave it unchanged"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "inspect-ownership-evidence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A generic DTO includes ownerKey on title updates. The API promises that ordinary updates cannot change ownership. What would you change?",
+        "sample": "record EditTask(String title, String ownerKey) {}",
+        "language": "java",
+        "choices": {
+          "a": "Only hide the owner field on the front end",
+          "b": "Restrict the request schema to ordinary edit fields and keep ownership changes on a separate policy-controlled path",
+          "c": "Compare newOwnerKey with the request subject string",
+          "d": "Protect owner assignment with a longer string validation rule"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "compare-owner-boundaries",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A workflow must apply business scope and authorization when several callers invoke the same service. It must also avoid out-of-scope fetches where possible. Which pairing fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A named service policy for the operation plus a repository query constrained to the authorized scope",
+          "b": "A request matcher only",
+          "c": "A UI visibility rule and an unrestricted repository API",
+          "d": "A post-response audit event only"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "release-owner-contract",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A policy conceals whether unavailable task IDs exist. The API already authenticates the caller. Which contract meets this requirement?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Return 403 for concealed objects and 404 for missing ones",
+          "b": "Return verification challenges for concealed records",
+          "c": "Return 200 with a reason that the task belongs to another account",
+          "d": "Use an indistinguishable 404 response for missing and concealed records while retaining internal decision evidence"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "release-owner-contract",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design protected read, edit and delete behavior for a task service that conceals out-of-scope records. Explain the authoritative input sources, the implementation boundary for writes, one narrowly approved operator exception and how tests distinguish denial from a written side effect.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-owner-principal",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Both sides use the application’s trusted identity namespace.",
+        "b": "Display names can change and may not be unique.",
+        "c": "A request value cannot establish the verified caller.",
+        "d": "A task identifier selects the record and does not identify the actor."
+      },
+      "reason": "Both sides use the application’s trusted identity namespace.",
+      "rubric": [],
+      "topics": [
+        "study-owner-principal"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-owner-record",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The parameter remains a selector until the server verifies it.",
+        "b": "The role describes capabilities across records.",
+        "c": "Ownership is persisted domain state and can be compared with the caller.",
+        "d": "The title is editable presentation data."
+      },
+      "reason": "Ownership is persisted domain state and can be compared with the caller.",
+      "rubric": [],
+      "topics": [
+        "study-owner-record"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-owner-policy",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "This ignores the required edit entitlement.",
+        "b": "Ownership and the action entitlement are independent requirements.",
+        "c": "The caller has already been authenticated.",
+        "d": "The prior read establishes no edit grant."
+      },
+      "reason": "Ownership and the action entitlement are independent requirements.",
+      "rubric": [],
+      "topics": [
+        "study-owner-policy"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-owner-idor",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Identifier shape does not exercise authorization.",
+        "b": "Authentication does not establish object scope.",
+        "c": "Malformed inputs do not exercise a valid record with an out-of-scope owner.",
+        "d": "The relationship is tested independently of operation entitlement and identifier format."
+      },
+      "reason": "The relationship is tested independently of operation entitlement and identifier format.",
+      "rubric": [],
+      "topics": [
+        "study-owner-idor"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-owner-read",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The response would still contain out-of-scope data.",
+        "b": "The list applies the same server-side relationship to every returned row.",
+        "c": "A grant names the action and does not constrain rows.",
+        "d": "The list itself already discloses the records."
+      },
+      "reason": "The list applies the same server-side relationship to every returned row.",
+      "rubric": [],
+      "topics": [
+        "study-owner-read"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-owner-update",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A conditional write evaluates the required scope when applying the change.",
+        "b": "The relation can change before update.",
+        "c": "Identifier length does not coordinate a relationship change.",
+        "d": "The write would already have changed the record."
+      },
+      "reason": "A conditional write evaluates the required scope when applying the change.",
+      "rubric": [],
+      "topics": [
+        "study-owner-update"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-owner-delete",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The grants are defined independently.",
+        "b": "Response status does not undo unauthorized state changes.",
+        "c": "The destructive operation is blocked before any mutation.",
+        "d": "The denial can follow successful authentication."
+      },
+      "reason": "The destructive operation is blocked before any mutation.",
+      "rubric": [],
+      "topics": [
+        "study-owner-delete"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-owner-admin",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A broader resource scope does not grant a different operation.",
+        "b": "Ordinary delete still requires ownership in this contract.",
+        "c": "An override leaves the stored relationship intact.",
+        "d": "The policy grants the cross-owner read only."
+      },
+      "reason": "The policy grants the cross-owner read only.",
+      "rubric": [],
+      "topics": [
+        "study-owner-admin"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-owner-client",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The server would still accept the field.",
+        "b": "The operation contract prevents request binding from modifying the relationship.",
+        "c": "The new owner field remains untrusted and is unrelated to the allowed edit.",
+        "d": "Input validation does not grant authority to transfer ownership."
+      },
+      "reason": "The operation contract prevents request binding from modifying the relationship.",
+      "rubric": [],
+      "topics": [
+        "study-owner-client"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-owner-enforcement",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The service decides eligibility and the repository limits which objects can be touched.",
+        "b": "The matcher checks route eligibility without resolving domain scope.",
+        "c": "That omits authoritative enforcement.",
+        "d": "Observation after the response cannot enforce access."
+      },
+      "reason": "The service decides eligibility and the repository limits which objects can be touched.",
+      "rubric": [],
+      "topics": [
+        "study-owner-enforcement"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-owner-response",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The distinction reveals that a concealed identifier resolved.",
+        "b": "The caller already passed authentication.",
+        "c": "The reason discloses the existence the policy intends to conceal.",
+        "d": "Consistent representation avoids revealing the distinction in the external response."
+      },
+      "reason": "Consistent representation avoids revealing the distinction in the external response.",
+      "rubric": [],
+      "topics": [
+        "study-owner-response"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-owner-response",
+      "correct": [],
+      "feedback": {},
+      "reason": "Resolve the verified caller to a stable account key and compare with stored ownership after checking the specific action grant. Reject ownership fields in the ordinary edit contract. Scope reads and apply write predicates in the mutation transaction so a concurrent transfer cannot authorize a stale write. Express any operator exception as an explicit grant limited to its operation. Return the same external 404 for missing and concealed records while retaining internal reason evidence. Test an allowed own operation, wrong-owner and wrong-grant cases, a concurrent transfer, and no state changes or external effects after denial.",
+      "rubric": [
+        "Identify stable trusted caller and stored ownership sources.",
+        "Separate action grants, ordinary ownership and explicit override scope.",
+        "Enforce before response disclosure or mutation and address concurrent change.",
+        "Specify status mapping and negative tests that verify stored state."
+      ],
+      "topics": [
+        "study-owner-response"
+      ]
+    }
+  }
+}

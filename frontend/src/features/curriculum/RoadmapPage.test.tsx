@@ -63,6 +63,8 @@ describe('interactive roadmap', () => {
   })
 
   it('opens authored reading from a bookmarked checklist and returns without writes', async () => {
+    // Warm the lazy reader so this test measures navigation and focus, independent of module transform time.
+    await import('../learning/ReadingPage')
     const fetch = vi.fn(async (path: string, _options?: RequestInit) => {
       if (path === '/api/learning/catalog') return ok(['session-a'])
       if (path.startsWith('/api/learning/sessions/')) return ok({

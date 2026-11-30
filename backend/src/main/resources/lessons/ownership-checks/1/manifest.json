@@ -1,0 +1,166 @@
+{
+  "key": "ownership-checks",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 5 — Authorization",
+    "sessionTitle": "Session 5.5 — Ownership Checks"
+  },
+  "objectives": {
+    "inspect-ownership-evidence": "Use authoritative identity and stored ownership to make the object decision.",
+    "run-own-operation": "Test exact grants and ownership separately for each operation.",
+    "inspect-owner-override": "Distinguish a narrow override grant from general administrator identity.",
+    "compare-owner-boundaries": "Follow query-level and service-level decisions and choose consistent HTTP responses.",
+    "release-owner-contract": "Prove scoped writes and external responses with discriminating regression fixtures."
+  },
+  "sections": [
+    {
+      "anchor": "inspect-ownership-evidence",
+      "title": "Trace the two identifiers",
+      "objectives": [
+        "inspect-ownership-evidence"
+      ]
+    },
+    {
+      "anchor": "run-own-operation",
+      "title": "Run read, edit and delete",
+      "objectives": [
+        "run-own-operation"
+      ]
+    },
+    {
+      "anchor": "inspect-owner-override",
+      "title": "Bound the administrator exception",
+      "objectives": [
+        "inspect-owner-override"
+      ]
+    },
+    {
+      "anchor": "compare-owner-boundaries",
+      "title": "Compare enforcement paths",
+      "objectives": [
+        "compare-owner-boundaries"
+      ]
+    },
+    {
+      "anchor": "release-owner-contract",
+      "title": "Verify the ownership contract",
+      "objectives": [
+        "release-owner-contract"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 560,
+      "sourceLabel": "Authenticated user identifier",
+      "passages": [
+        "study-owner-principal"
+      ],
+      "objectives": [
+        "inspect-ownership-evidence"
+      ]
+    },
+    {
+      "sourceLine": 561,
+      "sourceLabel": "Resource owner identifier",
+      "passages": [
+        "study-owner-record"
+      ],
+      "objectives": [
+        "inspect-ownership-evidence"
+      ]
+    },
+    {
+      "sourceLine": 562,
+      "sourceLabel": "Ownership policy",
+      "passages": [
+        "study-owner-policy"
+      ],
+      "objectives": [
+        "run-own-operation"
+      ]
+    },
+    {
+      "sourceLine": 563,
+      "sourceLabel": "Preventing IDOR",
+      "passages": [
+        "study-owner-idor"
+      ],
+      "objectives": [
+        "inspect-ownership-evidence"
+      ]
+    },
+    {
+      "sourceLine": 564,
+      "sourceLabel": "Read-own-resource",
+      "passages": [
+        "study-owner-read"
+      ],
+      "objectives": [
+        "run-own-operation"
+      ]
+    },
+    {
+      "sourceLine": 565,
+      "sourceLabel": "Update-own-resource",
+      "passages": [
+        "study-owner-update"
+      ],
+      "objectives": [
+        "run-own-operation"
+      ]
+    },
+    {
+      "sourceLine": 566,
+      "sourceLabel": "Delete-own-resource",
+      "passages": [
+        "study-owner-delete"
+      ],
+      "objectives": [
+        "run-own-operation"
+      ]
+    },
+    {
+      "sourceLine": 567,
+      "sourceLabel": "Admin override",
+      "passages": [
+        "study-owner-admin"
+      ],
+      "objectives": [
+        "inspect-owner-override"
+      ]
+    },
+    {
+      "sourceLine": 568,
+      "sourceLabel": "Avoiding client-supplied ownership",
+      "passages": [
+        "study-owner-client"
+      ],
+      "objectives": [
+        "inspect-ownership-evidence"
+      ]
+    },
+    {
+      "sourceLine": 569,
+      "sourceLabel": "Query-level versus service-level enforcement",
+      "passages": [
+        "study-owner-enforcement"
+      ],
+      "objectives": [
+        "compare-owner-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 570,
+      "sourceLabel": "Not-found versus forbidden trade-offs",
+      "passages": [
+        "study-owner-response"
+      ],
+      "objectives": [
+        "release-owner-contract"
+      ]
+    }
+  ]
+}

@@ -69,7 +69,9 @@ class AssessmentEngine {
             Map.entry("stateless-session-management", 1), Map.entry("authorization-models", 1),
             Map.entry("roles-and-authorities-in-spring-security", 1),
             Map.entry("request-level-authorization", 1),
-            Map.entry("method-level-security", 1));
+            Map.entry("method-level-security", 1),
+            Map.entry("ownership-checks", 1),
+            Map.entry("team-and-manager-policies", 1));
     private final Map<String, Map<Integer, Package>> releases = new HashMap<>();
 
     AssessmentEngine(ObjectMapper mapper, LessonPackage lessons) {

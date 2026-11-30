@@ -286,7 +286,8 @@ class LearningIT {
                         session("Session 4.5 — Bearer Authentication Flow"), session("Session 4.6 — Custom `OncePerRequestFilter`"),
                         session("Session 4.7 — Spring Resource Server Approach"), session("Session 4.8 — Stateless Session Management"),
                         session("Session 5.1 — Authorization Models"), session("Session 5.2 — Roles and Authorities in Spring Security"),
-                        session("Session 5.3 — Request-Level Authorization"), session("Session 5.4 — Method-Level Security"))));
+                        session("Session 5.3 — Request-Level Authorization"), session("Session 5.4 — Method-Level Security"),
+                        session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"))));
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
         assertThat(lesson.body()).contains("http-401-and-403", "predict-the-response",
@@ -350,7 +351,8 @@ class LearningIT {
                 session("Session 4.5 — Bearer Authentication Flow"), session("Session 4.6 — Custom `OncePerRequestFilter`"),
                 session("Session 4.7 — Spring Resource Server Approach"), session("Session 4.8 — Stateless Session Management"),
                 session("Session 5.1 — Authorization Models"), session("Session 5.2 — Roles and Authorities in Spring Security"),
-                session("Session 5.3 — Request-Level Authorization"), session("Session 5.4 — Method-Level Security"));
+                session("Session 5.3 — Request-Level Authorization"), session("Session 5.4 — Method-Level Security"),
+                session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
         assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":1", "\"readingRelease\":4")
@@ -462,7 +464,7 @@ class LearningIT {
 
     @Test @Transactional void identicalLabelInAnotherSessionDoesNotAcquireLink() {
         UUID id = pilotSession();
-        UUID other = session("Session 5.5 — Ownership Checks");
+        UUID other = session("Session 5.7 — Authorization Architecture");
         jdbc.update("""
                 UPDATE devquest.source_item_mapping m SET label='Meaning of 401 Unauthorized', source_line=257
                 FROM devquest.curriculum_node n WHERE n.id=m.node_id AND n.stable_id=? AND m.position=0
@@ -609,7 +611,11 @@ class LearningIT {
             "Session 5.3 — Request-Level Authorization, request-level-authorization, 1, Session 5.2 — Roles and Authorities in Spring Security, "
                     + "question-1, a, request-matchers;request-method;request-public;request-authenticated;request-manager;request-admin;request-order;request-fallback;request-testing",
             "Session 5.4 — Method-Level Security, method-level-security, 1, Session 5.3 — Request-Level Authorization, "
-                    + "question-1, a, method-enable;method-pre;method-post;method-parameters;method-return;method-service;method-controller;method-scattering"
+                    + "question-1, a, method-enable;method-pre;method-post;method-parameters;method-return;method-service;method-controller;method-scattering",
+            "Session 5.5 — Ownership Checks, ownership-checks, 1, Session 5.4 — Method-Level Security, "
+                    + "question-1, a, owner-principal;owner-record;owner-policy;owner-idor;owner-read;owner-update;owner-delete;owner-admin;owner-client;owner-enforcement;owner-response",
+            "Session 5.6 — Team and Manager Policies, team-and-manager-policies, 1, Session 5.5 — Ownership Checks, "
+                    + "question-1, a, team-membership;team-manager;team-manager-read;team-owner-read;team-admin-read;team-membership-change;team-stale;team-central-policy;team-combinations"
     })
     void servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(String title, String key, int readingRelease, String otherTitle,
             String question, String option, String anchors) throws Exception {
@@ -715,7 +721,7 @@ class LearningIT {
 
     @Test void readsAllInteractiveReleasesAndRejectsInvalidMissionMutations() throws Exception {
         var catalog = new tools.jackson.databind.ObjectMapper().readTree(get("/catalog").body());
-        assertThat(catalog.size()).isEqualTo(33);
+        assertThat(catalog.size()).isEqualTo(35);
         for (var id : catalog) {
             var lesson = readResponse(get("/sessions/" + id.asString() + "/lesson"), 200);
             var snapshot = readResponse(get(missionPath(UUID.fromString(id.asString()), lesson.get("release").asInt())), 200);

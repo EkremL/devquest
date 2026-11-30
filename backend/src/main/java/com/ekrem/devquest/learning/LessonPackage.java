@@ -58,7 +58,9 @@ class LessonPackage {
             "inspect-model-matrix", "trace-model-relationships", "evaluate-model-attributes", "trace-model-enforcement", "release-model-policy",
             "inspect-authority-snapshot", "evaluate-authority-contract", "project-authority-roles", "reconcile-authority-sources", "release-authority-contract",
             "inspect-request-gates", "compare-request-methods", "order-request-policy", "verify-request-fallback", "release-request-regression",
-            "activate-method-guard", "inspect-method-arguments", "trace-method-result", "compare-method-entrypoints", "release-method-policy");
+            "activate-method-guard", "inspect-method-arguments", "trace-method-result", "compare-method-entrypoints", "release-method-policy",
+            "trace-ownership-evidence", "run-ownership-operation", "inspect-ownership-override", "compare-ownership-boundaries", "release-ownership-contract",
+            "trace-team-roster", "compare-team-scope", "replay-team-membership", "align-team-policy-callers", "release-team-regression");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -83,7 +85,9 @@ class LessonPackage {
                 load(json, "stateless-session-management", 1), load(json, "authorization-models", 1),
                 load(json, "roles-and-authorities-in-spring-security", 1),
                 load(json, "request-level-authorization", 1),
-                load(json, "method-level-security", 1)).flatMap(Optional::stream).toList();
+                load(json, "method-level-security", 1),
+                load(json, "ownership-checks", 1),
+                load(json, "team-and-manager-policies", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

@@ -36,6 +36,8 @@ import { ModelMatrix, ModelRelationship, ModelAttributes, ModelEnforcement, Mode
 import { AuthorityComparator, AuthorityRelease, AuthoritySnapshot, AuthoritySources, RolePermissionProjection } from './SpringAuthoritiesLab'
 import { RequestGate, RequestMethod, RequestOrder, RequestFallback, RequestRegression } from './RequestAuthorizationLab'
 import { MethodActivation, MethodArguments, MethodTiming, MethodEntrypoints, MethodRelease } from './MethodSecurityLab'
+import { OwnershipEvidence, OwnershipOperations, OwnershipOverride, OwnershipBoundary, OwnershipRelease } from './OwnershipChecksLab'
+import { TeamRoster, TeamScope, TeamRefresh, TeamPolicyCallers, TeamRegression } from './TeamPoliciesLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -494,6 +496,16 @@ const activities = {
   'trace-method-result': MethodTiming,
   'compare-method-entrypoints': MethodEntrypoints,
   'release-method-policy': MethodRelease,
+  'trace-ownership-evidence': OwnershipEvidence,
+  'run-ownership-operation': OwnershipOperations,
+  'inspect-ownership-override': OwnershipOverride,
+  'compare-ownership-boundaries': OwnershipBoundary,
+  'release-ownership-contract': OwnershipRelease,
+  'trace-team-roster': TeamRoster,
+  'compare-team-scope': TeamScope,
+  'replay-team-membership': TeamRefresh,
+  'align-team-policy-callers': TeamPolicyCallers,
+  'release-team-regression': TeamRegression,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {
