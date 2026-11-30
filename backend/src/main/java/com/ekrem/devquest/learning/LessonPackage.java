@@ -50,7 +50,9 @@ class LessonPackage {
             "review-token-purpose", "minimize-token-claims", "probe-token-time", "trace-token-trust", "approve-token-contract",
             "compare-jwt-signing-roles", "audit-jwt-key-policy", "prepare-jwt-key-material", "rotate-jwt-keyset", "enforce-jwt-algorithm-boundary",
             "assemble-access-token", "shape-access-claims", "bind-access-recipient", "project-access-response", "review-access-issuance",
-            "trace-access-validation", "test-access-time-validation", "validate-access-profile", "triage-access-rejection", "compose-access-validators");
+            "trace-access-validation", "test-access-time-validation", "validate-access-profile", "triage-access-rejection", "compose-access-validators",
+            "inspect-bearer-carrier", "trace-bearer-verification", "map-bearer-grants", "deliver-bearer-context", "audit-bearer-cleanup",
+            "inspect-once-dispatch", "route-once-filter-evidence", "handoff-once-filter-context", "order-once-filter-boundary", "review-once-filter-design");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -69,7 +71,8 @@ class LessonPackage {
                 load(json, "registration-api", 1), load(json, "database-backed-user-loading", 1),
                 load(json, "username-and-password-authentication", 1), load(json, "exception-handling-and-validation", 1),
                 load(json, "token-design", 1), load(json, "cryptographic-keys-and-algorithms", 1),
-                load(json, "access-token-generation", 1), load(json, "access-token-validation", 1)).flatMap(Optional::stream).toList();
+                load(json, "access-token-generation", 1), load(json, "access-token-validation", 1),
+                load(json, "bearer-authentication-flow", 1), load(json, "custom-once-per-request-filter", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

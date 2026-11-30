@@ -26,6 +26,8 @@ export const missionIds = [
   'compare-jwt-signing-roles', 'audit-jwt-key-policy', 'prepare-jwt-key-material', 'rotate-jwt-keyset', 'enforce-jwt-algorithm-boundary',
   'assemble-access-token', 'shape-access-claims', 'bind-access-recipient', 'project-access-response', 'review-access-issuance',
   'trace-access-validation', 'test-access-time-validation', 'validate-access-profile', 'triage-access-rejection', 'compose-access-validators',
+  'inspect-bearer-carrier', 'trace-bearer-verification', 'map-bearer-grants', 'deliver-bearer-context', 'audit-bearer-cleanup',
+  'inspect-once-dispatch', 'route-once-filter-evidence', 'handoff-once-filter-context', 'order-once-filter-boundary', 'review-once-filter-design',
 ] as const
 
 export type MissionId = typeof missionIds[number]

@@ -1,0 +1,399 @@
+{
+  "paper": {
+    "key": "custom-once-per-request-filter",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Custom `OncePerRequestFilter`",
+    "context": "Review a fictional servlet security chain with one explicit bearer authentication owner and no live credentials.",
+    "objectives": {
+      "inspect-filter-dispatch": "Reason about once-per-dispatch behavior and exact public routing.",
+      "prepare-filter-evidence": "Trace extraction, validation and optional account projection.",
+      "handoff-filter-context": "Build Authentication and preserve request-level ownership.",
+      "place-filter-and-failure": "Keep the authentication transition before authorization and use safe failure handling.",
+      "review-custom-filter": "Compare the extension burden with established resource-server support."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "inspect-filter-dispatch",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What is the purpose of OncePerRequestFilter's marker?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Coordinate nested re-entry for that filter invocation",
+          "b": "Authorize all public routes",
+          "c": "Verify the JWT signature",
+          "d": "Persist the context across every dispatch"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "inspect-filter-dispatch",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The custom filter overrides the ASYNC hook as shown. A request performs ASYNC and ERROR dispatches. Which statement about participation is defensible?",
+        "sample": "@Override\nprotected boolean shouldNotFilterAsyncDispatch() {\n    return false;\n}",
+        "language": "java",
+        "choices": {
+          "a": "There can only be one servlet dispatch",
+          "b": "Filter participation depends on mapping and filter dispatch hooks",
+          "c": "Async always reuses the first request thread",
+          "d": "The marker survives all later requests"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "inspect-filter-dispatch",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A public route uses permitAll. What still needs review if it should skip the custom authentication filter?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only the final controller status code",
+          "b": "Whether the filter returned a signature",
+          "c": "Its matching policy and selected security chain",
+          "d": "Whether token expiry is set to zero"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "prepare-filter-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What should the custom filter rely on to read a standard bearer credential?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Every header containing the text Bearer",
+          "b": "An unvalidated client's account field",
+          "c": "The configured audience value",
+          "d": "The configured bearer resolver"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "prepare-filter-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The resolver supplies a candidate. When may the filter use its subject as verified identity?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Once the header parses",
+          "b": "After the configured verification and required claim policy succeed",
+          "c": "After the controller accepts the route",
+          "d": "After the subject matches a public display name"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "prepare-filter-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The API requires current account status in addition to token checks. When should lookup run?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Before inspecting the carrier",
+          "b": "On a raw subject copied from the decoded input",
+          "c": "After successful verification using the verified identity",
+          "d": "Only after committing a 200 response"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "handoff-filter-context",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which input should form an authenticated result?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The verified provider result and approved authorities",
+          "b": "Every caller-declared authority",
+          "c": "A matching URL and a plausible username",
+          "d": "A decoded claim set alone"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "handoff-filter-context",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Where should a request-scoped verified Authentication be available?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "In a static global map",
+          "b": "Only in a raw request log",
+          "c": "Automatically in every HTTP session",
+          "d": "In the SecurityContext before downstream authorization"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "handoff-filter-context",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A rejection handler has written an authentication failure response. What should the filter do next?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Continue to the protected controller once",
+          "b": "Return without continuing the chain",
+          "c": "Call the same failure handler a second time",
+          "d": "Start the filter chain again to clear state"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "handoff-filter-context",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Which arrangement makes double authentication possible even with a per-request marker?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "One intended authentication owner per chain",
+          "b": "A restore-only context repository",
+          "c": "A custom filter combined with a second bearer authentication mechanism for the same route",
+          "d": "An immutable SecurityContext key name"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "place-filter-and-failure",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Your custom filter rejects before ExceptionTranslationFilter has entered. Which failure owner needs explicit wiring?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A random controller advice",
+          "b": "The denied controller",
+          "c": "Only an asynchronous log sink",
+          "d": "The custom filter's configured failure handler or entry point"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "review-custom-filter",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a custom authentication filter that is registered twice, runs after authorization and continues downstream on invalid evidence. Propose a safe deployment and verification plan.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-once-filter-purpose",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A request attribute guards covered re-entry.",
+        "b": "Authorization is separate.",
+        "c": "Crypto belongs to a verifier.",
+        "d": "Continuation and persistence depend on setup."
+      },
+      "reason": "A request attribute guards covered re-entry.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-purpose"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-once-filter-guarantees",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Multiple dispatches are possible.",
+        "b": "Both eligibility and matching matter.",
+        "c": "Async can run on another thread.",
+        "d": "The request attribute is cleared at exit."
+      },
+      "reason": "Both eligibility and matching matter.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-guarantees"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-once-filter-skip",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A successful status does not show whether the filter ran.",
+        "b": "A filter does not return a signature.",
+        "c": "Authorization and filter selection are distinct.",
+        "d": "Expiry does not configure public routing."
+      },
+      "reason": "Authorization and filter selection are distinct.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-skip"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-once-filter-extract",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Substring searches create ambiguity.",
+        "b": "Account identity is not a credential carrier.",
+        "c": "Audience belongs to claims policy.",
+        "d": "Delegation gives documented extraction semantics."
+      },
+      "reason": "Delegation gives documented extraction semantics.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-extract"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-once-filter-validate",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Parsing does not establish proof.",
+        "b": "Trust follows verification and policy.",
+        "c": "The protected route should see an existing decision.",
+        "d": "Display text is untrusted."
+      },
+      "reason": "Trust follows verification and policy.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-validate"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-once-filter-user",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "No evidence has been extracted yet.",
+        "b": "The raw subject is not verified.",
+        "c": "This ensures the lookup key comes from accepted evidence.",
+        "d": "Eligibility must be known before success."
+      },
+      "reason": "This ensures the lookup key comes from accepted evidence.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-user"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-once-filter-authentication",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Trusted verification and mapping supply the result.",
+        "b": "The client does not own authorities.",
+        "c": "A route and name are not proof.",
+        "d": "Decoding is not validation."
+      },
+      "reason": "Trusted verification and mapping supply the result.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-authentication"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-once-filter-context",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Global state can cross requests.",
+        "b": "Logs cannot establish identity.",
+        "c": "Persistence is an explicit policy.",
+        "d": "The context is the downstream handoff."
+      },
+      "reason": "The context is the downstream handoff.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-context"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-once-filter-chain",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A failed request must not reach the target handler.",
+        "b": "The rejection completes this path.",
+        "c": "One owner handles the failure.",
+        "d": "Lifecycle cleanup is not another dispatch."
+      },
+      "reason": "The rejection completes this path.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-chain"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-once-filter-double",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "One owner limits duplication.",
+        "b": "Loading the request context is a separate responsibility.",
+        "c": "Distinct mechanisms can run independently.",
+        "d": "A name cannot make duplicate verification safe."
+      },
+      "reason": "Distinct mechanisms can run independently.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-double"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-once-filter-failure",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "MVC may never execute.",
+        "b": "Authorization may not be reached.",
+        "c": "Logs do not produce the challenge.",
+        "d": "The filter explicitly delegates the early failure."
+      },
+      "reason": "The filter explicitly delegates the early failure.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-failure"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-once-filter-risk",
+      "correct": [],
+      "feedback": {},
+      "reason": "Choose an existing bearer resource-server mechanism if adequate. Otherwise register the custom filter only in the intended security chain, select a defensible position between context setup and authorization, and test dispatcher behavior and near-miss routes. Delegate extraction and verification, install context only after success, and stop on a handled rejection. Verify single ownership, cleanup and safe downstream outcomes.",
+      "rubric": [
+        "Explain when custom behavior is justified.",
+        "Show one registration owner and a defensible order.",
+        "Test dispatch coverage and failure termination.",
+        "Preserve verified context and avoid duplicate authentication.",
+        "Prove public and protected route behavior."
+      ],
+      "topics": [
+        "study-once-filter-risk",
+        "study-once-filter-order"
+      ]
+    }
+  }
+}

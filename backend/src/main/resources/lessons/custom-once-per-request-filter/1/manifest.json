@@ -1,0 +1,186 @@
+{
+  "key": "custom-once-per-request-filter",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 4 — JWT Authentication",
+    "sessionTitle": "Session 4.6 — Custom `OncePerRequestFilter`"
+  },
+  "objectives": {
+    "inspect-filter-dispatch": "Reason about once-per-dispatch behavior and exact public routing.",
+    "prepare-filter-evidence": "Trace extraction, validation and optional account projection.",
+    "handoff-filter-context": "Build Authentication and preserve request-level ownership.",
+    "place-filter-and-failure": "Keep the authentication transition before authorization and use safe failure handling.",
+    "review-custom-filter": "Compare the extension burden with established resource-server support."
+  },
+  "sections": [
+    {
+      "anchor": "inspect-filter-dispatch",
+      "title": "Inspect the dispatch boundary",
+      "objectives": [
+        "inspect-filter-dispatch"
+      ]
+    },
+    {
+      "anchor": "prepare-filter-evidence",
+      "title": "Own each credential decision",
+      "objectives": [
+        "prepare-filter-evidence"
+      ]
+    },
+    {
+      "anchor": "handoff-filter-context",
+      "title": "Control the downstream handoff",
+      "objectives": [
+        "handoff-filter-context"
+      ]
+    },
+    {
+      "anchor": "place-filter-and-failure",
+      "title": "Repair ordering and rejection ownership",
+      "objectives": [
+        "place-filter-and-failure"
+      ]
+    },
+    {
+      "anchor": "review-custom-filter",
+      "title": "Justify the custom filter",
+      "objectives": [
+        "review-custom-filter"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 459,
+      "sourceLabel": "Purpose of `OncePerRequestFilter`",
+      "passages": [
+        "study-once-filter-purpose"
+      ],
+      "objectives": [
+        "inspect-filter-dispatch"
+      ]
+    },
+    {
+      "sourceLine": 460,
+      "sourceLabel": "Filter execution guarantees",
+      "passages": [
+        "study-once-filter-guarantees"
+      ],
+      "objectives": [
+        "inspect-filter-dispatch"
+      ]
+    },
+    {
+      "sourceLine": 461,
+      "sourceLabel": "Skipping public endpoints",
+      "passages": [
+        "study-once-filter-skip"
+      ],
+      "objectives": [
+        "inspect-filter-dispatch"
+      ]
+    },
+    {
+      "sourceLine": 462,
+      "sourceLabel": "Extracting the bearer token",
+      "passages": [
+        "study-once-filter-extract"
+      ],
+      "objectives": [
+        "prepare-filter-evidence"
+      ]
+    },
+    {
+      "sourceLine": 463,
+      "sourceLabel": "Validating the token",
+      "passages": [
+        "study-once-filter-validate"
+      ],
+      "objectives": [
+        "prepare-filter-evidence"
+      ]
+    },
+    {
+      "sourceLine": 464,
+      "sourceLabel": "Loading the user when required",
+      "passages": [
+        "study-once-filter-user"
+      ],
+      "objectives": [
+        "prepare-filter-evidence"
+      ]
+    },
+    {
+      "sourceLine": 465,
+      "sourceLabel": "Creating `Authentication`",
+      "passages": [
+        "study-once-filter-authentication"
+      ],
+      "objectives": [
+        "handoff-filter-context"
+      ]
+    },
+    {
+      "sourceLine": 466,
+      "sourceLabel": "Setting `SecurityContext`",
+      "passages": [
+        "study-once-filter-context"
+      ],
+      "objectives": [
+        "handoff-filter-context"
+      ]
+    },
+    {
+      "sourceLine": 467,
+      "sourceLabel": "Continuing the filter chain",
+      "passages": [
+        "study-once-filter-chain"
+      ],
+      "objectives": [
+        "handoff-filter-context"
+      ]
+    },
+    {
+      "sourceLine": 468,
+      "sourceLabel": "Avoiding double authentication",
+      "passages": [
+        "study-once-filter-double"
+      ],
+      "objectives": [
+        "handoff-filter-context"
+      ]
+    },
+    {
+      "sourceLine": 469,
+      "sourceLabel": "Handling validation failures",
+      "passages": [
+        "study-once-filter-failure"
+      ],
+      "objectives": [
+        "place-filter-and-failure"
+      ]
+    },
+    {
+      "sourceLine": 470,
+      "sourceLabel": "Filter ordering",
+      "passages": [
+        "study-once-filter-order"
+      ],
+      "objectives": [
+        "place-filter-and-failure"
+      ]
+    },
+    {
+      "sourceLine": 471,
+      "sourceLabel": "Understanding why custom filters can be dangerous",
+      "passages": [
+        "study-once-filter-risk"
+      ],
+      "objectives": [
+        "review-custom-filter"
+      ]
+    }
+  ]
+}

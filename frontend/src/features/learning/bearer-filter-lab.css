@@ -1,0 +1,4 @@
+.bearer-lab { --mx-accent: #74e1ec; background: radial-gradient(ellipse at 94% 0, #143749 0, transparent 64%), var(--mx-shell); }
+.bearer-lab .ir-code, .bearer-lab .m3-lanes > div { border-inline-start: 3px solid var(--mx-accent); }
+.filter-lab { --mx-accent: #c3acff; background: radial-gradient(ellipse at 6% 0, #2c2347 0, transparent 65%), var(--mx-shell); }
+.filter-lab .m3-lanes > div { border-inline-start-color: var(--mx-accent); }

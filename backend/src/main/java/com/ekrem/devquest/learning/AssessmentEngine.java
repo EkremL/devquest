@@ -64,7 +64,8 @@ class AssessmentEngine {
             Map.entry("identity-data-model", 1), Map.entry("password-storage", 1), Map.entry("registration-api", 1),
             Map.entry("database-backed-user-loading", 1), Map.entry("username-and-password-authentication", 1),
             Map.entry("exception-handling-and-validation", 1), Map.entry("token-design", 1), Map.entry("cryptographic-keys-and-algorithms", 1),
-            Map.entry("access-token-generation", 1), Map.entry("access-token-validation", 1));
+            Map.entry("access-token-generation", 1), Map.entry("access-token-validation", 1), Map.entry("bearer-authentication-flow", 1),
+            Map.entry("custom-once-per-request-filter", 1));
     private final Map<String, Map<Integer, Package>> releases = new HashMap<>();
 
     AssessmentEngine(ObjectMapper mapper, LessonPackage lessons) {

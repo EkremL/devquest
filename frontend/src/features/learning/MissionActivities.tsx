@@ -28,6 +28,8 @@ import { RevocationTrace, TokenClaims, TokenClock, TokenContractReview, TokenPur
 import { KeyCapabilities, KeyPolicy, KeyProvision, RotationTimeline, VerificationRelease } from './CryptoKeysLab'
 import { IssuanceClaims, IssuanceRelease, IssuanceTrace, RecipientPolicy, TokenResponse } from './AccessIssuanceLab'
 import { DecoderTrace, ValidationProfile, ValidationRelease, ValidationTriage, ValidationWindow } from './AccessValidationLab'
+import { BearerCarrier, BearerCleanup, BearerDispatch, BearerGrants, BearerProof } from './BearerFlowLab'
+import { DispatchMatrix, FilterEvidence, FilterHandoff, FilterOrdering, FilterReview } from './OnceFilterLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -446,6 +448,16 @@ const activities = {
   'validate-access-profile': ValidationProfile,
   'triage-access-rejection': ValidationTriage,
   'compose-access-validators': ValidationRelease,
+  'inspect-bearer-carrier': BearerCarrier,
+  'trace-bearer-verification': BearerProof,
+  'map-bearer-grants': BearerGrants,
+  'deliver-bearer-context': BearerDispatch,
+  'audit-bearer-cleanup': BearerCleanup,
+  'inspect-once-dispatch': DispatchMatrix,
+  'route-once-filter-evidence': FilterEvidence,
+  'handoff-once-filter-context': FilterHandoff,
+  'order-once-filter-boundary': FilterOrdering,
+  'review-once-filter-design': FilterReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {
