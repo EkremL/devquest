@@ -124,6 +124,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
             missions[0] === 'build-rest-chain' ? 'initial-rest' : missions[0] === 'audit-config-order' ? 'config-principles' : undefined
   const missionIntro = missions[0] === 'inspect-identity-graph' ? 'Trace grants, test account conditions and verify the public profile' :
     missions[0] === 'inspect-password-verifiers' ? 'Inspect password verifiers, budget work and test a safe format upgrade' :
+    missions[0] === 'bind-registration-request' ? 'Dispatch DTO fixtures, race duplicate requests and review the enrollment receipt' :
+    missions[0] === 'inspect-loaded-account' ? 'Inspect UserDetails, repair authority mapping and verify the detached account snapshot' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

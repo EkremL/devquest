@@ -1,0 +1,399 @@
+{
+  "paper": {
+    "key": "registration-api",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Registration API",
+    "context": "Review a fictional asynchronous enrollment API. It uses an ASCII case-insensitive canonical email policy and a server-owned default membership.",
+    "objectives": {
+      "bind-registration": "Identify accepted fields, validation and class DTO boundaries.",
+      "normalize-registration": "Apply a documented identifier policy and reason about concurrent writes.",
+      "prepare-registration": "Keep raw credentials transient and choose the minimum server-owned role.",
+      "trace-registration": "Assign MVC, application policy and persistence responsibilities to their owners.",
+      "approve-registration": "Separate useful input failures from account and infrastructure diagnostics."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "bind-registration",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A new JSON field asks to create an administrator. Which design gives it no access to role assignment?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Bind an allowlisted request and choose the role on the server",
+          "b": "Bind the account entity and validate its email",
+          "c": "Use the submitted role if its code exists",
+          "d": "Bind both request and stored entity into a single object"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "bind-registration",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What belongs in the public response to the deferred registration in this fixture?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The stored verifier with its salt",
+          "b": "An explicit receipt that confirms intake",
+          "c": "The new account including associations",
+          "d": "A token that represents the registrant"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "bind-registration",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What is the most direct reason to avoid Lombok @Data on an inbound password DTO?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "It disables @Valid",
+          "b": "It prevents all Jackson binding",
+          "c": "It generates a toString that includes fields by default",
+          "d": "It stores secrets in the application context"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "bind-registration",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A deserialized request has a blank email. Under normal MVC validation with @Valid and @NotBlank, where is it rejected?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "By the encoder",
+          "b": "At the database commit",
+          "c": "By the response serializer",
+          "d": "Before the controller body"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "normalize-registration",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The fixture trims and folds ASCII email case. What must the unique key contain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The original submitted value",
+          "b": "The canonical value used by lookup",
+          "c": "Only the mail domain",
+          "d": "The address with all plus tags removed"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "normalize-registration",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two eligible requests both pass a duplicate pre-check. Which mechanism decides duplicate creation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A second controller validation",
+          "b": "A transaction annotation alone",
+          "c": "A unique database constraint on the canonical key",
+          "d": "An asynchronous log event"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "prepare-registration",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What should the service pass to the account repository after accepting a password?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The encoder-produced verifier",
+          "b": "The raw password for repository-side processing",
+          "c": "Both strings for migration",
+          "d": "A reversible copy protected by the response key"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "prepare-registration",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The fixture default role is missing. What outcome protects both invariants?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use the first stored role",
+          "b": "Use the role sent by the client",
+          "c": "Publish the account first and fix the role later",
+          "d": "Fail without committing a partial account"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "prepare-registration",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Account insert succeeds but adding membership raises an unchecked exception. Both operations run in the same proxied Spring service transaction, and the exception escapes it. What should happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The account commits because it was saved first",
+          "b": "Both writes roll back",
+          "c": "Only the role table rolls back",
+          "d": "The repository schedules a retry automatically"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "trace-registration",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A code review finds that the repository chooses HTTP 202 and the controller selects the default role. What is the best fix?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Keep the choices next to the code that first knows them",
+          "b": "Move both choices into the repository",
+          "c": "Move both choices into the validator",
+          "d": "Have the service choose role policy and the controller map the application outcome"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "approve-registration",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The same eligible address gets 202 when new and 409 when previously accepted. Which change best implements this fixture's neutral intake contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Keep both status codes and use the same body",
+          "b": "Send database details to approved but anonymous clients",
+          "c": "Return one intake status and body, and review timing and side effects",
+          "d": "Return 201 for both and promise immediate creation"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "trace-registration",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a registration redesign that binds an account entity, checks only exists(), saves account and membership separately, and returns repository exceptions. Propose boundaries and failure tests.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-registration-request",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Only accepted fields enter the command; role selection is trusted application policy.",
+        "b": "Email validation does not protect other entity fields.",
+        "c": "A known role may still be privileged.",
+        "d": "One mixed model blurs who controls the fields."
+      },
+      "reason": "Only accepted fields enter the command; role selection is trusted application policy.",
+      "rubric": [],
+      "topics": [
+        "study-registration-request"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-registration-response",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A verifier is private.",
+        "b": "The response acknowledges handoff only.",
+        "c": "Entity fields and associations are not the API contract.",
+        "d": "Registration intake authenticates nobody."
+      },
+      "reason": "The response acknowledges handoff only.",
+      "rubric": [],
+      "topics": [
+        "study-registration-response"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-class-dtos",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Validation runs separately.",
+        "b": "Generated accessors may aid binding.",
+        "c": "Accidental logging can expose the password.",
+        "d": "The annotation does not determine object scope."
+      },
+      "reason": "Accidental logging can expose the password.",
+      "rubric": [],
+      "topics": [
+        "study-class-dtos"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-bean-validation",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The encoder operates on passwords.",
+        "b": "This constraint runs at the MVC boundary.",
+        "c": "Serialization happens after dispatch.",
+        "d": "MVC validates the command before invoking the body."
+      },
+      "reason": "MVC validates the command before invoking the body.",
+      "rubric": [],
+      "topics": [
+        "study-bean-validation"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-email-normalization",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Raw variants can differ.",
+        "b": "Same-account equivalence is identical at lookup and at write.",
+        "c": "The local part still identifies individual accounts.",
+        "d": "That is a separate, provider-sensitive policy."
+      },
+      "reason": "Same-account equivalence is identical at lookup and at write.",
+      "rubric": [],
+      "topics": [
+        "study-email-normalization"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-duplicate-users",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Both requests may pass validation.",
+        "b": "Ordinary transactional writes alone provide no uniqueness guarantee.",
+        "c": "The database enforces it across racing writers.",
+        "d": "Logs observe behavior."
+      },
+      "reason": "The database enforces it across racing writers.",
+      "rubric": [],
+      "topics": [
+        "study-duplicate-users"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-registration-hashing",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Persistence receives only the derived verification record.",
+        "b": "Raw credential handling belongs outside persistence.",
+        "c": "The raw value is unnecessary for later verification.",
+        "d": "Password comparison does not require a reversible value."
+      },
+      "reason": "Persistence receives only the derived verification record.",
+      "rubric": [],
+      "topics": [
+        "study-registration-hashing"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-default-role",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Role order has no policy meaning.",
+        "b": "The client cannot supply authorities.",
+        "c": "This violates the fixture's atomic creation contract.",
+        "d": "A missing required role blocks the complete operation."
+      },
+      "reason": "A missing required role blocks the complete operation.",
+      "rubric": [],
+      "topics": [
+        "study-default-role"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-registration-transaction",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Save order is not a commit boundary.",
+        "b": "The exception triggers rollback for the whole transaction.",
+        "c": "Both operations share one boundary.",
+        "d": "Retry is a separate policy."
+      },
+      "reason": "The exception triggers rollback for the whole transaction.",
+      "rubric": [],
+      "topics": [
+        "study-registration-transaction"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-registration-controller",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The present split mixes trusted policy and transport.",
+        "b": "Repositories do not own HTTP behavior.",
+        "c": "Validation checks input, not outcomes and privileges.",
+        "d": "The application owns role policy and the adapter owns HTTP mapping."
+      },
+      "reason": "The application owns role policy and the adapter owns HTTP mapping.",
+      "rubric": [],
+      "topics": [
+        "study-registration-controller",
+        "study-registration-service"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-registration-errors",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Status still distinguishes account disposition.",
+        "b": "Storage details reveal internal state.",
+        "c": "Observe the complete external behavior.",
+        "d": "201 misrepresents deferred intake."
+      },
+      "reason": "Observe the complete external behavior.",
+      "rubric": [],
+      "topics": [
+        "study-registration-errors"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-registration-repository",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use allowlisted Lombok DTO classes, input validation, one canonical key and a named unique constraint. A service applies password encoding and a trusted default membership and commits both account and membership together. The repository owns storage. Map duplicate versus unrelated failures after rollback and keep public intake outcomes and diagnostics separate. Test competing inserts, missing role, and response exposure.",
+      "rubric": [
+        "Explain request and response allowlists and rejection behavior.",
+        "Use one canonical key and database-enforced duplicate protection.",
+        "Name the password and default-role boundary.",
+        "Make both writes atomic and explain repository scope.",
+        "Give public-safe outcome and diagnostics tests."
+      ],
+      "topics": [
+        "study-registration-repository"
+      ]
+    }
+  }
+}

@@ -278,7 +278,8 @@ class LearningIT {
         assertThat(catalog.body()).isEqualTo(new tools.jackson.databind.ObjectMapper().writeValueAsString(
                 List.of(vocabulary, philosophySession(), httpAuthenticationSession(), statefulSession(), tokenSession(),
                         jwtSession(), mechanismSession(), threatSession(), boundarySession(), servletSession(), contextSession(), providersSession(), restSession(), configSession(), id,
-                        session("Session 3.1 — Identity Data Model"), session("Session 3.2 — Password Storage"))));
+                        session("Session 3.1 — Identity Data Model"), session("Session 3.2 — Password Storage"),
+                        session("Session 3.3 — Registration API"), session("Session 3.4 — Database-Backed User Loading"))));
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
         assertThat(lesson.body()).contains("http-401-and-403", "predict-the-response",
@@ -334,7 +335,8 @@ class LearningIT {
         assertThat(learning.assessmentCatalog()).containsExactly(id, philosophySession(), httpAuthenticationSession(),
                 statefulSession(), tokenSession(), jwtSession(), mechanismSession(), threatSession(),
                 boundarySession(), servletSession(), contextSession(), providersSession(), restSession(), configSession(), pilotSession(),
-                session("Session 3.1 — Identity Data Model"), session("Session 3.2 — Password Storage"));
+                session("Session 3.1 — Identity Data Model"), session("Session 3.2 — Password Storage"),
+                session("Session 3.3 — Registration API"), session("Session 3.4 — Database-Backed User Loading"));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
         assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":1", "\"readingRelease\":4")
@@ -446,7 +448,7 @@ class LearningIT {
 
     @Test @Transactional void identicalLabelInAnotherSessionDoesNotAcquireLink() {
         UUID id = pilotSession();
-        UUID other = session("Session 3.3 — Registration API");
+        UUID other = session("Session 3.5 — Username and Password Authentication");
         jdbc.update("""
                 UPDATE devquest.source_item_mapping m SET label='Meaning of 401 Unauthorized', source_line=257
                 FROM devquest.curriculum_node n WHERE n.id=m.node_id AND n.stable_id=? AND m.position=0
@@ -559,7 +561,12 @@ class LearningIT {
                     + "enabled-state;locked-state;audit-timestamps;database-constraints;safe-projection",
             "Session 3.2 — Password Storage, password-storage, 1, Session 3.1 — Identity Data Model, "
                     + "question-1, c, password-hashing;password-encryption;password-salts;work-factors;bcrypt;argon2;pbkdf2;"
-                    + "delegating-encoder;hash-migration;password-comparison;password-logging;password-policy"
+                    + "delegating-encoder;hash-migration;password-comparison;password-logging;password-policy",
+            "Session 3.3 — Registration API, registration-api, 1, Session 3.2 — Password Storage, "
+                    + "question-1, a, registration-request;registration-response;class-dtos;bean-validation;email-normalization;duplicate-users;"
+                    + "registration-hashing;default-role;registration-transaction;registration-controller;registration-service;registration-repository;registration-errors",
+            "Session 3.4 — Database-Backed User Loading, database-backed-user-loading, 1, Session 3.3 — Registration API, "
+                    + "question-1, a, custom-user-details;custom-user-service;mapped-authorities;mapped-status;username-not-found;enumeration-defense;loading-transaction"
     })
     void servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(String title, String key, int readingRelease, String otherTitle,
             String question, String option, String anchors) throws Exception {
@@ -665,7 +672,7 @@ class LearningIT {
 
     @Test void readsAllInteractiveReleasesAndRejectsInvalidMissionMutations() throws Exception {
         var catalog = new tools.jackson.databind.ObjectMapper().readTree(get("/catalog").body());
-        assertThat(catalog.size()).isEqualTo(17);
+        assertThat(catalog.size()).isEqualTo(19);
         for (var id : catalog) {
             var lesson = readResponse(get("/sessions/" + id.asString() + "/lesson"), 200);
             var snapshot = readResponse(get(missionPath(UUID.fromString(id.asString()), lesson.get("release").asInt())), 200);

@@ -1,0 +1,126 @@
+{
+  "key": "database-backed-user-loading",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 3 — User Registration and Login",
+    "sessionTitle": "Session 3.4 — Database-Backed User Loading"
+  },
+  "objectives": {
+    "project-stored-account": "Distinguish the stored row from UserDetails and Authentication.",
+    "project-authority-codes": "Map trusted stored grants into exact authority strings.",
+    "project-account-status": "Read positive UserDetails flags and distinguish lookup from eligibility.",
+    "review-lookup-failures": "Separate internal lookup outcomes from public response policy.",
+    "finish-account-snapshot": "Choose a fetch and projection plan that works after the transaction ends."
+  },
+  "sections": [
+    {
+      "anchor": "project-stored-account",
+      "title": "Inspect a loaded account",
+      "objectives": [
+        "project-stored-account"
+      ]
+    },
+    {
+      "anchor": "project-authority-codes",
+      "title": "Project roles and grants",
+      "objectives": [
+        "project-authority-codes"
+      ]
+    },
+    {
+      "anchor": "project-account-status",
+      "title": "Map account conditions",
+      "objectives": [
+        "project-account-status"
+      ]
+    },
+    {
+      "anchor": "review-lookup-failures",
+      "title": "Audit the failure boundary",
+      "objectives": [
+        "review-lookup-failures"
+      ]
+    },
+    {
+      "anchor": "finish-account-snapshot",
+      "title": "Close the persistence boundary",
+      "objectives": [
+        "finish-account-snapshot"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 337,
+      "sourceLabel": "Custom `UserDetails`",
+      "passages": [
+        "study-custom-user-details"
+      ],
+      "objectives": [
+        "project-stored-account"
+      ]
+    },
+    {
+      "sourceLine": 338,
+      "sourceLabel": "Custom `UserDetailsService`",
+      "passages": [
+        "study-custom-user-service"
+      ],
+      "objectives": [
+        "project-stored-account"
+      ]
+    },
+    {
+      "sourceLine": 339,
+      "sourceLabel": "Mapping roles and permissions",
+      "passages": [
+        "study-mapped-authorities"
+      ],
+      "objectives": [
+        "project-authority-codes"
+      ]
+    },
+    {
+      "sourceLine": 340,
+      "sourceLabel": "Account-state mapping",
+      "passages": [
+        "study-mapped-status"
+      ],
+      "objectives": [
+        "project-account-status"
+      ]
+    },
+    {
+      "sourceLine": 341,
+      "sourceLabel": "Username-not-found behavior",
+      "passages": [
+        "study-username-not-found"
+      ],
+      "objectives": [
+        "review-lookup-failures"
+      ]
+    },
+    {
+      "sourceLine": 342,
+      "sourceLabel": "Preventing user enumeration",
+      "passages": [
+        "study-enumeration-defense"
+      ],
+      "objectives": [
+        "review-lookup-failures"
+      ]
+    },
+    {
+      "sourceLine": 343,
+      "sourceLabel": "Transaction and lazy-loading considerations",
+      "passages": [
+        "study-loading-transaction"
+      ],
+      "objectives": [
+        "finish-account-snapshot"
+      ]
+    }
+  ]
+}

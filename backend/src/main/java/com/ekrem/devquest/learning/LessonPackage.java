@@ -42,7 +42,9 @@ class LessonPackage {
             "build-rest-chain", "send-rest-fixtures", "inspect-rest-caller", "trace-rest-chain", "review-rest-release",
             "audit-config-order", "probe-config-inventory", "compare-config-context", "compare-config-browser", "review-config-release",
             "inspect-identity-graph", "trace-identity-memberships", "inspect-account-lifecycle", "probe-identity-constraints", "review-identity-contract",
-            "inspect-password-verifiers", "budget-password-work", "trace-password-upgrade", "verify-password-evidence", "review-password-rollout");
+            "inspect-password-verifiers", "budget-password-work", "trace-password-upgrade", "verify-password-evidence", "review-password-rollout",
+            "bind-registration-request", "race-registration-key", "prepare-registration-write", "trace-registration-layers", "review-registration-receipt",
+            "inspect-loaded-account", "map-loaded-authorities", "map-loaded-status", "audit-loaded-failures", "detach-account-snapshot");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -57,7 +59,8 @@ class LessonPackage {
                 load(json, "what-spring-security-does", 1), load(json, "servlet-filter-architecture", 1),
                 load(json, "security-context-and-authentication-model", 1), load(json, "authentication-components", 1),
                 load(json, "initial-secured-rest-api", 1), load(json, "security-configuration-principles", 1), pilot,
-                load(json, "identity-data-model", 1), load(json, "password-storage", 1)).flatMap(Optional::stream).toList();
+                load(json, "identity-data-model", 1), load(json, "password-storage", 1),
+                load(json, "registration-api", 1), load(json, "database-backed-user-loading", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

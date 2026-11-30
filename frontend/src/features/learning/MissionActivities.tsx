@@ -20,6 +20,8 @@ import { RestCaller, RestChain, RestExchanges, RestRelease, RestTrace } from './
 import { BrowserGates, ConfigRelease, RouteInventory, RuleStack, SessionContinuity } from './ConfigReviewLab'
 import { AccountLifecycle, ConstraintProbe, IdentityGraph, IdentityReview, MembershipTrace } from './IdentityModelLab'
 import { PasswordRollout, UpgradeTrace, VerificationBench, VerifierInspector, WorkBudget } from './PasswordStorageLab'
+import { RegistrationBinding, RegistrationLayers, RegistrationRace, RegistrationReceipt, RegistrationWrite } from './RegistrationLab'
+import { AuthorityProjection, DetachedProjection, LoadedAccount, LoadedStatus, LookupFailures } from './UserLoadingLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -398,6 +400,16 @@ const activities = {
   'trace-password-upgrade': UpgradeTrace,
   'verify-password-evidence': VerificationBench,
   'review-password-rollout': PasswordRollout,
+  'bind-registration-request': RegistrationBinding,
+  'race-registration-key': RegistrationRace,
+  'prepare-registration-write': RegistrationWrite,
+  'trace-registration-layers': RegistrationLayers,
+  'review-registration-receipt': RegistrationReceipt,
+  'inspect-loaded-account': LoadedAccount,
+  'map-loaded-authorities': AuthorityProjection,
+  'map-loaded-status': LoadedStatus,
+  'audit-loaded-failures': LookupFailures,
+  'detach-account-snapshot': DetachedProjection,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

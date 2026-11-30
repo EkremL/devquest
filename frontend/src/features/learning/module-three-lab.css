@@ -1,0 +1,20 @@
+.m3-lab {
+  display: grid;
+  gap: .85rem;
+  background: radial-gradient(ellipse at 100% 0, #143b45 0, transparent 65%), var(--mx-shell);
+  --mx-accent: var(--mx-trusted);
+}
+.m3-lab > button { justify-self: start; }
+.m3-lab .mx-feedback { margin: 0; }
+.m3-toggle { min-height: 44px; display: flex; align-items: center; gap: .45rem; }
+.m3-lanes { display: grid; gap: .5rem; }
+.m3-lanes > div {
+  display: flex; flex-wrap: wrap; gap: .4rem 1rem;
+  border: 1px solid var(--mx-rule); border-left: 3px solid var(--mx-accent); border-radius: 8px;
+  padding: .75rem; background: #101e33;
+}
+.m3-lanes span { margin-inline-start: auto; }
+.m3-loading {
+  --mx-accent: var(--mx-identity);
+  background: radial-gradient(ellipse at 0 0, #292349 0, transparent 68%), var(--mx-shell);
+}
