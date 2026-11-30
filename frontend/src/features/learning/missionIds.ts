@@ -16,6 +16,8 @@ export const missionIds = [
   'route-auth-provider', 'inspect-provider-account', 'compare-provider-proof', 'trace-provider-result', 'review-provider-wiring',
   'build-rest-chain', 'send-rest-fixtures', 'inspect-rest-caller', 'trace-rest-chain', 'review-rest-release',
   'audit-config-order', 'probe-config-inventory', 'compare-config-context', 'compare-config-browser', 'review-config-release',
+  'inspect-identity-graph', 'trace-identity-memberships', 'inspect-account-lifecycle', 'probe-identity-constraints', 'review-identity-contract',
+  'inspect-password-verifiers', 'budget-password-work', 'trace-password-upgrade', 'verify-password-evidence', 'review-password-rollout',
 ] as const
 
 export type MissionId = typeof missionIds[number]

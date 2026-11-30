@@ -1,0 +1,166 @@
+{
+  "key": "identity-data-model",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 3 — User Registration and Login",
+    "sessionTitle": "Session 3.1 — Identity Data Model"
+  },
+  "objectives": {
+    "inspect-account-records": "Distinguish the account, reusable role and atomic permission records.",
+    "trace-role-grants": "Derive effective permissions through both foreign-key joins.",
+    "check-account-lifecycle": "Distinguish disabled and locked states and preserve audit meaning.",
+    "test-identity-constraints": "Predict when relational integrity permits or rejects a write.",
+    "review-identity-contract": "Verify storage, lifecycle and a deliberately narrow response."
+  },
+  "sections": [
+    {
+      "anchor": "inspect-account-records",
+      "title": "Follow the identity graph",
+      "objectives": [
+        "inspect-account-records"
+      ]
+    },
+    {
+      "anchor": "trace-role-grants",
+      "title": "Trace membership and grants",
+      "objectives": [
+        "trace-role-grants"
+      ]
+    },
+    {
+      "anchor": "check-account-lifecycle",
+      "title": "Separate the account switches",
+      "objectives": [
+        "check-account-lifecycle"
+      ]
+    },
+    {
+      "anchor": "test-identity-constraints",
+      "title": "Race two identity writes",
+      "objectives": [
+        "test-identity-constraints"
+      ]
+    },
+    {
+      "anchor": "review-identity-contract",
+      "title": "Approve the identity contract",
+      "objectives": [
+        "review-identity-contract"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 292,
+      "sourceLabel": "User entity",
+      "passages": [
+        "study-user-entity"
+      ],
+      "objectives": [
+        "inspect-account-records"
+      ]
+    },
+    {
+      "sourceLine": 293,
+      "sourceLabel": "Role entity",
+      "passages": [
+        "study-role-entity"
+      ],
+      "objectives": [
+        "inspect-account-records"
+      ]
+    },
+    {
+      "sourceLine": 294,
+      "sourceLabel": "Permission entity",
+      "passages": [
+        "study-permission-entity"
+      ],
+      "objectives": [
+        "inspect-account-records"
+      ]
+    },
+    {
+      "sourceLine": 295,
+      "sourceLabel": "User-role relationship",
+      "passages": [
+        "study-user-role"
+      ],
+      "objectives": [
+        "trace-role-grants"
+      ]
+    },
+    {
+      "sourceLine": 296,
+      "sourceLabel": "Role-permission relationship",
+      "passages": [
+        "study-role-permission"
+      ],
+      "objectives": [
+        "trace-role-grants"
+      ]
+    },
+    {
+      "sourceLine": 297,
+      "sourceLabel": "Unique email or username",
+      "passages": [
+        "study-unique-identifier"
+      ],
+      "objectives": [
+        "check-account-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 298,
+      "sourceLabel": "Account enabled state",
+      "passages": [
+        "study-enabled-state"
+      ],
+      "objectives": [
+        "check-account-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 299,
+      "sourceLabel": "Account locked state",
+      "passages": [
+        "study-locked-state"
+      ],
+      "objectives": [
+        "check-account-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 300,
+      "sourceLabel": "Audit timestamps",
+      "passages": [
+        "study-audit-timestamps"
+      ],
+      "objectives": [
+        "check-account-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 301,
+      "sourceLabel": "Database constraints",
+      "passages": [
+        "study-database-constraints"
+      ],
+      "objectives": [
+        "test-identity-constraints"
+      ]
+    },
+    {
+      "sourceLine": 302,
+      "sourceLabel": "Avoiding sensitive fields in responses",
+      "passages": [
+        "study-safe-projection"
+      ],
+      "objectives": [
+        "review-identity-contract"
+      ]
+    }
+  ]
+}

@@ -18,6 +18,8 @@ import { ContextCabinet, ContextLifecycle, ContextRelease, ContextThreads, Conte
 import { AccountProjection, PasswordComparison, ProviderOutcome, ProviderRelease, ProviderRouter } from './ProviderLab'
 import { RestCaller, RestChain, RestExchanges, RestRelease, RestTrace } from './RestFixtureLab'
 import { BrowserGates, ConfigRelease, RouteInventory, RuleStack, SessionContinuity } from './ConfigReviewLab'
+import { AccountLifecycle, ConstraintProbe, IdentityGraph, IdentityReview, MembershipTrace } from './IdentityModelLab'
+import { PasswordRollout, UpgradeTrace, VerificationBench, VerifierInspector, WorkBudget } from './PasswordStorageLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -386,6 +388,16 @@ const activities = {
   'compare-config-context': SessionContinuity,
   'compare-config-browser': BrowserGates,
   'review-config-release': ConfigRelease,
+  'inspect-identity-graph': IdentityGraph,
+  'trace-identity-memberships': MembershipTrace,
+  'inspect-account-lifecycle': AccountLifecycle,
+  'probe-identity-constraints': ConstraintProbe,
+  'review-identity-contract': IdentityReview,
+  'inspect-password-verifiers': VerifierInspector,
+  'budget-password-work': WorkBudget,
+  'trace-password-upgrade': UpgradeTrace,
+  'verify-password-evidence': VerificationBench,
+  'review-password-rollout': PasswordRollout,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

@@ -1,0 +1,29 @@
+.ir-lab {
+  --mx-accent: var(--mx-trusted);
+  background: radial-gradient(ellipse at 100% 0, #153449 0, transparent 58%), var(--mx-shell);
+  display: grid;
+  gap: .9rem;
+}
+.ir-lab > button { justify-self: start; }
+.ir-lab .mx-feedback { margin: 0; }
+.ir-split { display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ir-controls { display: grid; align-content: start; gap: .65rem; }
+.ir-controls label { display: grid; gap: .32rem; }
+.ir-controls label:has(input[type=checkbox]) { display: flex; align-items: center; min-height: 44px; }
+.ir-controls select { color: var(--mx-ink); background: #111b2e; border: 1px solid var(--mx-rule); border-radius: 8px; min-height: 44px; max-width: 100%; padding-inline: .6rem; }
+.ir-display, .ir-code { border: 1px solid var(--mx-rule); border-radius: 10px; padding: .8rem; background: #0c1829; margin: 0; min-width: 0; }
+.ir-code { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--mx-trusted); }
+.ir-display div { padding-block: .35rem; }
+.ir-display dt { color: var(--mx-muted); }
+.ir-display dd { margin: .15rem 0; font-family: var(--rd-mono); overflow-wrap: anywhere; }
+.ir-joins { display: grid; gap: .5rem; }
+.ir-joins label { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; min-height: 44px; padding: .5rem .65rem; border: 1px solid var(--mx-rule); border-radius: 8px; }
+.ir-trace { display: grid; gap: .4rem; padding: 0 0 0 1.25rem; margin-block: .3rem; }
+.ir-trace li { padding: .5rem .7rem; border-left: 2px solid var(--mx-rule); color: var(--mx-muted); }
+.ir-trace li[data-reached=true] { border-color: var(--mx-trusted); color: var(--mx-ink); background: #132d3c; }
+.ir-password { --mx-accent: var(--mx-identity); background: radial-gradient(ellipse at 0 0, #292449 0, transparent 65%), var(--mx-shell); }
+.ir-derivation { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .8rem; border: 1px solid var(--mx-rule); border-radius: 10px; background: #141a31; }
+.ir-derivation strong { flex-basis: 100%; color: var(--mx-identity); }
+.ir-derivation code { color: var(--mx-trusted); }
+.ir-controls input[type=range] { width: 100%; accent-color: var(--mx-accent); }
+@media (max-width: 600px) { .ir-split { grid-template-columns: minmax(0, 1fr); } }

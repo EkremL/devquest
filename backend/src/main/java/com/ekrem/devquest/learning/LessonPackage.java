@@ -40,7 +40,9 @@ class LessonPackage {
             "open-auth-context", "compare-context-trust", "walk-context-lifecycle", "compare-context-threads", "review-context-cleanup",
             "route-auth-provider", "inspect-provider-account", "compare-provider-proof", "trace-provider-result", "review-provider-wiring",
             "build-rest-chain", "send-rest-fixtures", "inspect-rest-caller", "trace-rest-chain", "review-rest-release",
-            "audit-config-order", "probe-config-inventory", "compare-config-context", "compare-config-browser", "review-config-release");
+            "audit-config-order", "probe-config-inventory", "compare-config-context", "compare-config-browser", "review-config-release",
+            "inspect-identity-graph", "trace-identity-memberships", "inspect-account-lifecycle", "probe-identity-constraints", "review-identity-contract",
+            "inspect-password-verifiers", "budget-password-work", "trace-password-upgrade", "verify-password-evidence", "review-password-rollout");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -54,7 +56,8 @@ class LessonPackage {
                 load(json, "common-authentication-threats", 1),
                 load(json, "what-spring-security-does", 1), load(json, "servlet-filter-architecture", 1),
                 load(json, "security-context-and-authentication-model", 1), load(json, "authentication-components", 1),
-                load(json, "initial-secured-rest-api", 1), load(json, "security-configuration-principles", 1), pilot).flatMap(Optional::stream).toList();
+                load(json, "initial-secured-rest-api", 1), load(json, "security-configuration-principles", 1), pilot,
+                load(json, "identity-data-model", 1), load(json, "password-storage", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),
@@ -251,7 +254,7 @@ class LessonPackage {
             else if (node instanceof Link link && link.getFirstChild() instanceof Text label && label.getNext() == null) {
                 var destination = URI.create(link.getDestination());
                 require("https".equals(destination.getScheme())
-                        && Set.of("www.rfc-editor.org", "docs.spring.io", "docs.oracle.com", "pages.nist.gov", "cheatsheetseries.owasp.org")
+                        && Set.of("www.rfc-editor.org", "docs.spring.io", "docs.oracle.com", "pages.nist.gov", "cheatsheetseries.owasp.org", "www.postgresql.org")
                                 .contains(destination.getHost() == null ? "" : destination.getHost())
                         && destination.getRawUserInfo() == null && destination.getPort() == -1, "Unsupported reference URL");
                 spans.add(new Span("link", label.getLiteral(), destination.toASCIIString()));

@@ -60,7 +60,8 @@ class AssessmentEngine {
             Map.entry("security-context-and-authentication-model", 1),
             Map.entry("authentication-components", 1),
             Map.entry("initial-secured-rest-api", 1),
-            Map.entry("security-configuration-principles", 1));
+            Map.entry("security-configuration-principles", 1),
+            Map.entry("identity-data-model", 1), Map.entry("password-storage", 1));
     private final Map<String, Map<Integer, Package>> releases = new HashMap<>();
 
     AssessmentEngine(ObjectMapper mapper, LessonPackage lessons) {

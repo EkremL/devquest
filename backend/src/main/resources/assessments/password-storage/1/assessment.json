@@ -1,0 +1,398 @@
+{
+  "paper": {
+    "key": "password-storage",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Password Storage",
+    "context": "Review a fictional password verifier service using salted adaptive encodings, server-owned format IDs, and conditional upgrades after successful verification.",
+    "objectives": {
+      "inspect-stored-verifiers": "Explain one-way password storage and per-encoding salts.",
+      "compare-derivation-cost": "Compare cost controls and resource trade-offs across supported derivation families.",
+      "trace-password-upgrade": "Select a decoder from the stored ID and upgrade only verified credentials.",
+      "verify-password-evidence": "Explain correct comparison and keep secrets out of diagnostics.",
+      "review-password-policy": "Balance policy, verification capacity and safe rollout evidence."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "inspect-stored-verifiers",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What does a password-only verifier need to store to authenticate a returning account?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The password encrypted with a recoverable app key",
+          "b": "The latest password attempt until the next login",
+          "c": "An adaptive encoded record with its required parameters",
+          "d": "A random opaque ID without verification data"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "inspect-stored-verifiers",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A product asks for show my existing password. What follows from one-way storage?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Decrypt using the profile key",
+          "b": "Offer an authorized password reset instead",
+          "c": "Read and decode the salt",
+          "d": "Call matches to reconstruct the secret"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "inspect-stored-verifiers",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two accounts choose the same fictional password under the same algorithm. Which property should be independently generated for each encoding?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The database column type",
+          "b": "The algorithm ID",
+          "c": "The role identifier",
+          "d": "The random salt"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "compare-derivation-cost",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A work factor change doubles single-request verification time. Which test best informs rollout?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Measure latency and saturation under representative concurrent verification",
+          "b": "Check only whether the encoded string grew",
+          "c": "Measure a single login on a developer laptop",
+          "d": "Test only throughput for public GETs"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "compare-derivation-cost",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A BCrypt-backed service currently accepts 70 Unicode characters. Why can an ASCII-only length test miss a boundary defect?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "BCrypt cost changes with the account’s locale",
+          "b": "Unicode changes the BCrypt alphabet",
+          "c": "Characters and encoded bytes can have different lengths",
+          "d": "The database always limits passwords to 70 bytes"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "compare-derivation-cost",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What resource increases when an Argon2 profile raises per-operation memory from 32 to 64 MiB at fixed concurrency?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Required salt length",
+          "b": "Approximate aggregate memory for parallel verifications",
+          "c": "Stored verifier count",
+          "d": "The `matches` return type"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "compare-derivation-cost",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A system uses PBKDF2-HMAC-SHA-256. Which setting directly raises the repeated CPU work in that profile?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The account id length",
+          "b": "The field containing the salt encoded as hex",
+          "c": "An Argon2 memory size flag",
+          "d": "The iteration count"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "trace-password-upgrade",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The configured encoding ID is current, and a stored record begins {legacy}. Both IDs are registered. Which implementation checks this old record?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The legacy reader selected from the stored prefix",
+          "b": "The current writer regardless of existing format",
+          "c": "Both using fallback OR",
+          "d": "A reader selected by a request flag"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "trace-password-upgrade",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Verification against the old record succeeded, but a password reset committed before the upgrade write. What is the safe result?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Overwrite the reset with the verified old value in the new format",
+          "b": "Retry an unconditional update",
+          "c": "The compare-and-update affects zero rows and the reset wins",
+          "d": "Upgrade the reset record using the earlier supplied value"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "verify-password-evidence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Why can this code reject a correct password? Assume a per-encoding random salt.",
+        "sample": "boolean accepted = encoder.encode(supplied).equals(stored);",
+        "language": "java",
+        "choices": {
+          "a": "equals ignores BCrypt cost fields",
+          "b": "A fresh salt changes the output; use matches(supplied, stored)",
+          "c": "The system should compare the raw value directly to stored",
+          "d": "matches must first decrypt the stored value"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "verify-password-evidence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A team adds an authentication tracing hook. Which telemetry design keeps diagnostics useful and bounded?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Log the full request only on mismatch",
+          "b": "Log the old verifier whenever upgrade fails",
+          "c": "Log the raw password only below DEBUG",
+          "d": "Emit a correlation ID and allowlisted result category"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "review-password-policy",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Plan a rollout from a BCrypt legacy population to a policy that supports long Unicode passwords. Include comparison, concurrent password changes, cost calibration, and observability.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-password-hashing",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The verifier needs a comparison contract, not password recovery.",
+        "b": "Keeping a raw attempt is unnecessary and unsafe.",
+        "c": "The format carries what the verifier needs for matches.",
+        "d": "An ID alone cannot verify the password."
+      },
+      "reason": "Store sufficient one-way verification data.",
+      "rubric": [],
+      "topics": [
+        "study-password-hashing"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-password-encryption",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "There is no decrypt operation on a verifier.",
+        "b": "Establish a new secret through an authorized reset.",
+        "c": "The salt does not encode the original.",
+        "d": "matches answers a comparison question."
+      },
+      "reason": "Design a replacement path for forgotten passwords.",
+      "rubric": [],
+      "topics": [
+        "study-password-encryption"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-password-salts",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The column type is schema metadata.",
+        "b": "A fleet can share a format identifier.",
+        "c": "Authorities do not participate in hashing.",
+        "d": "Independent salts separate the two derivations."
+      },
+      "reason": "Salts vary per encoding while algorithms can be shared.",
+      "rubric": [],
+      "topics": [
+        "study-password-salts"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-work-factors",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This exercises latency and the resources used under peak demand.",
+        "b": "Output length does not represent work.",
+        "c": "Single verification misses queue pressure.",
+        "d": "Public requests do not exercise the verifier."
+      },
+      "reason": "Evaluate the chosen encoder on the deployed verification path.",
+      "rubric": [],
+      "topics": [
+        "study-work-factors"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-bcrypt",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Locale does not set cost.",
+        "b": "Password representation and verifier representation differ.",
+        "c": "A character count may pass while bytes exceed the format limit.",
+        "d": "This is an algorithm input constraint under the fixture."
+      },
+      "reason": "Test the actual input representation and never truncate silently.",
+      "rubric": [],
+      "topics": [
+        "study-bcrypt"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-argon2",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The salt length is independently configurable.",
+        "b": "Per-operation memory contributes for each in-flight verifier.",
+        "c": "Algorithm parameters do not change account count.",
+        "d": "The API still returns a boolean."
+      },
+      "reason": "Sizing must consider concurrent requests.",
+      "rubric": [],
+      "topics": [
+        "study-argon2"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-pbkdf2",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That is an unrelated identifier.",
+        "b": "Representing salt bytes differently does not change iterations.",
+        "c": "This flag belongs to another algorithm.",
+        "d": "PBKDF2 repeatedly applies its pseudorandom function."
+      },
+      "reason": "Tune the parameter owned by the chosen function.",
+      "rubric": [],
+      "topics": [
+        "study-pbkdf2"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-delegating-encoder",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The stored ID dispatches matches.",
+        "b": "The selected writer handles new encode calls.",
+        "c": "There is one explicitly registered dispatch target.",
+        "d": "A request flag cannot be trusted to interpret storage."
+      },
+      "reason": "Separate write selection from explicit read dispatch.",
+      "rubric": [],
+      "topics": [
+        "study-delegating-encoder"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-hash-migration",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "This would undo the password reset.",
+        "b": "Retries do not make the predicate stronger.",
+        "c": "The old record is no longer current.",
+        "d": "The successful comparison concerned a different record."
+      },
+      "reason": "Condition upgrades on the version that was verified.",
+      "rubric": [],
+      "topics": [
+        "study-hash-migration"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-password-comparison",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "String equality compares the strings as stored.",
+        "b": "The verifier already has the parameters and salt for comparison.",
+        "c": "The stored value is encoded.",
+        "d": "There is no decrypt step."
+      },
+      "reason": "Use the encoder’s verification method.",
+      "rubric": [],
+      "topics": [
+        "study-password-comparison"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-password-logging",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Failures still carry secrets in the request body.",
+        "b": "Verifiers should remain private.",
+        "c": "A logging level is not a secret-handling policy.",
+        "d": "These fields permit correlation without collecting credential material."
+      },
+      "reason": "Review failure handling and telemetry sinks alongside success cases.",
+      "rubric": [],
+      "topics": [
+        "study-password-logging"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-password-policy",
+      "correct": [],
+      "feedback": {},
+      "reason": "Pick a production format that verifies the full supported representation and test Unicode byte boundaries. Apply a length and blocklist policy, benchmark under peak load, and configure explicit reader IDs. Verify existing records with matches. Re-encode only after successful verification and condition the update on the verified record; plan resets for dormant accounts. Log only allowlisted outcomes and correlation IDs, and test that secrets stay out of failure telemetry.",
+      "rubric": [
+        "Cover length, normalization, blocklists and the input-byte boundary.",
+        "Choose explicit format dispatch and matches behavior.",
+        "Describe conditional upgrade and a concurrent reset.",
+        "Benchmark cost under peak load and plan dormant-account treatment.",
+        "Specify testable secret-free telemetry."
+      ],
+      "topics": [
+        "study-password-policy"
+      ]
+    }
+  }
+}

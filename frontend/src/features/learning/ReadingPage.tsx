@@ -122,7 +122,9 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
         missions[0] === 'cross-spring-boundary' ? 'spring-boundary' : missions[0] === 'follow-servlet-call' ? 'servlet-filters' :
           missions[0] === 'open-auth-context' ? 'security-context' : missions[0] === 'route-auth-provider' ? 'auth-providers' :
             missions[0] === 'build-rest-chain' ? 'initial-rest' : missions[0] === 'audit-config-order' ? 'config-principles' : undefined
-  const missionIntro = labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
+  const missionIntro = missions[0] === 'inspect-identity-graph' ? 'Trace grants, test account conditions and verify the public profile' :
+    missions[0] === 'inspect-password-verifiers' ? 'Inspect password verifiers, budget work and test a safe format upgrade' :
+    labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :
         labStyle === 'spring-trace' ? 'Trace Spring Security calls, repair responses and prepare for the Coding Lab' :

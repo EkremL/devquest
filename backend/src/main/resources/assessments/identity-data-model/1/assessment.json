@@ -1,0 +1,398 @@
+{
+  "paper": {
+    "key": "identity-data-model",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Identity Data Model",
+    "context": "Review a fictional support portal with globally unique normalized usernames, explicit role grants and a public profile projection. No session-revocation policy is implied.",
+    "objectives": {
+      "inspect-account-records": "Distinguish the account, reusable role and atomic permission records.",
+      "trace-role-grants": "Derive effective permissions through both foreign-key joins.",
+      "check-account-lifecycle": "Distinguish disabled and locked states and preserve audit meaning.",
+      "test-identity-constraints": "Predict when relational integrity permits or rejects a write.",
+      "review-identity-contract": "Verify storage, lifecycle and a deliberately narrow response."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "inspect-account-records",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A customer renames their login. Support assignments must survive. What should the membership reference?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The normalized current login",
+          "b": "The public display label",
+          "c": "The immutable account key",
+          "d": "The role code"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "inspect-account-records",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two teams need the same bundle of ticket operations. Which structure avoids copying the action list onto every account?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A login alias for each action",
+          "b": "A reusable role assigned through membership",
+          "c": "A separate account row per team",
+          "d": "A shared public display name"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "inspect-account-records",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which stored code is the best example of an atomic permission?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Support Tier 2",
+          "b": "Iris",
+          "c": "account-enabled",
+          "d": "ticket:read"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "trace-role-grants",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Support is assigned to 40 accounts. Iris switches teams. Which change removes only her Support membership?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Delete Iris’s account–Support pair",
+          "b": "Delete Support from the role table",
+          "c": "Delete the Support–ticket:read grant",
+          "d": "Set Support's permission code to null"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "trace-role-grants",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Iris gets ticket:read through Support and Reviewer. Reviewer is removed, and nothing else changes. What is her effective result?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Permission removed because one path changed",
+          "b": "Two permission rows must exist per account",
+          "c": "Permission retained via Support",
+          "d": "Permission retained only if Reviewer was older"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "check-account-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The product treats spaces and case as insignificant in login names. What closes the duplicate-creation race?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A pre-check and an index on displayName",
+          "b": "A unique constraint on the canonical stored login and conflict handling",
+          "c": "A unique constraint on the unchanged input only",
+          "d": "A second pre-check immediately before save"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "check-account-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verified password belongs to a disabled, unlocked account. Under the fixture policy, what follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Unlocked grants access regardless of enabled",
+          "b": "Roles supply a substitute for enabled state",
+          "c": "Flip locked on failed login and admit this request",
+          "d": "Deny because enabled is false"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "check-account-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An operator changes membership. The account row is not updated by that operation. What can account.updatedAt prove?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only when the account row was last updated under its timestamp policy",
+          "b": "Which operator changed the membership",
+          "c": "That the current grants are unchanged",
+          "d": "When the last privileged request ran"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "check-account-lifecycle",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Review this mapping for an enabled, unlocked account. Which correction preserves the intended lock policy?",
+        "sample": "boolean isAccountNonLocked() { return locked; }",
+        "language": "java",
+        "choices": {
+          "a": "Keep it because enabled overrides locked",
+          "b": "Return the negation of enabled",
+          "c": "Return the negation of locked",
+          "d": "Use ticket:read in place of the flag"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "test-identity-constraints",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A bulk job must not create duplicate pairs or orphaned role IDs. Assume other writers are active. Which persistent contract enforces both?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A separate index on account_id only",
+          "b": "Composite primary key and foreign keys to both parent tables",
+          "c": "A unique constraint on role_id alone",
+          "d": "A CHECK that both IDs are positive"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "review-identity-contract",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The profile API must keep a stable two-field contract as account columns are added. Which Java response strategy is the strongest fit?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Serialize the entity with passwordHash ignored",
+          "b": "Use the persistence projection selected by whichever client field list arrives",
+          "c": "Serialize the role assignment aggregate instead",
+          "d": "Return a Profile containing only id and displayName"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "review-identity-contract",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A helpdesk release will let users rename their login and admins assign a shared role. Draft a release review covering identity, concurrent updates, account states, timestamps and the public profile.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-user-entity",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A rename can change that value.",
+        "b": "Labels can change or collide.",
+        "c": "The stable key outlives a login change.",
+        "d": "That identifies the other endpoint."
+      },
+      "reason": "Choose an identifier with the same lifetime as the account.",
+      "rubric": [],
+      "topics": [
+        "study-user-entity"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-role-entity",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Aliases identify logins.",
+        "b": "Roles express reusable bundles.",
+        "c": "Separate rows duplicate identities.",
+        "d": "Display labels carry no grants."
+      },
+      "reason": "Model a bundle separately from who holds it.",
+      "rubric": [],
+      "topics": [
+        "study-role-entity"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-permission-entity",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A tier is a bundle.",
+        "b": "This identifies a person.",
+        "c": "This is an account condition.",
+        "d": "The code identifies a specific action."
+      },
+      "reason": "Separate action, actor and account state.",
+      "rubric": [],
+      "topics": [
+        "study-permission-entity"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-user-role",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The intended relationship is the affected row.",
+        "b": "This affects every member or violates references.",
+        "c": "This changes the bundle for all members.",
+        "d": "The action code is independent of Iris."
+      },
+      "reason": "Change the narrowest association that represents the request.",
+      "rubric": [],
+      "topics": [
+        "study-user-role"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-role-permission",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A remaining path still grants it.",
+        "b": "A projected set can deduplicate codes.",
+        "c": "Support still supplies the permission.",
+        "d": "The order of independent grants is immaterial."
+      },
+      "reason": "Resolve remaining grant paths before changing authorization.",
+      "rubric": [],
+      "topics": [
+        "study-role-permission"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-unique-identifier",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Display names are unrelated.",
+        "b": "The constraint arbitrates contenders using the product’s key.",
+        "c": "Raw values can differ while their canonical keys collide.",
+        "d": "Two transactions may still observe no row."
+      },
+      "reason": "Align lookup and persistence around the same canonical key.",
+      "rubric": [],
+      "topics": [
+        "study-unique-identifier"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-enabled-state",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Unlocked satisfies only one condition.",
+        "b": "Roles describe authority, not activation.",
+        "c": "Changing another flag cannot justify admission.",
+        "d": "Enabled is an independent prerequisite."
+      },
+      "reason": "Credentials and account admissibility are distinct checks.",
+      "rubric": [],
+      "topics": [
+        "study-enabled-state"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-audit-timestamps",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The timestamp is scoped to that record.",
+        "b": "Actor evidence requires a separate record or event.",
+        "c": "A join row can change independently.",
+        "d": "Request audit belongs to a different record."
+      },
+      "reason": "Maintain separate evidence for related operations.",
+      "rubric": [],
+      "topics": [
+        "study-audit-timestamps"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-locked-state",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The predicates are independent.",
+        "b": "Enabled and lock are distinct.",
+        "c": "Non-locked is the inverse of locked.",
+        "d": "Actions belong to authorization."
+      },
+      "reason": "Map the positive UserDetails predicate explicitly.",
+      "rubric": [],
+      "topics": [
+        "study-locked-state"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-database-constraints",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "This supports access but constrains neither invariant.",
+        "b": "It enforces pair identity and existing parents.",
+        "c": "That would allow only one account per role.",
+        "d": "Positive IDs can still point to no row."
+      },
+      "reason": "Choose database constraints for each independent invariant.",
+      "rubric": [],
+      "topics": [
+        "study-database-constraints"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-safe-projection",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A future added field may still serialize.",
+        "b": "Client choice must remain within a server-defined allowlist.",
+        "c": "That exposes unrelated associations and changes the contract.",
+        "d": "The response type expresses an explicit field boundary."
+      },
+      "reason": "Define public fields independently of persistence changes.",
+      "rubric": [],
+      "topics": [
+        "study-safe-projection"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-safe-projection",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use a stable account key and a normalized, non-null unique login key. Require unique foreign-key-backed membership and grant pairs. Treat enablement and lock as independent access conditions. Keep creation time stable and define who updates modification time; log actor and action separately when required. Project an explicit public profile type and test that credential or security-state fields do not appear.",
+      "rubric": [
+        "Separate stable identity from canonical lookup.",
+        "Protect join pairs and duplicate inserts at the database.",
+        "Map enabled and non-locked predicates separately.",
+        "Describe timestamp scope and actor-level audit.",
+        "Specify a minimal response and its regression test."
+      ],
+      "topics": [
+        "study-safe-projection"
+      ]
+    }
+  }
+}
