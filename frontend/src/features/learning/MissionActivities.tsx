@@ -22,6 +22,8 @@ import { AccountLifecycle, ConstraintProbe, IdentityGraph, IdentityReview, Membe
 import { PasswordRollout, UpgradeTrace, VerificationBench, VerifierInspector, WorkBudget } from './PasswordStorageLab'
 import { RegistrationBinding, RegistrationLayers, RegistrationRace, RegistrationReceipt, RegistrationWrite } from './RegistrationLab'
 import { AuthorityProjection, DetachedProjection, LoadedAccount, LoadedStatus, LookupFailures } from './UserLoadingLab'
+import { AccountGate, ContextContinuity, LoginAudit, LoginCommand, ManagerTrace } from './PasswordLoginLab'
+import { CredentialContracts, ErrorCorrelation, ErrorOwner, ErrorRelease, ProblemResponse } from './ApiErrorsLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -410,6 +412,16 @@ const activities = {
   'map-loaded-status': LoadedStatus,
   'audit-loaded-failures': LookupFailures,
   'detach-account-snapshot': DetachedProjection,
+  'construct-password-login': LoginCommand,
+  'trace-password-manager': ManagerTrace,
+  'probe-password-account': AccountGate,
+  'wire-password-context': ContextContinuity,
+  'audit-password-login': LoginAudit,
+  'shape-api-problems': ProblemResponse,
+  'compare-api-credential-errors': CredentialContracts,
+  'route-api-error-owner': ErrorOwner,
+  'trace-api-error-id': ErrorCorrelation,
+  'seal-api-error-contract': ErrorRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

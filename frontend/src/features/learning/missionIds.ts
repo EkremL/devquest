@@ -20,6 +20,8 @@ export const missionIds = [
   'inspect-password-verifiers', 'budget-password-work', 'trace-password-upgrade', 'verify-password-evidence', 'review-password-rollout',
   'bind-registration-request', 'race-registration-key', 'prepare-registration-write', 'trace-registration-layers', 'review-registration-receipt',
   'inspect-loaded-account', 'map-loaded-authorities', 'map-loaded-status', 'audit-loaded-failures', 'detach-account-snapshot',
+  'construct-password-login', 'trace-password-manager', 'probe-password-account', 'wire-password-context', 'audit-password-login',
+  'shape-api-problems', 'compare-api-credential-errors', 'route-api-error-owner', 'trace-api-error-id', 'seal-api-error-contract',
 ] as const
 
 export type MissionId = typeof missionIds[number]

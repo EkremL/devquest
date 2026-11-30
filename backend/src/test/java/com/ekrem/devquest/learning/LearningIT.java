@@ -279,7 +279,8 @@ class LearningIT {
                 List.of(vocabulary, philosophySession(), httpAuthenticationSession(), statefulSession(), tokenSession(),
                         jwtSession(), mechanismSession(), threatSession(), boundarySession(), servletSession(), contextSession(), providersSession(), restSession(), configSession(), id,
                         session("Session 3.1 — Identity Data Model"), session("Session 3.2 — Password Storage"),
-                        session("Session 3.3 — Registration API"), session("Session 3.4 — Database-Backed User Loading"))));
+                        session("Session 3.3 — Registration API"), session("Session 3.4 — Database-Backed User Loading"),
+                        session("Session 3.5 — Username and Password Authentication"), session("Session 3.6 — Exception Handling and Validation"))));
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
         assertThat(lesson.body()).contains("http-401-and-403", "predict-the-response",
@@ -336,7 +337,8 @@ class LearningIT {
                 statefulSession(), tokenSession(), jwtSession(), mechanismSession(), threatSession(),
                 boundarySession(), servletSession(), contextSession(), providersSession(), restSession(), configSession(), pilotSession(),
                 session("Session 3.1 — Identity Data Model"), session("Session 3.2 — Password Storage"),
-                session("Session 3.3 — Registration API"), session("Session 3.4 — Database-Backed User Loading"));
+                session("Session 3.3 — Registration API"), session("Session 3.4 — Database-Backed User Loading"),
+                session("Session 3.5 — Username and Password Authentication"), session("Session 3.6 — Exception Handling and Validation"));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
         assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":1", "\"readingRelease\":4")
@@ -448,7 +450,7 @@ class LearningIT {
 
     @Test @Transactional void identicalLabelInAnotherSessionDoesNotAcquireLink() {
         UUID id = pilotSession();
-        UUID other = session("Session 3.5 — Username and Password Authentication");
+        UUID other = session("Session 4.1 — Token Design");
         jdbc.update("""
                 UPDATE devquest.source_item_mapping m SET label='Meaning of 401 Unauthorized', source_line=257
                 FROM devquest.curriculum_node n WHERE n.id=m.node_id AND n.stable_id=? AND m.position=0
@@ -566,7 +568,12 @@ class LearningIT {
                     + "question-1, a, registration-request;registration-response;class-dtos;bean-validation;email-normalization;duplicate-users;"
                     + "registration-hashing;default-role;registration-transaction;registration-controller;registration-service;registration-repository;registration-errors",
             "Session 3.4 — Database-Backed User Loading, database-backed-user-loading, 1, Session 3.3 — Registration API, "
-                    + "question-1, a, custom-user-details;custom-user-service;mapped-authorities;mapped-status;username-not-found;enumeration-defense;loading-transaction"
+                    + "question-1, a, custom-user-details;custom-user-service;mapped-authorities;mapped-status;username-not-found;enumeration-defense;loading-transaction",
+            "Session 3.5 — Username and Password Authentication, username-and-password-authentication, 1, Session 3.4 — Database-Backed User Loading, "
+                    + "question-1, a, login-request;login-response;login-token;login-manager;login-provider;login-password-check;login-account-check;"
+                    + "login-success;login-failure;login-public-errors;login-audit",
+            "Session 3.6 — Exception Handling and Validation, exception-handling-and-validation, 1, Session 3.5 — Username and Password Authentication, "
+                    + "question-1, a, error-validation;error-duplicate;error-invalid;error-locked;error-disabled;error-advice;error-security-boundary;error-correlation;error-no-stack"
     })
     void servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(String title, String key, int readingRelease, String otherTitle,
             String question, String option, String anchors) throws Exception {
@@ -672,7 +679,7 @@ class LearningIT {
 
     @Test void readsAllInteractiveReleasesAndRejectsInvalidMissionMutations() throws Exception {
         var catalog = new tools.jackson.databind.ObjectMapper().readTree(get("/catalog").body());
-        assertThat(catalog.size()).isEqualTo(19);
+        assertThat(catalog.size()).isEqualTo(21);
         for (var id : catalog) {
             var lesson = readResponse(get("/sessions/" + id.asString() + "/lesson"), 200);
             var snapshot = readResponse(get(missionPath(UUID.fromString(id.asString()), lesson.get("release").asInt())), 200);

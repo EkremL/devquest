@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "username-and-password-authentication",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Username and Password Authentication",
+    "context": "Evaluate a fictional custom JSON login backed by a SessionAuthenticationStrategy, a SecurityContextRepository and Spring Security's DAO provider.",
+    "objectives": {
+      "shape-login-command": "Separate client evidence from trusted authentication state.",
+      "trace-password-provider": "Identify the manager, provider and independent password comparison.",
+      "test-login-decision": "Compare valid proof, incorrect proof and blocked identity outcomes.",
+      "wire-login-continuity": "Distinguish a successful manager result, current context and session continuity.",
+      "audit-login-contract": "Keep credential failures neutral and make internal events useful."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "shape-login-command",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which input belongs in the request DTO for a first password sign-in?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An identifier and submitted password",
+          "b": "A client-computed enabled flag and authorities",
+          "c": "A password verifier and role list",
+          "d": "A serialized authenticated principal"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "shape-login-command",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What is an appropriate response DTO when the fixture uses a server-side session?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The loaded UserDetails serialized directly",
+          "b": "An explicit sign-in receipt with no credential fields",
+          "c": "The failed provider token if the lookup misses",
+          "d": "The stored account including its verifier"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "shape-login-command",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A custom controller constructs an unauthenticated token. What does that step establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A principal verified by the configured provider",
+          "b": "A security context already saved for the next request",
+          "c": "A request object carrying unverified evidence",
+          "d": "A password check with calculated work factor"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "trace-password-provider",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Where is the responsibility for selecting a compatible provider in this fixture?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "In the DTO binder",
+          "b": "In the password encoder",
+          "c": "In the account repository",
+          "d": "In ProviderManager"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "trace-password-provider",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What design lets a DaoAuthenticationProvider check evidence from an existing account?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Load SecurityContext from a public DTO",
+          "b": "Use UserDetailsService with a PasswordEncoder",
+          "c": "Replace password proof with the repository result",
+          "d": "Ask the controller to verify the database role"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "trace-password-provider",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Why is re-encoding the submitted password and comparing strings a bad verification test?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "It reads an expired account flag too late",
+          "b": "A new hash always means the password has changed",
+          "c": "A fresh random salt can produce a different encoding for the same input",
+          "d": "It is equivalent to matches for any adaptive encoder"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "test-login-decision",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A matching password belongs to a disabled account. What is the correct decision under the fixture policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Deny sign-in despite valid evidence",
+          "b": "Proceed because only password proof matters",
+          "c": "Treat disabled as a missing database row",
+          "d": "Replace its stored roles with anonymous and report success"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "wire-login-continuity",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A provider succeeds, the custom controller returns 200, and only the current context was populated. The next request uses the configured repository, which is empty. What does it observe?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Authentication automatically recreated from the status code",
+          "b": "The submitted password implicitly cached in the browser",
+          "c": "A principal restored from the request DTO",
+          "d": "No saved authentication from that sign-in"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "wire-login-continuity",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The user signs in successfully but then lacks the grant for an export. What category owns the latter decision?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Password verification mismatch",
+          "b": "Authorization denial for a verified caller",
+          "c": "Missing identity returned by the repository",
+          "d": "Account lock inferred from the export request"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "audit-login-contract",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An API handler returns distinct failure codes for locked and missing accounts. Which regression test addresses the disclosure?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Assert only matching message text",
+          "b": "Assert exception names are shown only in JSON",
+          "c": "Compare status, public payload, exposed headers and other observable behavior across credential failures",
+          "d": "Accept distinct codes because passwords are not returned"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "audit-login-contract",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A custom flow emits SIGN_IN_COMPLETED before saving the context, then the repository raises an outage. Which correction preserves useful evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Log raw evidence to diagnose the failure",
+          "b": "Keep completed because the manager returned successfully",
+          "c": "Suppress all audit records whenever a write fails",
+          "d": "Record manager acceptance separately and report failed session establishment"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "audit-login-contract",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a custom password login which returns the authenticated token, reports success before the session write and distinguishes disabled accounts publicly. Propose a corrected flow and negative tests.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-login-request",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "These are the two pieces of unverified client input.",
+        "b": "The server owns eligibility and authorities.",
+        "c": "The verifier belongs in storage.",
+        "d": "A client cannot establish identity by sending principal fields."
+      },
+      "reason": "These are the two pieces of unverified client input.",
+      "rubric": [],
+      "topics": [
+        "study-login-request"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-login-response",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The loaded object is internal and contains verification inputs.",
+        "b": "Define a narrow public shape and handle continuity separately.",
+        "c": "Failure never returns an internal token.",
+        "d": "The account row is outside the public contract."
+      },
+      "reason": "Define a narrow public shape and handle continuity separately.",
+      "rubric": [],
+      "topics": [
+        "study-login-response"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-login-token",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Verification is later.",
+        "b": "Constructing a token performs no persistence.",
+        "c": "It represents the request before proof.",
+        "d": "Password encoding and comparison are separate."
+      },
+      "reason": "It represents the request before proof.",
+      "rubric": [],
+      "topics": [
+        "study-login-token"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-login-manager",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Binding only creates application input.",
+        "b": "The encoder compares credentials.",
+        "c": "The repository loads account data.",
+        "d": "The manager invokes providers that support the authentication request."
+      },
+      "reason": "The manager invokes providers that support the authentication request.",
+      "rubric": [],
+      "topics": [
+        "study-login-manager"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-login-provider",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The DTO contains untrusted fields.",
+        "b": "The provider combines lookup and encoded comparison.",
+        "c": "A lookup alone does not verify proof.",
+        "d": "Role mapping describes authorities."
+      },
+      "reason": "The provider combines lookup and encoded comparison.",
+      "rubric": [],
+      "topics": [
+        "study-login-provider"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-login-password-check",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Account status is separate.",
+        "b": "Encoding outputs can differ for the same raw value.",
+        "c": "matches applies parameters from the stored format.",
+        "d": "Per-encoding salts are expected."
+      },
+      "reason": "matches applies parameters from the stored format.",
+      "rubric": [],
+      "topics": [
+        "study-login-password-check"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-login-account-check",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Eligibility remains independent of evidence.",
+        "b": "A disabled account must not be authenticated under this policy.",
+        "c": "The row exists and can be diagnosed internally.",
+        "d": "This misrepresents a rejection as success."
+      },
+      "reason": "Eligibility remains independent of evidence.",
+      "rubric": [],
+      "topics": [
+        "study-login-account-check"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-login-success",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The status code does not persist identity.",
+        "b": "The fixture never stores a submitted password in the client response.",
+        "c": "The DTO does not authenticate.",
+        "d": "The next request needs a saved context or new proof."
+      },
+      "reason": "The next request needs a saved context or new proof.",
+      "rubric": [],
+      "topics": [
+        "study-login-success"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-login-failure",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Sign-in already verified the evidence.",
+        "b": "The resource policy separately evaluates grants.",
+        "c": "The account loaded at sign-in.",
+        "d": "An authorization result does not change account status."
+      },
+      "reason": "The resource policy separately evaluates grants.",
+      "rubric": [],
+      "topics": [
+        "study-login-failure"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-login-public-errors",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Text alone leaves other observable differences.",
+        "b": "Internal exception names should stay internal.",
+        "c": "Compare the complete public contract and review side effects.",
+        "d": "Account information can leak without credential bytes."
+      },
+      "reason": "Compare the complete public contract and review side effects.",
+      "rubric": [],
+      "topics": [
+        "study-login-public-errors"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-login-audit",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Never collect raw secrets for audit.",
+        "b": "Manager success and durable sign-in are distinct.",
+        "c": "Failure evidence matters.",
+        "d": "Emit outcome categories at the boundaries they actually describe."
+      },
+      "reason": "Emit outcome categories at the boundaries they actually describe.",
+      "rubric": [],
+      "topics": [
+        "study-login-audit"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-login-audit",
+      "correct": [],
+      "feedback": {},
+      "reason": "Construct an unauthenticated request token from an allowlisted DTO. Let the manager and configured DAO provider load the user, compare encoded evidence and check account status. After success, apply the configured session strategy and persist a fresh context before reporting established sign-in. Use an explicit public receipt, consistent credential failure and sanitized internal categories. Test wrong, missing and blocked accounts, a context-save failure and the next request.",
+      "rubric": [
+        "Separate input, lookup, verification and status checks.",
+        "Explain request token versus successful result.",
+        "Test continuity and context-save failure.",
+        "Preserve neutral responses and bounded diagnostics."
+      ],
+      "topics": [
+        "study-login-audit"
+      ]
+    }
+  }
+}

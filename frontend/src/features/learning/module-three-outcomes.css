@@ -1,0 +1,14 @@
+.m3-login {
+  --mx-accent: #80dff3;
+  background: radial-gradient(ellipse at 85% 0, #153444 0, transparent 65%), var(--mx-shell);
+}
+.m3-errors {
+  --mx-accent: var(--mx-identity);
+  background: radial-gradient(ellipse at 0 0, #302444 0, transparent 65%), var(--mx-shell);
+}
+.m3-result-split { align-items: start; }
+.m3-result-split .ir-code { min-height: 8rem; }
+.m3-correlation { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; text-align: center; }
+.m3-correlation-source { grid-column: 1 / -1; color: var(--mx-identity); }
+.m3-correlation > div { display: grid; gap: .35rem; min-width: 0; padding: .65rem; border-top: 2px solid var(--mx-identity); background: #171c32; border-radius: 8px; }
+.m3-correlation code { overflow-wrap: anywhere; }
