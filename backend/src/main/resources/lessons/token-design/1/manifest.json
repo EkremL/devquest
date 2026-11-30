@@ -1,0 +1,166 @@
+{
+  "key": "token-design",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 4 — JWT Authentication",
+    "sessionTitle": "Session 4.1 — Token Design"
+  },
+  "objectives": {
+    "contract-token-purpose": "Distinguish purpose, issuer and intended recipient before accepting claims.",
+    "shape-token-claims": "Select stable identifiers, required claims and the smallest useful payload.",
+    "test-token-time": "Check lifetime and precise expiry and not-before boundaries.",
+    "trace-token-trust": "Design key ownership and verification trust independently of a decoded payload.",
+    "review-token-contract": "Trace the trust decisions from issuance to resource authorization."
+  },
+  "sections": [
+    {
+      "anchor": "contract-token-purpose",
+      "title": "Choose what the token is for",
+      "objectives": [
+        "contract-token-purpose"
+      ]
+    },
+    {
+      "anchor": "shape-token-claims",
+      "title": "Minimize the claims contract",
+      "objectives": [
+        "shape-token-claims"
+      ]
+    },
+    {
+      "anchor": "test-token-time",
+      "title": "Move the verifier clock",
+      "objectives": [
+        "test-token-time"
+      ]
+    },
+    {
+      "anchor": "trace-token-trust",
+      "title": "Inspect the issuer and verifier boundary",
+      "objectives": [
+        "trace-token-trust"
+      ]
+    },
+    {
+      "anchor": "review-token-contract",
+      "title": "Approve the token contract",
+      "objectives": [
+        "review-token-contract"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 386,
+      "sourceLabel": "Define token purpose",
+      "passages": [
+        "study-token-purpose"
+      ],
+      "objectives": [
+        "contract-token-purpose"
+      ]
+    },
+    {
+      "sourceLine": 387,
+      "sourceLabel": "Define token issuer",
+      "passages": [
+        "study-token-issuer"
+      ],
+      "objectives": [
+        "contract-token-purpose"
+      ]
+    },
+    {
+      "sourceLine": 388,
+      "sourceLabel": "Define token audience",
+      "passages": [
+        "study-token-audience"
+      ],
+      "objectives": [
+        "contract-token-purpose"
+      ]
+    },
+    {
+      "sourceLine": 389,
+      "sourceLabel": "Define token subject",
+      "passages": [
+        "study-token-subject"
+      ],
+      "objectives": [
+        "shape-token-claims"
+      ]
+    },
+    {
+      "sourceLine": 390,
+      "sourceLabel": "Define token lifetime",
+      "passages": [
+        "study-token-lifetime"
+      ],
+      "objectives": [
+        "test-token-time"
+      ]
+    },
+    {
+      "sourceLine": 391,
+      "sourceLabel": "Select required claims",
+      "passages": [
+        "study-required-token-claims"
+      ],
+      "objectives": [
+        "shape-token-claims"
+      ]
+    },
+    {
+      "sourceLine": 392,
+      "sourceLabel": "Avoid sensitive JWT claims",
+      "passages": [
+        "study-private-token-claims"
+      ],
+      "objectives": [
+        "shape-token-claims"
+      ]
+    },
+    {
+      "sourceLine": 393,
+      "sourceLabel": "Define clock-skew policy",
+      "passages": [
+        "study-token-clock-skew"
+      ],
+      "objectives": [
+        "test-token-time"
+      ]
+    },
+    {
+      "sourceLine": 394,
+      "sourceLabel": "Define key strategy",
+      "passages": [
+        "study-token-keys"
+      ],
+      "objectives": [
+        "trace-token-trust"
+      ]
+    },
+    {
+      "sourceLine": 395,
+      "sourceLabel": "Define revocation limitations",
+      "passages": [
+        "study-token-revocation"
+      ],
+      "objectives": [
+        "trace-token-trust"
+      ]
+    },
+    {
+      "sourceLine": 396,
+      "sourceLabel": "Document token trust boundaries",
+      "passages": [
+        "study-document-token-boundary"
+      ],
+      "objectives": [
+        "review-token-contract"
+      ]
+    }
+  ]
+}

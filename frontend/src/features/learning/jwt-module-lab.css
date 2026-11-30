@@ -1,0 +1,8 @@
+.jwt-lab {
+  --mx-accent: #71def2;
+  background: radial-gradient(ellipse at 94% 0, #13384a 0, transparent 66%), var(--mx-shell);
+}
+.jwt-envelope { border-inline-start: 3px solid var(--mx-accent); }
+.jwt-window { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .55rem; padding: .8rem; border-block: 1px solid var(--mx-rule); color: var(--mx-muted); }
+.jwt-window strong { color: var(--mx-trusted); }
+.jwt-keys { --mx-accent: #c6afff; background: radial-gradient(ellipse at 5% 0, #302449 0, transparent 68%), var(--mx-shell); }

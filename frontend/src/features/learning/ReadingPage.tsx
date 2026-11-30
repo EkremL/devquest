@@ -128,6 +128,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'inspect-loaded-account' ? 'Inspect UserDetails, repair authority mapping and verify the detached account snapshot' :
     missions[0] === 'construct-password-login' ? 'Trace password proof, test account decisions and restore identity across requests' :
     missions[0] === 'shape-api-problems' ? 'Route failures, compare public responses and correlate internal evidence' :
+    missions[0] === 'review-token-purpose' ? 'Design a JWT trust contract, test clock boundaries and inspect logout behavior' :
+    missions[0] === 'compare-jwt-signing-roles' ? 'Trace signing authority, rehearse a key rollover and enforce verifier policy' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

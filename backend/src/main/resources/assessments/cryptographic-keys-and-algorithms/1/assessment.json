@@ -1,0 +1,398 @@
+{
+  "paper": {
+    "key": "cryptographic-keys-and-algorithms",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Cryptographic Keys and Algorithms",
+    "context": "Review a fictional JWT signing and verifier deployment. Treat all header values as untrusted and all keys as symbolic fixtures.",
+    "objectives": {
+      "compare-key-ownership": "Trace the key holder and the resulting trust boundary.",
+      "review-artifact-key-policy": "Apply approved algorithms and algorithm-specific key sizes.",
+      "prepare-managed-keys": "Compare generation, provisioning and storage decisions.",
+      "rotate-verification-material": "Coordinate key publication and selection through a constrained identifier.",
+      "verify-signature-boundaries": "Separate integrity from confidentiality and enforce configured verification policy."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "compare-key-ownership",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which capability is shared by every service holding an HS256 secret?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Create MACs and verify them",
+          "b": "Verify only",
+          "c": "Decrypt the payload",
+          "d": "Issue new keys inside the key service"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "compare-key-ownership",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which RSA key should separately deployed verifiers receive?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The issuer's private key",
+          "b": "A trusted copy of the issuer's public key",
+          "c": "An unrelated key pair",
+          "d": "The raw password of the signer"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "compare-key-ownership",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What does an HS256 check establish about the bytes when it passes?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only that they parse as JSON",
+          "b": "That they are hidden from the holder",
+          "c": "Integrity under the shared secret",
+          "d": "That a public key created the tag"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "compare-key-ownership",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "How should a JCA test verify an RS256-style signature over fixture bytes?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Create a Mac with the private exponent",
+          "b": "Apply raw RSA encryption",
+          "c": "Select an unrelated key",
+          "d": "Initialize SHA256withRSA Signature with the correct public key"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "review-artifact-key-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The support API accepts RS256 from one issuer. Which configuration fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Select any algorithm from the header",
+          "b": "Pin RS256 and the issuer's verification trust",
+          "c": "Reuse a key across unrelated algorithms",
+          "d": "Use audience as proof of integrity"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "review-artifact-key-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which pair reaches the stated JOSE minimums for HS256 and RS256?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "128-bit secret and 1024-bit modulus",
+          "b": "256-bit secret and 1024-bit modulus",
+          "c": "256-bit secret and 2048-bit modulus",
+          "d": "128-bit secret and 2048-bit modulus"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "prepare-managed-keys",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which method fits a new signing secret?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An approved cryptographic key generator",
+          "b": "Repeat the project name until long enough",
+          "c": "Copy the fixture key from documentation",
+          "d": "Use arbitrary caller input for key bytes"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "prepare-managed-keys",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Where should an RSA private signing key be provisioned?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Frontend build configuration",
+          "b": "The public JWKS",
+          "c": "A deployment log",
+          "d": "Restricted key management for the signer"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "rotate-verification-material",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Which sequence preserves valid tokens during normal asymmetric rotation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Issue with the next key before publishing it",
+          "b": "Publish and propagate the next key, switch signing, then retire the old verifier after overlap",
+          "c": "Immediately remove the prior verification material",
+          "d": "Change exp in already issued tokens"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "rotate-verification-material",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A kid misses the issuer-scoped cache. Which behavior fits the trust model?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Treat the header as authorization to choose any source",
+          "b": "Select a similarly named key from any issuer",
+          "c": "Bound refresh to the configured source or reject",
+          "d": "Disable verification until the next scheduled refresh"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "verify-signature-boundaries",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A signed-only JWT exposes private payload fields. What addresses the exposure?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Minimize claims and use an appropriate confidentiality mechanism when required",
+          "b": "Rotate the signing key on every request",
+          "c": "Use a longer signature",
+          "d": "Change kid and keep the payload"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "verify-signature-boundaries",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a release where a verifier chooses an algorithm from the header and removes the previous verification key immediately. Propose a constrained trust policy, migration sequence and private-claim handling.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-secret-keys",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A shared secret permits both MAC operations.",
+        "b": "There is no public verifier key in HMAC.",
+        "c": "MACs provide no confidentiality.",
+        "d": "Key service permissions are separate."
+      },
+      "reason": "A shared secret permits both MAC operations.",
+      "rubric": [],
+      "topics": [
+        "study-secret-keys"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-public-private-keys",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Private material stays with the issuer.",
+        "b": "The corresponding public key verifies signatures.",
+        "c": "An unrelated key cannot verify the signature.",
+        "d": "Passwords are unrelated."
+      },
+      "reason": "The corresponding public key verifies signatures.",
+      "rubric": [],
+      "topics": [
+        "study-public-private-keys"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-hmac-overview",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Decoding supplies no proof.",
+        "b": "HMAC does not encrypt.",
+        "c": "The secret binds the integrity check to authorized key holders.",
+        "d": "No public key participates."
+      },
+      "reason": "The secret binds the integrity check to authorized key holders.",
+      "rubric": [],
+      "topics": [
+        "study-hmac-overview"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-rsa-overview",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "MAC uses a shared secret.",
+        "b": "Signature schemes are distinct from encryption.",
+        "c": "Verification requires the corresponding key.",
+        "d": "This initializes the correct verification algorithm."
+      },
+      "reason": "This initializes the correct verification algorithm.",
+      "rubric": [],
+      "topics": [
+        "study-rsa-overview"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-signature-algorithm",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A header is not policy.",
+        "b": "Pin the issuer and acceptable algorithm.",
+        "c": "Enforce key compatibility and purpose.",
+        "d": "Audience is an assertion."
+      },
+      "reason": "Pin the issuer and acceptable algorithm.",
+      "rubric": [],
+      "topics": [
+        "study-signature-algorithm"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-signature-key-length",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Both are too small.",
+        "b": "The RSA modulus is too small.",
+        "c": "Both meet their respective requirements.",
+        "d": "The secret is too short."
+      },
+      "reason": "Both meet their respective requirements.",
+      "rubric": [],
+      "topics": [
+        "study-signature-key-length"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-key-generation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Use a trusted randomness source and explicit policy.",
+        "b": "Length alone cannot establish entropy.",
+        "c": "Fixture keys are unsuitable for deployment.",
+        "d": "Caller data cannot establish trusted key material."
+      },
+      "reason": "Use a trusted randomness source and explicit policy.",
+      "rubric": [],
+      "topics": [
+        "study-key-generation"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-key-storage",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Frontend artifacts are distributed.",
+        "b": "Public sets must omit private fields.",
+        "c": "Logs expose signing material.",
+        "d": "Restrict access and audit signing operations."
+      },
+      "reason": "Restrict access and audit signing operations.",
+      "rubric": [],
+      "topics": [
+        "study-key-storage"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-key-rotation",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Verifiers may not recognize the new key.",
+        "b": "The overlap keeps both expected verification paths available.",
+        "c": "Valid old tokens would fail.",
+        "d": "Signed claims cannot be edited."
+      },
+      "reason": "The overlap keeps both expected verification paths available.",
+      "rubric": [],
+      "topics": [
+        "study-key-rotation"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-key-id",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The header cannot expand trust.",
+        "b": "IDs are scoped by issuer.",
+        "c": "A bounded refresh preserves configured trust.",
+        "d": "No trusted candidate means verification cannot complete."
+      },
+      "reason": "A bounded refresh preserves configured trust.",
+      "rubric": [],
+      "topics": [
+        "study-key-id"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-signing-encryption",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This addresses the data boundary directly.",
+        "b": "Rotation does not hide claims.",
+        "c": "Signature length does not hide the payload.",
+        "d": "A label cannot protect confidentiality."
+      },
+      "reason": "This addresses the data boundary directly.",
+      "rubric": [],
+      "topics": [
+        "study-signing-encryption"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-trusted-algorithm",
+      "correct": [],
+      "feedback": {},
+      "reason": "Pin algorithms and trusted issuer keys for the intended profile. Use kid only to select within that set and reject unknown or incompatible combinations under a bounded policy. Publish and propagate the next key, then retain the old public key through the acceptance window including leeway. Explain emergency retirement and keep private keys and sensitive claims outside distributed artifacts.",
+      "rubric": [
+        "Bind algorithm and key selection to issuer policy.",
+        "Reject unknown and incompatible candidates.",
+        "Preserve planned overlap and explain early retirement.",
+        "Distinguish confidentiality, public material and private key storage.",
+        "Specify positive and negative policy and lifecycle tests."
+      ],
+      "topics": [
+        "study-trusted-algorithm"
+      ]
+    }
+  }
+}

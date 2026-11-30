@@ -24,6 +24,8 @@ import { RegistrationBinding, RegistrationLayers, RegistrationRace, Registration
 import { AuthorityProjection, DetachedProjection, LoadedAccount, LoadedStatus, LookupFailures } from './UserLoadingLab'
 import { AccountGate, ContextContinuity, LoginAudit, LoginCommand, ManagerTrace } from './PasswordLoginLab'
 import { CredentialContracts, ErrorCorrelation, ErrorOwner, ErrorRelease, ProblemResponse } from './ApiErrorsLab'
+import { RevocationTrace, TokenClaims, TokenClock, TokenContractReview, TokenPurpose } from './TokenDesignLab'
+import { KeyCapabilities, KeyPolicy, KeyProvision, RotationTimeline, VerificationRelease } from './CryptoKeysLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -422,6 +424,16 @@ const activities = {
   'route-api-error-owner': ErrorOwner,
   'trace-api-error-id': ErrorCorrelation,
   'seal-api-error-contract': ErrorRelease,
+  'review-token-purpose': TokenPurpose,
+  'minimize-token-claims': TokenClaims,
+  'probe-token-time': TokenClock,
+  'trace-token-trust': RevocationTrace,
+  'approve-token-contract': TokenContractReview,
+  'compare-jwt-signing-roles': KeyCapabilities,
+  'audit-jwt-key-policy': KeyPolicy,
+  'prepare-jwt-key-material': KeyProvision,
+  'rotate-jwt-keyset': RotationTimeline,
+  'enforce-jwt-algorithm-boundary': VerificationRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

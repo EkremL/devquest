@@ -1,0 +1,176 @@
+{
+  "key": "cryptographic-keys-and-algorithms",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 4 — JWT Authentication",
+    "sessionTitle": "Session 4.2 — Cryptographic Keys and Algorithms"
+  },
+  "objectives": {
+    "compare-key-ownership": "Trace the key holder and the resulting trust boundary.",
+    "review-artifact-key-policy": "Apply approved algorithms and algorithm-specific key sizes.",
+    "prepare-managed-keys": "Compare generation, provisioning and storage decisions.",
+    "rotate-verification-material": "Coordinate key publication and selection through a constrained identifier.",
+    "verify-signature-boundaries": "Separate integrity from confidentiality and enforce configured verification policy."
+  },
+  "sections": [
+    {
+      "anchor": "compare-key-ownership",
+      "title": "Compare who can sign",
+      "objectives": [
+        "compare-key-ownership"
+      ]
+    },
+    {
+      "anchor": "review-artifact-key-policy",
+      "title": "Review the algorithm and key contract",
+      "objectives": [
+        "review-artifact-key-policy"
+      ]
+    },
+    {
+      "anchor": "prepare-managed-keys",
+      "title": "Prepare a signing key for deployment",
+      "objectives": [
+        "prepare-managed-keys"
+      ]
+    },
+    {
+      "anchor": "rotate-verification-material",
+      "title": "Rotate without breaking valid tokens",
+      "objectives": [
+        "rotate-verification-material"
+      ]
+    },
+    {
+      "anchor": "verify-signature-boundaries",
+      "title": "Investigate an untrusted header",
+      "objectives": [
+        "verify-signature-boundaries"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 400,
+      "sourceLabel": "Secret keys",
+      "passages": [
+        "study-secret-keys"
+      ],
+      "objectives": [
+        "compare-key-ownership"
+      ]
+    },
+    {
+      "sourceLine": 401,
+      "sourceLabel": "Public and private keys",
+      "passages": [
+        "study-public-private-keys"
+      ],
+      "objectives": [
+        "compare-key-ownership"
+      ]
+    },
+    {
+      "sourceLine": 402,
+      "sourceLabel": "HMAC overview",
+      "passages": [
+        "study-hmac-overview"
+      ],
+      "objectives": [
+        "compare-key-ownership"
+      ]
+    },
+    {
+      "sourceLine": 403,
+      "sourceLabel": "RSA overview",
+      "passages": [
+        "study-rsa-overview"
+      ],
+      "objectives": [
+        "compare-key-ownership"
+      ]
+    },
+    {
+      "sourceLine": 404,
+      "sourceLabel": "Signing algorithm selection",
+      "passages": [
+        "study-signature-algorithm"
+      ],
+      "objectives": [
+        "review-artifact-key-policy"
+      ]
+    },
+    {
+      "sourceLine": 405,
+      "sourceLabel": "Key length",
+      "passages": [
+        "study-signature-key-length"
+      ],
+      "objectives": [
+        "review-artifact-key-policy"
+      ]
+    },
+    {
+      "sourceLine": 406,
+      "sourceLabel": "Key generation",
+      "passages": [
+        "study-key-generation"
+      ],
+      "objectives": [
+        "prepare-managed-keys"
+      ]
+    },
+    {
+      "sourceLine": 407,
+      "sourceLabel": "Key storage",
+      "passages": [
+        "study-key-storage"
+      ],
+      "objectives": [
+        "prepare-managed-keys"
+      ]
+    },
+    {
+      "sourceLine": 408,
+      "sourceLabel": "Key rotation",
+      "passages": [
+        "study-key-rotation"
+      ],
+      "objectives": [
+        "rotate-verification-material"
+      ]
+    },
+    {
+      "sourceLine": 409,
+      "sourceLabel": "`kid` header",
+      "passages": [
+        "study-key-id"
+      ],
+      "objectives": [
+        "rotate-verification-material"
+      ]
+    },
+    {
+      "sourceLine": 410,
+      "sourceLabel": "Signing versus encryption",
+      "passages": [
+        "study-signing-encryption"
+      ],
+      "objectives": [
+        "verify-signature-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 411,
+      "sourceLabel": "Never trusting the token-declared algorithm blindly",
+      "passages": [
+        "study-trusted-algorithm"
+      ],
+      "objectives": [
+        "verify-signature-boundaries"
+      ]
+    }
+  ]
+}
