@@ -32,6 +32,8 @@ export const missionIds = [
   'trace-stateless-requests', 'inspect-stateless-storage', 'compare-stateless-logout', 'choose-stateless-revocation', 'test-stateless-freshness',
   'inspect-model-matrix', 'trace-model-relationships', 'evaluate-model-attributes', 'trace-model-enforcement', 'release-model-policy',
   'inspect-authority-snapshot', 'evaluate-authority-contract', 'project-authority-roles', 'reconcile-authority-sources', 'release-authority-contract',
+  'inspect-request-gates', 'compare-request-methods', 'order-request-policy', 'verify-request-fallback', 'release-request-regression',
+  'activate-method-guard', 'inspect-method-arguments', 'trace-method-result', 'compare-method-entrypoints', 'release-method-policy',
 ] as const
 
 export type MissionId = typeof missionIds[number]

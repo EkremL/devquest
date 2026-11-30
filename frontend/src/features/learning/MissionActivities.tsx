@@ -34,6 +34,8 @@ import { ResourceConverter, ResourceOwnership, ResourceRelease, ResourceWire, Re
 import { StatelessFreshness, StatelessLogout, StatelessRevocation, StatelessStorage, StatelessTrace } from './StatelessSessionLab'
 import { ModelMatrix, ModelRelationship, ModelAttributes, ModelEnforcement, ModelRollout } from './AuthorizationModelsLab'
 import { AuthorityComparator, AuthorityRelease, AuthoritySnapshot, AuthoritySources, RolePermissionProjection } from './SpringAuthoritiesLab'
+import { RequestGate, RequestMethod, RequestOrder, RequestFallback, RequestRegression } from './RequestAuthorizationLab'
+import { MethodActivation, MethodArguments, MethodTiming, MethodEntrypoints, MethodRelease } from './MethodSecurityLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -482,6 +484,16 @@ const activities = {
   'project-authority-roles': RolePermissionProjection,
   'reconcile-authority-sources': AuthoritySources,
   'release-authority-contract': AuthorityRelease,
+  'inspect-request-gates': RequestGate,
+  'compare-request-methods': RequestMethod,
+  'order-request-policy': RequestOrder,
+  'verify-request-fallback': RequestFallback,
+  'release-request-regression': RequestRegression,
+  'activate-method-guard': MethodActivation,
+  'inspect-method-arguments': MethodArguments,
+  'trace-method-result': MethodTiming,
+  'compare-method-entrypoints': MethodEntrypoints,
+  'release-method-policy': MethodRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

@@ -138,6 +138,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'trace-stateless-requests' ? 'Trace request identity, revoke access, and diagnose stale account state' :
     missions[0] === 'inspect-model-matrix' ? 'Inspect who gets access, trace the decision, and ship a narrower policy' :
     missions[0] === 'inspect-authority-snapshot' ? 'Inspect effective authorities, reproduce a denied access decision, and repair grant mapping' :
+    missions[0] === 'inspect-request-gates' ? 'Trace the first matching rule, repair rule order, and verify the request contract' :
+    missions[0] === 'activate-method-guard' ? 'Follow managed service calls, inspect policy inputs, and verify method guards' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

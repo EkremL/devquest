@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "request-level-authorization",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Request-Level Authorization",
+    "context": "Review a fictional Servlet work API. Where specified, callers are already verified and no configured role hierarchy applies. Assume standard Bearer response handlers unless the question describes another mechanism.",
+    "objectives": {
+      "inspect-request-gates": "Trace the selected request matcher and distinguish public from identity-only endpoints.",
+      "split-request-methods": "Distinguish method-specific grants for the same resource path.",
+      "order-request-rules": "Explain first-match behavior and preserve separate manager and administrator roles.",
+      "close-request-fallback": "Evaluate explicit default denial using an unmatched route and verb.",
+      "run-request-regression": "Verify selected matchers and negative authorization cases with a release test matrix."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "inspect-request-gates",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What job does a request matcher perform inside authorizeHttpRequests after a security chain has been selected?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Select the applicable authorization rule using request properties",
+          "b": "Identify the user from request properties",
+          "c": "Choose the security chain for this request",
+          "d": "Verify that the controller returned a protected resource"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "inspect-request-gates",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "GET /service-info is explicitly public. Which request rule expresses that contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Match all of /service-info/** and require authenticated()",
+          "b": "Match every GET and use permitAll()",
+          "c": "Match GET /service-info and use permitAll()",
+          "d": "Assign a new public role to anonymous callers"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "inspect-request-gates",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Preferences are available to any verified caller and always resolved from their established principal. Which gate expresses exactly that request rule?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "hasRole(\"USER\")",
+          "b": "authenticated()",
+          "c": "permitAll()",
+          "d": "hasAuthority(\"SCOPE_preferences\")"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "split-request-methods",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Both GET and PATCH exist at /documents/current. Reads and edits require different privileges. Which rule design expresses the distinction?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Require documents:edit for both operations",
+          "b": "Check the request body's action field to select a rule",
+          "c": "Require documents:read for all requests at the path",
+          "d": "Select each method with the shared path and apply its exact authority"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "order-request-rules",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A manager queues reviews for assigned teams. The route requires ROLE_MANAGER, and the caller has that exact grant. What still needs an application decision?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Whether the caller is an authenticated manager based on a request body role",
+          "b": "Whether the particular team record is in their assigned scope",
+          "c": "Whether the request manager should change the login principal",
+          "d": "Whether every administrator can enter through implicit role inheritance"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "order-request-rules",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The default role convention is active and there is no hierarchy. A caller has ROLE_MANAGER only. The selected route uses hasRole(\"ADMIN\"). What should happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The verified request is denied by the role requirement",
+          "b": "The role helper treats MANAGER and ADMIN as synonyms",
+          "c": "The request is allowed because the role vocabulary is shared",
+          "d": "The authentication result becomes anonymous"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "order-request-rules",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verified manager has ROLE_MANAGER only. Which requirement is applied by the following ordered rules on GET /reports/management?",
+        "sample": "auth.requestMatchers(\"/reports/**\").hasAuthority(\"reports:read\")\n    .requestMatchers(\"/reports/management\").hasRole(\"MANAGER\");",
+        "language": "java",
+        "choices": {
+          "a": "ROLE_MANAGER",
+          "b": "Both grants",
+          "c": "reports:read",
+          "d": "Either grant"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "close-request-fallback",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The chain lists GET /status and GET /reports, then denyAll. An authenticated caller tries DELETE /reports. Which decision applies?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The GET /reports rule decides because the path is identical",
+          "b": "The controller mapping permits it if one exists",
+          "c": "The server must return 401",
+          "d": "The fallback denies because the method does not match a listed rule"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "run-request-regression",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A manager route passes when tested with a caller holding both ROLE_MANAGER and work:read. The production report says a manager with ROLE_MANAGER alone is denied. Which test best localizes the behavior?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Repeat only with the dual-authority fixture",
+          "b": "Run the same manager path separately with manager-only and read-only authorities and inspect the chosen matcher",
+          "c": "Use an administrator with every grant for all tests",
+          "d": "Test that the controller implements the correct method signature"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "inspect-request-gates",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A dedicated chain is selected only for /work/**. Inside it, anyRequest().denyAll() follows the listed routes. How does this affect /other/health?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "That rule does not govern requests outside its chain",
+          "b": "AnyRequest applies globally across all chains",
+          "c": "The rule creates a new chain for unknown endpoints",
+          "d": "An earlier permitAll inside the work chain decides first"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "split-request-methods",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "GET /exports requires exports:read and PATCH requires exports:edit. MockMvc returns 403 for PATCH even when the fixture has exports:edit. The application uses session authentication with CSRF enabled. What evidence distinguishes the failures?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Assume every 403 proves that the edit authority is missing",
+          "b": "Replace the exact edit rule with permitAll",
+          "c": "Modify the GET rule to require exports:edit",
+          "d": "Verify the request’s CSRF setup separately and observe whether authorization evaluated the edit grant"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "run-request-regression",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design a request policy for a public status read, authenticated account preferences, separate work reads and edits, a manager queue and an administrator area. Explain the rule order, final fallback and test cases that would catch an incorrect policy.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-request-matchers",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A matcher identifies the rule whose authorization decision should run.",
+        "b": "Authentication establishes identity, separately from request rule selection.",
+        "c": "Chain selection happens before this rule selection.",
+        "d": "Request authorization happens before the controller."
+      },
+      "reason": "A matcher identifies the rule whose authorization decision should run.",
+      "rubric": [],
+      "topics": [
+        "study-request-matchers"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-request-public",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That requires a caller and applies more broadly than the stated route.",
+        "b": "The public contract applies to one endpoint.",
+        "c": "An exact public read rule leaves other methods and paths independently governed.",
+        "d": "The operation has no authority requirement."
+      },
+      "reason": "An exact public read rule leaves other methods and paths independently governed.",
+      "rubric": [],
+      "topics": [
+        "study-request-public"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-request-authenticated",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That adds a specific role requirement the contract does not impose.",
+        "b": "The request needs verified identity and no job or capability requirement.",
+        "c": "This would let unauthenticated callers past the request authorization boundary.",
+        "d": "That adds a producer-specific capability."
+      },
+      "reason": "The request needs verified identity and no job or capability requirement.",
+      "rubric": [],
+      "topics": [
+        "study-request-authenticated"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-request-method",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "This denies approved read-only callers.",
+        "b": "The HTTP method is the relevant verified transport property in this contract.",
+        "c": "An operation exact only at the path cannot express the separate edit requirement.",
+        "d": "Matching by both properties selects distinct authorization rules."
+      },
+      "reason": "Matching by both properties selects distinct authorization rules.",
+      "rubric": [],
+      "topics": [
+        "study-request-method"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-request-manager",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The trusted authority is already carried by Authentication.",
+        "b": "The role gate controls entry to the operation, leaving business scope to the service.",
+        "c": "The gate only evaluates authority.",
+        "d": "A hierarchy would be an explicit separate configuration."
+      },
+      "reason": "The role gate controls entry to the operation, leaving business scope to the service.",
+      "rubric": [],
+      "topics": [
+        "study-request-manager"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-request-admin",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "ROLE_MANAGER does not satisfy ROLE_ADMIN under the stated policy.",
+        "b": "Their prefixed names are distinct.",
+        "c": "The same prefix does not establish authority equivalence.",
+        "d": "The framework evaluates authorization without erasing an established identity."
+      },
+      "reason": "ROLE_MANAGER does not satisfy ROLE_ADMIN under the stated policy.",
+      "rubric": [],
+      "topics": [
+        "study-request-admin"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-request-order",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That rule is later and the request already matched.",
+        "b": "This ordered list is a dispatcher, not a conjunction of all matches.",
+        "c": "The first matching general rule decides. Evaluation does not continue down the list after denial.",
+        "d": "There is no union of matching rules."
+      },
+      "reason": "The first matching general rule decides. Evaluation does not continue down the list after denial.",
+      "rubric": [],
+      "topics": [
+        "study-request-order"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-request-fallback",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The method predicate must also match.",
+        "b": "The authorization filter makes its decision before handler execution.",
+        "c": "The caller is authenticated and under the stated role policy this is an authorization denial.",
+        "d": "The fallback closes unlisted operations even for authenticated callers."
+      },
+      "reason": "The fallback closes unlisted operations even for authenticated callers.",
+      "rubric": [],
+      "topics": [
+        "study-request-fallback"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-request-testing",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Either rule can allow that fixture, so it cannot identify the winner.",
+        "b": "Discriminating authority fixtures reveal whether a general rule or the manager rule decided.",
+        "c": "That can conceal scope or ordering errors.",
+        "d": "The reported denial is upstream of controller invocation."
+      },
+      "reason": "Discriminating authority fixtures reveal whether a general rule or the manager rule decided.",
+      "rubric": [],
+      "topics": [
+        "study-request-testing"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-request-matchers",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A rule applies once its containing chain is selected. Inspect the other chain or security configuration.",
+        "b": "It covers the request space of its containing chain.",
+        "c": "An authorization rule cannot create chains.",
+        "d": "The other path did not enter the work chain at all."
+      },
+      "reason": "A rule applies once its containing chain is selected. Inspect the other chain or security configuration.",
+      "rubric": [],
+      "topics": [
+        "study-request-matchers"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-request-method",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Other filters can stop the request with the same status.",
+        "b": "That removes a required authorization boundary and does not isolate CSRF.",
+        "c": "The GET rule is unrelated to the PATCH failure.",
+        "d": "A 403 may come from CSRF protection before the matching authorization rule evaluates the caller."
+      },
+      "reason": "A 403 may come from CSRF protection before the matching authorization rule evaluates the caller.",
+      "rubric": [],
+      "topics": [
+        "study-request-method"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-request-testing",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use method-and-path rules for the public read and authenticated preferences. Place specific manager and administrator rules before any broader overlapping rule. Apply distinct exact grants to read and edit operations. End the selected chain with explicit default denial. Test matching by method and path with manager-only, administrator-only, read-only and edit-only accounts. Compare required allows, anonymous challenges, verified denials and unsupported routes. Verify the actual security chain and keep endpoint eligibility separate from record-level service policy.",
+      "rubric": [
+        "State the exact endpoint gates and trusted authority source.",
+        "Place more specific overlapping rules early and explain first match.",
+        "Explicitly deny unlisted requests inside the selected chain.",
+        "Propose discriminating positive, negative and boundary tests."
+      ],
+      "topics": [
+        "study-request-testing"
+      ]
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "key": "method-level-security",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 5 — Authorization",
+    "sessionTitle": "Session 5.4 — Method-Level Security"
+  },
+  "objectives": {
+    "activate-method-guard": "Verify that method authorization is registered and the caller crosses a managed bean boundary.",
+    "resolve-policy-argument": "Connect a bound method argument to a trusted policy decision.",
+    "trace-before-and-after": "Explain when before-method and return-value checks can still act.",
+    "compare-entry-boundaries": "Place the business rule at the entry point shared by HTTP and a local application caller.",
+    "release-method-policy": "Replace duplicated expressions with one tested policy and verify both caller paths."
+  },
+  "sections": [
+    {
+      "anchor": "activate-method-guard",
+      "title": "Activate the service guard",
+      "objectives": [
+        "activate-method-guard"
+      ]
+    },
+    {
+      "anchor": "resolve-policy-argument",
+      "title": "Inspect the policy inputs",
+      "objectives": [
+        "resolve-policy-argument"
+      ]
+    },
+    {
+      "anchor": "trace-before-and-after",
+      "title": "Trace the before and after gates",
+      "objectives": [
+        "trace-before-and-after"
+      ]
+    },
+    {
+      "anchor": "compare-entry-boundaries",
+      "title": "Compare two callers of the service",
+      "objectives": [
+        "compare-entry-boundaries"
+      ]
+    },
+    {
+      "anchor": "release-method-policy",
+      "title": "Consolidate the service policy",
+      "objectives": [
+        "release-method-policy"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 549,
+      "sourceLabel": "Enable method security",
+      "passages": [
+        "study-method-enable"
+      ],
+      "objectives": [
+        "activate-method-guard"
+      ]
+    },
+    {
+      "sourceLine": 550,
+      "sourceLabel": "`@PreAuthorize`",
+      "passages": [
+        "study-method-pre"
+      ],
+      "objectives": [
+        "activate-method-guard"
+      ]
+    },
+    {
+      "sourceLine": 551,
+      "sourceLabel": "`@PostAuthorize` overview",
+      "passages": [
+        "study-method-post"
+      ],
+      "objectives": [
+        "trace-before-and-after"
+      ]
+    },
+    {
+      "sourceLine": 552,
+      "sourceLabel": "Method parameters in policies",
+      "passages": [
+        "study-method-parameters"
+      ],
+      "objectives": [
+        "resolve-policy-argument"
+      ]
+    },
+    {
+      "sourceLine": 553,
+      "sourceLabel": "Return-value authorization overview",
+      "passages": [
+        "study-method-return"
+      ],
+      "objectives": [
+        "trace-before-and-after"
+      ]
+    },
+    {
+      "sourceLine": 554,
+      "sourceLabel": "Service-layer enforcement",
+      "passages": [
+        "study-method-service"
+      ],
+      "objectives": [
+        "compare-entry-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 555,
+      "sourceLabel": "Controller versus service authorization",
+      "passages": [
+        "study-method-controller"
+      ],
+      "objectives": [
+        "compare-entry-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 556,
+      "sourceLabel": "Avoiding annotation scattering",
+      "passages": [
+        "study-method-scattering"
+      ],
+      "objectives": [
+        "release-method-policy"
+      ]
+    }
+  ]
+}

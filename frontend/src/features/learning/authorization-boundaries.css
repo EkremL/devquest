@@ -1,0 +1,37 @@
+.auth-workbench.request-workbench {
+  --mx-accent: #86dbff;
+  background: radial-gradient(ellipse at 90% 0, #123853 0, transparent 68%), var(--mx-shell);
+}
+.boundary-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.boundary-pair > div {
+  display: grid; gap: .6rem; align-content: start; min-width: 0; padding: .8rem;
+  border: 1px solid var(--mx-rule); background: #101b30; border-radius: 10px;
+}
+.boundary-select { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.boundary-stack { list-style: decimal; margin: 0; padding-inline-start: 1.85rem; }
+.boundary-stack li { padding: .65rem; border: 1px solid var(--mx-rule); border-radius: 8px; background: #121d31; }
+.boundary-stack li + li { margin-top: .5rem; }
+.boundary-stack li::marker { color: var(--mx-accent); font-weight: 700; }
+.boundary-stack li[data-current="true"] { border-color: var(--mx-accent); }
+.boundary-rule { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; }
+.boundary-rule > div:first-child { display: grid; gap: .25rem; overflow-wrap: anywhere; }
+.boundary-stack code, .boundary-stack span { color: var(--mx-accent); }
+.boundary-arrows { display: flex; gap: .5rem; }
+.boundary-arrows button { display: grid; place-items: center; inline-size: 42px; block-size: 42px; border: 1px solid var(--mx-rule); border-radius: 8px; background: #1b2b44; }
+.boundary-arrows button:disabled { opacity: .45; }
+.auth-workbench.method-workbench {
+  --mx-accent: #c7b0ff;
+  background: radial-gradient(ellipse at 12% 0, #352354 0, transparent 68%), var(--mx-shell);
+}
+.boundary-timeline { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; padding: 0; margin: 0; list-style: none; }
+.boundary-timeline li { display: grid; gap: .35rem; border: 1px solid var(--mx-rule); border-top: 3px solid #62708f; border-radius: 8px; padding: .75rem; background: #151b30; }
+.boundary-timeline li[data-ran="true"] { border-top-color: var(--mx-accent); }
+.boundary-timeline span, .method-contract { color: #c2cce0; }
+.method-contract { margin: 0; padding-inline-start: 1.2rem; }
+@media (min-width: 950px) {
+  :is([data-work="request-gate"], [data-work="method-activation"], [data-work="method-arguments"], [data-work="method-entrypoints"]) .mx-path {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+@media (max-width: 620px) { .boundary-pair { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 460px) { .boundary-rule { grid-template-columns: minmax(0,1fr); } }
