@@ -148,6 +148,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'route-refresh-flow-request' ? 'Trace the first renewal denial, stage issuance, and verify commit before response' :
     missions[0] === 'run-rotation-transition' ? 'Trace one-use rotation, resolve competing writes, and review verified reuse' :
     missions[0] === 'inspect-logout-boundaries' ? 'Compare logout boundaries, scope renewal withdrawal, and test remaining access' :
+    missions[0] === 'inspect-device-directory' ? 'Inspect independent grants, control enrollment, and review a device withdrawal' :
+    missions[0] === 'compare-cors-origins' ? 'Compare origins, trace preflight, and repair a browser deployment' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

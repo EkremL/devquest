@@ -290,7 +290,7 @@ class LearningIT {
                         session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"),
                         session("Session 5.7 — Authorization Architecture"), session("Session 6.1 — Why Refresh Tokens Exist"),
                         session("Session 6.2 — Refresh-Token Model"), session("Session 6.3 — Refresh Flow"),
-                        session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"))));
+                        session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"))));
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
         assertThat(lesson.body()).contains("http-401-and-403", "predict-the-response",
@@ -358,7 +358,7 @@ class LearningIT {
                 session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"),
                 session("Session 5.7 — Authorization Architecture"), session("Session 6.1 — Why Refresh Tokens Exist"),
                 session("Session 6.2 — Refresh-Token Model"), session("Session 6.3 — Refresh Flow"),
-                session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"));
+                session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
         assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":1", "\"readingRelease\":4")
@@ -470,7 +470,7 @@ class LearningIT {
 
     @Test @Transactional void identicalLabelInAnotherSessionDoesNotAcquireLink() {
         UUID id = pilotSession();
-        UUID other = session("Session 6.6 — Multiple Devices and Session Management");
+        UUID other = session("Session 7.2 — CSRF");
         jdbc.update("""
                 UPDATE devquest.source_item_mapping m SET label='Meaning of 401 Unauthorized', source_line=257
                 FROM devquest.curriculum_node n WHERE n.id=m.node_id AND n.stable_id=? AND m.position=0
@@ -633,7 +633,11 @@ class LearningIT {
             "Session 6.4 — Token Rotation and Reuse Detection, token-rotation-and-reuse-detection, 1, Session 6.3 — Refresh Flow, "
                     + "question-1, a, rotation-once;rotation-change;rotation-family;rotation-retired;rotation-reuse;rotation-theft;rotation-family-stop;rotation-races;rotation-concurrent;rotation-false-positive",
             "Session 6.5 — Logout and Revocation, logout-and-revocation, 1, Session 6.4 — Token Rotation and Reuse Detection, "
-                    + "question-1, a, logout-session;logout-stateless;logout-refresh;logout-lifetime;logout-denylist;logout-tradeoffs;logout-one-device;logout-all-devices;logout-disable;logout-password"
+                    + "question-1, a, logout-session;logout-stateless;logout-refresh;logout-lifetime;logout-denylist;logout-tradeoffs;logout-one-device;logout-all-devices;logout-disable;logout-password",
+            "Session 6.6 — Multiple Devices and Session Management, device-session-management, 1, Session 6.5 — Logout and Revocation, "
+                    + "question-1, a, device-grant;device-label;device-list;device-revoke;device-cap;device-signals;device-privacy;device-audit",
+            "Session 7.1 — CORS, cors, 1, Session 6.6 — Multiple Devices and Session Management, "
+                    + "question-1, a, cors-origin;cors-sharing;cors-boundaries;cors-simple;cors-preflight;cors-origins;cors-methods;cors-headers;cors-credentials;cors-wildcards;cors-environments;cors-order"
     })
     void servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(String title, String key, int readingRelease, String otherTitle,
             String question, String option, String anchors) throws Exception {
@@ -739,7 +743,7 @@ class LearningIT {
 
     @Test void readsAllInteractiveReleasesAndRejectsInvalidMissionMutations() throws Exception {
         var catalog = new tools.jackson.databind.ObjectMapper().readTree(get("/catalog").body());
-        assertThat(catalog.size()).isEqualTo(41);
+        assertThat(catalog.size()).isEqualTo(43);
         for (var id : catalog) {
             var lesson = readResponse(get("/sessions/" + id.asString() + "/lesson"), 200);
             var snapshot = readResponse(get(missionPath(UUID.fromString(id.asString()), lesson.get("release").asInt())), 200);

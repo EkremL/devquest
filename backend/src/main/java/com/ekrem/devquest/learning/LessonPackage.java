@@ -66,7 +66,9 @@ class LessonPackage {
             "inspect-refresh-secret-shape", "choose-refresh-verifier", "inspect-refresh-session-relations", "trace-refresh-record-state", "release-refresh-session-model",
             "route-refresh-flow-request", "verify-refresh-flow-proof", "trace-refresh-flow-eligibility", "stage-refresh-flow-results", "release-refresh-flow-transaction",
             "run-rotation-transition", "inspect-rotation-lineage", "trace-rotation-reuse", "serialize-rotation-writers", "release-rotation-response",
-            "inspect-logout-boundaries", "measure-logout-access-window", "compare-logout-denylist", "apply-logout-device-scope", "release-logout-policy");
+            "inspect-logout-boundaries", "measure-logout-access-window", "compare-logout-denylist", "apply-logout-device-scope", "release-logout-policy",
+            "inspect-device-directory", "revoke-one-device-grant", "schedule-device-admission", "triage-session-evidence", "review-device-release",
+            "compare-cors-origins", "trace-cors-exchange", "repair-cors-allowlists", "check-cors-credential-exposure", "verify-cors-deployment");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -99,7 +101,9 @@ class LessonPackage {
                 load(json, "refresh-token-model", 1),
                 load(json, "refresh-flow", 1),
                 load(json, "token-rotation-and-reuse-detection", 1),
-                load(json, "logout-and-revocation", 1)).flatMap(Optional::stream).toList();
+                load(json, "logout-and-revocation", 1),
+                load(json, "device-session-management", 1),
+                load(json, "cors", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

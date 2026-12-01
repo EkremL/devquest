@@ -1,0 +1,64 @@
+.device-session-lab {
+  background: radial-gradient(ellipse at top right, rgb(45 212 191 / 10%), transparent 65%), #101928;
+  border-color: rgb(45 212 191 / 26%);
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.device-session-lab > .mx-path,
+.device-session-lab > .auth-tests,
+.device-session-lab > .issuer-timeline,
+.device-session-lab > .mx-feedback,
+.device-evidence,
+.device-directory,
+.device-review {
+  width: 100%;
+  min-width: 0;
+}
+
+.device-directory,
+.device-review {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .65rem;
+}
+
+.device-directory button {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.device-directory button[aria-pressed="true"],
+.device-session-lab > button[aria-pressed="true"] {
+  border-color: #2dd4bf;
+  background: rgb(45 212 191 / 11%);
+}
+
+.device-records code {
+  color: #a7f3d0;
+}
+
+.device-schedule strong {
+  text-transform: capitalize;
+}
+
+.device-evidence,
+.device-review label {
+  margin: 0;
+  padding: .85rem;
+  border: 1px solid rgb(45 212 191 / 22%);
+  border-radius: .65rem;
+  background: rgb(11 16 32 / 70%);
+}
+
+.device-review label {
+  display: flex;
+  align-items: start;
+  gap: .55rem;
+}
+
+.device-review input {
+  accent-color: #2dd4bf;
+  margin-top: .25em;
+}

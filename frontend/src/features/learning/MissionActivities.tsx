@@ -44,6 +44,8 @@ import { RefreshEnvelope, RefreshStorage, RefreshEntity, RefreshRecordTimeline, 
 import { RenewalRequest, RenewalProof, RenewalEligibility, RenewalStaging, RenewalCommit } from './RefreshFlowLab'
 import { RotationTransition, RotationLineage, RotationReuse, RotationRace, RotationResponse } from './RotationReuseLab'
 import { LogoutBoundary, LogoutWindow, LogoutDenyList, LogoutScope, LogoutAccountReview } from './LogoutRevocationLab'
+import { DeviceDirectory, DeviceRevocation, DeviceQuota, DeviceEvidence, DeviceReleaseReview } from './DeviceSessionLab'
+import { CorsOrigin, CorsTrace, CorsPolicy, CorsCredentials, CorsRelease } from './CorsLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -542,6 +544,16 @@ const activities = {
   'compare-logout-denylist': LogoutDenyList,
   'apply-logout-device-scope': LogoutScope,
   'release-logout-policy': LogoutAccountReview,
+  'inspect-device-directory': DeviceDirectory,
+  'revoke-one-device-grant': DeviceRevocation,
+  'schedule-device-admission': DeviceQuota,
+  'triage-session-evidence': DeviceEvidence,
+  'review-device-release': DeviceReleaseReview,
+  'compare-cors-origins': CorsOrigin,
+  'trace-cors-exchange': CorsTrace,
+  'repair-cors-allowlists': CorsPolicy,
+  'check-cors-credential-exposure': CorsCredentials,
+  'verify-cors-deployment': CorsRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

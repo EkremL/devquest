@@ -1,0 +1,398 @@
+{
+  "paper": {
+    "key": "cors",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "CORS",
+    "context": "Debug browser response sharing for a fictional Spring Boot API with distinct production and development origins.",
+    "objectives": {
+      "origin-comparator": "Compare origin tuples and distinguish response sharing from server-side security.",
+      "wire-exchange": "Distinguish safelisted requests from requests that need a fresh preflight and predict their order.",
+      "policy-workbench": "Match origin, intended method and requested custom headers to explicit allowlists.",
+      "credential-exposure": "Predict response readability from the request credential mode, exact origin and credential permission.",
+      "deployment-check": "Diagnose origin configuration and Servlet filter ordering while retaining actual-request authentication."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "origin-comparator",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The page is https://desk.example/ui. Which target has the same origin?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "https://desk.example:443/api",
+          "b": "http://desk.example/ui",
+          "c": "https://desk.example:8443/ui",
+          "d": "https://api.example/ui"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "origin-comparator",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A cross-origin API returns 200 but its response lacks Access-Control-Allow-Origin. What does a conventional Fetch caller in CORS mode observe?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The caller always gets the full body",
+          "b": "The browser blocks access to the response",
+          "c": "The server necessarily skipped routing the request",
+          "d": "The browser treats it as a 401"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "wire-exchange",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Assume no special preflight triggers and no preflight cache. Which ordinary cross-origin request is safelisted?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "POST with Content-Type application/json",
+          "b": "GET with an X-Request-Id header",
+          "c": "POST with Content-Type text/plain and no extra author headers",
+          "d": "DELETE with no author headers"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "wire-exchange",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A browser prepares a credentialed cross-origin JSON POST that needs preflight. What does its OPTIONS request carry in the assumed ordinary Fetch flow?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The actual JSON body and no method metadata",
+          "b": "The credentialed actual request’s session cookie",
+          "c": "A server-generated CORS policy in request headers",
+          "d": "The Origin and requested method and header names, without the session cookie"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "policy-workbench",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A tenant UI at https://desk.example/home needs permission in production. Which value can a matched API return?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Access-Control-Allow-Origin: https://desk.example",
+          "b": "Access-Control-Allow-Origin: https://desk.example/home",
+          "c": "Access-Control-Allow-Origin: desk.example",
+          "d": "Access-Control-Allow-Origin: https://api.example"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "policy-workbench",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A preflight arrives with Access-Control-Request-Method: PATCH. What should a method review check?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Whether OPTIONS alone is listed for the route",
+          "b": "Whether PATCH is permitted for the route",
+          "c": "Whether PATCH appears in Access-Control-Expose-Headers",
+          "d": "Whether the request path ends in /patch"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "policy-workbench",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A frontend adds X-Request-Id to a cross-origin write. Another ticket asks to read X-Page-Count on responses. Which pair addresses both?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Expose X-Request-Id and allow X-Page-Count",
+          "b": "Permit both under allowed methods",
+          "c": "Allow X-Request-Id in request headers and expose X-Page-Count in response headers",
+          "d": "Put both under allowed origins"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "credential-exposure",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A cross-origin browser fetch sets credentials to include. Both endpoints are HTTPS. Which header pair satisfies the response CORS check for https://desk.example?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Allow-Origin is * and Allow-Credentials is true",
+          "b": "Allow-Origin is https://desk.example and the server uses the capitalized value True",
+          "c": "Allow-Origin is https://desk.example with no Allow-Credentials",
+          "d": "Allow-Origin is https://desk.example and Allow-Credentials is true"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "credential-exposure",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A production Spring CORS policy enables credentials and wants to support origins under an owned preview namespace. What must a review verify?",
+        "sample": "rules.setAllowCredentials(true);",
+        "language": "java",
+        "choices": {
+          "a": "If using an origin pattern, confirm ownership of every match and that the response emits the matched concrete origin",
+          "b": "Use allowedOrigins with an asterisk because Spring accepts it with credentials",
+          "c": "Emit the literal origin pattern as Access-Control-Allow-Origin",
+          "d": "Use wildcard origin only when the request lacks an actual cookie"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "deployment-check",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Development works at localhost:5173. Production is served from https://desk.example. The edge and the application both emit different origin values. How should you repair the deployment?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Copy localhost into every deployment and merge both values",
+          "b": "Use an environment-specific allowlist and keep one consistent response-header policy",
+          "c": "Replace policy with a wildcard on credentialed routes",
+          "d": "Change the API’s public URL to match the Origin header text"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "deployment-check",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An OPTIONS request for an allowed origin receives a session-authentication failure before any CORS headers. Which Spring Security change fixes the routing while preserving endpoint security?",
+        "sample": "http.cors(cors -> cors.configurationSource(source));",
+        "language": "java",
+        "choices": {
+          "a": "Grant an anonymous principal to the actual request after preflight",
+          "b": "Allow the OPTIONS route without adding a CORS processor",
+          "c": "Integrate a scoped CORS configuration ahead of the authentication gate and retain protection on the actual request",
+          "d": "Accept cross-origin preflights only when a session cookie is present"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "deployment-check",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A Spring Boot deployment moves a trusted UI from localhost to a production origin. A credentialed JSON request with X-Request-Id now fails. Design the smallest safe repair and explain what you would observe for preflight, anonymous actual request, and authenticated actual request.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-cors-origin",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The path does not matter and HTTPS port 443 is the default.",
+        "b": "The scheme differs.",
+        "c": "The effective port differs.",
+        "d": "The host differs."
+      },
+      "reason": "The path does not matter and HTTPS port 443 is the default.",
+      "rubric": [],
+      "topics": [
+        "study-cors-origin"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-cors-sharing",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The browser’s CORS check governs exposure.",
+        "b": "The HTTP status does not grant permission to the calling origin.",
+        "c": "The server may already have handled it.",
+        "d": "This is a browser access failure, separate from an application status."
+      },
+      "reason": "The HTTP status does not grant permission to the calling origin.",
+      "rubric": [],
+      "topics": [
+        "study-cors-sharing",
+        "study-cors-boundaries"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-cors-simple",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "JSON Content-Type is outside the safelist.",
+        "b": "That author header requires preflight.",
+        "c": "The method and header value are safelisted under the given assumptions.",
+        "d": "DELETE is outside the safelisted methods."
+      },
+      "reason": "The method and header value are safelisted under the given assumptions.",
+      "rubric": [],
+      "topics": [
+        "study-cors-simple"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-cors-preflight",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The preflight negotiates what the later request will send.",
+        "b": "The cross-origin preflight itself omits ambient credentials.",
+        "c": "The browser asks for permission and the server answers.",
+        "d": "Preflight checks permission without ambient cookies on the cross-origin exchange."
+      },
+      "reason": "Preflight checks permission without ambient cookies on the cross-origin exchange.",
+      "rubric": [],
+      "topics": [
+        "study-cors-preflight"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-cors-origins",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The serialized origin omits the page path.",
+        "b": "The path is outside the origin tuple.",
+        "c": "An origin includes a scheme.",
+        "d": "The permission refers to the calling page origin."
+      },
+      "reason": "The serialized origin omits the page path.",
+      "rubric": [],
+      "topics": [
+        "study-cors-origins"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-cors-methods",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "OPTIONS carries the permission check but is not the eventual method.",
+        "b": "The requested method belongs to the upcoming operation.",
+        "c": "That header controls response header visibility.",
+        "d": "The path does not determine the requested method header."
+      },
+      "reason": "The requested method belongs to the upcoming operation.",
+      "rubric": [],
+      "topics": [
+        "study-cors-methods"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-cors-headers",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The responsibilities are reversed.",
+        "b": "Headers are independent of the method list.",
+        "c": "The protocol separates requested-header permission from response visibility.",
+        "d": "Origin permissions accept serialized origins, not header names."
+      },
+      "reason": "The protocol separates requested-header permission from response visibility.",
+      "rubric": [],
+      "topics": [
+        "study-cors-headers"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-cors-credentials",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The browser disallows wildcard origin for include mode.",
+        "b": "The credential permission value is case-sensitive.",
+        "c": "Include mode requires explicit credential permission.",
+        "d": "Both values satisfy the credential-mode checks. Cookie transport and server decisions are separate."
+      },
+      "reason": "Both values satisfy the credential-mode checks. Cookie transport and server decisions are separate.",
+      "rubric": [],
+      "topics": [
+        "study-cors-credentials"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-cors-wildcards",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Spring can resolve a pattern to a specific origin. Namespace trust still matters.",
+        "b": "Spring rejects that combination.",
+        "c": "A browser credentialed check requires an exact origin match in the response.",
+        "d": "Include mode governs the header check even without an available cookie."
+      },
+      "reason": "Spring can resolve a pattern to a specific origin. Namespace trust still matters.",
+      "rubric": [],
+      "topics": [
+        "study-cors-wildcards"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-cors-environments",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That retains an unneeded origin and conflicting header values.",
+        "b": "The browser expects a coherent permission for the requesting origin. Test the actual deployed response.",
+        "c": "The credential mode rejects the wildcard.",
+        "d": "The relevant header value is the calling UI origin. The stated deployment has two conflicting policies."
+      },
+      "reason": "The browser expects a coherent permission for the requesting origin. Test the actual deployed response.",
+      "rubric": [],
+      "topics": [
+        "study-cors-environments"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-cors-order",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "CORS permission establishes no identity or authority.",
+        "b": "A successful status alone does not send the browser’s required headers.",
+        "c": "The cookie-free preflight can be answered, and the real request must still authenticate.",
+        "d": "Ordinary cross-origin preflights omit cookies."
+      },
+      "reason": "The cookie-free preflight can be answered, and the real request must still authenticate.",
+      "rubric": [],
+      "topics": [
+        "study-cors-order"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-cors-order",
+      "correct": [],
+      "feedback": {},
+      "reason": "Configure a production policy with the exact trusted UI origin, its needed method, Content-Type and X-Request-Id, and explicit credential permission. Remove development origins from production and ensure a single policy emits headers at the edge or app. Process CORS through the selected Servlet security chain before a session gate, and confirm the credential-free OPTIONS gets the correct permission. The configured application entry point rejects an actual anonymous request, while a valid authenticated and authorized request can return a response readable by the browser. A valid preflight cannot establish identity or grant authorization. Verify a disallowed origin, required headers, expired credentials and actual response headers separately.",
+      "rubric": [
+        "Specify an exact, environment-specific origin and only the needed method and headers.",
+        "Explain credential approval and how it differs from cookie delivery.",
+        "Identify the cookie-free preflight and put CORS processing before the session check.",
+        "Explain and test the independent anonymous and authorized actual-request outcomes."
+      ],
+      "topics": [
+        "study-cors-order"
+      ]
+    }
+  }
+}

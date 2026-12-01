@@ -1,0 +1,176 @@
+{
+  "key": "cors",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 7 — Production Security",
+    "sessionTitle": "Session 7.1 — CORS"
+  },
+  "objectives": {
+    "origin-comparator": "Compare origin tuples and distinguish response sharing from server-side security.",
+    "wire-exchange": "Distinguish safelisted requests from requests that need a fresh preflight and predict their order.",
+    "policy-workbench": "Match origin, intended method and requested custom headers to explicit allowlists.",
+    "credential-exposure": "Predict response readability from the request credential mode, exact origin and credential permission.",
+    "deployment-check": "Diagnose origin configuration and Servlet filter ordering while retaining actual-request authentication."
+  },
+  "sections": [
+    {
+      "anchor": "origin-comparator",
+      "title": "Locate the browser origin boundary",
+      "objectives": [
+        "origin-comparator"
+      ]
+    },
+    {
+      "anchor": "wire-exchange",
+      "title": "Read the request on the wire",
+      "objectives": [
+        "wire-exchange"
+      ]
+    },
+    {
+      "anchor": "policy-workbench",
+      "title": "Repair the preflight allowlists",
+      "objectives": [
+        "policy-workbench"
+      ]
+    },
+    {
+      "anchor": "credential-exposure",
+      "title": "Compare credentialed response rules",
+      "objectives": [
+        "credential-exposure"
+      ]
+    },
+    {
+      "anchor": "deployment-check",
+      "title": "Prove the deployment keeps both gates",
+      "objectives": [
+        "deployment-check"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 698,
+      "sourceLabel": "Same-origin policy",
+      "passages": [
+        "study-cors-origin"
+      ],
+      "objectives": [
+        "origin-comparator"
+      ]
+    },
+    {
+      "sourceLine": 699,
+      "sourceLabel": "What CORS does",
+      "passages": [
+        "study-cors-sharing"
+      ],
+      "objectives": [
+        "origin-comparator"
+      ]
+    },
+    {
+      "sourceLine": 700,
+      "sourceLabel": "What CORS does not do",
+      "passages": [
+        "study-cors-boundaries"
+      ],
+      "objectives": [
+        "origin-comparator"
+      ]
+    },
+    {
+      "sourceLine": 701,
+      "sourceLabel": "Simple requests",
+      "passages": [
+        "study-cors-simple"
+      ],
+      "objectives": [
+        "wire-exchange"
+      ]
+    },
+    {
+      "sourceLine": 702,
+      "sourceLabel": "Preflight requests",
+      "passages": [
+        "study-cors-preflight"
+      ],
+      "objectives": [
+        "wire-exchange"
+      ]
+    },
+    {
+      "sourceLine": 703,
+      "sourceLabel": "Allowed origins",
+      "passages": [
+        "study-cors-origins"
+      ],
+      "objectives": [
+        "policy-workbench"
+      ]
+    },
+    {
+      "sourceLine": 704,
+      "sourceLabel": "Allowed methods",
+      "passages": [
+        "study-cors-methods"
+      ],
+      "objectives": [
+        "policy-workbench"
+      ]
+    },
+    {
+      "sourceLine": 705,
+      "sourceLabel": "Allowed headers",
+      "passages": [
+        "study-cors-headers"
+      ],
+      "objectives": [
+        "policy-workbench"
+      ]
+    },
+    {
+      "sourceLine": 706,
+      "sourceLabel": "Credentials",
+      "passages": [
+        "study-cors-credentials"
+      ],
+      "objectives": [
+        "credential-exposure"
+      ]
+    },
+    {
+      "sourceLine": 707,
+      "sourceLabel": "Wildcard risks",
+      "passages": [
+        "study-cors-wildcards"
+      ],
+      "objectives": [
+        "credential-exposure"
+      ]
+    },
+    {
+      "sourceLine": 708,
+      "sourceLabel": "Environment-specific configuration",
+      "passages": [
+        "study-cors-environments"
+      ],
+      "objectives": [
+        "deployment-check"
+      ]
+    },
+    {
+      "sourceLine": 709,
+      "sourceLabel": "CORS and Spring Security ordering",
+      "passages": [
+        "study-cors-order"
+      ],
+      "objectives": [
+        "deployment-check"
+      ]
+    }
+  ]
+}

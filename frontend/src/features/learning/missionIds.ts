@@ -42,6 +42,8 @@ export const missionIds = [
   'route-refresh-flow-request', 'verify-refresh-flow-proof', 'trace-refresh-flow-eligibility', 'stage-refresh-flow-results', 'release-refresh-flow-transaction',
   'run-rotation-transition', 'inspect-rotation-lineage', 'trace-rotation-reuse', 'serialize-rotation-writers', 'release-rotation-response',
   'inspect-logout-boundaries', 'measure-logout-access-window', 'compare-logout-denylist', 'apply-logout-device-scope', 'release-logout-policy',
+  'inspect-device-directory', 'revoke-one-device-grant', 'schedule-device-admission', 'triage-session-evidence', 'review-device-release',
+  'compare-cors-origins', 'trace-cors-exchange', 'repair-cors-allowlists', 'check-cors-credential-exposure', 'verify-cors-deployment',
 ] as const
 
 export type MissionId = typeof missionIds[number]
