@@ -60,7 +60,9 @@ class LessonPackage {
             "inspect-request-gates", "compare-request-methods", "order-request-policy", "verify-request-fallback", "release-request-regression",
             "activate-method-guard", "inspect-method-arguments", "trace-method-result", "compare-method-entrypoints", "release-method-policy",
             "trace-ownership-evidence", "run-ownership-operation", "inspect-ownership-override", "compare-ownership-boundaries", "release-ownership-contract",
-            "trace-team-roster", "compare-team-scope", "replay-team-membership", "align-team-policy-callers", "release-team-regression");
+            "trace-team-roster", "compare-team-scope", "replay-team-membership", "align-team-policy-callers", "release-team-regression",
+            "place-authorization-controls", "trace-authorization-entry", "wire-authorization-adapters", "align-authorization-entrypoints", "release-authorization-architecture",
+            "measure-refresh-access-window", "compare-refresh-continuity", "inspect-refresh-credential-purpose", "review-refresh-client-types", "release-refresh-foundations");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -87,7 +89,9 @@ class LessonPackage {
                 load(json, "request-level-authorization", 1),
                 load(json, "method-level-security", 1),
                 load(json, "ownership-checks", 1),
-                load(json, "team-and-manager-policies", 1)).flatMap(Optional::stream).toList();
+                load(json, "team-and-manager-policies", 1),
+                load(json, "authorization-architecture", 1),
+                load(json, "why-refresh-tokens-exist", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

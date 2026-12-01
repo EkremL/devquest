@@ -71,7 +71,9 @@ class AssessmentEngine {
             Map.entry("request-level-authorization", 1),
             Map.entry("method-level-security", 1),
             Map.entry("ownership-checks", 1),
-            Map.entry("team-and-manager-policies", 1));
+            Map.entry("team-and-manager-policies", 1),
+            Map.entry("authorization-architecture", 1),
+            Map.entry("why-refresh-tokens-exist", 1));
     private final Map<String, Map<Integer, Package>> releases = new HashMap<>();
 
     AssessmentEngine(ObjectMapper mapper, LessonPackage lessons) {

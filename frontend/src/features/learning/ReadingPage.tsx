@@ -142,6 +142,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'activate-method-guard' ? 'Follow managed service calls, inspect policy inputs, and verify method guards' :
     missions[0] === 'trace-ownership-evidence' ? 'Trace trusted ownership, test per-action grants, and verify scoped writes' :
     missions[0] === 'trace-team-roster' ? 'Inspect manager scope, replay a team move, and test the shared policy' :
+    missions[0] === 'place-authorization-controls' ? 'Place authorization boundaries, trace the first denial, and review the release' :
+    missions[0] === 'measure-refresh-access-window' ? 'Explore expiry, compare sign-in continuity, and choose a bounded renewal lifecycle' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

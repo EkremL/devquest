@@ -38,6 +38,8 @@ import { RequestGate, RequestMethod, RequestOrder, RequestFallback, RequestRegre
 import { MethodActivation, MethodArguments, MethodTiming, MethodEntrypoints, MethodRelease } from './MethodSecurityLab'
 import { OwnershipEvidence, OwnershipOperations, OwnershipOverride, OwnershipBoundary, OwnershipRelease } from './OwnershipChecksLab'
 import { TeamRoster, TeamScope, TeamRefresh, TeamPolicyCallers, TeamRegression } from './TeamPoliciesLab'
+import { ArchitecturePlacement, ArchitectureTrace, ArchitectureAdapters, ArchitectureConsistency, ArchitectureRelease } from './AuthorizationArchitectureLab'
+import { AccessWindow, ContinuityCompare, CredentialDestination, ClientRenewalReview, RenewalRelease } from './RefreshFoundationsLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -506,6 +508,16 @@ const activities = {
   'replay-team-membership': TeamRefresh,
   'align-team-policy-callers': TeamPolicyCallers,
   'release-team-regression': TeamRegression,
+  'place-authorization-controls': ArchitecturePlacement,
+  'trace-authorization-entry': ArchitectureTrace,
+  'wire-authorization-adapters': ArchitectureAdapters,
+  'align-authorization-entrypoints': ArchitectureConsistency,
+  'release-authorization-architecture': ArchitectureRelease,
+  'measure-refresh-access-window': AccessWindow,
+  'compare-refresh-continuity': ContinuityCompare,
+  'inspect-refresh-credential-purpose': CredentialDestination,
+  'review-refresh-client-types': ClientRenewalReview,
+  'release-refresh-foundations': RenewalRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "authorization-architecture",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Authorization Architecture",
+    "context": "Review a fictional task service with a protected HTTP route and an independently authenticated internal worker. Assume no implicit entitlement inheritance.",
+    "objectives": {
+      "place-architecture-controls": "Assign presentation, route and operation controls to the right boundaries.",
+      "trace-architecture-entry": "Interpret the HTTP adapter decision independently of the domain decision.",
+      "compare-policy-adapters": "Keep domain rules independent of framework entry points.",
+      "align-authorization-services": "Diagnose policy drift and keep scoped reads consistent across callers.",
+      "audit-authorization-release": "Audit and test the decision contract without disclosing protected inputs."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "place-architecture-controls",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A frontend hides the approve button from read-only operators. Which boundary must independently deny approval?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The service that performs the approval",
+          "b": "The button component alone",
+          "c": "The client-side route change",
+          "d": "The screen’s display filter"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "place-architecture-controls",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A worker reads tasks through the same service as an HTTP route. Which location can enforce the object policy for both?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The HTTP gateway alone",
+          "b": "The HTTP controller alone",
+          "c": "The shared task service",
+          "d": "The browser’s task cache"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "trace-architecture-entry",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What does a request AuthorizationManager contribute after the request rule is selected?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The authentication provider for every request",
+          "b": "A decision based on Authentication and the secured context",
+          "c": "A database transaction around the handler",
+          "d": "A replacement for request matching"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "compare-policy-adapters",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An application expression uses hasPermission with a record ID and type. Where should the ownership data come from?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A role string embedded in the record ID",
+          "b": "The request’s asserted owner value",
+          "c": "The expression handler’s default assumption of ownership",
+          "d": "A trusted lookup performed by the configured evaluator or its policy collaborator"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "trace-architecture-entry",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A read grant is required, and only an owner or a current manager can read the row. Which policy signature is easiest to reason about?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "canReadTask(caller, storedTask, currentAssignment)",
+          "b": "canReadTask(screenName)",
+          "c": "canReadTask(taskId) with a hidden mutable caller",
+          "d": "canReadTask(isManager)"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "compare-policy-adapters",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "One policy serves REST detail and a background worker. What verification complements a pure policy unit test?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Testing only the allowed controller response",
+          "b": "Replicating the predicate in both controllers",
+          "c": "Integration tests proving both callers invoke the guarded service",
+          "d": "Checking that the policy bean exists"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "align-authorization-services",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A list query returns rows under a different team rule than detail reads. What should the engineering team establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Two hard-coded policies owned by separate endpoint teams",
+          "b": "A shared scope contract with tests that compare query results against the domain rule",
+          "c": "A UI-only filter over the broader response",
+          "d": "A global role that always resolves the disagreement"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "audit-authorization-release",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A sensitive read fails at a current-team scope check. Which audit event is suitable?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The raw authorization header and full task body",
+          "b": "Only the request timestamp for every denial",
+          "c": "An unrestricted stack trace returned to the caller",
+          "d": "An operation, correlation reference, authorized actor reference and controlled denial reason"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "trace-architecture-entry",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A filter-chain manager allows an authenticated reader with task:read. The manager’s team changed before the service acts. What must the service still decide?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Whether the route pattern can be recalculated from the task owner",
+          "b": "Whether the stored task is in scope under the current relationship policy",
+          "c": "Whether to cache the broad route permit for all rows",
+          "d": "Whether the previous matching role still proves ownership"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "align-authorization-services",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A managed write guard approves based on an observed owner. What additional boundary prevents the write using a stale ownership check after a transfer?",
+        "sample": "return store.updateForOwner(taskKey, verifiedAccountKey, newTitle);",
+        "language": "java",
+        "choices": {
+          "a": "Keep the database mutation conditional on the authoritative owner when it executes",
+          "b": "Emit a denial reason after the write",
+          "c": "Check which owner the user interface displayed",
+          "d": "Replace the service check with an exact path match"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "compare-policy-adapters",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An internal job invokes a service via an independently authenticated caller. Which regression proves both route and service responsibilities are respected?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use one administrator fixture for both operations",
+          "b": "Verify only that the controller returns an error once",
+          "c": "Compare the UI buttons for both callers",
+          "d": "Verify an HTTP request without a grant stops at entry, and an eligible job outside scope stops before data access"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "audit-authorization-release",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design a protected task read shared by an HTTP controller and an internal worker. Specify policy placement, trusted data sources, current membership enforcement, how a scoped repository fits, and evidence for a failed read.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-arch-ui",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "That boundary can enforce the action policy before protected work.",
+        "b": "UI rendering does not guard the server operation.",
+        "c": "Navigation is a presentation concern.",
+        "d": "Display filtering proves no entitlement."
+      },
+      "reason": "That boundary can enforce the action policy before protected work.",
+      "rubric": [],
+      "topics": [
+        "study-arch-ui"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-arch-gateway",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The worker does not enter that gateway.",
+        "b": "That controller covers one entry point.",
+        "c": "Both callers invoke the service with an independently established identity.",
+        "d": "A local cache cannot decide a server-side read."
+      },
+      "reason": "Both callers invoke the service with an independently established identity.",
+      "rubric": [],
+      "topics": [
+        "study-arch-gateway"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-arch-manager",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Its contract evaluates authorization with a supplied authentication.",
+        "b": "The authorization adapter evaluates whether this operation is allowed.",
+        "c": "The manager does not automatically create that boundary.",
+        "d": "The manager operates on the context selected for that rule."
+      },
+      "reason": "The authorization adapter evaluates whether this operation is allowed.",
+      "rubric": [],
+      "topics": [
+        "study-arch-manager"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-arch-evaluator",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The argument cannot establish privilege.",
+        "b": "A caller-supplied owner is not trusted evidence.",
+        "c": "The application has to supply the permission rule.",
+        "d": "The selector identifies the record, and an authoritative lookup resolves scope."
+      },
+      "reason": "The selector identifies the record, and an authoritative lookup resolves scope.",
+      "rubric": [],
+      "topics": [
+        "study-arch-evaluator"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-arch-domain",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The policy explicitly receives the scope evidence it needs.",
+        "b": "A screen name carries no trusted target relationship.",
+        "c": "That design hides which caller the decision uses.",
+        "d": "General job eligibility lacks action and resource scope."
+      },
+      "reason": "The policy explicitly receives the scope evidence it needs.",
+      "rubric": [],
+      "topics": [
+        "study-arch-domain"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-arch-policy",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That does not exercise the worker or the deny path.",
+        "b": "Independent copies can drift.",
+        "c": "Pure tests prove the rule, and integration tests prove that it runs before protection matters.",
+        "d": "Bean discovery does not prove enforcement."
+      },
+      "reason": "Pure tests prove the rule, and integration tests prove that it runs before protection matters.",
+      "rubric": [],
+      "topics": [
+        "study-arch-policy"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-arch-duplication",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Independent rules would continue to drift.",
+        "b": "That tests equivalent allowed records without handing scope enforcement to the UI.",
+        "c": "The server would already disclose the data.",
+        "d": "This can widen access and leaves the contract unresolved."
+      },
+      "reason": "That tests equivalent allowed records without handing scope enforcement to the UI.",
+      "rubric": [],
+      "topics": [
+        "study-arch-duplication"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-arch-audit",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Those values do not belong in the event.",
+        "b": "That cannot distinguish a policy stage or operation.",
+        "c": "Public response content is separate from internal auditing.",
+        "d": "The event preserves decision evidence without storing secret or protected material."
+      },
+      "reason": "The event preserves decision evidence without storing secret or protected material.",
+      "rubric": [],
+      "topics": [
+        "study-arch-audit"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-arch-manager",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Route matching does not prove an object relation.",
+        "b": "The earlier result grants entry and does not settle current row access.",
+        "c": "This would discard current scope evidence.",
+        "d": "Role and ownership are independent."
+      },
+      "reason": "The earlier result grants entry and does not settle current row access.",
+      "rubric": [],
+      "topics": [
+        "study-arch-manager"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-arch-duplication",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The write statement or equivalent transaction guard preserves the policy at mutation time.",
+        "b": "An audit event cannot reverse the mutation.",
+        "c": "The UI state is not the authoritative write predicate.",
+        "d": "A path can identify the operation without enforcing ownership."
+      },
+      "reason": "The write statement or equivalent transaction guard preserves the policy at mutation time.",
+      "rubric": [],
+      "topics": [
+        "study-arch-duplication"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-arch-policy",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Wide privileges can hide missing enforcement.",
+        "b": "That does not observe which boundary decided or whether the job is scoped.",
+        "c": "The job’s authorization is applied by the server.",
+        "d": "The two cases independently exercise the route gate and the shared object guard."
+      },
+      "reason": "The two cases independently exercise the route gate and the shared object guard.",
+      "rubric": [],
+      "topics": [
+        "study-arch-policy"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-arch-audit",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use the HTTP rule for coarse authentication and exact action eligibility. Supply independently validated caller context to the worker. Invoke one task policy from the shared managed service before accessing or returning data. Compare a verified application account to the owner or current manager assignment for the stored team. Match query scope to that rule and keep writes scoped at execution. Record a controlled denial reason and correlation reference without secrets or protected content. Test both callers with matching scope, absent grants and stale scope, and verify a denied call does not read protected data.",
+      "rubric": [
+        "Locate both entry and shared domain decisions.",
+        "Use authoritative identity and current object relationships.",
+        "Describe query scoping and denial behavior.",
+        "Record minimal audit evidence and use discriminating regressions."
+      ],
+      "topics": [
+        "study-arch-audit"
+      ]
+    }
+  }
+}

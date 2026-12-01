@@ -36,6 +36,8 @@ export const missionIds = [
   'activate-method-guard', 'inspect-method-arguments', 'trace-method-result', 'compare-method-entrypoints', 'release-method-policy',
   'trace-ownership-evidence', 'run-ownership-operation', 'inspect-ownership-override', 'compare-ownership-boundaries', 'release-ownership-contract',
   'trace-team-roster', 'compare-team-scope', 'replay-team-membership', 'align-team-policy-callers', 'release-team-regression',
+  'place-authorization-controls', 'trace-authorization-entry', 'wire-authorization-adapters', 'align-authorization-entrypoints', 'release-authorization-architecture',
+  'measure-refresh-access-window', 'compare-refresh-continuity', 'inspect-refresh-credential-purpose', 'review-refresh-client-types', 'release-refresh-foundations',
 ] as const
 
 export type MissionId = typeof missionIds[number]
