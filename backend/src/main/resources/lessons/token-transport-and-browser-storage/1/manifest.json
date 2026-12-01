@@ -1,0 +1,146 @@
+{
+  "key": "token-transport-and-browser-storage",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 7 — Production Security",
+    "sessionTitle": "Session 7.3 — Token Transport and Browser Storage"
+  },
+  "objectives": {
+    "credential-carriers": "Distinguish storage, transport, and server validation for two credential carriers.",
+    "storage-lifecycle": "Predict what survives a document reload or independent tab and identify why both Web Storage APIs expose values to origin scripts.",
+    "script-boundary": "Explain why JavaScript-readable credentials, HttpOnly cookies and server-held tokens have different exposure and CSRF trade-offs.",
+    "two-hop-boundary": "Identify the credential and enforcement boundary independently on each BFF hop.",
+    "choose-transport": "Choose and verify a transport policy against client capability, token custody and lifecycle requirements."
+  },
+  "sections": [
+    {
+      "anchor": "credential-carriers",
+      "title": "Inspect who places a credential on the wire",
+      "objectives": [
+        "credential-carriers"
+      ]
+    },
+    {
+      "anchor": "storage-lifecycle",
+      "title": "Measure the lifetime of browser storage",
+      "objectives": [
+        "storage-lifecycle"
+      ]
+    },
+    {
+      "anchor": "script-boundary",
+      "title": "Separate credential disclosure from session use",
+      "objectives": [
+        "script-boundary"
+      ]
+    },
+    {
+      "anchor": "two-hop-boundary",
+      "title": "Trace a browser call through a backend-for-frontend",
+      "objectives": [
+        "two-hop-boundary"
+      ]
+    },
+    {
+      "anchor": "choose-transport",
+      "title": "Choose a design for each client",
+      "objectives": [
+        "choose-transport"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 726,
+      "sourceLabel": "Authorization header",
+      "passages": [
+        "study-transport-header"
+      ],
+      "objectives": [
+        "credential-carriers"
+      ]
+    },
+    {
+      "sourceLine": 727,
+      "sourceLabel": "HttpOnly cookie",
+      "passages": [
+        "study-transport-http-only"
+      ],
+      "objectives": [
+        "credential-carriers"
+      ]
+    },
+    {
+      "sourceLine": 728,
+      "sourceLabel": "localStorage risks",
+      "passages": [
+        "study-transport-local"
+      ],
+      "objectives": [
+        "storage-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 729,
+      "sourceLabel": "sessionStorage risks",
+      "passages": [
+        "study-transport-session"
+      ],
+      "objectives": [
+        "storage-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 730,
+      "sourceLabel": "XSS and token theft",
+      "passages": [
+        "study-transport-script"
+      ],
+      "objectives": [
+        "script-boundary"
+      ]
+    },
+    {
+      "sourceLine": 731,
+      "sourceLabel": "CSRF trade-offs",
+      "passages": [
+        "study-transport-csrf"
+      ],
+      "objectives": [
+        "script-boundary"
+      ]
+    },
+    {
+      "sourceLine": 732,
+      "sourceLabel": "Browser versus mobile clients",
+      "passages": [
+        "study-transport-clients"
+      ],
+      "objectives": [
+        "choose-transport"
+      ]
+    },
+    {
+      "sourceLine": 733,
+      "sourceLabel": "Backend-for-frontend overview",
+      "passages": [
+        "study-transport-bff"
+      ],
+      "objectives": [
+        "two-hop-boundary"
+      ]
+    },
+    {
+      "sourceLine": 734,
+      "sourceLabel": "Choosing a transport strategy",
+      "passages": [
+        "study-transport-choice"
+      ],
+      "objectives": [
+        "choose-transport"
+      ]
+    }
+  ]
+}

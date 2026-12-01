@@ -1,0 +1,72 @@
+.browser-boundary-lab {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.csrf-lab {
+  background: radial-gradient(ellipse at top right, rgb(59 130 246 / 14%), transparent 63%), #121a2c;
+  border-color: rgb(96 165 250 / 32%);
+}
+
+.boundary-ledger,
+.boundary-controls,
+.boundary-address,
+.browser-boundary-lab > .mx-path,
+.browser-boundary-lab > .mx-feedback {
+  width: 100%;
+  min-width: 0;
+}
+
+.boundary-ledger {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: .55rem;
+}
+
+.boundary-ledger li,
+.boundary-controls label,
+.boundary-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  padding: .8rem;
+  background: rgb(11 16 32 / 60%);
+  border: 1px solid rgb(129 156 212 / 30%);
+  border-radius: .6rem;
+  overflow-wrap: anywhere;
+}
+
+.boundary-ledger li {
+  justify-content: space-between;
+}
+
+.boundary-ledger li strong,
+.boundary-ledger li div > span {
+  display: block;
+}
+
+.boundary-ledger li div > span,
+.boundary-result {
+  color: #b8c8e4;
+  font-size: .85rem;
+}
+
+.boundary-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .65rem;
+}
+
+.boundary-controls label {
+  flex-wrap: nowrap;
+  align-items: start;
+}
+
+.boundary-controls input {
+  accent-color: #93c5fd;
+  margin-top: .25em;
+}

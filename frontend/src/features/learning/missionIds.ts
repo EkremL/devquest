@@ -44,6 +44,8 @@ export const missionIds = [
   'inspect-logout-boundaries', 'measure-logout-access-window', 'compare-logout-denylist', 'apply-logout-device-scope', 'release-logout-policy',
   'inspect-device-directory', 'revoke-one-device-grant', 'schedule-device-admission', 'triage-session-evidence', 'review-device-release',
   'compare-cors-origins', 'trace-cors-exchange', 'repair-cors-allowlists', 'check-cors-credential-exposure', 'verify-cors-deployment',
+  'inventory-ambient-credentials', 'trace-csrf-token-check', 'compare-cookie-site-policy', 'inspect-csrf-token-repositories', 'verify-csrf-route-policy',
+  'inspect-credential-delivery', 'compare-browser-storage-lifecycle', 'audit-script-visibility', 'trace-bff-boundary', 'verify-client-transport-design',
 ] as const
 
 export type MissionId = typeof missionIds[number]

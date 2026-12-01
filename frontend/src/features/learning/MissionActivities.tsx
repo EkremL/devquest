@@ -46,6 +46,8 @@ import { RotationTransition, RotationLineage, RotationReuse, RotationRace, Rotat
 import { LogoutBoundary, LogoutWindow, LogoutDenyList, LogoutScope, LogoutAccountReview } from './LogoutRevocationLab'
 import { DeviceDirectory, DeviceRevocation, DeviceQuota, DeviceEvidence, DeviceReleaseReview } from './DeviceSessionLab'
 import { CorsOrigin, CorsTrace, CorsPolicy, CorsCredentials, CorsRelease } from './CorsLab'
+import { CsrfInventory, CsrfTrace, CsrfCookiePolicy, CsrfRepositories, CsrfRelease } from './CsrfLab'
+import { TransportChannels, StorageLifecycle, ScriptBoundary, BffTrace, TransportRelease } from './TransportLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -554,6 +556,16 @@ const activities = {
   'repair-cors-allowlists': CorsPolicy,
   'check-cors-credential-exposure': CorsCredentials,
   'verify-cors-deployment': CorsRelease,
+  'inventory-ambient-credentials': CsrfInventory,
+  'trace-csrf-token-check': CsrfTrace,
+  'compare-cookie-site-policy': CsrfCookiePolicy,
+  'inspect-csrf-token-repositories': CsrfRepositories,
+  'verify-csrf-route-policy': CsrfRelease,
+  'inspect-credential-delivery': TransportChannels,
+  'compare-browser-storage-lifecycle': StorageLifecycle,
+  'audit-script-visibility': ScriptBoundary,
+  'trace-bff-boundary': BffTrace,
+  'verify-client-transport-design': TransportRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

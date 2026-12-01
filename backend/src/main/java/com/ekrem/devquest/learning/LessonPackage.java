@@ -68,7 +68,9 @@ class LessonPackage {
             "run-rotation-transition", "inspect-rotation-lineage", "trace-rotation-reuse", "serialize-rotation-writers", "release-rotation-response",
             "inspect-logout-boundaries", "measure-logout-access-window", "compare-logout-denylist", "apply-logout-device-scope", "release-logout-policy",
             "inspect-device-directory", "revoke-one-device-grant", "schedule-device-admission", "triage-session-evidence", "review-device-release",
-            "compare-cors-origins", "trace-cors-exchange", "repair-cors-allowlists", "check-cors-credential-exposure", "verify-cors-deployment");
+            "compare-cors-origins", "trace-cors-exchange", "repair-cors-allowlists", "check-cors-credential-exposure", "verify-cors-deployment",
+            "inventory-ambient-credentials", "trace-csrf-token-check", "compare-cookie-site-policy", "inspect-csrf-token-repositories", "verify-csrf-route-policy",
+            "inspect-credential-delivery", "compare-browser-storage-lifecycle", "audit-script-visibility", "trace-bff-boundary", "verify-client-transport-design");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -103,7 +105,9 @@ class LessonPackage {
                 load(json, "token-rotation-and-reuse-detection", 1),
                 load(json, "logout-and-revocation", 1),
                 load(json, "device-session-management", 1),
-                load(json, "cors", 1)).flatMap(Optional::stream).toList();
+                load(json, "cors", 1),
+                load(json, "csrf", 1),
+                load(json, "token-transport-and-browser-storage", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

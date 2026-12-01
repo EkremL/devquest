@@ -150,6 +150,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'inspect-logout-boundaries' ? 'Compare logout boundaries, scope renewal withdrawal, and test remaining access' :
     missions[0] === 'inspect-device-directory' ? 'Inspect independent grants, control enrollment, and review a device withdrawal' :
     missions[0] === 'compare-cors-origins' ? 'Compare origins, trace preflight, and repair a browser deployment' :
+    missions[0] === 'inventory-ambient-credentials' ? 'Trace session-bound proof, compare cookie rules, and review a mixed authentication policy' :
+    missions[0] === 'inspect-credential-delivery' ? 'Inspect credential custody, trace both BFF hops, and review browser and native designs' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

@@ -1,0 +1,50 @@
+.transport-lab {
+  background: radial-gradient(ellipse at top right, rgb(45 212 191 / 15%), transparent 64%), #101c2c;
+  border-color: rgb(45 212 191 / 32%);
+}
+
+.transport-wire {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: .7rem;
+  width: 100%;
+  min-width: 0;
+  color: #a7f3d0;
+}
+
+.transport-wire > div {
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  gap: .25rem;
+  padding: .8rem;
+  border: 1px solid rgb(45 212 191 / 33%);
+  border-radius: .6rem;
+  background: #0d1928;
+  overflow-wrap: anywhere;
+}
+
+.transport-wire span,
+.transport-wire code {
+  color: #c3d7ec;
+}
+
+.transport-verdict {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: #a7f3d0;
+}
+
+@media (max-width: 520px) {
+  .transport-wire {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .transport-wire > svg {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "csrf",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "CSRF",
+    "context": "Review a fictional application with session-backed settings, cookie-backed renewal, and a bearer-only API.",
+    "objectives": {
+      "credential-inventory": "Explain why ambient authentication does not by itself establish intent for a state-changing request.",
+      "proof-trace": "Trace the expected proof, submitted proof, validation decision and controller boundary.",
+      "site-policy": "Explain when SameSite constrains cookie transport and why request-level checks remain useful.",
+      "proof-sources": "Distinguish server-side synchronizer state from a signed, session-bound double-submit design.",
+      "route-review": "Choose CSRF protection per authenticated route and verify missing proof, valid proof and credential fallbacks."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "credential-inventory",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A settings request carries a valid session reference. Which additional fact is relevant to CSRF protection?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The request carries independent, session-bound proof of intended submission",
+          "b": "The user has the settings permission",
+          "c": "The server returns JSON",
+          "d": "The session cookie is signed"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "credential-inventory",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which credential can the browser select and attach based on its own cookie rules?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An application-defined bearer header populated by JavaScript",
+          "b": "A matching session cookie",
+          "c": "A CSRF header the application sets after reading page state",
+          "d": "An access token held exclusively by a service process"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "site-policy",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What is the relationship between https://portal.example.test and https://api.example.test, assuming example.test is the registrable domain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Same origin and same site",
+          "b": "Cross-site but same origin",
+          "c": "Same site, different origins",
+          "d": "Cross-site because the hostnames differ"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "credential-inventory",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A session-authenticated preferences POST reaches a Spring service with no configured CSRF proof. What behavior should a default Servlet-chain integration test assert?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Success if the session has the preferences role",
+          "b": "A CORS error in every case",
+          "c": "A redirect to the login page whenever the proof is missing",
+          "d": "A CSRF denial and no preferences update"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "credential-inventory",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A renewal endpoint reads the refresh token from an eligible cookie and issues new credentials. What is the appropriate review?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Treat renewal as an ambient-authenticated state change and verify its intent protection",
+          "b": "Exempt it because the token is opaque",
+          "c": "Apply proof only when the token is expired",
+          "d": "Exempt it because the operation does not edit preferences"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "proof-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The request contains a fresh proof from session B while authenticated under session A. Both sessions exist. What should the synchronizer do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept because the proof exists somewhere on the server",
+          "b": "Reject because the submitted value differs from the expected proof for session A",
+          "c": "Swap the active session to match the proof",
+          "d": "Compare just the issue times"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "proof-sources",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A design review compares a plain equality check with a signed double-submit scheme. What should the signed design verify?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Equality of two browser values without checking their origin",
+          "b": "A signature from a key submitted alongside the proof",
+          "c": "Server authenticity and current session binding of a value that agrees with the explicit proof",
+          "d": "Only presence of the authentication cookie"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "route-review",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "After a client release, legitimate form submissions receive 403. The effective filter is enabled and all requests authenticate correctly. Which next investigation is appropriate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Disable CSRF on the chain while leaving its policy otherwise unchanged",
+          "b": "Make the authentication cookie readable to script",
+          "c": "Add more origins to CORS until the status changes",
+          "d": "Inspect which proof the client submits and how the configured repository and request handler validate it"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "credential-inventory",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A chain previously accepted only bearer headers. A browser integration adds session-cookie login to the same write endpoints. What changes in the protection review?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The new ambient fallback requires reassessing CSRF protection for those endpoints",
+          "b": "Bearer routing cancels the risk whenever both mechanisms are configured",
+          "c": "A signed session cookie makes the previous review sufficient",
+          "d": "Testing CORS replaces the new proof tests"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "route-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A signed-in user can retrieve an account report using GET. Product asks the same handler to archive that report whenever GET runs. What should the engineer do?",
+        "sample": "@GetMapping(\"/reports/{id}\")\nReport getReport(String id) { return reports.find(id); }",
+        "language": "java",
+        "choices": {
+          "a": "Depend on the current CSRF filter to cover default GET",
+          "b": "Keep retrieval read-only and move archival to a separately authorized, protected state-changing method",
+          "c": "Grant the cookie a stricter path and leave the archive on GET",
+          "d": "Send a confirmation response after changing state"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "route-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A session-backed app and an exclusive bearer API share a host. Which verification makes a scoped policy exception defensible?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verify one 200 from each route with all credentials present",
+          "b": "Check browser developer tools for a bearer header on one route",
+          "c": "Prove the cookie writes reject missing proof and the bearer API rejects requests relying on ambient authentication alone",
+          "d": "Test only the public health endpoint"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "route-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design a protection and integration-test plan for a same-site browser UI with a session cookie, a cookie-backed renewal route, and a separate client that authenticates exclusively via bearer headers. Explain how you would diagnose a new 403.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-csrf-model",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Authentication identifies the session. The proof supports the intended request flow.",
+        "b": "Permission authorizes the operation for the principal but supplies no proof of request intent.",
+        "c": "A response format does not establish request intent.",
+        "d": "Integrity of the credential does not establish why the request was sent."
+      },
+      "reason": "Authentication identifies the session. The proof supports the intended request flow.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-model"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-csrf-ambient",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Application code must supply that header in this scenario.",
+        "b": "Cookie transport is largely browser-managed when its eligibility rules are met.",
+        "c": "The explicit header comes from application logic.",
+        "d": "The browser cannot attach a value it does not hold."
+      },
+      "reason": "Cookie transport is largely browser-managed when its eligibility rules are met.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-ambient"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-csrf-samesite",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The origin includes the full host.",
+        "b": "The origins differ and the sites match.",
+        "c": "They share a scheme and registrable domain. The hostnames differ.",
+        "d": "The site comparison uses the registrable domain under the stated assumption."
+      },
+      "reason": "They share a scheme and registrable domain. The hostnames differ.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-samesite"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-csrf-session",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The role check cannot satisfy the CSRF filter.",
+        "b": "The scenario describes a server-side proof failure.",
+        "c": "The default CSRF access-denied handler produces 403 for this case.",
+        "d": "Spring's default matcher protects POST, and missing proof prevents dispatch."
+      },
+      "reason": "Spring's default matcher protects POST, and missing proof prevents dispatch.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-session"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-csrf-cookie-token",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The cookie carrier and the server transition are the relevant boundaries.",
+        "b": "Credential format does not change browser delivery.",
+        "c": "The relevant protection applies before an eligible state change.",
+        "d": "Issuing new credentials is still a security-sensitive transition."
+      },
+      "reason": "The cookie carrier and the server transition are the relevant boundaries.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-cookie-token"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-csrf-synchronizer",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Global existence does not prove session binding.",
+        "b": "The repository must bind validation to the active session.",
+        "c": "CSRF proof must not select the identity.",
+        "d": "A timestamp match cannot establish proof equality or session binding."
+      },
+      "reason": "The repository must bind validation to the active session.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-synchronizer"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-csrf-double-submit",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Equality alone does not verify server issuance.",
+        "b": "The application must control the trust material.",
+        "c": "Both verification and explicit presentation matter.",
+        "d": "That is a separate credential and supplies no explicit proof."
+      },
+      "reason": "Both verification and explicit presentation matter.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-double-submit"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-csrf-disable",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That removes the guard before the actual cause is understood.",
+        "b": "The authentication credential is separate from the submitted CSRF proof.",
+        "c": "A CORS allowlist does not satisfy the server-side proof.",
+        "d": "This isolates token carriage and representation before any policy change."
+      },
+      "reason": "This isolates token carriage and representation before any policy change.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-disable"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-csrf-bearer",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Effective credential delivery changed, regardless of the existing bearer path.",
+        "b": "The ambient mechanism still authenticates eligible requests.",
+        "c": "A signature proves validity rather than intent.",
+        "d": "Response sharing is independent of state-change protection."
+      },
+      "reason": "Effective credential delivery changed, regardless of the existing bearer path.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-bearer"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-csrf-policy",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The default matcher skips GET.",
+        "b": "The default matcher treats GET as safe. Routing the write explicitly preserves the method contract and protection.",
+        "c": "Cookie scoping does not make a write safe or supply intent proof.",
+        "d": "The state change occurred before confirmation."
+      },
+      "reason": "The default matcher treats GET as safe. Routing the write explicitly preserves the method contract and protection.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-policy"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-csrf-policy",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That does not reveal which credential satisfied authentication or policy.",
+        "b": "Observed presence does not rule out a fallback.",
+        "c": "These tests validate both the protected routes and the exception boundary.",
+        "d": "That does not exercise protected writes or the authentication fallback."
+      },
+      "reason": "These tests validate both the protected routes and the exception boundary.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-policy"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-csrf-policy",
+      "correct": [],
+      "feedback": {},
+      "reason": "Inventory each state-changing route and trusted credential carrier. Require explicit CSRF proof for the session and cookie renewal paths, keep safe methods read-only, and apply suitable SameSite policy as another boundary. Verify missing, incorrect, and matching proof against the configured Spring request handler. Check that the independent bearer chain cannot authenticate via cookie or HTTP authentication and continues to enforce authorization. For a 403, inspect filter selection, proof repository, request carrier, and representation without exposing secrets.",
+      "rubric": [
+        "Identify both ambient-authenticated routes and their proof requirements.",
+        "Explain the limits of SameSite and CORS for protected writes.",
+        "Test missing, mismatched, and valid proof and verify no ambient fallback for the bearer route.",
+        "Give a credible debugging sequence for the effective Spring configuration."
+      ],
+      "topics": [
+        "study-csrf-policy"
+      ]
+    }
+  }
+}
