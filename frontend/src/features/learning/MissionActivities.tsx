@@ -50,6 +50,8 @@ import { CsrfInventory, CsrfTrace, CsrfCookiePolicy, CsrfRepositories, CsrfRelea
 import { TransportChannels, StorageLifecycle, ScriptBoundary, BffTrace, TransportRelease } from './TransportLab'
 import { EdgeTransport, HstsTimeline, ResponsePolicy, CacheCookie, EdgeRelease } from './HttpsLab'
 import { SecretSources, SecretAccess, SigningRotation, RepositoryBoundary, SecretRelease } from './SecretManagementLab'
+import { LoginBudgets, LockoutClock, ChallengeReview, LoginTelemetry, AbuseRelease } from './AbuseProtectionLab'
+import { ValidationPipeline, WritableProjection, PublicErrors, SafeErrorCorrelation, FailureRelease } from './SafeErrorsLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -578,6 +580,16 @@ const activities = {
   'rotate-signing-key-safely': SigningRotation,
   'trace-secret-exposure-response': RepositoryBoundary,
   'review-secret-release': SecretRelease,
+  'compare-login-budgets': LoginBudgets,
+  'trace-lockout-and-backoff': LockoutClock,
+  'review-challenge-accessibility': ChallengeReview,
+  'triage-login-telemetry': LoginTelemetry,
+  'verify-abuse-response': AbuseRelease,
+  'trace-normalized-command': ValidationPipeline,
+  'project-allowed-write-fields': WritableProjection,
+  'compare-public-error-contracts': PublicErrors,
+  'link-redacted-diagnostics': SafeErrorCorrelation,
+  'verify-secure-failure': FailureRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

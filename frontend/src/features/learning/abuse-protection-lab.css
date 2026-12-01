@@ -1,0 +1,39 @@
+.abuse-lab {
+  background: radial-gradient(ellipse at top right, rgb(245 158 11 / 13%), transparent 68%), #191d2b;
+  border-color: rgb(251 191 36 / 29%);
+}
+
+.abuse-meters,
+.abuse-evidence {
+  width: 100%;
+  min-width: 0;
+}
+
+.abuse-meters {
+  display: grid;
+  gap: .65rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.abuse-meters > div,
+.abuse-evidence {
+  margin: 0;
+  padding: .8rem;
+  border: 1px solid rgb(251 191 36 / 24%);
+  border-radius: .55rem;
+  background: #111827;
+}
+
+.abuse-meters label,
+.abuse-meters meter {
+  display: block;
+  width: 100%;
+}
+
+.abuse-meters meter {
+  height: 1.5rem;
+}
+
+.abuse-meters strong {
+  color: #fde68a;
+}

@@ -48,6 +48,8 @@ export const missionIds = [
   'inspect-credential-delivery', 'compare-browser-storage-lifecycle', 'audit-script-visibility', 'trace-bff-boundary', 'verify-client-transport-design',
   'inspect-edge-transport', 'measure-hsts-lifetime', 'compose-browser-response-policy', 'compare-cache-cookie-scope', 'check-https-release',
   'separate-secret-sources', 'verify-secret-access-matrix', 'rotate-signing-key-safely', 'trace-secret-exposure-response', 'review-secret-release',
+  'compare-login-budgets', 'trace-lockout-and-backoff', 'review-challenge-accessibility', 'triage-login-telemetry', 'verify-abuse-response',
+  'trace-normalized-command', 'project-allowed-write-fields', 'compare-public-error-contracts', 'link-redacted-diagnostics', 'verify-secure-failure',
 ] as const
 
 export type MissionId = typeof missionIds[number]

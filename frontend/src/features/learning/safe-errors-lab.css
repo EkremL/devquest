@@ -1,0 +1,46 @@
+.validation-lab {
+  background: radial-gradient(ellipse at top right, rgb(45 212 191 / 14%), transparent 66%), #111c29;
+  border-color: rgb(45 212 191 / 30%);
+}
+
+.validation-projection,
+.validation-code,
+.validation-ticket {
+  width: 100%;
+  min-width: 0;
+}
+
+.validation-projection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  gap: .75rem;
+}
+
+.validation-code,
+.validation-ticket {
+  display: grid;
+  gap: .45rem;
+  color: #c3f1ed;
+  background: #0c1725;
+  border: 1px solid rgb(45 212 191 / 30%);
+  padding: .85rem;
+  border-radius: .55rem;
+  overflow-wrap: anywhere;
+}
+
+.validation-code pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.validation-ticket {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.validation-indent {
+  padding-left: 1rem;
+}

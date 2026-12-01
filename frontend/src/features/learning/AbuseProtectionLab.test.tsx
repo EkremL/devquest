@@ -1,0 +1,76 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { expect, it, vi } from 'vitest'
+import { AbuseRelease, ChallengeReview, LockoutClock, LoginBudgets, LoginTelemetry } from './AbuseProtectionLab'
+
+const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+const status = () => screen.getByRole('status')
+
+it('compares independent budget scopes at the cap without asserting identity', () => {
+  const report = vi.fn()
+  render(<LoginBudgets report={report}/>)
+  const evaluate = () => click('Evaluate admission')
+  evaluate()
+  expect(status()).toHaveTextContent('Source budget reached')
+  click('Account only'); evaluate()
+  expect(status()).toHaveTextContent('continue to authentication')
+  click('One account, several sources'); evaluate()
+  expect(status()).toHaveTextContent('Account budget reached')
+  click('Network only'); evaluate()
+  expect(status()).toHaveTextContent('continue to authentication')
+  click('Quiet interval'); click('Both budgets'); evaluate()
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('applies bounded backoff and clears at the exact deadline', () => {
+  const report = vi.fn()
+  render(<LockoutClock report={report}/>)
+  const evaluate = () => click('Evaluate temporary hold')
+  evaluate()
+  expect(status()).toHaveTextContent('hold is clear')
+  click('3 consecutive failures'); evaluate()
+  expect(screen.getByText('4 s left')).toBeVisible()
+  click('4 consecutive failures'); evaluate()
+  expect(screen.getByText('8 s left')).toBeVisible()
+  click('Time 7 s'); evaluate()
+  expect(screen.getByText('1 s left')).toBeVisible()
+  click('Time 8 s'); evaluate()
+  expect(status()).toHaveTextContent('hold is clear')
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('requires separate protected paths for supported and unavailable challenges', () => {
+  const report = vi.fn()
+  render(<ChallengeReview report={report}/>)
+  click('Use approved challenge')
+  click('Challenge unavailable')
+  expect(screen.queryByRole('status')).toBeNull()
+  click('Block the entire flow')
+  expect(status()).toHaveTextContent('Review the selected path')
+  click('Use accessible alternative')
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('distinguishes normal shared activity, suspicious successes and missing telemetry', () => {
+  const report = vi.fn()
+  render(<LoginTelemetry report={report}/>)
+  click('Observe service health')
+  click('Multi-account anomaly')
+  click('Escalate for account protection')
+  click('Incomplete counters')
+  click('Observe service health')
+  expect(status()).toHaveTextContent('Review the evidence')
+  click('Repair missing evidence')
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('requires shared budgets, bounded recovery and a generic response together', () => {
+  const report = vi.fn()
+  render(<AbuseRelease report={report}/>)
+  click('Verify admission release')
+  expect(status()).toHaveTextContent('policy incomplete')
+  screen.getAllByRole('checkbox').forEach(box => fireEvent.click(box))
+  expect(screen.queryByRole('status')).toBeNull()
+  click('Verify admission release')
+  expect(status()).toHaveTextContent('release verified')
+  expect(report).toHaveBeenLastCalledWith(true)
+})

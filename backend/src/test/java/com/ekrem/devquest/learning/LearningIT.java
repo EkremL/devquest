@@ -290,7 +290,7 @@ class LearningIT {
                         session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"),
                         session("Session 5.7 — Authorization Architecture"), session("Session 6.1 — Why Refresh Tokens Exist"),
                         session("Session 6.2 — Refresh-Token Model"), session("Session 6.3 — Refresh Flow"),
-                        session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"))));
+                        session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"))));
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
         assertThat(lesson.body()).contains("http-401-and-403", "predict-the-response",
@@ -358,7 +358,7 @@ class LearningIT {
                 session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"),
                 session("Session 5.7 — Authorization Architecture"), session("Session 6.1 — Why Refresh Tokens Exist"),
                 session("Session 6.2 — Refresh-Token Model"), session("Session 6.3 — Refresh Flow"),
-                session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"));
+                session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
         assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":1", "\"readingRelease\":4")
@@ -470,7 +470,7 @@ class LearningIT {
 
     @Test @Transactional void identicalLabelInAnotherSessionDoesNotAcquireLink() {
         UUID id = pilotSession();
-        UUID other = session("Session 7.6 — Brute Force and Abuse Protection");
+        UUID other = session("Session 7.8 — Injection and Browser Threat Context");
         jdbc.update("""
                 UPDATE devquest.source_item_mapping m SET label='Meaning of 401 Unauthorized', source_line=257
                 FROM devquest.curriculum_node n WHERE n.id=m.node_id AND n.stable_id=? AND m.position=0
@@ -645,7 +645,11 @@ class LearningIT {
             "Session 7.4 — HTTPS and Security Headers, https-and-security-headers, 1, Session 7.3 — Token Transport and Browser Storage, "
                     + "question-1, a, tls-purpose;production-https;edge-proxy;edge-forwarded;hsts-clock;declared-types;source-policy;frame-policy;referrer-policy;cache-scope;cookie-attributes",
             "Session 7.5 — Secret and Key Management, secret-and-key-management, 1, Session 7.4 — HTTPS and Security Headers, "
-                    + "question-1, a, no-source-secrets;process-env;config-boundary;runtime-manager;private-custody;key-rotation;environment-isolation;git-exposure;repository-scanning;git-ignore;operational-controls"
+                    + "question-1, a, no-source-secrets;process-env;config-boundary;runtime-manager;private-custody;key-rotation;environment-isolation;git-exposure;repository-scanning;git-ignore;operational-controls",
+            "Session 7.6 — Brute Force and Abuse Protection, brute-force-and-abuse-protection, 1, Session 7.5 — Secret and Key Management, "
+                    + "question-1, a, login-budget;source-budgets;account-budgets;distributed-signals;lockout-policy;timed-recovery;bounded-delay;challenge-tradeoffs;stuffing-defense;login-telemetry;retry-response",
+            "Session 7.7 — Safe Error Handling and Validation, safe-error-handling-and-validation, 1, Session 7.6 — Brute Force and Abuse Protection, "
+                    + "question-1, a, bean-validation;normalize-input;mass-assignment;safe-authentication;safe-authorization;trace-exposure;correlation-id;error-schema;enumeration-resistance;secure-failure"
     })
     void servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(String title, String key, int readingRelease, String otherTitle,
             String question, String option, String anchors) throws Exception {
@@ -751,7 +755,7 @@ class LearningIT {
 
     @Test void readsAllInteractiveReleasesAndRejectsInvalidMissionMutations() throws Exception {
         var catalog = new tools.jackson.databind.ObjectMapper().readTree(get("/catalog").body());
-        assertThat(catalog.size()).isEqualTo(47);
+        assertThat(catalog.size()).isEqualTo(49);
         for (var id : catalog) {
             var lesson = readResponse(get("/sessions/" + id.asString() + "/lesson"), 200);
             var snapshot = readResponse(get(missionPath(UUID.fromString(id.asString()), lesson.get("release").asInt())), 200);

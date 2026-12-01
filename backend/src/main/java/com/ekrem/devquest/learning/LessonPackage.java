@@ -72,7 +72,9 @@ class LessonPackage {
             "inventory-ambient-credentials", "trace-csrf-token-check", "compare-cookie-site-policy", "inspect-csrf-token-repositories", "verify-csrf-route-policy",
             "inspect-credential-delivery", "compare-browser-storage-lifecycle", "audit-script-visibility", "trace-bff-boundary", "verify-client-transport-design",
             "inspect-edge-transport", "measure-hsts-lifetime", "compose-browser-response-policy", "compare-cache-cookie-scope", "check-https-release",
-            "separate-secret-sources", "verify-secret-access-matrix", "rotate-signing-key-safely", "trace-secret-exposure-response", "review-secret-release");
+            "separate-secret-sources", "verify-secret-access-matrix", "rotate-signing-key-safely", "trace-secret-exposure-response", "review-secret-release",
+            "compare-login-budgets", "trace-lockout-and-backoff", "review-challenge-accessibility", "triage-login-telemetry", "verify-abuse-response",
+            "trace-normalized-command", "project-allowed-write-fields", "compare-public-error-contracts", "link-redacted-diagnostics", "verify-secure-failure");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -111,7 +113,9 @@ class LessonPackage {
                 load(json, "csrf", 1),
                 load(json, "token-transport-and-browser-storage", 1),
                 load(json, "https-and-security-headers", 1),
-                load(json, "secret-and-key-management", 1)).flatMap(Optional::stream).toList();
+                load(json, "secret-and-key-management", 1),
+                load(json, "brute-force-and-abuse-protection", 1),
+                load(json, "safe-error-handling-and-validation", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

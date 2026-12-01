@@ -83,7 +83,9 @@ class AssessmentEngine {
             Map.entry("csrf", 1),
             Map.entry("token-transport-and-browser-storage", 1),
             Map.entry("https-and-security-headers", 1),
-            Map.entry("secret-and-key-management", 1));
+            Map.entry("secret-and-key-management", 1),
+            Map.entry("brute-force-and-abuse-protection", 1),
+            Map.entry("safe-error-handling-and-validation", 1));
     private final Map<String, Map<Integer, Package>> releases = new HashMap<>();
 
     AssessmentEngine(ObjectMapper mapper, LessonPackage lessons) {

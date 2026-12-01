@@ -154,6 +154,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'inspect-credential-delivery' ? 'Inspect credential custody, trace both BFF hops, and review browser and native designs' :
     missions[0] === 'inspect-edge-transport' ? 'Trace the edge, inspect browser policy, and verify a production HTTPS release' :
     missions[0] === 'separate-secret-sources' ? 'Evaluate secret custody, stage key rotation, and contain a repository exposure' :
+    missions[0] === 'compare-login-budgets' ? 'Compare login budgets, step a recovery clock, and review suspicious outcomes' :
+    missions[0] === 'trace-normalized-command' ? 'Trace a write command, inspect a safe response, and verify failure leaves state intact' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

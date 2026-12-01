@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "safe-error-handling-and-validation",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Safe Error Handling and Validation",
+    "context": "Review a fictional report-edit API and verify its public error contract separately from internal diagnostics.",
+    "objectives": {
+      "command-pipeline": "Separate canonicalization, Bean Validation, and domain enforcement for the value that will be stored.",
+      "writable-projection": "Choose the allowlisted update fields and preserve authoritative fields during mapping.",
+      "public-response": "Map authentication, authorization and enumeration-sensitive outcomes to an intentional public contract.",
+      "diagnostic-correlation": "Correlate sanitized diagnostics without exposing stack traces or trusting arbitrary IDs.",
+      "failure-review": "Test invalid, denied, unavailable and allowed decisions without creating unauthorized writes."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "command-pipeline",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A command DTO has a @Size constraint, and the validated input exceeds its maximum. What has the constraint established?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The value fails the command’s shape rule",
+          "b": "The caller cannot edit any report",
+          "c": "The database was already modified",
+          "d": "The error can safely include the complete submitted value"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "command-pipeline",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A display field is normalized before storage. Which version should the core command constraint check?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only the raw value before any transformation",
+          "b": "The canonical value the service will write",
+          "c": "A log-specific shortened version",
+          "d": "The same transformed form for opaque tokens and passwords"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "writable-projection",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A route updates only a report title and description. How should the service prevent unrelated state from changing?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Bind every field from the persistence object and omit internal controls in the UI",
+          "b": "Apply @NotBlank to every property of the persistence object",
+          "c": "Use a narrow edit DTO and explicitly map its two approved fields",
+          "d": "Hide unknown response fields after saving"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "public-response",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An HTTP Basic resource cannot authenticate the request. What is appropriate for the stated API contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Return 401 with whether the user is known",
+          "b": "Return a 200 object with a stack trace",
+          "c": "Return 403 solely because no principal was established",
+          "d": "Return 401 with the intended challenge and generic detail"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "public-response",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A report API intentionally conceals whether a protected record exists. How should the application handle an authenticated denial on that route?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Apply its documented indistinguishable 404 policy across the relevant cases",
+          "b": "Always return the report owner’s name in the denial",
+          "c": "Switch to 401 regardless of authentication state",
+          "d": "Show the permission evaluation tree to justify the denial"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "diagnostic-correlation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A persistence exception contains a query, a driver stack trace, and the rejected title. What belongs in the public error?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The exception class and database table, with the title removed",
+          "b": "A stable problem type, safe detail, and an opaque correlation handle",
+          "c": "The entire stack after removing file extensions",
+          "d": "The raw rejected title and detailed exception message"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "diagnostic-correlation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Support receives an opaque request ID from a client. What does that ID permit?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reading logs without authentication because the ID is unguessable",
+          "b": "Trusting any client-supplied string as canonical trace identity",
+          "c": "Matching a restricted internal event through an authorized workflow",
+          "d": "Learning the user’s identity from the ID format"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "public-response",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A Spring MVC service needs one machine-readable public error format. What should it standardize?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An exception’s localized toString output as the error type",
+          "b": "One 200 status with only an internal numeric code for every failure",
+          "c": "A different unversioned shape per controller",
+          "d": "An RFC 9457 problem type and HTTP status with safe detail and documented extensions"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "public-response",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An authenticated-report API login endpoint returns the same message for unknown identities and invalid credentials, but a design review finds the two cases take very different work paths. What should the test plan add?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Compare the full public behavior, including observable work or timing, while keeping private diagnostics separate",
+          "b": "Only verify the message has the same character length",
+          "c": "Include an internal identity-exists flag in the body to test the difference",
+          "d": "Remove login event records from restricted logs"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "failure-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A valid command cannot get a required authorization decision because the policy store is unavailable. What should the service do under a fail-closed contract?",
+        "sample": "var decision = policy.evaluate(subject, command);",
+        "language": "java",
+        "choices": {
+          "a": "Write provisionally and rely on a later audit",
+          "b": "Return a controlled temporary failure and leave protected state unchanged",
+          "c": "Treat the unavailable result as a verified allow",
+          "d": "Return the policy client’s raw exception as the response"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "public-response",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A service standardizes MVC 400 bodies using controller advice, but a protected URL returns a different 403 before its controller is reached. What should the review inspect?",
+        "sample": "@RestControllerAdvice\nclass PublicErrors extends ResponseEntityExceptionHandler { }",
+        "language": "java",
+        "choices": {
+          "a": "Only the annotations on the DTO",
+          "b": "Only the controller’s return type",
+          "c": "The selected Spring Security chain and its access-denied handler",
+          "d": "The frontend display code and replace the server status in JavaScript"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "failure-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design validation and error handling for a protected report-text edit. Address canonicalization, fields the caller can set, login and access denial contracts, and safe response when policy evaluation is unavailable. Describe diagnostic evidence and tests.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-bean-validation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The constraint has no knowledge of ownership or operation permissions.",
+        "b": "A shape rule says nothing about the caller’s authority.",
+        "c": "Validation should precede persistence.",
+        "d": "Reporting constraints does not authorize payload disclosure."
+      },
+      "reason": "The constraint has no knowledge of ownership or operation permissions.",
+      "rubric": [],
+      "topics": [
+        "study-bean-validation"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-normalize-input",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A transformation can alter whether the stored form meets the constraint.",
+        "b": "The check must describe the durable representation. Raw ingress bounds may still apply.",
+        "c": "Log formatting does not define the stored command.",
+        "d": "Those values follow independent protocol semantics."
+      },
+      "reason": "The check must describe the durable representation. Raw ingress bounds may still apply.",
+      "rubric": [],
+      "topics": [
+        "study-normalize-input"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-mass-assignment",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The server cannot rely on UI field visibility.",
+        "b": "Shape constraints do not define what the caller may write.",
+        "c": "The mapping limits caller control independently of presentation.",
+        "d": "A response projection does not control the write."
+      },
+      "reason": "The mapping limits caller control independently of presentation.",
+      "rubric": [],
+      "topics": [
+        "study-mass-assignment"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-safe-authentication",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That unnecessarily discloses account information.",
+        "b": "An error needs the correct status and safe detail.",
+        "c": "This contract uses 401 for missing or invalid authentication.",
+        "d": "The challenge communicates how to authenticate without revealing account state."
+      },
+      "reason": "The challenge communicates how to authenticate without revealing account state.",
+      "rubric": [],
+      "topics": [
+        "study-safe-authentication"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-safe-authorization",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A consistent public policy can hide protected resource existence, while internal logs preserve cause.",
+        "b": "The response would reveal protected information.",
+        "c": "That communicates an authentication problem and can introduce differences.",
+        "d": "The caller may lack permission to see internal policy detail."
+      },
+      "reason": "A consistent public policy can hide protected resource existence, while internal logs preserve cause.",
+      "rubric": [],
+      "topics": [
+        "study-safe-authorization"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-trace-exposure",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "This still exposes internal schema and technology detail.",
+        "b": "The approved fields support the caller without revealing implementation or input.",
+        "c": "Stack frames can still reveal implementation details.",
+        "d": "Both can disclose sensitive or attacker-controlled data."
+      },
+      "reason": "The approved fields support the caller without revealing implementation or input.",
+      "rubric": [],
+      "topics": [
+        "study-trace-exposure"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-correlation-id",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The lookup handle has no access-control role.",
+        "b": "External values need validation and a trust decision.",
+        "c": "It provides a diagnostic lookup handle.",
+        "d": "An opaque identifier intentionally exposes no such information."
+      },
+      "reason": "It provides a diagnostic lookup handle.",
+      "rubric": [],
+      "topics": [
+        "study-correlation-id"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-error-schema",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Implementation messages can change and may disclose details.",
+        "b": "That discards the transport semantics the contract needs.",
+        "c": "Clients would need operation-specific undocumented parsing.",
+        "d": "A deliberate contract is stable for clients and minimizes exposure."
+      },
+      "reason": "A deliberate contract is stable for clients and minimizes exposure.",
+      "rubric": [],
+      "topics": [
+        "study-error-schema"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-enumeration-resistance",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Matching message text alone does not address other visible differences.",
+        "b": "Timing and other response properties remain outside that check.",
+        "c": "That explicitly reveals the sensitive distinction.",
+        "d": "Private diagnostic events are not the stated live response difference."
+      },
+      "reason": "Matching message text alone does not address other visible differences.",
+      "rubric": [],
+      "topics": [
+        "study-enumeration-resistance"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-secure-failure",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The change would occur without the required permission.",
+        "b": "An unavailable decision cannot authorize a mutation.",
+        "c": "This grants access without evidence.",
+        "d": "The dependency error is private and the raw content can leak."
+      },
+      "reason": "An unavailable decision cannot authorize a mutation.",
+      "rubric": [],
+      "topics": [
+        "study-secure-failure"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-error-schema",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "DTO constraints do not handle security filter responses.",
+        "b": "The controller was not reached in this case.",
+        "c": "A filter-chain response can be produced before MVC advice applies.",
+        "d": "Client presentation does not unify the wire contract."
+      },
+      "reason": "A filter-chain response can be produced before MVC advice applies.",
+      "rubric": [],
+      "topics": [
+        "study-error-schema"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-secure-failure",
+      "correct": [],
+      "feedback": {},
+      "reason": "Bind the edit into a narrow DTO, normalize each text field under a documented policy and validate the canonical command before any write. Map title and description explicitly and preserve server-controlled state. Require authoritative access and fail closed with a generic temporary error if unavailable. Keep comparable authentication failures publicly uniform and map authenticated denial through a documented policy. Build stable Problem Details using approved text and an opaque request ID. Restrict and redact internal diagnostics. Test normalization boundaries, untouched server-owned fields, comparable public failures, and unchanged state on invalid, denied or unavailable paths.",
+      "rubric": [
+        "Specify per-field normalization and canonical validation with boundaries.",
+        "Describe explicit DTO mapping and independent access decisions.",
+        "Design the public authentication, authorization, and dependency-failure contracts.",
+        "Preserve state on failure and link a safe correlation handle to redacted diagnostic evidence."
+      ],
+      "topics": [
+        "study-secure-failure"
+      ]
+    }
+  }
+}

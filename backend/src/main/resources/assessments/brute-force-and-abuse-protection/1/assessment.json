@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "brute-force-and-abuse-protection",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Brute Force and Abuse Protection",
+    "context": "Review aggregate fictional login telemetry and verify a defensive admission and recovery contract.",
+    "objectives": {
+      "admission-budgets": "Choose independent admission dimensions and interpret quota decisions without confusing them with authentication.",
+      "recovery-clock": "Predict the effect of bounded account holds and recovery at the exact deadline.",
+      "challenge-design": "Evaluate CAPTCHA trade-offs and preserve an accessible, controlled path.",
+      "telemetry-inbox": "Distinguish ordinary bursts, suspicious outcomes across sources, and unusable telemetry.",
+      "admission-release": "Verify an atomic admission contract, bounded recovery and a generic response that protects account identity."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "admission-budgets",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A login request is within the admission budget. What has the policy established?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The request can proceed to normal authentication",
+          "b": "The caller’s identity is verified",
+          "c": "The account is authorized to access every resource",
+          "d": "All other budgets can be skipped"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "admission-budgets",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Many office employees share an egress address. A network budget denies requests while most account counters are quiet. What does the source observation support?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Every individual account has exhausted its budget",
+          "b": "Possible shared-source collateral impact that should be reviewed",
+          "c": "Every request is fraudulent",
+          "d": "A successful sign-in never came from this address"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "admission-budgets",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A defender sees a concentration of failed attempts for the same normalized account across several trusted sources. Which additional dimension measures it directly?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An individual TCP connection",
+          "b": "A per-source total alone",
+          "c": "An account-scoped counter",
+          "d": "The response content type"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "recovery-clock",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An account is listed as locked by UserDetails. Where must a policy for when and how the lock clears live?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "In every controller’s response serializer",
+          "b": "Inside Retry-After as the authoritative state",
+          "c": "Automatically in DaoAuthenticationProvider with a deployment-wide timer",
+          "d": "In the application’s account policy and state management"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "recovery-clock",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The hold is active when now < allowedAt. A request arrives exactly at allowedAt. Which outcome should a boundary test expect?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Normal authentication is eligible again",
+          "b": "Admission remains denied for one extra time unit",
+          "c": "The account is authenticated automatically",
+          "d": "The retry restarts the hold before any check"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "recovery-clock",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A wait calculation multiplies the previous interval by two. Instead of a person-facing wait of days, the team wants bounded recovery. What should change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Block a Servlet worker during the full calculated delay",
+          "b": "Apply an overflow-safe cap and compute a next eligible time",
+          "c": "Extend the timer whenever any already-blocked request arrives",
+          "d": "Reduce the password hash work factor until traffic subsides"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "challenge-design",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A browser challenge provider fails for part of the supported population. What policy allows protected access to continue?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Disable every admission check for affected clients",
+          "b": "Treat inability to complete the challenge as invalid credentials",
+          "c": "Offer a defined accessible step-up or recovery alternative while retaining layered limits",
+          "d": "Accept the challenge alone as authentication"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "telemetry-inbox",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An identity team sees suspicious successes after an unusual spread of failures. Why may failure-only monitoring miss an important case?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A success necessarily means the person is the account owner",
+          "b": "Failures cannot be logged safely under any circumstances",
+          "c": "A success makes a rate limit irrelevant to service protection",
+          "d": "A previously exposed credential may authenticate, making success context relevant"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "telemetry-inbox",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A multi-node service uses a per-node counter. Each node enforces its own limit correctly. The product requires one global per-account threshold. Which redesign addresses the mismatch?",
+        "sample": "AtomicInteger used = new AtomicInteger();",
+        "language": "java",
+        "choices": {
+          "a": "Use a shared authoritative atomic budget across all nodes that enforce the policy",
+          "b": "Keep the per-node counters and average them after responses",
+          "c": "Add synchronization to each node’s local counter",
+          "d": "Reassign the same account key without coordinating storage"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "telemetry-inbox",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A dashboard shows a drop in failed logins at the same time a collector stops recording one cluster. What should the on-call engineer conclude?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Credential abuse definitely declined",
+          "b": "The metric is incomplete. Repair collection and compare successes, denominators and affected counters",
+          "c": "Every missing event was a successful login",
+          "d": "Increase account lockout globally from the partial measure alone"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "admission-release",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A service knows its shared admission budget will allow retry in eight seconds. What public response fits the stated contract and preserves confidentiality?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A 401 with which account counter was exhausted",
+          "b": "A 429 whose cache lifetime is the same eight seconds",
+          "c": "A generic 429 with Retry-After: 8 and cache behavior that avoids storage",
+          "d": "A 200 suggesting clients infer the limit from application logs"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "admission-release",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a hypothetical multi-node login service with shared-office collateral, rising suspicious successes, and account holds that never recover. Design admission, recovery, telemetry and a public response. Address limiter-store failure.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-login-budget",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Admission controls cost. The authenticator still evaluates credentials.",
+        "b": "Budget state does not authenticate anyone.",
+        "c": "Authorization is evaluated separately.",
+        "d": "An application may require more than one budget before admitting work."
+      },
+      "reason": "Admission controls cost. The authenticator still evaluates credentials.",
+      "rubric": [],
+      "topics": [
+        "study-login-budget"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-source-budgets",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A network total is independent of each account count.",
+        "b": "The budget groups multiple users and cannot attribute decisions to one person.",
+        "c": "The shared address alone does not establish that.",
+        "d": "The total cannot identify individual outcomes."
+      },
+      "reason": "The budget groups multiple users and cannot attribute decisions to one person.",
+      "rubric": [],
+      "topics": [
+        "study-source-budgets"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-account-budgets",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Connection identity does not capture account-wide pressure.",
+        "b": "A source-specific total does not sum across sources for an account.",
+        "c": "It aggregates by logical account across source identities.",
+        "d": "It lacks a stable attempt identity."
+      },
+      "reason": "It aggregates by logical account across source identities.",
+      "rubric": [],
+      "topics": [
+        "study-account-budgets"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-lockout-policy",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Serialization does not own lock state.",
+        "b": "The header reports a bound and does not store the account policy.",
+        "c": "The provider supplies checks rather than a distributed lockout timer.",
+        "d": "The provider reads the account state. The application owns its lifecycle."
+      },
+      "reason": "The provider reads the account state. The application owns its lifecycle.",
+      "rubric": [],
+      "topics": [
+        "study-lockout-policy"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-timed-recovery",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Equality ends the hold. Credentials still need validation.",
+        "b": "The specified predicate excludes equality.",
+        "c": "Time does not establish identity.",
+        "d": "This fixture does not extend a hold on a denied retry."
+      },
+      "reason": "Equality ends the hold. Credentials still need validation.",
+      "rubric": [],
+      "topics": [
+        "study-timed-recovery"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-bounded-delay",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That consumes service resources during the wait.",
+        "b": "A bounded time-based decision preserves recovery.",
+        "c": "That can prevent recovery.",
+        "d": "That changes credential protection rather than admission control."
+      },
+      "reason": "A bounded time-based decision preserves recovery.",
+      "rubric": [],
+      "topics": [
+        "study-bounded-delay"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-challenge-tradeoffs",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That removes independent controls.",
+        "b": "The signal does not prove the credential is invalid.",
+        "c": "The user still gets a protected route.",
+        "d": "It does not establish the account identity."
+      },
+      "reason": "The user still gets a protected route.",
+      "rubric": [],
+      "topics": [
+        "study-challenge-tradeoffs"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-stuffing-defense",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Credential validation can succeed with leaked data.",
+        "b": "Restricted, redacted aggregate outcomes can support triage.",
+        "c": "Admission limits still protect the system’s capacity.",
+        "d": "Credential reuse can lead to valid authentication. Keep outcome review independent of attribution."
+      },
+      "reason": "Credential reuse can lead to valid authentication. Keep outcome review independent of attribution.",
+      "rubric": [],
+      "topics": [
+        "study-stuffing-defense"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-distributed-signals",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A shared decision protects the deployment-wide invariant.",
+        "b": "Accounting after admission cannot enforce the invariant.",
+        "c": "A local lock is confined to that process.",
+        "d": "A common key alone cannot coordinate independent stores."
+      },
+      "reason": "A shared decision protects the deployment-wide invariant.",
+      "rubric": [],
+      "topics": [
+        "study-distributed-signals"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-login-telemetry",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The data loss can explain the apparent change.",
+        "b": "A missing event is not evidence of improved security.",
+        "c": "The missing outcome cannot be inferred.",
+        "d": "The evidence does not support a blanket restriction."
+      },
+      "reason": "A missing event is not evidence of improved security.",
+      "rubric": [],
+      "topics": [
+        "study-login-telemetry"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-retry-response",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Authentication failure and budget exhaustion are distinct, and the account detail can leak.",
+        "b": "A 429 response must not be stored by a cache.",
+        "c": "This communicates the retry bound without disclosing a user’s internal bucket.",
+        "d": "The response hides the outcome and depends on internal diagnostics."
+      },
+      "reason": "This communicates the retry bound without disclosing a user’s internal bucket.",
+      "rubric": [],
+      "topics": [
+        "study-retry-response"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-retry-response",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use independent source and normalized account budgets with shared atomic enforcement and bounded retention. Protect shared-source users with monitored tuning and a recovery path. Set a capped delay, avoid extending denied retries, and permit normal verification at the exact deadline. Log redacted aggregates for failures, successes and limits, and investigate suspicious successes. Return generic non-cacheable 429 with a reliable Retry-After when available. Treat unavailable state under a deliberate controlled failure or bounded fallback policy.",
+      "rubric": [
+        "Separate source, account, and distributed enforcement decisions.",
+        "Specify bounded recovery, boundary tests, and no indefinite extension.",
+        "Describe safe telemetry and the significance of suspicious successes.",
+        "Design the generic 429 and distinguish exhaustion from dependency failure."
+      ],
+      "topics": [
+        "study-retry-response"
+      ]
+    }
+  }
+}
