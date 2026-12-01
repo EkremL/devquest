@@ -1,0 +1,78 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { expect, it, vi } from 'vitest'
+import { RefreshEntity, RefreshEnvelope, RefreshModelRelease, RefreshRecordTimeline, RefreshStorage } from './RefreshModelLab'
+
+const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
+const toggle = (name: string) => fireEvent.click(screen.getByRole('checkbox', { name }))
+
+it('distinguishes entropy from the size of an encoding', () => {
+  const report = vi.fn()
+  render(<RefreshEnvelope report={report}/>)
+  fireEvent.change(screen.getByRole('combobox', { name: 'Input bytes' }), { target: { value: '32' } })
+  click('Evaluate the envelope')
+  expect(screen.getByText('Envelope fails the issuer policy')).toBeVisible()
+  click('SecureRandom bytes')
+  click('Evaluate the envelope')
+  expect(screen.getByText('Envelope meets the issuer policy')).toBeVisible()
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('contrasts reversible representations with positive and negative digest comparisons', () => {
+  const report = vi.fn()
+  render(<RefreshStorage report={report}/>)
+  click('Inspect the storage result')
+  expect(screen.getByText('Stored material is recoverable')).toBeVisible()
+  click('Base64url representation')
+  click('Inspect the storage result')
+  click('One-way digest')
+  click('Inspect the storage result')
+  expect(screen.getByText('Verifier matched')).toBeVisible()
+  toggle('Compare the matching public test label')
+  click('Inspect the storage result')
+  expect(screen.getByText('Verifier did not match')).toBeVisible()
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('shows separate issuer-owned links for the account and the installation', () => {
+  const report = vi.fn()
+  render(<RefreshEntity report={report}/>)
+  click(/Session row/)
+  click(/Issuer account/)
+  expect(screen.getByText('Issuer account evidence')).toBeVisible()
+  click(/Registered installation/)
+  expect(screen.getByText('Registered installation evidence')).toBeVisible()
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('reconstructs exact expiry, explicit revocation and predecessor withdrawal', () => {
+  const report = vi.fn()
+  render(<RefreshRecordTimeline report={report}/>)
+  click('Evaluate the original record')
+  expect(screen.getByText('Eligible by lifecycle')).toBeVisible()
+  click('Minute 60')
+  click('Evaluate the original record')
+  expect(screen.getByText('Expiry reached')).toBeVisible()
+  click('Withdrawn at minute 30')
+  click('Minute 30')
+  click('Evaluate the original record')
+  expect(screen.getByText('Renewal revoked')).toBeVisible()
+  click('Replaced at minute 30')
+  click('Evaluate the original record')
+  expect(screen.getByText('Predecessor withdrawn')).toBeVisible()
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('requires unique lookup and both cleanup guards', () => {
+  const report = vi.fn()
+  render(<RefreshModelRelease report={report}/>)
+  click('Run storage contract')
+  expect(screen.getByText('Session storage contract incomplete')).toBeVisible()
+  toggle('Require unique verifier lookup')
+  toggle('Apply a retention cutoff in bounded batches')
+  click('Run storage contract')
+  expect(screen.getByText('Batch withheld')).toBeVisible()
+  toggle('Preserve referenced predecessor history')
+  click('Run storage contract')
+  expect(screen.getByText('Session storage contract verified')).toBeVisible()
+  expect(report).toHaveBeenLastCalledWith(true)
+})

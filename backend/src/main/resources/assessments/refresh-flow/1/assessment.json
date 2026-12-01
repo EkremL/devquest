@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "refresh-flow",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Refresh Flow",
+    "context": "Review a fictional custom issuer. Assume an exclusive expiry and an atomic predecessor-to-successor transaction. Distinguish application behavior from OAuth rules.",
+    "objectives": {
+      "route-refresh-request": "Distinguish issuer input from resource access and validate the request boundary.",
+      "verify-refresh-verifier": "Separate selecting the row from proving the presented handle.",
+      "trace-refresh-eligibility": "Observe expiry, withdrawal and authoritative account state at distinct steps.",
+      "stage-refresh-credentials": "Distinguish a resource access result from the issuer's replacement credential.",
+      "commit-refresh-transaction": "Verify atomic state changes, rollback and public response behavior."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "route-refresh-request",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which component should process a client's refresh grant in this architecture?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The configured issuer endpoint",
+          "b": "The target resource handler",
+          "c": "The resource server’s bearer authentication filter",
+          "d": "The client-side route handler"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "verify-refresh-verifier",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A non-secret selector resolves exactly one issuer row. What has lookup proved?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The presenting client is eligible",
+          "b": "The caller is the row’s account owner",
+          "c": "The row was found, and the secret-derived verifier still needs checking",
+          "d": "The row cannot be revoked"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "trace-refresh-eligibility",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The fixture uses an exclusive refresh expiry. The verifier matches and the server clock equals expiresAt. What happens?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Successful proof extends the expiry automatically",
+          "b": "Renewal is denied at the expiry boundary",
+          "c": "The next cleanup job chooses whether it is eligible",
+          "d": "The request may renew if an access token has expired"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "verify-refresh-verifier",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An issuer compares two 32-byte digests using Java. Which code expresses comparison of their contents?",
+        "sample": "byte[] stored = record.verifier();\nbyte[] derived = verifier.derive(presentedFixture);",
+        "language": "java",
+        "choices": {
+          "a": "stored == derived",
+          "b": "stored.length == derived.length",
+          "c": "stored.toString().equals(derived.toString())",
+          "d": "MessageDigest.isEqual(stored, derived)"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "trace-refresh-eligibility",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An issuer finds a matching and unexpired record that is explicitly revoked. What should the renewal path do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Stop before issuing new credentials",
+          "b": "Re-enable the row after successful verifier comparison",
+          "c": "Permit a shorter renewal only",
+          "d": "Let the resource server erase the withdrawal"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "trace-refresh-eligibility",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A matching refresh record was issued to an account that is now disabled. What evidence resolves renewal eligibility?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The account name copied from an older access token",
+          "b": "Whether the device label still exists",
+          "c": "The current account and grant policy at the issuer",
+          "d": "Whether the refresh row has already been cleaned up"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "stage-refresh-credentials",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The client requests broader scope during renewal than the original grant permits. Which decision is appropriate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept because the verifier proved possession",
+          "b": "Apply the authorized scope limit and reject the invalid scope request as appropriate",
+          "c": "Let the resource server decide what the issuer should sign",
+          "d": "Inherit the newly requested privileges until expiry"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "stage-refresh-credentials",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The custom issuer will replace a refresh record. Which state must be committed together?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only the successor because the old row times out eventually",
+          "b": "Only the predecessor retirement because the client holds the new handle",
+          "c": "The entire raw response in an audit table",
+          "d": "The predecessor retirement and the successor verifier and metadata"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "commit-refresh-transaction",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Two workers previously observed the same eligible predecessor. What protects a conditional replacement at the write boundary?",
+        "sample": "int changed = store.retireIfEligible(sessionId, expectedVersion);",
+        "language": "java",
+        "choices": {
+          "a": "Check the expected eligible state under the transaction and require one affected predecessor row",
+          "b": "Check that both workers read the same expiry",
+          "c": "Log each worker's observation before writing",
+          "d": "Run the successor insert independently before checking the predecessor"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "commit-refresh-transaction",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A transaction rolls back after staging credential metadata. The response is still pending. What public behavior is appropriate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Send success with a warning that storage failed",
+          "b": "Return the database exception and presented handle for troubleshooting",
+          "c": "Return a controlled failure without exposing the staged credentials",
+          "d": "Return the staged access credential while omitting the refresh credential"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "commit-refresh-transaction",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The issuer commits a replacement but the client disconnects before receiving the success body. What is true about the store?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Both changes are rolled back automatically",
+          "b": "The commit remains durable and response recovery needs a separate policy",
+          "c": "The predecessor is eligible again through the same response path",
+          "d": "The issuer can assume the caller received success"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "commit-refresh-transaction",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design a renewal flow for an issuer that replaces its refresh record. Explain first-failure checks, state changes, response timing, and tests for a storage failure and an already committed response that never reaches the client.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-flow-request",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Renewal is an issuer operation that can evaluate authorization and issue new credentials.",
+        "b": "A resource handler validates access and has no renewal role here.",
+        "c": "The filter handles presented access evidence.",
+        "d": "The client cannot issue an issuer-approved credential."
+      },
+      "reason": "Renewal is an issuer operation that can evaluate authorization and issue new credentials.",
+      "rubric": [],
+      "topics": [
+        "study-flow-request"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-flow-lookup",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Lookup only identifies the candidate record.",
+        "b": "The account association does not prove the presented evidence.",
+        "c": "A locator cannot establish possession.",
+        "d": "Finding a row says nothing about its lifecycle state."
+      },
+      "reason": "A locator cannot establish possession.",
+      "rubric": [],
+      "topics": [
+        "study-flow-lookup"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-flow-expiry",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The fixture has no such extension.",
+        "b": "Equality fails a strict before-expiry condition.",
+        "c": "Eligibility is checked independently at renewal.",
+        "d": "Access expiry does not restore renewal eligibility."
+      },
+      "reason": "Equality fails a strict before-expiry condition.",
+      "rubric": [],
+      "topics": [
+        "study-flow-expiry"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-flow-compare",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Array reference equality does not compare content.",
+        "b": "Different digests can have the same length.",
+        "c": "Array toString does not serialize digest contents.",
+        "d": "This uses the JDK digest comparison for byte content."
+      },
+      "reason": "This uses the JDK digest comparison for byte content.",
+      "rubric": [],
+      "topics": [
+        "study-flow-compare"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-flow-revocation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Revocation withdraws renewal eligibility regardless of remaining lifetime.",
+        "b": "Proof does not override revocation.",
+        "c": "A shorter token is still new issuance after denial.",
+        "d": "The withdrawal is issuer-owned state."
+      },
+      "reason": "Revocation withdraws renewal eligibility regardless of remaining lifetime.",
+      "rubric": [],
+      "topics": [
+        "study-flow-revocation"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-flow-user",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Older claims are historical evidence.",
+        "b": "The label says nothing about current account eligibility.",
+        "c": "An earlier issue event does not establish current permission to renew.",
+        "d": "A stored row can remain present while ineligible."
+      },
+      "reason": "An earlier issue event does not establish current permission to renew.",
+      "rubric": [],
+      "topics": [
+        "study-flow-user"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-flow-access",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Possession does not authorize broader scope.",
+        "b": "Renewal cannot expand the original grant on its own.",
+        "c": "Issuer policy determines what may be issued.",
+        "d": "A short duration does not authorize an expanded grant."
+      },
+      "reason": "Renewal cannot expand the original grant on its own.",
+      "rubric": [],
+      "topics": [
+        "study-flow-access"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-flow-refresh",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That leaves the predecessor active contrary to the replacement design.",
+        "b": "The issuer needs the new record before a future lookup can work.",
+        "c": "That exposes credential material and is not part of the state contract.",
+        "d": "One consistent outcome records the replacement and its old-state transition."
+      },
+      "reason": "One consistent outcome records the replacement and its old-state transition.",
+      "rubric": [],
+      "topics": [
+        "study-flow-refresh"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-flow-atomic",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The update predicate and transaction prevent a stale earlier observation from authorizing a replacement.",
+        "b": "Identical old timestamps do not make two state changes safe.",
+        "c": "Logging does not constrain concurrent writes.",
+        "d": "Independent commits can leave partial state."
+      },
+      "reason": "The update predicate and transaction prevent a stale earlier observation from authorizing a replacement.",
+      "rubric": [],
+      "topics": [
+        "study-flow-atomic"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-flow-response",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The credential pair and durable state would disagree.",
+        "b": "Sensitive inputs and internal errors do not belong in public responses.",
+        "c": "The service cannot represent uncommitted issuance as success.",
+        "d": "The fixture promises a single successful committed outcome."
+      },
+      "reason": "The service cannot represent uncommitted issuance as success.",
+      "rubric": [],
+      "topics": [
+        "study-flow-response"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-flow-transaction",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The database transaction has already committed.",
+        "b": "A failed network delivery does not roll back a committed database transaction.",
+        "c": "The predecessor state was already committed.",
+        "d": "Commit and response delivery are separate events."
+      },
+      "reason": "A failed network delivery does not roll back a committed database transaction.",
+      "rubric": [],
+      "topics": [
+        "study-flow-transaction"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-flow-transaction",
+      "correct": [],
+      "feedback": {},
+      "reason": "Route renewal to the issuer and validate client context as applicable. Load the record by the trusted selector and verify a correctly derived digest. Check exact expiry, revocation and current account/grant eligibility. Stage appropriately scoped access and new refresh metadata. Protect the predecessor condition and commit the retirement and successor in one transaction. Return success only afterward, avoid credential logs, and use controlled errors. Verify a wrong proof, expiry equality, disabled account, commit failure without durable changes, and successful commit followed by delivery loss.",
+      "rubric": [
+        "Separate lookup, proof and current policy inputs.",
+        "Explain the predecessor and successor write invariant.",
+        "Distinguish rollback from failure after commit.",
+        "Specify safe public responses and discriminating regressions."
+      ],
+      "topics": [
+        "study-flow-transaction"
+      ]
+    }
+  }
+}

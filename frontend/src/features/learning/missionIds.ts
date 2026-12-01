@@ -38,6 +38,8 @@ export const missionIds = [
   'trace-team-roster', 'compare-team-scope', 'replay-team-membership', 'align-team-policy-callers', 'release-team-regression',
   'place-authorization-controls', 'trace-authorization-entry', 'wire-authorization-adapters', 'align-authorization-entrypoints', 'release-authorization-architecture',
   'measure-refresh-access-window', 'compare-refresh-continuity', 'inspect-refresh-credential-purpose', 'review-refresh-client-types', 'release-refresh-foundations',
+  'inspect-refresh-secret-shape', 'choose-refresh-verifier', 'inspect-refresh-session-relations', 'trace-refresh-record-state', 'release-refresh-session-model',
+  'route-refresh-flow-request', 'verify-refresh-flow-proof', 'trace-refresh-flow-eligibility', 'stage-refresh-flow-results', 'release-refresh-flow-transaction',
 ] as const
 
 export type MissionId = typeof missionIds[number]

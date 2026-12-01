@@ -1,0 +1,176 @@
+{
+  "key": "refresh-token-model",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 6 — Refresh Tokens and Logout",
+    "sessionTitle": "Session 6.2 — Refresh-Token Model"
+  },
+  "objectives": {
+    "inspect-refresh-secret": "Relate opaque value semantics to the source and amount of randomness.",
+    "compare-refresh-storage": "Choose a one-way verifier for a high-entropy handle and understand its limits.",
+    "inspect-refresh-entity": "Find the trusted account and device associations without exposing credentials.",
+    "read-refresh-state": "Explain issuance, expiry, revocation and replacement as separate recorded facts.",
+    "review-refresh-model": "Select the database access paths and retention checks that meet the issuer’s requirements."
+  },
+  "sections": [
+    {
+      "anchor": "inspect-refresh-secret",
+      "title": "Inspect the credential envelope",
+      "objectives": [
+        "inspect-refresh-secret"
+      ]
+    },
+    {
+      "anchor": "compare-refresh-storage",
+      "title": "Compare storage representations",
+      "objectives": [
+        "compare-refresh-storage"
+      ]
+    },
+    {
+      "anchor": "inspect-refresh-entity",
+      "title": "Inspect the refresh-session record",
+      "objectives": [
+        "inspect-refresh-entity"
+      ]
+    },
+    {
+      "anchor": "read-refresh-state",
+      "title": "Demarcate the session timeline",
+      "objectives": [
+        "read-refresh-state"
+      ]
+    },
+    {
+      "anchor": "review-refresh-model",
+      "title": "Review lookup and cleanup together",
+      "objectives": [
+        "review-refresh-model"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 619,
+      "sourceLabel": "Opaque refresh tokens",
+      "passages": [
+        "study-model-opaque"
+      ],
+      "objectives": [
+        "inspect-refresh-secret"
+      ]
+    },
+    {
+      "sourceLine": 620,
+      "sourceLabel": "Randomness and entropy",
+      "passages": [
+        "study-model-entropy"
+      ],
+      "objectives": [
+        "inspect-refresh-secret"
+      ]
+    },
+    {
+      "sourceLine": 621,
+      "sourceLabel": "Token hashing",
+      "passages": [
+        "study-model-hash"
+      ],
+      "objectives": [
+        "compare-refresh-storage"
+      ]
+    },
+    {
+      "sourceLine": 622,
+      "sourceLabel": "Refresh-session entity",
+      "passages": [
+        "study-model-entity"
+      ],
+      "objectives": [
+        "inspect-refresh-entity"
+      ]
+    },
+    {
+      "sourceLine": 623,
+      "sourceLabel": "User association",
+      "passages": [
+        "study-model-user"
+      ],
+      "objectives": [
+        "inspect-refresh-entity"
+      ]
+    },
+    {
+      "sourceLine": 624,
+      "sourceLabel": "Device association",
+      "passages": [
+        "study-model-device"
+      ],
+      "objectives": [
+        "inspect-refresh-entity"
+      ]
+    },
+    {
+      "sourceLine": 625,
+      "sourceLabel": "Creation time",
+      "passages": [
+        "study-model-created"
+      ],
+      "objectives": [
+        "read-refresh-state"
+      ]
+    },
+    {
+      "sourceLine": 626,
+      "sourceLabel": "Expiration time",
+      "passages": [
+        "study-model-expiry"
+      ],
+      "objectives": [
+        "read-refresh-state"
+      ]
+    },
+    {
+      "sourceLine": 627,
+      "sourceLabel": "Revocation time",
+      "passages": [
+        "study-model-revoked"
+      ],
+      "objectives": [
+        "read-refresh-state"
+      ]
+    },
+    {
+      "sourceLine": 628,
+      "sourceLabel": "Replacement linkage",
+      "passages": [
+        "study-model-replacement"
+      ],
+      "objectives": [
+        "read-refresh-state"
+      ]
+    },
+    {
+      "sourceLine": 629,
+      "sourceLabel": "Database indexes",
+      "passages": [
+        "study-model-indexes"
+      ],
+      "objectives": [
+        "review-refresh-model"
+      ]
+    },
+    {
+      "sourceLine": 630,
+      "sourceLabel": "Cleanup strategy",
+      "passages": [
+        "study-model-cleanup"
+      ],
+      "objectives": [
+        "review-refresh-model"
+      ]
+    }
+  ]
+}

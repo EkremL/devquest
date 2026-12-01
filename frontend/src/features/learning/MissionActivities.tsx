@@ -40,6 +40,8 @@ import { OwnershipEvidence, OwnershipOperations, OwnershipOverride, OwnershipBou
 import { TeamRoster, TeamScope, TeamRefresh, TeamPolicyCallers, TeamRegression } from './TeamPoliciesLab'
 import { ArchitecturePlacement, ArchitectureTrace, ArchitectureAdapters, ArchitectureConsistency, ArchitectureRelease } from './AuthorizationArchitectureLab'
 import { AccessWindow, ContinuityCompare, CredentialDestination, ClientRenewalReview, RenewalRelease } from './RefreshFoundationsLab'
+import { RefreshEnvelope, RefreshStorage, RefreshEntity, RefreshRecordTimeline, RefreshModelRelease } from './RefreshModelLab'
+import { RenewalRequest, RenewalProof, RenewalEligibility, RenewalStaging, RenewalCommit } from './RefreshFlowLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -518,6 +520,16 @@ const activities = {
   'inspect-refresh-credential-purpose': CredentialDestination,
   'review-refresh-client-types': ClientRenewalReview,
   'release-refresh-foundations': RenewalRelease,
+  'inspect-refresh-secret-shape': RefreshEnvelope,
+  'choose-refresh-verifier': RefreshStorage,
+  'inspect-refresh-session-relations': RefreshEntity,
+  'trace-refresh-record-state': RefreshRecordTimeline,
+  'release-refresh-session-model': RefreshModelRelease,
+  'route-refresh-flow-request': RenewalRequest,
+  'verify-refresh-flow-proof': RenewalProof,
+  'trace-refresh-flow-eligibility': RenewalEligibility,
+  'stage-refresh-flow-results': RenewalStaging,
+  'release-refresh-flow-transaction': RenewalCommit,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {
