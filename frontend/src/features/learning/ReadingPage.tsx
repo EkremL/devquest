@@ -146,6 +146,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'measure-refresh-access-window' ? 'Explore expiry, compare sign-in continuity, and choose a bounded renewal lifecycle' :
     missions[0] === 'inspect-refresh-secret-shape' ? 'Inspect opaque credentials, model issuer records, and verify safe retention' :
     missions[0] === 'route-refresh-flow-request' ? 'Trace the first renewal denial, stage issuance, and verify commit before response' :
+    missions[0] === 'run-rotation-transition' ? 'Trace one-use rotation, resolve competing writes, and review verified reuse' :
+    missions[0] === 'inspect-logout-boundaries' ? 'Compare logout boundaries, scope renewal withdrawal, and test remaining access' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

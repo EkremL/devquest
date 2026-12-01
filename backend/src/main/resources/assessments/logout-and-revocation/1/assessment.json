@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "logout-and-revocation",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Logout and Revocation",
+    "context": "Review explicit logout and account-event policies. Unless specified, access verification is independent and tokens use exclusive expiry.",
+    "objectives": {
+      "compare-logout-boundaries": "Contrast server-session invalidation and clearing local token state.",
+      "observe-logout-window": "Compare issuer renewal denial with access expiry at the resource server.",
+      "test-logout-denial-store": "Compare local acceptance with configured revocation and dependency failures.",
+      "scope-device-logout": "Distinguish device-local renewal invalidation from account-wide scope.",
+      "review-logout-account-policy": "Model which operations a security event stops and choose verified controls."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "compare-logout-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "In an HTTP session-backed application, which operation removes the server-side login session?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Invalidating the server session",
+          "b": "Hiding the account page",
+          "c": "Deleting a UI-only preference",
+          "d": "Reducing a separate API credential lifetime"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "compare-logout-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A client clears its local credential state while a resource verifier independently validates access. What did clearing the client achieve?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "It revoked every outstanding access credential",
+          "b": "It notified the issuer automatically in all configurations",
+          "c": "It signed out that client locally",
+          "d": "It reset the issuer’s clock"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "observe-logout-window",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What does withdrawing a refresh record directly prevent?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Every cached response from every API",
+          "b": "Future renewal through that grant",
+          "c": "All active access before expiry by default",
+          "d": "All identity use by the account permanently"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "observe-logout-window",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A local validator has no revocation check and no clock skew. Renewal is revoked at 12:01 while a valid access credential expires at 12:05. Which result follows at 12:04?",
+        "sample": "boolean mayRead = now.isBefore(accessExpiry);",
+        "language": "java",
+        "choices": {
+          "a": "The access credential is rejected because no renewal is possible",
+          "b": "The access lifetime restarts at revocation",
+          "c": "The account must be deleted before a decision",
+          "d": "The access credential remains acceptable under the stated policy"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "test-logout-denial-store",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A resource server has verified an access token and needs an issuer-scoped deny-list identity. Which key avoids conflating unrelated issuer tokens?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verified issuer and token identifier together",
+          "b": "A client-supplied display name",
+          "c": "A later renewal capability",
+          "d": "A free-text device label"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "test-logout-denial-store",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The sensitive API has a fail-closed rule for revocation lookup. The lookup service is down. What should the API do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Allow all valid signatures as before",
+          "b": "Treat all accounts as permanently revoked",
+          "c": "Withhold the resource and report controlled temporary unavailability",
+          "d": "Return internal store connection details to the caller"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "scope-device-logout",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two devices use independent issuer grants under one account. The verified user selects sign out of this device. What scope fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Withdraw every account grant",
+          "b": "Revoke the current device's identified grant",
+          "c": "Pick any grant with a matching human-readable label",
+          "d": "Disable the whole account"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "scope-device-logout",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verified user requests account-wide logout. What should issuer testing confirm about a different account's active grant?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "It is withdrawn because the issuer is shared",
+          "b": "It inherits the other user's new password policy automatically",
+          "c": "It relies on the browser opening a logout page",
+          "d": "It remains eligible under its own rules"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "review-logout-account-policy",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A disabled account must lose access immediately at a sensitive API. The API currently validates access locally. What needs to change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Enforce current account state or an applicable revocation control at the resource decision",
+          "b": "Only reject future refresh at the issuer",
+          "c": "Only shorten the lifetime of newly issued credentials",
+          "d": "Only stop the user's next interactive login"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "review-logout-account-policy",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The product promises that a password change withdraws all renewal grants but current access expires normally. What test proves that contract across two devices?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Test only one failed login with the old password",
+          "b": "Expect every active API call to fail immediately",
+          "c": "Verify both renewals are denied and valid access still follows expiry",
+          "d": "Assume password updates automatically clear every service"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "test-logout-denial-store",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A verifier allows clock tolerance. When can cleanup safely remove a deny-list entry if the guarantee is continuous denial?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Immediately on nominal expiry regardless of tolerance",
+          "b": "After the last time the verifier could otherwise accept the credential",
+          "c": "After the client confirms logout",
+          "d": "Before the verifier first finds the entry"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "review-logout-account-policy",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design logout for a product with two devices, short-lived independently validated access and a sensitive API that must enforce account disablement immediately. Explain the local, issuer and resource changes, dependency behavior and how to verify password-change behavior.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-logout-session",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The issuer of the server-side session stops recognizing its state.",
+        "b": "Presentation state does not alter the session.",
+        "c": "A preference is unrelated to login state.",
+        "d": "That does not invalidate the HTTP session."
+      },
+      "reason": "The issuer of the server-side session stops recognizing its state.",
+      "rubric": [],
+      "topics": [
+        "study-logout-session"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-logout-stateless",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The change is local to that client.",
+        "b": "A separate issuer call or policy is needed.",
+        "c": "Issuer renewal and resource-side validation still depend on their own state.",
+        "d": "Client storage does not change server time."
+      },
+      "reason": "Issuer renewal and resource-side validation still depend on their own state.",
+      "rubric": [],
+      "topics": [
+        "study-logout-stateless"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-logout-refresh",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Refresh state does not clear unrelated cache entries.",
+        "b": "The issuer checks that state before minting replacements.",
+        "c": "The resource server needs its own immediate enforcement.",
+        "d": "Grant withdrawal is narrower than disabling an account."
+      },
+      "reason": "The issuer checks that state before minting replacements.",
+      "rubric": [],
+      "topics": [
+        "study-logout-refresh"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-logout-lifetime",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Renewal and local access are independent.",
+        "b": "Revocation is not a new issuance.",
+        "c": "The resource policy supplied in the question is sufficient.",
+        "d": "The independent access condition holds before its cutoff."
+      },
+      "reason": "The independent access condition holds before its cutoff.",
+      "rubric": [],
+      "topics": [
+        "study-logout-lifetime"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-logout-denylist",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The composite identity scopes the revocation to the correct issued credential.",
+        "b": "This does not identify an issued credential.",
+        "c": "That is a different credential purpose.",
+        "d": "A label may be shared or untrusted."
+      },
+      "reason": "The composite identity scopes the revocation to the correct issued credential.",
+      "rubric": [],
+      "topics": [
+        "study-logout-denylist"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-logout-tradeoffs",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That would fail open.",
+        "b": "Temporary lookup failure is not an authoritative permanent change.",
+        "c": "Current revocation evidence is required by the stated policy.",
+        "d": "Public responses should not leak infrastructure details."
+      },
+      "reason": "Current revocation evidence is required by the stated policy.",
+      "rubric": [],
+      "topics": [
+        "study-logout-tradeoffs"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-logout-one-device",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That is an account-wide action.",
+        "b": "The other device keeps its own renewal eligibility.",
+        "c": "Display labels do not establish the verified target.",
+        "d": "That is a different and broader policy."
+      },
+      "reason": "The other device keeps its own renewal eligibility.",
+      "rubric": [],
+      "topics": [
+        "study-logout-one-device"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-logout-all-devices",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Sharing an issuer is not sharing an account.",
+        "b": "Policies must check the corresponding account.",
+        "c": "Issuer policy should be tested at the actual grant boundary.",
+        "d": "Account-wide scope applies to the target account only."
+      },
+      "reason": "Account-wide scope applies to the target account only.",
+      "rubric": [],
+      "topics": [
+        "study-logout-all-devices"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-logout-disable",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The resource side must observe the new state to enforce the stronger promise.",
+        "b": "That still leaves pre-existing independently valid access.",
+        "c": "That does not affect credentials already issued.",
+        "d": "Current request evaluation remains unaffected."
+      },
+      "reason": "The resource side must observe the new state to enforce the stronger promise.",
+      "rubric": [],
+      "topics": [
+        "study-logout-disable"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-logout-password",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Login does not verify both existing renewal grants.",
+        "b": "That is a stronger policy than the one stated.",
+        "c": "This observes both account-wide renewal and independent access.",
+        "d": "Cross-service withdrawal needs explicit policy."
+      },
+      "reason": "This observes both account-wide renewal and independent access.",
+      "rubric": [],
+      "topics": [
+        "study-logout-password"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-logout-tradeoffs",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Accepted time may continue beyond the nominal cutoff.",
+        "b": "The entry must cover the actual acceptance window, including configured tolerance.",
+        "c": "The client does not determine every verifier's clock policy.",
+        "d": "That removes the control during the acceptance window."
+      },
+      "reason": "The entry must cover the actual acceptance window, including configured tolerance.",
+      "rubric": [],
+      "topics": [
+        "study-logout-tradeoffs"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-logout-password",
+      "correct": [],
+      "feedback": {},
+      "reason": "Clear local client state and invalidate any applicable server-side login session. Revoke the current issuer grant for device-only logout or all authoritative account grants for a global action. Check current account or token revocation at the sensitive resource and define fail-closed behavior if required state is unavailable. Treat already issued access according to resource policy. Define password-change handling explicitly and test two devices, an unrelated account, pre-expiry and expiry, unavailable current state, and denied renewal.",
+      "rubric": [
+        "Distinguish local, issuer and resource-side enforcement.",
+        "Use authoritative scope for one-device and account-wide actions.",
+        "Specify immediate disablement and unavailable-state behavior.",
+        "Test password changes and outstanding access separately."
+      ],
+      "topics": [
+        "study-logout-password"
+      ]
+    }
+  }
+}

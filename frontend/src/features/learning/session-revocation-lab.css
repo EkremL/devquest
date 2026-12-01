@@ -1,0 +1,17 @@
+.auth-workbench.rotation-lab {
+  --mx-accent: #aab9ff;
+  background: radial-gradient(ellipse at 97% 0, #263257, transparent 69%), var(--mx-shell);
+}
+.auth-workbench.logout-lab {
+  --mx-accent: #ffd0a0;
+  background: radial-gradient(ellipse at 5% 2%, #463144, transparent 70%), var(--mx-shell);
+}
+.logout-evidence { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; }
+.logout-evidence > div { border-top: 2px solid var(--mx-accent); }
+@media (min-width: 950px) {
+  :is([data-work="rotation-transition"], [data-work="logout-boundary"], [data-work="logout-denylist"]) .mx-path {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  [data-work="rotation-lineage"] .mx-path { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 500px) { .logout-evidence { grid-template-columns: minmax(0,1fr); } }

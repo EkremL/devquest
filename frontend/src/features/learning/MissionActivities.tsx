@@ -42,6 +42,8 @@ import { ArchitecturePlacement, ArchitectureTrace, ArchitectureAdapters, Archite
 import { AccessWindow, ContinuityCompare, CredentialDestination, ClientRenewalReview, RenewalRelease } from './RefreshFoundationsLab'
 import { RefreshEnvelope, RefreshStorage, RefreshEntity, RefreshRecordTimeline, RefreshModelRelease } from './RefreshModelLab'
 import { RenewalRequest, RenewalProof, RenewalEligibility, RenewalStaging, RenewalCommit } from './RefreshFlowLab'
+import { RotationTransition, RotationLineage, RotationReuse, RotationRace, RotationResponse } from './RotationReuseLab'
+import { LogoutBoundary, LogoutWindow, LogoutDenyList, LogoutScope, LogoutAccountReview } from './LogoutRevocationLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -530,6 +532,16 @@ const activities = {
   'trace-refresh-flow-eligibility': RenewalEligibility,
   'stage-refresh-flow-results': RenewalStaging,
   'release-refresh-flow-transaction': RenewalCommit,
+  'run-rotation-transition': RotationTransition,
+  'inspect-rotation-lineage': RotationLineage,
+  'trace-rotation-reuse': RotationReuse,
+  'serialize-rotation-writers': RotationRace,
+  'release-rotation-response': RotationResponse,
+  'inspect-logout-boundaries': LogoutBoundary,
+  'measure-logout-access-window': LogoutWindow,
+  'compare-logout-denylist': LogoutDenyList,
+  'apply-logout-device-scope': LogoutScope,
+  'release-logout-policy': LogoutAccountReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {
