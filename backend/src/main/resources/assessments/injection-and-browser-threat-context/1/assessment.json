@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "injection-and-browser-threat-context",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Injection and Browser Threat Context",
+    "context": "Review a fictional report feature across data access, rendering, and attachment handling.",
+    "objectives": {
+      "query-binding": "Preserve a fixed SQL structure while binding values and checking domain access independently.",
+      "query-contract": "Apply safe parameter binding and structural allowlists to JPA and native SQL paths.",
+      "stored-text": "Explain how JSON, text nodes and server HTML handle the same value at different interpretation boundaries.",
+      "attachment-gate": "Determine a safe upload disposition using size, verified type and scan outcome.",
+      "feature-release": "Check SQL structure, safe HTML response contexts and attachment isolation independently."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "query-binding",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What is the database boundary an engineer must preserve when adding report search?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The separation between fixed query instructions and bound data",
+          "b": "The separation between reports of different visual themes",
+          "c": "The separation between successful and unsuccessful HTTP status handling",
+          "d": "The separation between the UI and API by itself"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "query-binding",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A report title includes an ordinary apostrophe. How should a JDBC exact-match query use it?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Remove the apostrophe from stored titles",
+          "b": "Bind the complete title to a statement’s data parameter",
+          "c": "Use the title to select a column name",
+          "d": "Encode it as HTML before database lookup"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "stored-text",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An internal dashboard retrieves a report note entered by an ordinary user. What does database persistence establish about rendering trust?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The database makes it trusted markup",
+          "b": "The reviewer’s session makes the stored text safe HTML",
+          "c": "The value stays untrusted and needs the admin page’s output treatment",
+          "d": "The note has already been escaped for all contexts"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "query-contract",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A Spring Data JPA endpoint supports two public sort preferences. Which design keeps property choices under application control?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Treat every request property as a permitted query field",
+          "b": "Rely on persistence annotations to authorize sort fields",
+          "c": "Reject every request that uses a sort parameter",
+          "d": "Map preferences to code-owned property paths and reject unsupported values"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "query-contract",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A native report query needs a sort order and an exact title filter. Which plan preserves both semantics?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Choose the order from fixed SQL variants and bind the title separately",
+          "b": "Put a column name in an ordinary string value parameter for ORDER BY",
+          "c": "Rely on the database account name to validate query structure",
+          "d": "Use output HTML encoding on the public sort preference"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "stored-text",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A JSON API uses a proper application/json response. A UI renders the returned note on a page. Which additional review is necessary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Assume every renderer will treat the value as text",
+          "b": "Verify the UI uses a text-safe rendering path for the note",
+          "c": "Remove JSON serialization and send plain concatenated HTML",
+          "d": "Apply HttpOnly to a cookie as the only rendering control"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "stored-text",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "One report note is shown as HTML text in one place and as a URL in another. What should the formatter choose?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use one encoding rule for all destinations",
+          "b": "Save the HTML-escaped representation as the universal data format",
+          "c": "Use a context-appropriate API and policy for each destination",
+          "d": "Only check the note’s length at input"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "attachment-gate",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The attachment passes type and size checks, but the required scanning service is unavailable. What is a safe disposition?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Release it to all users with a renamed filename",
+          "b": "Serve it publicly with its original type while retrying scan",
+          "c": "Treat a correct extension as an equivalent scan result",
+          "d": "Keep the file quarantined until required checks succeed"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "feature-release",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An HTML-producing route changes template engines. Which regression most directly tests ordinary report-note rendering?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Render a literal note with markup-significant characters and assert the document presents a text node",
+          "b": "Only assert the status is 200",
+          "c": "Verify the SQL row contains the original title",
+          "d": "Check only that the response has a CSP header"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "query-binding",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A team replaces exact title matching with a LIKE filter. The query is bound and the product promises literal search text. What else needs review?",
+        "sample": "String sql = \"SELECT id FROM reports WHERE title LIKE ?\";",
+        "language": "java",
+        "choices": {
+          "a": "Replace the bound parameter with an HTML-encoded string in query text",
+          "b": "Explicit LIKE wildcard handling or an exact comparison consistent with the product contract",
+          "c": "Assume prepared queries always treat pattern markers literally",
+          "d": "Grant a broader database role to avoid missing results"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "query-contract",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A review finds the default native query has a bound title and a correct ownership filter, but its other fixed sort variant omits the filter. What is the required repair?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Bind the title twice in the alternate query",
+          "b": "Disable literal title search in the UI",
+          "c": "Retain explicit ownership filtering in every fixed variant and test the variants independently",
+          "d": "Use a stricter upload policy for affected reports"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "feature-release",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a protected report search and export feature. Users can choose an approved sort, supply an exact title, store a note, and attach a document. The view also has a server-rendered HTML report. Explain the safe data, document, and file boundaries and the tests you would add.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-sql-boundary",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This keeps application data out of the SQL grammar.",
+        "b": "Visual choices do not determine how SQL is parsed.",
+        "c": "Response status does not set the query boundary.",
+        "d": "The API still needs to define how it calls the database."
+      },
+      "reason": "This keeps application data out of the SQL grammar.",
+      "rubric": [],
+      "topics": [
+        "study-sql-boundary"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-bound-parameters",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Changing legitimate data is unnecessary for this binding contract.",
+        "b": "The driver receives a value separately from fixed SQL structure.",
+        "c": "The title is a value rather than a query identifier.",
+        "d": "HTML encoding would change the data and is unrelated to SQL binding."
+      },
+      "reason": "The driver receives a value separately from fixed SQL structure.",
+      "rubric": [],
+      "topics": [
+        "study-bound-parameters"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-stored-source-data",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Storage does not establish safe markup.",
+        "b": "The viewer’s role is independent of the source text.",
+        "c": "Persistence does not change how an output consumer should interpret the text.",
+        "d": "No such guarantee follows from storage."
+      },
+      "reason": "Persistence does not change how an output consumer should interpret the text.",
+      "rubric": [],
+      "topics": [
+        "study-stored-source-data"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-jpa-query-policy",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The API has not established which property paths callers may choose.",
+        "b": "Mapping metadata does not approve the public search contract.",
+        "c": "The product can safely support the two approved options.",
+        "d": "Explicit routes constrain structure before repository execution."
+      },
+      "reason": "Explicit routes constrain structure before repository execution.",
+      "rubric": [],
+      "topics": [
+        "study-jpa-query-policy"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-native-query-policy",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Statement variants constrain structure while typed binding supplies values.",
+        "b": "A bound string does not specify an SQL identifier.",
+        "c": "Access control is an extra layer and does not choose permitted structure.",
+        "d": "Output encoding serves a different parser boundary."
+      },
+      "reason": "Statement variants constrain structure while typed binding supplies values.",
+      "rubric": [],
+      "topics": [
+        "study-native-query-policy"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-browser-script-boundary",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The consumer controls the insertion API.",
+        "b": "A JSON string stays data until its consumer chooses a presentation context.",
+        "c": "That mixes a different output context into the API.",
+        "d": "Cookie visibility does not constrain document rendering."
+      },
+      "reason": "A JSON string stays data until its consumer chooses a presentation context.",
+      "rubric": [],
+      "topics": [
+        "study-browser-script-boundary"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-output-encoding",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The interpretation rules differ.",
+        "b": "That confuses canonical data and output representations.",
+        "c": "HTML text escaping does not validate a URL or establish safe URL behavior.",
+        "d": "Length limits do not guarantee correct output interpretation."
+      },
+      "reason": "HTML text escaping does not validate a URL or establish safe URL behavior.",
+      "rubric": [],
+      "topics": [
+        "study-output-encoding"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-upload-policy",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Renaming does not establish safe release.",
+        "b": "That crosses the public serving boundary before approval.",
+        "c": "An extension is metadata and does not supply the required result.",
+        "d": "An unavailable dependency provides no affirmative result."
+      },
+      "reason": "An unavailable dependency provides no affirmative result.",
+      "rubric": [],
+      "topics": [
+        "study-upload-policy"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-html-response",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This checks the actual HTML rendering boundary using harmless data.",
+        "b": "A successful status does not prove how the value is interpreted.",
+        "c": "Persistence alone cannot test document output.",
+        "d": "It is valuable in depth but does not establish correct template escaping."
+      },
+      "reason": "This checks the actual HTML rendering boundary using harmless data.",
+      "rubric": [],
+      "topics": [
+        "study-html-response"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-bound-parameters",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "HTML encoding is unrelated to the query value contract.",
+        "b": "Binding protects SQL structure. It does not remove the operator’s pattern semantics.",
+        "c": "LIKE still interprets patterns inside arguments.",
+        "d": "Permissions do not change pattern semantics."
+      },
+      "reason": "Binding protects SQL structure. It does not remove the operator’s pattern semantics.",
+      "rubric": [],
+      "topics": [
+        "study-bound-parameters"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-native-query-policy",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Binding the title again does not enforce ownership.",
+        "b": "The server path still lacks scoping.",
+        "c": "Parameter safety does not replace access control.",
+        "d": "Upload controls do not repair the data-access boundary."
+      },
+      "reason": "Parameter safety does not replace access control.",
+      "rubric": [],
+      "topics": [
+        "study-native-query-policy"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-html-response",
+      "correct": [],
+      "feedback": {},
+      "reason": "Bind the exact title in a fixed query or typed repository path. Map sort choices to code-owned properties or statements and reject unsupported values. Enforce workspace ownership in each data path. Keep notes canonical and untrusted. Use safe text insertion in the UI and the template's HTML text encoding. Test ordinary punctuation and markup-significant characters as literal data. Restrict upload size and types, use generated storage identifiers and authorized quarantine, and release only after trusted checks pass. Verify that unavailable scanning never releases the attachment.",
+      "rubric": [
+        "Separate bound values, fixed structure, and query authorization.",
+        "Explain output safety for JSON consumers and server HTML.",
+        "Specify isolated upload admission, quarantine, and release gates.",
+        "Propose trustworthy positive and denied-boundary tests."
+      ],
+      "topics": [
+        "study-html-response"
+      ]
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "key": "injection-and-browser-threat-context",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 7 — Production Security",
+    "sessionTitle": "Session 7.8 — Injection and Browser Threat Context"
+  },
+  "objectives": {
+    "query-binding": "Preserve a fixed SQL structure while binding values and checking domain access independently.",
+    "query-contract": "Apply safe parameter binding and structural allowlists to JPA and native SQL paths.",
+    "stored-text": "Explain how JSON, text nodes and server HTML handle the same value at different interpretation boundaries.",
+    "attachment-gate": "Determine a safe upload disposition using size, verified type and scan outcome.",
+    "feature-release": "Check SQL structure, safe HTML response contexts and attachment isolation independently."
+  },
+  "sections": [
+    {
+      "anchor": "query-binding",
+      "title": "Keep query structure and data separate",
+      "objectives": [
+        "query-binding"
+      ]
+    },
+    {
+      "anchor": "query-contract",
+      "title": "Choose structure from code-owned options",
+      "objectives": [
+        "query-contract"
+      ]
+    },
+    {
+      "anchor": "stored-text",
+      "title": "Follow stored text to its consumer",
+      "objectives": [
+        "stored-text"
+      ]
+    },
+    {
+      "anchor": "attachment-gate",
+      "title": "Keep attachments behind a release decision",
+      "objectives": [
+        "attachment-gate"
+      ]
+    },
+    {
+      "anchor": "feature-release",
+      "title": "Review the report feature end to end",
+      "objectives": [
+        "feature-release"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 793,
+      "sourceLabel": "SQL injection",
+      "passages": [
+        "study-sql-boundary"
+      ],
+      "objectives": [
+        "query-binding"
+      ]
+    },
+    {
+      "sourceLine": 794,
+      "sourceLabel": "Parameterized queries",
+      "passages": [
+        "study-bound-parameters"
+      ],
+      "objectives": [
+        "query-binding"
+      ]
+    },
+    {
+      "sourceLine": 795,
+      "sourceLabel": "JPA limitations and safe use",
+      "passages": [
+        "study-jpa-query-policy"
+      ],
+      "objectives": [
+        "query-contract"
+      ]
+    },
+    {
+      "sourceLine": 796,
+      "sourceLabel": "Native-query risks",
+      "passages": [
+        "study-native-query-policy"
+      ],
+      "objectives": [
+        "query-contract"
+      ]
+    },
+    {
+      "sourceLine": 797,
+      "sourceLabel": "XSS in backend API contexts",
+      "passages": [
+        "study-browser-script-boundary"
+      ],
+      "objectives": [
+        "stored-text"
+      ]
+    },
+    {
+      "sourceLine": 798,
+      "sourceLabel": "Output encoding responsibilities",
+      "passages": [
+        "study-output-encoding"
+      ],
+      "objectives": [
+        "stored-text"
+      ]
+    },
+    {
+      "sourceLine": 799,
+      "sourceLabel": "Stored untrusted content",
+      "passages": [
+        "study-stored-source-data"
+      ],
+      "objectives": [
+        "stored-text"
+      ]
+    },
+    {
+      "sourceLine": 800,
+      "sourceLabel": "HTML-producing endpoints",
+      "passages": [
+        "study-html-response"
+      ],
+      "objectives": [
+        "feature-release"
+      ]
+    },
+    {
+      "sourceLine": 801,
+      "sourceLabel": "File-upload considerations overview",
+      "passages": [
+        "study-upload-policy"
+      ],
+      "objectives": [
+        "attachment-gate"
+      ]
+    }
+  ]
+}

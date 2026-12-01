@@ -1,0 +1,50 @@
+.audit-privacy-lab {
+  background: radial-gradient(ellipse at top right, rgb(167 139 250 / 17%), transparent 63%), #181a30;
+  border-color: rgb(167 139 250 / 35%);
+}
+
+.audit-projection,
+.audit-commit-track,
+.audit-ticket {
+  width: 100%;
+  min-width: 0;
+}
+
+.audit-projection,
+.audit-commit-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  gap: .65rem;
+}
+
+.audit-commit-track {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.audit-commit-track li,
+.audit-projection pre,
+.audit-ticket {
+  padding: .85rem;
+  margin: 0;
+  border: 1px solid rgb(167 139 250 / 24%);
+  border-radius: .65rem;
+  background: #11182a;
+  overflow-wrap: anywhere;
+}
+
+.audit-commit-track li {
+  display: grid;
+  gap: .35rem;
+  border-top: 2px solid #66578d;
+}
+
+.audit-commit-track li[data-reached="true"] {
+  border-top-color: #a7f3d0;
+}
+
+.audit-projection pre {
+  white-space: pre-wrap;
+  color: #cfbefa;
+}

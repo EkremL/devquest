@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "logging-auditing-and-privacy",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Logging, Auditing, and Privacy",
+    "context": "Design a trustworthy evidence trail for a fictional report application and refresh issuer.",
+    "objectives": {
+      "security-event-ledger": "Distinguish authentication outcomes, authorization denials, and the framework hooks that can supply them.",
+      "audit-commit-boundary": "Record trustworthy refresh and administrative outcomes with a commit boundary and retry semantics.",
+      "minimal-event-schema": "Project approved fields without storing secrets or unnecessary personal data.",
+      "audit-records-lifecycle": "Separate integrity controls from authorized expiry, investigation holds, and backup policy.",
+      "incident-evidence": "Correlate scoped audit evidence and operational diagnostics without broadening access."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "security-event-ledger",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What fact can a correctly classified AuthenticationSuccessEvent support?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The recorded authentication check established an identity",
+          "b": "The client is authorized for every downstream operation",
+          "c": "A database mutation necessarily committed",
+          "d": "A persistent session necessarily exists"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "security-event-ledger",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A sign-in mechanism rejects a request. Which value fits an internal, redacted authentication-failure event?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The underlying authentication request object",
+          "b": "An allowlisted failure code with a safe request reference",
+          "c": "The full error message and submitted request body",
+          "d": "A claimed identity treated as an authenticated principal"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "security-event-ledger",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An authenticated report viewer requests an operation outside their permission, and the policy denies it. Which event family fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Authentication failed",
+          "b": "Refresh rotated",
+          "c": "Authorization denied",
+          "d": "Admin policy updated"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "audit-commit-boundary",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A refresh transaction rolls back after writing an outbox row inside the same transaction. What should the relay receive for success?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A committed rotation success from the stage before rollback",
+          "b": "The complete refresh token for incident reconstruction",
+          "c": "A success event with corrected credential expiry",
+          "d": "No committed rotation success row from that transaction"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "audit-commit-boundary",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A privileged operator revokes a user session. Which audit shape supports accountability?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Trusted actor, scoped affected session, operation, reason, outcome, and time",
+          "b": "Only the client-side button label",
+          "c": "Only the target account with no operator identity",
+          "d": "The revoked session cookie in every record"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "minimal-event-schema",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Debugging a validation failure requires identifying its error class. What should survive the diagnostic projection?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The attempted password only at debug level",
+          "b": "An approved error code and relevant field name, with no password material",
+          "c": "The request body in a trace attached to the event",
+          "d": "A stored password hash copied into the error object"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "minimal-event-schema",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The team wants to correlate refresh rotation with a later revocation. Which identifier fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The full token as a deduplication key",
+          "b": "The raw Authorization header for search convenience",
+          "c": "A scoped server-owned grant reference authorized for this purpose",
+          "d": "A URL containing the complete refresh token"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "minimal-event-schema",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An audit reader needs to investigate report denials, and the contract needs no account profile. What should the collector accept?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Full account profiles in case requirements later change",
+          "b": "The full body with sensitive fields removed only during display",
+          "c": "Every context field from all upstream frameworks",
+          "d": "Allowlisted event type, scoped references, safe correlation and trusted timestamp"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "audit-records-lifecycle",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An application writer can create, edit, and delete existing audit records. The retention worker already runs as a separate identity. What change improves integrity?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Restrict the application to appending and keep privileged retention operations separate",
+          "b": "Give all writers one shared administrative credential",
+          "c": "Remove scoped reader access controls",
+          "d": "Add a hash field the same writer can recompute during edits"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "audit-records-lifecycle",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The normal retention window has ended, but an approved investigation hold applies to the record. Which action preserves the contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Copy it into an unrestricted debug store before deleting it",
+          "b": "Preserve the scoped record under the hold and revisit it at hold release",
+          "c": "Delete it because all records share the same normal deadline",
+          "d": "Extend retention permanently for all related personal data"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "incident-evidence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A relay retries delivery after an acknowledgement is lost. The retry has the same request correlation ID as several different business events. Which value should a consumer use to deduplicate one audit event?",
+        "sample": "record AuditEnvelope(String eventId, String requestId) {}",
+        "language": "java",
+        "choices": {
+          "a": "The request ID alone",
+          "b": "The emission time rounded to seconds",
+          "c": "Its stable audit event ID, keeping the request ID for correlation",
+          "d": "A fresh random event ID for each relay attempt"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "incident-evidence",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design audit and debug evidence for a service that rotates refresh grants and allows administrators to revoke a session. Cover successful and rolled-back outcomes, redaction, correlation, tamper protection, and handling a retention hold.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-auth-success",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The event does not establish a later authorization or commit.",
+        "b": "Resource authorization remains independent.",
+        "c": "The event does not observe later transactions.",
+        "d": "Some authentication flows do not create a session."
+      },
+      "reason": "The event does not establish a later authorization or commit.",
+      "rubric": [],
+      "topics": [
+        "study-auth-success"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-auth-failure",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "It can contain sensitive credential or detail fields.",
+        "b": "This carries diagnostic classification without serializing credentials.",
+        "c": "These values can contain secrets and unintended data.",
+        "d": "No principal was established in this scenario."
+      },
+      "reason": "This carries diagnostic classification without serializing credentials.",
+      "rubric": [],
+      "topics": [
+        "study-auth-failure"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-access-denial",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The identity check succeeded.",
+        "b": "There was no renewal transition.",
+        "c": "The service established the principal, then rejected the action.",
+        "d": "The request did not establish a committed administrative change."
+      },
+      "reason": "The service established the principal, then rejected the action.",
+      "rubric": [],
+      "topics": [
+        "study-access-denial"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-refresh-outcome",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The relay sees committed outcomes under the stated design.",
+        "b": "The credential must not be put in the event.",
+        "c": "The rollback did not create a successful rotation.",
+        "d": "The state and audit intent roll back together."
+      },
+      "reason": "The state and audit intent roll back together.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-outcome"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-admin-outcome",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This identifies responsibility and the affected state without requiring secrets.",
+        "b": "That is UI text rather than authoritative evidence.",
+        "c": "The reviewed change requires attribution.",
+        "d": "A full credential is unsafe and unnecessary."
+      },
+      "reason": "This identifies responsibility and the affected state without requiring secrets.",
+      "rubric": [],
+      "topics": [
+        "study-admin-outcome"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-password-exclusion",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Log level does not make a secret safe to retain.",
+        "b": "A reason can be useful without credential content.",
+        "c": "The body can repeat the password or other sensitive input.",
+        "d": "Credential verifier material is also sensitive."
+      },
+      "reason": "A reason can be useful without credential content.",
+      "rubric": [],
+      "topics": [
+        "study-password-exclusion"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-token-exclusion",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A token is sensitive and can be usable for authentication.",
+        "b": "This copies the credential into the logging path.",
+        "c": "It can join events without providing reusable authentication material.",
+        "d": "That can leak through multiple independent systems."
+      },
+      "reason": "It can join events without providing reusable authentication material.",
+      "rubric": [],
+      "topics": [
+        "study-token-exclusion"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-privacy-minimum",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That exceeds the stated purpose.",
+        "b": "The storage layer would still retain unnecessary material.",
+        "c": "Each collected field needs a purpose and a trust boundary.",
+        "d": "This records only data with a stated operational purpose."
+      },
+      "reason": "This records only data with a stated operational purpose.",
+      "rubric": [],
+      "topics": [
+        "study-privacy-minimum"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-record-integrity",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The normal writer cannot alter existing history.",
+        "b": "That weakens attribution and expands editing rights.",
+        "c": "Broader reading does not prevent edits.",
+        "d": "That alone does not establish tamper evidence against this writer."
+      },
+      "reason": "The normal writer cannot alter existing history.",
+      "rubric": [],
+      "topics": [
+        "study-record-integrity"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-retention-policy",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The copy loses the required safeguards.",
+        "b": "The reviewed hold supersedes normal expiry for affected evidence.",
+        "c": "That ignores the approved hold.",
+        "d": "Scope and duration still need a specific policy."
+      },
+      "reason": "The reviewed hold supersedes normal expiry for affected evidence.",
+      "rubric": [],
+      "topics": [
+        "study-retention-policy"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-audit-correlation",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That can conflate independent events.",
+        "b": "Several events can happen in one timestamp interval.",
+        "c": "A single request can yield more than one distinct event.",
+        "d": "The consumer cannot recognize retries of the same event."
+      },
+      "reason": "A single request can yield more than one distinct event.",
+      "rubric": [],
+      "topics": [
+        "study-audit-correlation"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-audit-vs-debug",
+      "correct": [],
+      "feedback": {},
+      "reason": "Generate stable event IDs for material outcomes and an opaque request handle to correlate related checks. Persist successful audit intent alongside the security mutation in a transaction and retry outbox delivery idempotently. Record failures as distinct outcomes without claiming a commit. Keep selected actor, target, time, and stable reason under a minimal schema. Exclude credentials and unrelated personal data from both streams. Protect audit storage from ordinary edits, restrict reads, monitor gaps, and honor scoped expiry and holds. Use separately authorized debug evidence for transient symptoms.",
+      "rubric": [
+        "Distinguish audit outcome evidence from diagnostics and correlate without broadening access.",
+        "Explain the commit boundary and event-ID deduplication.",
+        "Include purpose-limited fields and exclude passwords and complete credentials.",
+        "Describe integrity, controlled access, authorized expiry, and investigation holds."
+      ],
+      "topics": [
+        "study-audit-vs-debug"
+      ]
+    }
+  }
+}

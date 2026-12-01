@@ -52,6 +52,8 @@ import { EdgeTransport, HstsTimeline, ResponsePolicy, CacheCookie, EdgeRelease }
 import { SecretSources, SecretAccess, SigningRotation, RepositoryBoundary, SecretRelease } from './SecretManagementLab'
 import { LoginBudgets, LockoutClock, ChallengeReview, LoginTelemetry, AbuseRelease } from './AbuseProtectionLab'
 import { ValidationPipeline, WritableProjection, PublicErrors, SafeErrorCorrelation, FailureRelease } from './SafeErrorsLab'
+import { QueryBindings, SortContracts, StoredTextTrace, UploadAdmission, InjectionRelease } from './InjectionBoundaryLab'
+import { AuditEventLedger, AuditCommitTrace, AuditSafeFields, AuditRetentionBoard, AuditIncidentReview } from './AuditPrivacyLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -590,6 +592,16 @@ const activities = {
   'compare-public-error-contracts': PublicErrors,
   'link-redacted-diagnostics': SafeErrorCorrelation,
   'verify-secure-failure': FailureRelease,
+  'bind-query-values': QueryBindings,
+  'resolve-query-identifiers': SortContracts,
+  'trace-stored-text-rendering': StoredTextTrace,
+  'validate-upload-boundary': UploadAdmission,
+  'verify-injection-defenses': InjectionRelease,
+  'classify-security-events': AuditEventLedger,
+  'trace-committed-audit-events': AuditCommitTrace,
+  'project-minimal-event-fields': AuditSafeFields,
+  'evaluate-audit-retention': AuditRetentionBoard,
+  'correlate-audit-incident': AuditIncidentReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

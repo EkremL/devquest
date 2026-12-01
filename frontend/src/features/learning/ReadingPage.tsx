@@ -156,6 +156,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'separate-secret-sources' ? 'Evaluate secret custody, stage key rotation, and contain a repository exposure' :
     missions[0] === 'compare-login-budgets' ? 'Compare login budgets, step a recovery clock, and review suspicious outcomes' :
     missions[0] === 'trace-normalized-command' ? 'Trace a write command, inspect a safe response, and verify failure leaves state intact' :
+    missions[0] === 'bind-query-values' ? 'Bind data, inspect document boundaries, and keep unverified attachments quarantined' :
+    missions[0] === 'classify-security-events' ? 'Classify decisions, trace committed evidence, and investigate through separated log streams' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

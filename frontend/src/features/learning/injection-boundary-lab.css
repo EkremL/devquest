@@ -1,0 +1,27 @@
+.injection-lab {
+  background: radial-gradient(ellipse at top right, rgb(59 130 246 / 16%), transparent 62%), #111b30;
+  border-color: rgb(96 165 250 / 34%);
+}
+
+.injection-wire {
+  display: grid;
+  gap: .65rem;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.injection-wire > div {
+  display: grid;
+  gap: .4rem;
+  min-width: 0;
+  padding: .85rem;
+  border: 1px solid rgb(96 165 250 / 25%);
+  border-radius: .6rem;
+  background: #0d182c;
+  overflow-wrap: anywhere;
+}
+
+.injection-wire code {
+  color: #bbdcff;
+}
