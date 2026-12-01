@@ -1,0 +1,77 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { expect, it, vi } from 'vitest'
+import { CacheCookie, EdgeRelease, EdgeTransport, HstsTimeline, ResponsePolicy } from './HttpsLab'
+
+const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+const toggle = (name: string) => fireEvent.click(screen.getByRole('checkbox', { name }))
+
+it('keeps physical origin transport separate from the forwarded public scheme', () => {
+  const report = vi.fn()
+  render(<EdgeTransport report={report}/>)
+  click('Inspect transport hops')
+  expect(screen.getByText('Effective scheme HTTP')).toBeVisible()
+  toggle('Use forwarding metadata from the trusted edge')
+  expect(screen.queryByRole('status')).toBeNull()
+  click('Inspect transport hops')
+  expect(screen.getByRole('status')).toHaveTextContent('Public scheme recovered')
+  click('TLS to origin')
+  click('Inspect transport hops')
+  expect(screen.getByRole('status')).toHaveTextContent('Both links use TLS')
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('evaluates HSTS before learning, before expiry, and at the cutoff', () => {
+  const report = vi.fn()
+  render(<HstsTimeline report={report}/>)
+  click('Evaluate browser upgrade')
+  expect(screen.getByRole('status')).toHaveTextContent('No stored upgrade applies')
+  click('Record HTTPS response')
+  click('Minute 4')
+  click('Evaluate browser upgrade')
+  expect(screen.getByRole('status')).toHaveTextContent('Browser upgrades before sending')
+  click('Minute 5')
+  click('Evaluate browser upgrade')
+  expect(screen.getByRole('status')).toHaveTextContent('No stored upgrade applies')
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('requires all four independent response controls', () => {
+  const report = vi.fn()
+  render(<ResponsePolicy report={report}/>)
+  click('Test response contract')
+  expect(screen.getByRole('status')).toHaveTextContent('Browser policy incomplete')
+  screen.getAllByRole('checkbox').forEach(box => fireEvent.click(box))
+  click('Test response contract')
+  expect(screen.getByText('X-Frame-Options: DENY')).toBeVisible()
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('compares response storage and secure-cookie transport independently', () => {
+  const report = vi.fn()
+  render(<CacheCookie report={report}/>)
+  click('Evaluate cache and cookie')
+  expect(screen.getByRole('status')).toHaveTextContent('Private caches may store')
+  click('No store')
+  click('Evaluate cache and cookie')
+  expect(screen.getByRole('status')).toHaveTextContent('Caches must not store')
+  expect(screen.getByRole('status')).toHaveTextContent('Secure cookie can be sent')
+  click('HTTP request')
+  click('Evaluate cache and cookie')
+  expect(screen.getByRole('status')).toHaveTextContent('Secure cookie withheld')
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('validates deployment only after each distinct repair', () => {
+  const report = vi.fn()
+  render(<EdgeRelease report={report}/>)
+  click('Run deployment checks')
+  expect(screen.getByRole('status')).toHaveTextContent('unresolved gates')
+  click('Validate TLS to origin')
+  click('Public scheme evidence')
+  click('Normalize scheme at trusted edge')
+  click('Sensitive report response')
+  click('Add Cache-Control no-store')
+  click('Run deployment checks')
+  expect(screen.getByRole('status')).toHaveTextContent('Deployment checks passed')
+  expect(report).toHaveBeenLastCalledWith(true)
+})

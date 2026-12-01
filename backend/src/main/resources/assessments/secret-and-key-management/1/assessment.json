@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "secret-and-key-management",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Secret and Key Management",
+    "context": "Review a fictional signing service with separate development and production environments and controlled key custody.",
+    "objectives": {
+      "configuration-sources": "Separate tracked configuration, environment-specific values and managed runtime access.",
+      "signer-permissions": "Explain how key custody and permission to use a key can be enforced independently.",
+      "rotation-timeline": "Coordinate version publication, signing cutover and verification retirement under explicit assumptions.",
+      "repository-incident": "Prevent secret commits and prioritize containment when history already contains sensitive material.",
+      "release-controls": "Verify environment isolation, least privilege, repository gates, and auditable operational actions."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "repository-incident",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which file is appropriate to commit to a Spring service repository that references a runtime API credential?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A template with only a property name and a placeholder",
+          "b": "The production value encrypted using a passphrase in the same repository",
+          "c": "A real credential in a private Git repository",
+          "d": "A build log containing the resolved property"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "configuration-sources",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A developer changes a credential from inline YAML to a process environment variable. What remains relevant?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Environment variables cannot propagate to child processes",
+          "b": "Restrict process and diagnostic access and redact configuration output",
+          "c": "Any configuration output is safe because the value is external",
+          "d": "The managed process can use a production fallback in every environment"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "configuration-sources",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What should a versioned configuration file contain for an externally managed client credential?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The production value outside the main configuration section",
+          "b": "A recoverable local copy placed alongside build resources",
+          "c": "A property declaration and a reference with no usable value",
+          "d": "The current key to ensure every deployment starts successfully"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "configuration-sources",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A production workload receives access denied at startup when resolving its own secret reference. What action aligns with least privilege?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Temporarily grant access to all environments",
+          "b": "Print the raw secret to compare deployments",
+          "c": "Fall back to a development value",
+          "d": "Confirm the workload identity and grant access narrowly to the required operation and version scope"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "signer-permissions",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verifier service needs to validate asymmetric service signatures. What should it obtain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An authenticated copy of the public verification key",
+          "b": "The production private key",
+          "c": "A copy of the key service administration token",
+          "d": "A private backup issued to every verifier"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "configuration-sources",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two environments deploy the same application artifact. How should their keys and workload identity be arranged?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use identical credentials with different configuration names",
+          "b": "Use distinct material and identities with separately scoped permissions",
+          "c": "Permit dev credentials as a production fallback",
+          "d": "Store both in one unrestricted runtime identity"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "repository-incident",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A tracked configuration file is added to the ignore list. What happens to its already committed contents?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "They are removed by the next commit automatically",
+          "b": "They become unreadable to existing clones",
+          "c": "They remain in Git history until separately addressed",
+          "d": "The file becomes a runtime secret manager reference"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "repository-incident",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A defensive scan of approved changes reports a possible secret. Which handling is appropriate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Copy the full value into the shared issue",
+          "b": "Treat scanner output as complete inventory of all usable secrets",
+          "c": "Disable ignore rules and depend entirely on scanning",
+          "d": "Route a redacted alert for triage and retain normal preventive controls"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "rotation-timeline",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A verifier fleet caches the trusted public key catalog. During a planned rotation, signing with the new key starts before the new version is available to verifiers. Which change prevents that failure?",
+        "sample": "PublicKey verificationKey = catalog.get(artifact.keyId());",
+        "language": "java",
+        "choices": {
+          "a": "Publish the new public key, allow verified propagation, then switch signing while retaining old public verification for the drain period",
+          "b": "Retire the previous public key before publishing the new one",
+          "c": "Distribute both private keys to every verifier",
+          "d": "Keep signing indefinitely with both keys on every artifact"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "repository-incident",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A scan confirms a usable production token was committed and later deleted from the current branch tip. Which response step has priority?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add the path to the ignore file and stop there",
+          "b": "Revoke or rotate the token and verify the previous value is no longer accepted",
+          "c": "Wait until repository cleanup completes before revocation",
+          "d": "Post the token to the team for comparison"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "release-controls",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A deployment currently uses the same elevated identity for signing and production key administration. Which design improves the boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Retain full access and increase diagnostic logging of key details",
+          "b": "Grant the signing workload unrestricted export for recovery",
+          "c": "Separate the signing operation from audited, approved rotation control",
+          "d": "Move the same permissions into a shared human service account"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "release-controls",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design a release and incident policy for a service that signs short-lived reports. Development and production share a build artifact, verification keys are cached, and a usable deployment secret is reported in Git. Explain who can act, what changes during planned rotation, and what is checked after exposure.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-no-source-secrets",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The repo holds the configuration contract while the usable value stays in protected runtime delivery.",
+        "b": "The repository contains everything needed to recover the value.",
+        "c": "Copies and access paths exceed the runtime trust boundary.",
+        "d": "Logs are another distribution path for the usable value."
+      },
+      "reason": "The repo holds the configuration contract while the usable value stays in protected runtime delivery.",
+      "rubric": [],
+      "topics": [
+        "study-no-source-secrets"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-process-env",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Process inheritance depends on how children are created.",
+        "b": "The move changes delivery. The value still exists at runtime.",
+        "c": "Diagnostic tooling may still see resolved property values.",
+        "d": "That violates the explicit environment boundary."
+      },
+      "reason": "The move changes delivery. The value still exists at runtime.",
+      "rubric": [],
+      "topics": [
+        "study-process-env"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-config-boundary",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "File placement does not protect committed content.",
+        "b": "The value can be copied into source or packaged artifacts.",
+        "c": "Ordinary settings can be tracked while the value is obtained at runtime.",
+        "d": "Successful startup does not justify weakening custody."
+      },
+      "reason": "Ordinary settings can be tracked while the value is obtained at runtime.",
+      "rubric": [],
+      "topics": [
+        "study-config-boundary"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-runtime-manager",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A narrow denial is not a reason to expand unrelated production access.",
+        "b": "Logging would disclose the value and does not establish authorization.",
+        "c": "A fallback would break production isolation.",
+        "d": "Investigate the relevant permission without opening unrelated namespaces."
+      },
+      "reason": "Investigate the relevant permission without opening unrelated namespaces.",
+      "rubric": [],
+      "topics": [
+        "study-runtime-manager"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-private-custody",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The public key verifies a signature without exposing signing authority.",
+        "b": "Verification does not require private material.",
+        "c": "A verifier needs neither rotation nor administration authority.",
+        "d": "The copy creates unnecessary signing custody."
+      },
+      "reason": "The public key verifies a signature without exposing signing authority.",
+      "rubric": [],
+      "topics": [
+        "study-private-custody"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-environment-isolation",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Names do not isolate the underlying material.",
+        "b": "The deployment boundary limits the impact of an environment’s exposure.",
+        "c": "A development identity then reaches production.",
+        "d": "An unrestricted identity defeats purpose-specific separation."
+      },
+      "reason": "The deployment boundary limits the impact of an environment’s exposure.",
+      "rubric": [],
+      "topics": [
+        "study-environment-isolation"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-git-ignore",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Ignore rules do not change recorded commits.",
+        "b": "A local repository rule cannot change the other copies.",
+        "c": "Ignore rules apply to candidate untracked paths.",
+        "d": "Ignore behavior has no runtime credential semantics."
+      },
+      "reason": "Ignore rules apply to candidate untracked paths.",
+      "rubric": [],
+      "topics": [
+        "study-git-ignore"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-repository-scanning",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That unnecessarily expands distribution.",
+        "b": "Detectors cannot guarantee coverage of every format or repository copy.",
+        "c": "Independent prevention reduces the risk of accidental staging.",
+        "d": "Findings require verification, and scanning has coverage limits."
+      },
+      "reason": "Findings require verification, and scanning has coverage limits.",
+      "rubric": [],
+      "topics": [
+        "study-repository-scanning"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-key-rotation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The ordering protects new verification and still-valid older artifacts.",
+        "b": "That also removes support for still-valid older artifacts.",
+        "c": "Verifiers need public keys only.",
+        "d": "That does not provide a defined cutover or retirement."
+      },
+      "reason": "The ordering protects new verification and still-valid older artifacts.",
+      "rubric": [],
+      "topics": [
+        "study-key-rotation"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-git-exposure",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The previous value remains usable and known.",
+        "b": "This limits active use regardless of history copies.",
+        "c": "That delays containment and leaves other copies unaffected.",
+        "d": "That creates another exposure."
+      },
+      "reason": "This limits active use regardless of history copies.",
+      "rubric": [],
+      "topics": [
+        "study-git-exposure"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-operational-controls",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Logging cannot replace authorization and may disclose material.",
+        "b": "That expands handling and undermines custody.",
+        "c": "A workload can perform its function without broad administrative permission.",
+        "d": "The broad permission and accountability issues persist."
+      },
+      "reason": "A workload can perform its function without broad administrative permission.",
+      "rubric": [],
+      "topics": [
+        "study-operational-controls"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-operational-controls",
+      "correct": [],
+      "feedback": {},
+      "reason": "Track property schema and references only. Give development and production distinct material and workload identities. Keep private signing keys in protected custody. Grant the signing workload only its designated operation and use separately approved and audited rotation access. In planned rotation publish the new public key, allow verifier propagation, switch signing, and retire previous verification after eligible artifacts drain. For exposed usable credentials, revoke or rotate first and verify old-value rejection, investigate access, and coordinate history cleanup. Use redacted audit and startup evidence.",
+      "rubric": [
+        "Show separation of runtime access, rotation and private key custody.",
+        "Sequence planned rotation with propagation and validity assumptions.",
+        "Prioritize verified containment and downstream review after repository exposure.",
+        "Specify environment isolation and redacted operational evidence."
+      ],
+      "topics": [
+        "study-operational-controls"
+      ]
+    }
+  }
+}

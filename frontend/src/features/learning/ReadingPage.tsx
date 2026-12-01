@@ -152,6 +152,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'compare-cors-origins' ? 'Compare origins, trace preflight, and repair a browser deployment' :
     missions[0] === 'inventory-ambient-credentials' ? 'Trace session-bound proof, compare cookie rules, and review a mixed authentication policy' :
     missions[0] === 'inspect-credential-delivery' ? 'Inspect credential custody, trace both BFF hops, and review browser and native designs' :
+    missions[0] === 'inspect-edge-transport' ? 'Trace the edge, inspect browser policy, and verify a production HTTPS release' :
+    missions[0] === 'separate-secret-sources' ? 'Evaluate secret custody, stage key rotation, and contain a repository exposure' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

@@ -81,7 +81,9 @@ class AssessmentEngine {
             Map.entry("device-session-management", 1),
             Map.entry("cors", 1),
             Map.entry("csrf", 1),
-            Map.entry("token-transport-and-browser-storage", 1));
+            Map.entry("token-transport-and-browser-storage", 1),
+            Map.entry("https-and-security-headers", 1),
+            Map.entry("secret-and-key-management", 1));
     private final Map<String, Map<Integer, Package>> releases = new HashMap<>();
 
     AssessmentEngine(ObjectMapper mapper, LessonPackage lessons) {

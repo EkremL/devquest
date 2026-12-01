@@ -48,6 +48,8 @@ import { DeviceDirectory, DeviceRevocation, DeviceQuota, DeviceEvidence, DeviceR
 import { CorsOrigin, CorsTrace, CorsPolicy, CorsCredentials, CorsRelease } from './CorsLab'
 import { CsrfInventory, CsrfTrace, CsrfCookiePolicy, CsrfRepositories, CsrfRelease } from './CsrfLab'
 import { TransportChannels, StorageLifecycle, ScriptBoundary, BffTrace, TransportRelease } from './TransportLab'
+import { EdgeTransport, HstsTimeline, ResponsePolicy, CacheCookie, EdgeRelease } from './HttpsLab'
+import { SecretSources, SecretAccess, SigningRotation, RepositoryBoundary, SecretRelease } from './SecretManagementLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -566,6 +568,16 @@ const activities = {
   'audit-script-visibility': ScriptBoundary,
   'trace-bff-boundary': BffTrace,
   'verify-client-transport-design': TransportRelease,
+  'inspect-edge-transport': EdgeTransport,
+  'measure-hsts-lifetime': HstsTimeline,
+  'compose-browser-response-policy': ResponsePolicy,
+  'compare-cache-cookie-scope': CacheCookie,
+  'check-https-release': EdgeRelease,
+  'separate-secret-sources': SecretSources,
+  'verify-secret-access-matrix': SecretAccess,
+  'rotate-signing-key-safely': SigningRotation,
+  'trace-secret-exposure-response': RepositoryBoundary,
+  'review-secret-release': SecretRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

@@ -1,0 +1,166 @@
+{
+  "key": "https-and-security-headers",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 7 — Production Security",
+    "sessionTitle": "Session 7.4 — HTTPS and Security Headers"
+  },
+  "objectives": {
+    "transport-path": "Separate TLS protection on each network hop from trusted forwarding metadata.",
+    "hsts-window": "Predict HTTPS upgrade behavior before a policy is learned, during its lifetime, and at expiry.",
+    "response-policy": "Choose browser headers by their enforcement boundary and verify the final response.",
+    "delivery-rules": "Review how Cache-Control and secure-cookie attributes affect different HTTP messages.",
+    "edge-release": "Diagnose and repair transport, scheme reconstruction and sensitive caching independently."
+  },
+  "sections": [
+    {
+      "anchor": "transport-path",
+      "title": "Follow the two production transport hops",
+      "objectives": [
+        "transport-path"
+      ]
+    },
+    {
+      "anchor": "hsts-window",
+      "title": "Track the browser’s stored upgrade policy",
+      "objectives": [
+        "hsts-window"
+      ]
+    },
+    {
+      "anchor": "response-policy",
+      "title": "Compose independent browser response controls",
+      "objectives": [
+        "response-policy"
+      ]
+    },
+    {
+      "anchor": "delivery-rules",
+      "title": "Separate response storage from cookie transport",
+      "objectives": [
+        "delivery-rules"
+      ]
+    },
+    {
+      "anchor": "edge-release",
+      "title": "Test the deployed public response",
+      "objectives": [
+        "edge-release"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 738,
+      "sourceLabel": "TLS purpose",
+      "passages": [
+        "study-tls-purpose"
+      ],
+      "objectives": [
+        "transport-path"
+      ]
+    },
+    {
+      "sourceLine": 739,
+      "sourceLabel": "HTTPS in production",
+      "passages": [
+        "study-production-https"
+      ],
+      "objectives": [
+        "edge-release"
+      ]
+    },
+    {
+      "sourceLine": 740,
+      "sourceLabel": "Reverse proxies",
+      "passages": [
+        "study-edge-proxy"
+      ],
+      "objectives": [
+        "transport-path"
+      ]
+    },
+    {
+      "sourceLine": 741,
+      "sourceLabel": "Forwarded headers",
+      "passages": [
+        "study-edge-forwarded"
+      ],
+      "objectives": [
+        "transport-path"
+      ]
+    },
+    {
+      "sourceLine": 742,
+      "sourceLabel": "HSTS",
+      "passages": [
+        "study-hsts-clock"
+      ],
+      "objectives": [
+        "hsts-window"
+      ]
+    },
+    {
+      "sourceLine": 743,
+      "sourceLabel": "Content-Type options",
+      "passages": [
+        "study-declared-types"
+      ],
+      "objectives": [
+        "response-policy"
+      ]
+    },
+    {
+      "sourceLine": 744,
+      "sourceLabel": "Content Security Policy overview",
+      "passages": [
+        "study-source-policy"
+      ],
+      "objectives": [
+        "response-policy"
+      ]
+    },
+    {
+      "sourceLine": 745,
+      "sourceLabel": "Frame options",
+      "passages": [
+        "study-frame-policy"
+      ],
+      "objectives": [
+        "response-policy"
+      ]
+    },
+    {
+      "sourceLine": 746,
+      "sourceLabel": "Referrer policy",
+      "passages": [
+        "study-referrer-policy"
+      ],
+      "objectives": [
+        "response-policy"
+      ]
+    },
+    {
+      "sourceLine": 747,
+      "sourceLabel": "Cache-control for sensitive responses",
+      "passages": [
+        "study-cache-scope"
+      ],
+      "objectives": [
+        "delivery-rules"
+      ]
+    },
+    {
+      "sourceLine": 748,
+      "sourceLabel": "Secure-cookie attributes",
+      "passages": [
+        "study-cookie-attributes"
+      ],
+      "objectives": [
+        "delivery-rules"
+      ]
+    }
+  ]
+}

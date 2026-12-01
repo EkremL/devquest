@@ -1,0 +1,399 @@
+{
+  "paper": {
+    "key": "https-and-security-headers",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "HTTPS and Security Headers",
+    "context": "Review a fictional report dashboard served through a reverse proxy in a production-like topology.",
+    "objectives": {
+      "transport-path": "Separate TLS protection on each network hop from trusted forwarding metadata.",
+      "hsts-window": "Predict HTTPS upgrade behavior before a policy is learned, during its lifetime, and at expiry.",
+      "response-policy": "Choose browser headers by their enforcement boundary and verify the final response.",
+      "delivery-rules": "Review how Cache-Control and secure-cookie attributes affect different HTTP messages.",
+      "edge-release": "Diagnose and repair transport, scheme reconstruction and sensitive caching independently."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "transport-path",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which property does a correctly verified HTTPS connection provide for its own network hop?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Confidentiality and integrity in transit with server identity verification",
+          "b": "Permission to read any resource from the connected host",
+          "c": "Encryption on every subsequent network link",
+          "d": "A guarantee that the receiver never stores the data"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "transport-path",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A reverse proxy terminates browser TLS and opens a plaintext request to the app. Where does the public TLS channel end?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "At the application controller",
+          "b": "At the reverse proxy",
+          "c": "At the browser’s local cache",
+          "d": "At every destination using the same hostname"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "hsts-window",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A browser holds a valid HSTS policy for a host and the user enters its HTTP URL. What happens within scope?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The browser sends HTTP and waits for a redirect",
+          "b": "The browser sends HTTP with a special integrity header",
+          "c": "The browser upgrades to HTTPS before sending the request",
+          "d": "The app receives HTTP but adds Secure to its response"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "response-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A JavaScript asset starts returning text/plain with nosniff and is no longer executed. Which repair preserves the browser control?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Remove nosniff from all responses",
+          "b": "Add a longer HSTS lifetime",
+          "c": "Allow the app to be framed by the asset host",
+          "d": "Serve the asset with an appropriate JavaScript Content-Type"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "response-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A team adds a policy intended to restrict script loads and wants to observe impact before blocking. Which policy mode fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use Content-Security-Policy-Report-Only for the trial",
+          "b": "Emit X-Frame-Options: DENY",
+          "c": "Remove Content-Type from scripts first",
+          "d": "Use a cache no-store directive"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "response-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A private browser dashboard must reject embedding at any ancestor. What control directly expresses that requirement?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "CSP script-src 'self' by itself",
+          "b": "An enforcing CSP with frame-ancestors 'none'",
+          "c": "Referrer-Policy: no-referrer",
+          "d": "A Secure cookie without any embedding control"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "response-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Under strict-origin-when-cross-origin, a page navigates from HTTPS to another HTTPS origin. What referrer detail normally goes out?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The full path and query",
+          "b": "The target origin",
+          "c": "The page’s origin only",
+          "d": "No header solely because the hosts differ"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "delivery-rules",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which attribute restricts session-cookie transport to a secure connection under browser policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "HttpOnly",
+          "b": "SameSite=Lax",
+          "c": "Path=/account",
+          "d": "Secure"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "transport-path",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "After a proxy migration, generated redirects name an internal HTTP URL. Which remediation restores the public scheme with a defensible trust boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Normalize forwarding metadata at the trusted edge, restrict origin access, and process it before URL generation",
+          "b": "Read any Forwarded header from any peer because its syntax is standardized",
+          "c": "Emit HSTS from the controller without fixing scheme reconstruction",
+          "d": "Replace the edge certificate while leaving metadata handling as-is"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "delivery-rules",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A Spring controller sets Cache-Control: private on a personal export. Tests require caches to avoid storing it. What must change?",
+        "sample": "response.setHeader(\"Cache-Control\", \"private\");",
+        "language": "java",
+        "choices": {
+          "a": "Use no-cache and keep assuming it forbids storage",
+          "b": "Send no-store for the export and verify the delivered response through the edge",
+          "c": "Use Secure on the session cookie only",
+          "d": "Increase the HSTS max-age"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "edge-release",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A production dashboard has a valid certificate at the edge. Its application origin moves onto a shared internal network. Which new check is necessary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Require a longer browser HSTS lifetime as the only action",
+          "b": "Use a more restrictive CSP as the only action",
+          "c": "Configure and verify TLS with certificate validation on the edge-to-origin hop",
+          "d": "Add a different public port while keeping origin transport unchanged"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "edge-release",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a deployment with valid public HTTPS, an origin on a shared network, internal HTTP redirects, and personal exports carrying Cache-Control: private. Provide a targeted repair plan and the evidence you would collect.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-tls-purpose",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "TLS supplies these channel properties for the verified connection.",
+        "b": "Authorization is enforced by the application.",
+        "c": "Each hop needs its own transport protection.",
+        "d": "Cache and storage policy are separate."
+      },
+      "reason": "TLS supplies these channel properties for the verified connection.",
+      "rubric": [],
+      "topics": [
+        "study-tls-purpose"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-edge-proxy",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The controller receives traffic from the new origin connection.",
+        "b": "The connection to the app is a separate hop.",
+        "c": "The cache is not the remote TLS peer.",
+        "d": "Certificate identity does not extend a live channel to other peers."
+      },
+      "reason": "The connection to the app is a separate hop.",
+      "rubric": [],
+      "topics": [
+        "study-edge-proxy"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-hsts-clock",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That describes a possible flow without a current HSTS entry.",
+        "b": "The upgrade changes the scheme.",
+        "c": "The stored policy acts before network dispatch.",
+        "d": "A cookie attribute cannot apply an HSTS upgrade."
+      },
+      "reason": "The stored policy acts before network dispatch.",
+      "rubric": [],
+      "topics": [
+        "study-hsts-clock"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-declared-types",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That discards the independent browser protection.",
+        "b": "HSTS controls scheme rather than media type.",
+        "c": "Framing does not fix MIME handling.",
+        "d": "The content declaration should match its intended script role."
+      },
+      "reason": "The content declaration should match its intended script role.",
+      "rubric": [],
+      "topics": [
+        "study-declared-types"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-source-policy",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Reporting helps evaluate policy impact without applying enforcement in that trial.",
+        "b": "That covers embedding rather than script directives.",
+        "c": "Correct media types remain necessary.",
+        "d": "Cache policy does not evaluate script-source decisions."
+      },
+      "reason": "Reporting helps evaluate policy impact without applying enforcement in that trial.",
+      "rubric": [],
+      "topics": [
+        "study-source-policy"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-frame-policy",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That constrains script origins, not who embeds the page.",
+        "b": "The directive directly controls document ancestors.",
+        "c": "That suppresses referrer data.",
+        "d": "Cookie transport does not define frame policy."
+      },
+      "reason": "The directive directly controls document ancestors.",
+      "rubric": [],
+      "topics": [
+        "study-frame-policy"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-referrer-policy",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The policy limits detail across origins.",
+        "b": "The referrer identifies the initiating page, subject to policy.",
+        "c": "The policy strips path and query on this cross-origin navigation without a downgrade.",
+        "d": "The selected policy can send the source origin for this case."
+      },
+      "reason": "The policy strips path and query on this cross-origin navigation without a downgrade.",
+      "rubric": [],
+      "topics": [
+        "study-referrer-policy"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-cookie-attributes",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "HttpOnly governs access through script APIs.",
+        "b": "SameSite describes site relationships, not secure transport.",
+        "c": "Path influences where the cookie is eligible.",
+        "d": "Secure governs secure-channel transport."
+      },
+      "reason": "Secure governs secure-channel transport.",
+      "rubric": [],
+      "topics": [
+        "study-cookie-attributes"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-edge-forwarded",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Those controls establish provenance and reconstruct the public request.",
+        "b": "Syntax does not establish trust.",
+        "c": "The browser policy cannot rewrite application-generated internal URLs.",
+        "d": "The valid public TLS path does not fix the independent scheme view."
+      },
+      "reason": "Those controls establish provenance and reconstruct the public request.",
+      "rubric": [],
+      "topics": [
+        "study-edge-forwarded"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-cache-scope",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "No-cache requires validation before reuse.",
+        "b": "Private still allows private caching. Header writers can preserve explicit values.",
+        "c": "Cookie transport does not dictate response storage.",
+        "d": "HSTS is unrelated to storage."
+      },
+      "reason": "Private still allows private caching. Header writers can preserve explicit values.",
+      "rubric": [],
+      "topics": [
+        "study-cache-scope"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-production-https",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The policy does not affect the origin connection.",
+        "b": "CSP governs browser behavior.",
+        "c": "The rear connection crosses its own network boundary.",
+        "d": "A different port does not secure the origin link."
+      },
+      "reason": "The rear connection crosses its own network boundary.",
+      "rubric": [],
+      "topics": [
+        "study-production-https"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-production-https",
+      "correct": [],
+      "feedback": {},
+      "reason": "Validate TLS from the proxy to the origin independently of the public certificate. Normalize scheme and host at the trusted edge, restrict direct origin reachability, and verify public redirects generated after forwarded-header processing. For personal exports, use no-store and inspect the actual response through the edge on both success and applicable errors. Keep cookie attributes and browser response policies explicit. Test HSTS over public HTTPS and record sanitized results without exposing credential values.",
+      "rubric": [
+        "Separate the front and rear TLS guarantees.",
+        "Specify forwarded-header provenance and an observable redirect check.",
+        "Explain private versus no-store and test the final response.",
+        "Retain independent cookie and browser-header checks."
+      ],
+      "topics": [
+        "study-edge-forwarded",
+        "study-cache-scope",
+        "study-production-https"
+      ]
+    }
+  }
+}

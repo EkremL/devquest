@@ -1,0 +1,54 @@
+.https-lab {
+  background: radial-gradient(ellipse at top right, rgb(59 130 246 / 17%), transparent 62%), #111a2e;
+  border-color: rgb(96 165 250 / 34%);
+}
+
+.https-timeline,
+.https-policies,
+.https-cache-results,
+.https-evidence {
+  width: 100%;
+  min-width: 0;
+}
+
+.https-policies,
+.https-cache-results {
+  display: grid;
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.https-policies li,
+.https-cache-results p,
+.https-evidence {
+  margin: 0;
+  padding: .8rem;
+  border: 1px solid rgb(96 165 250 / 25%);
+  border-radius: .55rem;
+  background: #0f192b;
+  overflow-wrap: anywhere;
+}
+
+.https-policies li {
+  display: grid;
+  gap: .35rem;
+}
+
+.https-policies li label {
+  display: flex;
+  gap: .5rem;
+  align-items: baseline;
+}
+
+.https-policies code,
+.https-cache-results strong {
+  color: #a7f3d0;
+}
+
+@media (min-width: 760px) {
+  .https-cache-results {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
