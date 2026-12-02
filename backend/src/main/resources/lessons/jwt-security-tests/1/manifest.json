@@ -1,0 +1,166 @@
+{
+  "key": "jwt-security-tests",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 8 — Testing and Debugging",
+    "sessionTitle": "Session 8.5 — JWT Security Tests"
+  },
+  "objectives": {
+    "bearer-trace": "Distinguish absent, unsupported, unparseable and unverifiable credentials.",
+    "claim-matrix": "Isolate expected activation, expiry, issuer and application-specific claim behavior.",
+    "verification-coverage": "Prove positive authentication with the intended resolver and real decoder while retaining seeded policy tests.",
+    "authority-coverage": "Distinguish required claim validation, authority conversion and insufficient permission.",
+    "decoder-regression": "Verify audience with the real decoder and keep route-policy evidence separate."
+  },
+  "sections": [
+    {
+      "anchor": "bearer-trace",
+      "title": "Find the first rejected credential stage",
+      "objectives": [
+        "bearer-trace"
+      ]
+    },
+    {
+      "anchor": "claim-matrix",
+      "title": "Exercise strict timestamp and claim boundaries",
+      "objectives": [
+        "claim-matrix"
+      ]
+    },
+    {
+      "anchor": "verification-coverage",
+      "title": "Separate supplied identity from cryptographic evidence",
+      "objectives": [
+        "verification-coverage"
+      ]
+    },
+    {
+      "anchor": "authority-coverage",
+      "title": "Trace accepted claims into an authorization decision",
+      "objectives": [
+        "authority-coverage"
+      ]
+    },
+    {
+      "anchor": "decoder-regression",
+      "title": "Detect a missing validator in a passing suite",
+      "objectives": [
+        "decoder-regression"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 897,
+      "sourceLabel": "Missing bearer token",
+      "passages": [
+        "study-jwt-missing"
+      ],
+      "objectives": [
+        "bearer-trace"
+      ]
+    },
+    {
+      "sourceLine": 898,
+      "sourceLabel": "Invalid bearer scheme",
+      "passages": [
+        "study-jwt-scheme"
+      ],
+      "objectives": [
+        "bearer-trace"
+      ]
+    },
+    {
+      "sourceLine": 899,
+      "sourceLabel": "Malformed JWT",
+      "passages": [
+        "study-jwt-malformed"
+      ],
+      "objectives": [
+        "bearer-trace"
+      ]
+    },
+    {
+      "sourceLine": 900,
+      "sourceLabel": "Invalid signature",
+      "passages": [
+        "study-jwt-signature"
+      ],
+      "objectives": [
+        "bearer-trace"
+      ]
+    },
+    {
+      "sourceLine": 901,
+      "sourceLabel": "Expired JWT",
+      "passages": [
+        "study-jwt-expired"
+      ],
+      "objectives": [
+        "claim-matrix"
+      ]
+    },
+    {
+      "sourceLine": 902,
+      "sourceLabel": "Future `nbf`",
+      "passages": [
+        "study-jwt-not-before"
+      ],
+      "objectives": [
+        "claim-matrix"
+      ]
+    },
+    {
+      "sourceLine": 903,
+      "sourceLabel": "Incorrect issuer",
+      "passages": [
+        "study-jwt-issuer"
+      ],
+      "objectives": [
+        "claim-matrix"
+      ]
+    },
+    {
+      "sourceLine": 904,
+      "sourceLabel": "Incorrect audience",
+      "passages": [
+        "study-jwt-audience"
+      ],
+      "objectives": [
+        "decoder-regression"
+      ]
+    },
+    {
+      "sourceLine": 905,
+      "sourceLabel": "Missing required claim",
+      "passages": [
+        "study-jwt-required"
+      ],
+      "objectives": [
+        "claim-matrix"
+      ]
+    },
+    {
+      "sourceLine": 906,
+      "sourceLabel": "Incorrect authority claim",
+      "passages": [
+        "study-jwt-authority"
+      ],
+      "objectives": [
+        "authority-coverage"
+      ]
+    },
+    {
+      "sourceLine": 907,
+      "sourceLabel": "Valid token",
+      "passages": [
+        "study-jwt-valid"
+      ],
+      "objectives": [
+        "verification-coverage"
+      ]
+    }
+  ]
+}

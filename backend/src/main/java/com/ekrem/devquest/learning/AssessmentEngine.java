@@ -91,7 +91,9 @@ class AssessmentEngine {
             Map.entry("defense-in-depth", 1),
             Map.entry("security-test-strategy", 1),
             Map.entry("authentication-unit-tests", 1),
-            Map.entry("spring-security-test", 1));
+            Map.entry("spring-security-test", 1),
+            Map.entry("mockmvc-endpoint-tests", 1),
+            Map.entry("jwt-security-tests", 1));
     private final Map<String, Map<Integer, Package>> releases = new HashMap<>();
 
     AssessmentEngine(ObjectMapper mapper, LessonPackage lessons) {

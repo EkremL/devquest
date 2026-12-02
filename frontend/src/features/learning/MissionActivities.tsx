@@ -58,6 +58,8 @@ import { LayeredReportTrace, IndependentGuards, LayeredOperations, DependencyRev
 import { SecurityTestLayers, MissingFilterEvidence, SecurityScenarioMatrix, SecurityFixtureReview, SecurityEvidenceRelease } from './SecurityTestStrategyLab'
 import { RegistrationUnitTrace, AccountUnitMatrix, UnitAssertionBench, RefreshUnitTrace, AuthUnitRegression } from './AuthUnitLab'
 import { SecurityContextInspector, TestAuthorityBench, TestRequestTrace, TestPrincipalCompatibility, SpringTestRepair } from './SpringContextLab'
+import { EndpointPathTest, EndpointAuthorityMatrix, EndpointScopeTest, EndpointErrorAssertions, EndpointRegressionReview } from './EndpointTestsLab'
+import { BearerFixtureTrace, JwtClaimMatrix, JwtCoverageBench, JwtAuthorityEvidence, JwtRegressionReview } from './JwtTestsLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -626,6 +628,16 @@ const activities = {
   'trace-test-request-security': TestRequestTrace,
   'diagnose-test-principal-type': TestPrincipalCompatibility,
   'repair-security-test-suite': SpringTestRepair,
+  'trace-mvc-endpoint-contract': EndpointPathTest,
+  'build-endpoint-authority-matrix': EndpointAuthorityMatrix,
+  'test-organizational-scope': EndpointScopeTest,
+  'inspect-endpoint-error-evidence': EndpointErrorAssertions,
+  'repair-endpoint-regression': EndpointRegressionReview,
+  'trace-bearer-resolution': BearerFixtureTrace,
+  'verify-jwt-claim-matrix': JwtClaimMatrix,
+  'distinguish-jwt-test-boundaries': JwtCoverageBench,
+  'trace-jwt-authority-mapping': JwtAuthorityEvidence,
+  'detect-jwt-validation-regression': JwtRegressionReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

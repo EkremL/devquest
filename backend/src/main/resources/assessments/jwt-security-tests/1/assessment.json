@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "jwt-security-tests",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "JWT Security Tests",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "bearer-trace": "Distinguish absent, unsupported, unparseable and unverifiable credentials.",
+      "claim-matrix": "Isolate expected activation, expiry, issuer and application-specific claim behavior.",
+      "verification-coverage": "Prove positive authentication with the intended resolver and real decoder while retaining seeded policy tests.",
+      "authority-coverage": "Distinguish required claim validation, authority conversion and insufficient permission.",
+      "decoder-regression": "Verify audience with the real decoder and keep route-policy evidence separate."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "bearer-trace",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A protected bearer-only route receives a request without Authorization. Which assertion demonstrates the intended boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The configured entry point responds and no identity or protected effect is created",
+          "b": "The decoder reports an invalid signature",
+          "c": "The request was valid but lacked write scope",
+          "d": "The parser dropped a claim"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "bearer-trace",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The default bearer resolver sees an unsupported scheme. Which statement follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "It always decodes the remainder as a JWT",
+          "b": "It returns no bearer candidate for that scheme",
+          "c": "It always sends 403 itself",
+          "d": "It establishes a principal without credentials"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "bearer-trace",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A candidate is resolved but the decoder cannot parse it. Where is the fixture rejected?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Authorization after successful authentication",
+          "b": "Audience comparison after claim conversion",
+          "c": "Credential decoding before a principal is established",
+          "d": "A repository permission lookup"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "bearer-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which offline pair verifies trust in a particular key?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Parse the same JWT twice",
+          "b": "Check that both keys have equal lengths",
+          "c": "Use two seeded JWT principals",
+          "d": "Decode the same signed fixture with the intended public key and with an unrelated verification key"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "claim-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A policy explicitly requires now.isBefore(exp). What outcome should a fixed-clock test expect at exp?",
+        "sample": "clock.instant().isBefore(jwt.getExpiresAt())",
+        "language": "java",
+        "choices": {
+          "a": "The fixture is rejected",
+          "b": "The fixture is accepted until a scheduler ticks",
+          "c": "The fixture is accepted if the signature verifies",
+          "d": "It depends on the browser time zone"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "claim-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The configured policy uses zero leeway and rejects only when now is before nbf. Which pair tests activation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Two instants well after nbf",
+          "b": "One instant before nbf rejected and exactly at nbf accepted",
+          "c": "Only an expiry mismatch",
+          "d": "A seeded authenticated user with a named role"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "claim-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A fixture signature is valid under the test key but the issuer differs from the configured value. Which behavior establishes issuer validation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept it and let role checks resolve the mismatch",
+          "b": "Accept every token that shares the test key",
+          "c": "The decoder rejects the fixture before creating authentication",
+          "d": "Only verify the outgoing challenge header"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "claim-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Workspace is explicitly required for this profile. What should a test with no workspace claim expect?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A universal JWT syntax failure",
+          "b": "Authentication plus an automatically granted workspace",
+          "c": "Automatic conversion to an administrator",
+          "d": "Credential rejection under the configured claim policy"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "verification-coverage",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A MockMvc jwt() test passes and shows a writer can reach the route. Which evidence still matters for accepting real credentials?",
+        "sample": "get(\"/reports\").with(jwt());",
+        "language": "java",
+        "choices": {
+          "a": "A real decoder test using a trusted signed fixture and the intended validators",
+          "b": "Another jwt() test with the same authority",
+          "c": "Only writing the signed fixture to a file",
+          "d": "Matching an arbitrary token string in a stub"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "authority-coverage",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A verified JWT has reports.read but the route expects SCOPE_reports.write. What should the illustrated route do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reject the signature because the scope differs",
+          "b": "Deny the authenticated caller for insufficient authority",
+          "c": "Accept because any scope authorizes a write",
+          "d": "Treat the caller as anonymous in every configuration"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "decoder-regression",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A green seeded-principal suite catches no defect after audience validation is removed. Which regression closes the gap?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add a mocked context with a different role only",
+          "b": "Assert that the configured issuer string exists",
+          "c": "Use the actual decoder with matching and different audience fixtures",
+          "d": "Check the number of response headers"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "decoder-regression",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design regression evidence for a bearer-only report write. Include input failures, real verification and claims, and separate authorization evidence.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-jwt-missing",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "No credential candidate exists under this configuration.",
+        "b": "No value reached the decoder.",
+        "c": "Authentication was not established.",
+        "d": "There was no token to parse."
+      },
+      "reason": "No credential candidate exists under this configuration.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-missing"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-jwt-scheme",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The scheme gates extraction.",
+        "b": "Other enabled authentication mechanisms may still handle the request.",
+        "c": "Entry-point behavior belongs to surrounding configuration.",
+        "d": "The resolver does not establish identity."
+      },
+      "reason": "Other enabled authentication mechanisms may still handle the request.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-scheme"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-jwt-malformed",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "No validated principal exists.",
+        "b": "Structure fails before claims can be validated.",
+        "c": "A header candidate can still fail structural decoding.",
+        "d": "That is downstream."
+      },
+      "reason": "A header candidate can still fail structural decoding.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-malformed"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-jwt-signature",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Parsing cannot establish signature trust.",
+        "b": "Compatible size does not imply matching trust.",
+        "c": "They do not exercise cryptography.",
+        "d": "Hold the signed artifact constant and vary the trust input."
+      },
+      "reason": "Hold the signed artifact constant and vary the trust input.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-signature"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-jwt-expired",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The predicate is false at equality.",
+        "b": "The policy evaluates the supplied time.",
+        "c": "Signature and time are separate conditions.",
+        "d": "Instant comparison does not use local formatting."
+      },
+      "reason": "The predicate is false at equality.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-expired"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-jwt-not-before",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "They do not distinguish the cutoff.",
+        "b": "The pair tests both sides of the activation rule.",
+        "c": "That changes the wrong claim.",
+        "d": "It does not exercise activation."
+      },
+      "reason": "The pair tests both sides of the activation rule.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-not-before"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-jwt-issuer",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Role checks do not establish issuer.",
+        "b": "That omits the issuer policy.",
+        "c": "Configured issuer checks remain required independently.",
+        "d": "The challenge does not isolate its cause."
+      },
+      "reason": "Configured issuer checks remain required independently.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-issuer"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-jwt-required",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "JWT does not universally require this private claim.",
+        "b": "A default workspace was not configured.",
+        "c": "No such authority follows from a missing claim.",
+        "d": "The rejection is an application decision."
+      },
+      "reason": "The rejection is an application decision.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-required"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-jwt-valid",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The seeded identity does not run signature or claim validation.",
+        "b": "The decoder remains outside the path.",
+        "c": "That does not verify it.",
+        "d": "The real cryptographic boundary is still excluded."
+      },
+      "reason": "The seeded identity does not run signature or claim validation.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-valid"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-jwt-authority",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Signature verification is already successful.",
+        "b": "The converted authority is valid but does not match the rule.",
+        "c": "The route requires an exact permission.",
+        "d": "Authentication still exists in this scenario."
+      },
+      "reason": "The converted authority is valid but does not match the rule.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-authority"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-jwt-audience",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That changes authority and bypasses decoding.",
+        "b": "Issuer and audience are distinct.",
+        "c": "This exercises recipient validation without changing the authorization tests.",
+        "d": "Header count does not verify a claim."
+      },
+      "reason": "This exercises recipient validation without changing the authorization tests.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-audience"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-jwt-audience",
+      "correct": [],
+      "feedback": {},
+      "reason": "Verify missing and unsupported schemes under the configured entry point and reject undecodable input. Use ephemeral fixture trust, actual signature verification, explicit issuer, audience and required-claim checks, and a fixed clock for exp and nbf. Verify conversion to the intended authorities and a valid read-only token denied for writing. Keep seeded MockMvc cases and separate them from real verifier evidence.",
+      "rubric": [
+        "Distinguish resolution, validation and authorization.",
+        "Check real signature, trusted key and explicit claim policy.",
+        "Cover exact time boundaries and a valid insufficient-authority case.",
+        "State the limits of seeded authentication and offline verification."
+      ],
+      "topics": [
+        "study-jwt-audience"
+      ]
+    }
+  }
+}

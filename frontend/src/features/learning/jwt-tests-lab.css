@@ -1,0 +1,24 @@
+.jwt-tests-lab {
+  background: radial-gradient(ellipse at top right, rgb(14 165 233 / 16%), transparent 66%), #111f2f;
+  border-color: rgb(56 189 248 / 33%);
+}
+
+.jwt-coverage {
+  display: grid;
+  gap: .65rem;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr));
+  width: 100%;
+  min-width: 0;
+}
+
+.jwt-coverage > div {
+  display: grid;
+  gap: .35rem;
+  padding: .8rem;
+  border: 1px solid rgb(56 189 248 / 25%);
+  border-radius: .6rem;
+  background: #0d1727;
+  overflow-wrap: anywhere;
+}
+
+.jwt-coverage span { color: #bae6fd; }

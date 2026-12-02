@@ -1,0 +1,156 @@
+{
+  "key": "mockmvc-endpoint-tests",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 8 — Testing and Debugging",
+    "sessionTitle": "Session 8.4 — MockMvc Endpoint Tests"
+  },
+  "objectives": {
+    "endpoint-path": "Verify dispatch and access boundaries in the real configured chain.",
+    "authority-matrix": "Distinguish role-prefix behavior from literal permission checks.",
+    "stored-scope": "Verify owner, manager and administrator behavior against authoritative scope.",
+    "response-evidence": "Verify status, media type, challenge, safe JSON and absent sensitive fields.",
+    "endpoint-regression": "Find missing route, organizational scope and side-effect assertions."
+  },
+  "sections": [
+    {
+      "anchor": "endpoint-path",
+      "title": "Trace a public and protected request",
+      "objectives": [
+        "endpoint-path"
+      ]
+    },
+    {
+      "anchor": "authority-matrix",
+      "title": "Build role and permission pairs",
+      "objectives": [
+        "authority-matrix"
+      ]
+    },
+    {
+      "anchor": "stored-scope",
+      "title": "Test real organizational decisions",
+      "objectives": [
+        "stored-scope"
+      ]
+    },
+    {
+      "anchor": "response-evidence",
+      "title": "Inspect the entire public error contract",
+      "objectives": [
+        "response-evidence"
+      ]
+    },
+    {
+      "anchor": "endpoint-regression",
+      "title": "Reconstruct missing regression evidence",
+      "objectives": [
+        "endpoint-regression"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 884,
+      "sourceLabel": "Public endpoint tests",
+      "passages": [
+        "study-mvc-public"
+      ],
+      "objectives": [
+        "endpoint-path"
+      ]
+    },
+    {
+      "sourceLine": 885,
+      "sourceLabel": "Protected endpoint tests",
+      "passages": [
+        "study-mvc-protected"
+      ],
+      "objectives": [
+        "endpoint-path"
+      ]
+    },
+    {
+      "sourceLine": 886,
+      "sourceLabel": "401 tests",
+      "passages": [
+        "study-mvc-401"
+      ],
+      "objectives": [
+        "endpoint-path"
+      ]
+    },
+    {
+      "sourceLine": 887,
+      "sourceLabel": "403 tests",
+      "passages": [
+        "study-mvc-403"
+      ],
+      "objectives": [
+        "endpoint-regression"
+      ]
+    },
+    {
+      "sourceLine": 888,
+      "sourceLabel": "Role tests",
+      "passages": [
+        "study-mvc-roles"
+      ],
+      "objectives": [
+        "authority-matrix"
+      ]
+    },
+    {
+      "sourceLine": 889,
+      "sourceLabel": "Permission tests",
+      "passages": [
+        "study-mvc-permission"
+      ],
+      "objectives": [
+        "authority-matrix"
+      ]
+    },
+    {
+      "sourceLine": 890,
+      "sourceLabel": "Ownership tests",
+      "passages": [
+        "study-mvc-owner"
+      ],
+      "objectives": [
+        "stored-scope"
+      ]
+    },
+    {
+      "sourceLine": 891,
+      "sourceLabel": "Manager-policy tests",
+      "passages": [
+        "study-mvc-manager"
+      ],
+      "objectives": [
+        "stored-scope"
+      ]
+    },
+    {
+      "sourceLine": 892,
+      "sourceLabel": "Administrator-policy tests",
+      "passages": [
+        "study-mvc-admin"
+      ],
+      "objectives": [
+        "stored-scope"
+      ]
+    },
+    {
+      "sourceLine": 893,
+      "sourceLabel": "Error-response assertions",
+      "passages": [
+        "study-mvc-errors"
+      ],
+      "objectives": [
+        "response-evidence"
+      ]
+    }
+  ]
+}

@@ -56,6 +56,8 @@ export const missionIds = [
   'explore-security-test-boundaries', 'detect-missing-auth-evidence', 'verify-security-scenario-matrix', 'inspect-isolated-test-fixtures', 'review-security-evidence-plan',
   'trace-registration-unit', 'cover-account-unit-states', 'compare-auth-unit-assertions', 'trace-refresh-unit', 'detect-auth-unit-regressions',
   'inspect-security-test-context', 'resolve-security-test-authorities', 'trace-test-request-security', 'diagnose-test-principal-type', 'repair-security-test-suite',
+  'trace-mvc-endpoint-contract', 'build-endpoint-authority-matrix', 'test-organizational-scope', 'inspect-endpoint-error-evidence', 'repair-endpoint-regression',
+  'trace-bearer-resolution', 'verify-jwt-claim-matrix', 'distinguish-jwt-test-boundaries', 'trace-jwt-authority-mapping', 'detect-jwt-validation-regression',
 ] as const
 
 export type MissionId = typeof missionIds[number]
