@@ -1,0 +1,35 @@
+.defense-lab {
+  background: radial-gradient(ellipse at top right, rgb(14 165 233 / 16%), transparent 63%), #122036;
+  border-color: rgb(56 189 248 / 31%);
+}
+
+.defense-compare,
+.defense-evidence {
+  width: 100%;
+  min-width: 0;
+}
+
+.defense-compare {
+  display: grid;
+  gap: .65rem;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr));
+}
+
+.defense-compare > div,
+.defense-evidence {
+  margin: 0;
+  padding: .8rem;
+  border: 1px solid rgb(56 189 248 / 26%);
+  border-radius: .6rem;
+  background: #101a2b;
+  overflow-wrap: anywhere;
+}
+
+.defense-compare > div {
+  display: grid;
+  gap: .4rem;
+}
+
+.defense-compare span {
+  color: #aed8eb;
+}

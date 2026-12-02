@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "defense-in-depth",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Defense in Depth",
+    "context": "Review a fictional report service with a gateway, application ownership policy, database constraints, and audit operations.",
+    "objectives": {
+      "layered-write-path": "Explain which layer owns reachability, admission, authorization and durable invariants.",
+      "trust-independence": "Identify common-mode failure and verify separately enforced authorization and storage facts.",
+      "operations-triage": "Distinguish prevention, detection gaps, and coordinated response using scoped evidence.",
+      "dependency-inventory": "Prioritize applicability and verify remediation using the deployed artifact and relevant tests.",
+      "layered-release-review": "Review secure defaults, independent controls and the checks needed to support deployment decisions."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "layered-write-path",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A production origin is reachable only from the expected gateway subnet. What does that establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A network reachability restriction",
+          "b": "Verified ownership of every requested report",
+          "c": "A correct database revision for every write",
+          "d": "A successful authentication decision for every connected caller"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "layered-write-path",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which gateway policy directly bounds the amount of data admitted before the service handles a report request?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A database foreign key",
+          "b": "An explicit maximum request size",
+          "c": "A resource ownership decision in the service",
+          "d": "An alert for a slowly rendering report"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "layered-write-path",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The gateway accepts an authenticated route request. What input is still needed to allow a particular workspace write?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The user interface’s visible edit button",
+          "b": "The gateway’s successful size check",
+          "c": "The verified caller’s action and authoritative workspace scope",
+          "d": "The requested workspace text alone"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "layered-write-path",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two authorized requests attempt to create the same report revision concurrently. Which mechanism directly protects the persistent invariant?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A per-request duplicate check before saving",
+          "b": "A gateway limit greater than one request",
+          "c": "An audit event after each write",
+          "d": "A database uniqueness constraint over the intended revision key"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "trust-independence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The gateway and service both use the same stale ownership snapshot. What failure should the design review identify?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Both controls can agree on an incorrect decision because they share an input",
+          "b": "The service always sees current ownership when the gateway passes",
+          "c": "The database will reject every out-of-scope operation through uniqueness",
+          "d": "Two matching decisions prove the cache was correct"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "operations-triage",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The collector misses several minutes of audit events. What can an incident reviewer conclude about the missing interval?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Every write succeeded",
+          "b": "The evidence is incomplete and the collection gap needs investigation",
+          "c": "Every unauthorized request was prevented",
+          "d": "It is safe to discard the remaining records"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "operations-triage",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A protected audit stream reports a committed change outside expected scope. Which response is appropriate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Delete the suspicious event after capturing an informal note",
+          "b": "Restate the policy without validating live behavior",
+          "c": "Preserve relevant evidence, contain risk, and verify recovery with the responsible team",
+          "d": "Disable detection until the change is understood"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "dependency-inventory",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The build manifest changes to a fixed library version. What additional evidence supports closing the update?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Check only that the manifest was committed",
+          "b": "Disable the advisory rule after the source edit",
+          "c": "Confirm a different non-runtime dependency was updated",
+          "d": "Verify the deployed artifact and the relevant runtime regressions"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "dependency-inventory",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A scanner reports comparable advisories for a confirmed reachable runtime component and a tool used only in CI. What is a defensible prioritization?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Prioritize the confirmed affected runtime path while assessing the CI tool’s own exposure",
+          "b": "Assume the CI finding cannot affect published artifacts",
+          "c": "Close both findings because no incident was seen",
+          "d": "Prioritize solely by dependency list order"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "layered-release-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A service adds a new protected route. Its chain currently ends with a broad permit fallback. Which change best supports safe expansion?",
+        "sample": "http.authorizeHttpRequests(rules -> rules.anyRequest().denyAll());",
+        "language": "java",
+        "choices": {
+          "a": "Use a stronger log level for all allowed requests",
+          "b": "Declare the intended exceptions and use a deny-by-default fallback for unreviewed requests",
+          "c": "Rely exclusively on the route’s current UI visibility",
+          "d": "Increase request size filtering for that route"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "layered-release-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A release checklist records successful login and a successful report write. Which extra evidence addresses concurrent data integrity and resource denial?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Two more positive login examples",
+          "b": "A screenshot of the gateway configuration",
+          "c": "A wrong-workspace request with unchanged state and a duplicate revision test against the real constraint",
+          "d": "A test that the dependency inventory exists"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "layered-release-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a report release where gateway admission is present, workspace ownership is cached, and two clients can try to create the same revision. Monitoring has one incomplete interval. Propose independent enforcement and evidence before approval.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-network-boundary",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The restriction reduces exposure without deciding who may modify a report.",
+        "b": "Ownership is a domain decision.",
+        "c": "A network rule does not check storage state.",
+        "d": "Network reachability does not establish application identity."
+      },
+      "reason": "The restriction reduces exposure without deciding who may modify a report.",
+      "rubric": [],
+      "topics": [
+        "study-network-boundary"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-gateway-boundary",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That protects record relationships.",
+        "b": "The gateway can enforce an ingress data limit.",
+        "c": "That determines domain permission.",
+        "d": "Monitoring detects symptoms after observing them."
+      },
+      "reason": "The gateway can enforce an ingress data limit.",
+      "rubric": [],
+      "topics": [
+        "study-gateway-boundary"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-domain-authorization",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A UI hint does not establish authority.",
+        "b": "That checks admission only.",
+        "c": "A valid route and identity do not grant every resource operation.",
+        "d": "The request does not supply trusted ownership."
+      },
+      "reason": "A valid route and identity do not grant every resource operation.",
+      "rubric": [],
+      "topics": [
+        "study-domain-authorization"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-database-invariants",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Concurrent writers may each read the same earlier state.",
+        "b": "That cannot establish uniqueness of the revision key.",
+        "c": "Audit evidence does not enforce uniqueness.",
+        "d": "The storage engine enforces the declared invariant across writers."
+      },
+      "reason": "The storage engine enforces the declared invariant across writers.",
+      "rubric": [],
+      "topics": [
+        "study-database-invariants"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-independent-layers",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Using the same trust assumption twice does not create independence.",
+        "b": "The shared cached input can still be stale.",
+        "c": "Uniqueness protects only its declared invariant.",
+        "d": "Agreement does not prove independent evidence."
+      },
+      "reason": "Using the same trust assumption twice does not create independence.",
+      "rubric": [],
+      "topics": [
+        "study-independent-layers"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-monitoring-signals",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Missing evidence does not establish any outcome.",
+        "b": "The absence of receipts does not establish safe behavior.",
+        "c": "No result follows from the data gap.",
+        "d": "The surviving evidence can still help scope the issue."
+      },
+      "reason": "The absence of receipts does not establish safe behavior.",
+      "rubric": [],
+      "topics": [
+        "study-monitoring-signals"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-incident-handling",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "This may destroy structured evidence needed for investigation.",
+        "b": "Documentation alone does not establish containment or recovery.",
+        "c": "The team needs coordinated scoping, containment and verified recovery.",
+        "d": "This reduces the ability to observe the incident."
+      },
+      "reason": "The team needs coordinated scoping, containment and verified recovery.",
+      "rubric": [],
+      "topics": [
+        "study-incident-handling"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-dependency-updates",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The deployment can still use the old artifact.",
+        "b": "Suppressing a signal does not verify remediation.",
+        "c": "That says nothing about the affected component.",
+        "d": "The running service must contain and correctly use the fix."
+      },
+      "reason": "The running service must contain and correctly use the fix.",
+      "rubric": [],
+      "topics": [
+        "study-dependency-updates"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-vulnerability-triage",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Prioritization depends on applicability and impact in each environment.",
+        "b": "Build tooling can influence the produced artifact and has its own trust boundaries.",
+        "c": "Observed incidents are not a prerequisite for remediation.",
+        "d": "List order does not measure risk."
+      },
+      "reason": "Prioritization depends on applicability and impact in each environment.",
+      "rubric": [],
+      "topics": [
+        "study-vulnerability-triage"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-deny-default",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Logging does not enforce access.",
+        "b": "This requires an explicit decision before new routes become accessible.",
+        "c": "New routes can be reached independent of the UI.",
+        "d": "Admission size does not implement authorization."
+      },
+      "reason": "This requires an explicit decision before new routes become accessible.",
+      "rubric": [],
+      "topics": [
+        "study-deny-default"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-security-checklist",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "They do not exercise authorization or storage invariants.",
+        "b": "Configuration inspection cannot establish application or database outcomes.",
+        "c": "These exercise distinct failure conditions at their enforcing boundaries.",
+        "d": "Inventory is valuable but does not exercise either claim."
+      },
+      "reason": "These exercise distinct failure conditions at their enforcing boundaries.",
+      "rubric": [],
+      "topics": [
+        "study-security-checklist"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-security-checklist",
+      "correct": [],
+      "feedback": {},
+      "reason": "Restrict origin reachability and enforce bounded ingress at the gateway. Require current authoritative workspace scope and appropriate authority in the service, without assuming the gateway has done the same domain check. Enforce a workspace-and-revision uniqueness invariant in PostgreSQL. Test a permitted write, wrong scope with unchanged state, and competing writes. Repair the audit gap, capture scoped evidence, and allocate incident ownership. Validate that dependency updates are deployed and relevant regressions pass.",
+      "rubric": [
+        "Assign network, gateway, service and persistence ownership separately.",
+        "Explain the shared cached trust risk and current authoritative authorization.",
+        "Name meaningful allowed, denied and competing-write verification.",
+        "Handle evidence gaps, operations and applicable dependency verification."
+      ],
+      "topics": [
+        "study-security-checklist"
+      ]
+    }
+  }
+}

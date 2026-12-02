@@ -54,6 +54,8 @@ import { LoginBudgets, LockoutClock, ChallengeReview, LoginTelemetry, AbuseRelea
 import { ValidationPipeline, WritableProjection, PublicErrors, SafeErrorCorrelation, FailureRelease } from './SafeErrorsLab'
 import { QueryBindings, SortContracts, StoredTextTrace, UploadAdmission, InjectionRelease } from './InjectionBoundaryLab'
 import { AuditEventLedger, AuditCommitTrace, AuditSafeFields, AuditRetentionBoard, AuditIncidentReview } from './AuditPrivacyLab'
+import { LayeredReportTrace, IndependentGuards, LayeredOperations, DependencyReview, LayeredRelease } from './DefenseDepthLab'
+import { SecurityTestLayers, MissingFilterEvidence, SecurityScenarioMatrix, SecurityFixtureReview, SecurityEvidenceRelease } from './SecurityTestStrategyLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -602,6 +604,16 @@ const activities = {
   'project-minimal-event-fields': AuditSafeFields,
   'evaluate-audit-retention': AuditRetentionBoard,
   'correlate-audit-incident': AuditIncidentReview,
+  'trace-independent-layer-paths': LayeredReportTrace,
+  'compare-control-independence': IndependentGuards,
+  'route-security-operations': LayeredOperations,
+  'prioritize-dependency-review': DependencyReview,
+  'verify-layered-release': LayeredRelease,
+  'explore-security-test-boundaries': SecurityTestLayers,
+  'detect-missing-auth-evidence': MissingFilterEvidence,
+  'verify-security-scenario-matrix': SecurityScenarioMatrix,
+  'inspect-isolated-test-fixtures': SecurityFixtureReview,
+  'review-security-evidence-plan': SecurityEvidenceRelease,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

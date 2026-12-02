@@ -1,0 +1,53 @@
+.test-strategy-lab {
+  background: radial-gradient(ellipse at top right, rgb(168 85 247 / 14%), transparent 65%), #181b31;
+  border-color: rgb(167 139 250 / 33%);
+}
+
+.strategy-matrix,
+.strategy-finding {
+  width: 100%;
+  min-width: 0;
+}
+
+.strategy-matrix {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: .6rem;
+  list-style: none;
+}
+
+.strategy-matrix li,
+.strategy-finding {
+  padding: .8rem;
+  margin: 0;
+  background: #11182c;
+  border: 1px solid rgb(167 139 250 / 24%);
+  border-radius: .55rem;
+  overflow-wrap: anywhere;
+}
+
+.strategy-matrix li {
+  display: grid;
+  gap: .55rem;
+}
+
+.strategy-matrix label {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+}
+
+.strategy-matrix strong {
+  color: #cfbefa;
+}
+
+@media (min-width: 900px) {
+  .strategy-matrix li {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+
+  .strategy-matrix small {
+    grid-column: 1 / -1;
+  }
+}

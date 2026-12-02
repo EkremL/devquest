@@ -290,7 +290,7 @@ class LearningIT {
                         session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"),
                         session("Session 5.7 — Authorization Architecture"), session("Session 6.1 — Why Refresh Tokens Exist"),
                         session("Session 6.2 — Refresh-Token Model"), session("Session 6.3 — Refresh Flow"),
-                        session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"))));
+                        session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"))));
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
         assertThat(lesson.body()).contains("http-401-and-403", "predict-the-response",
@@ -358,7 +358,7 @@ class LearningIT {
                 session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"),
                 session("Session 5.7 — Authorization Architecture"), session("Session 6.1 — Why Refresh Tokens Exist"),
                 session("Session 6.2 — Refresh-Token Model"), session("Session 6.3 — Refresh Flow"),
-                session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"));
+                session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
         assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":1", "\"readingRelease\":4")
@@ -470,7 +470,7 @@ class LearningIT {
 
     @Test @Transactional void identicalLabelInAnotherSessionDoesNotAcquireLink() {
         UUID id = pilotSession();
-        UUID other = session("Session 7.10 — Defense in Depth");
+        UUID other = session("Session 8.2 — Authentication Unit Tests");
         jdbc.update("""
                 UPDATE devquest.source_item_mapping m SET label='Meaning of 401 Unauthorized', source_line=257
                 FROM devquest.curriculum_node n WHERE n.id=m.node_id AND n.stable_id=? AND m.position=0
@@ -653,7 +653,11 @@ class LearningIT {
             "Session 7.8 — Injection and Browser Threat Context, injection-and-browser-threat-context, 1, Session 7.7 — Safe Error Handling and Validation, "
                     + "question-1, a, sql-boundary;bound-parameters;jpa-query-policy;native-query-policy;browser-script-boundary;output-encoding;stored-source-data;html-response;upload-policy",
             "'Session 7.9 — Logging, Auditing, and Privacy', logging-auditing-and-privacy, 1, Session 7.8 — Injection and Browser Threat Context, "
-                    + "question-1, a, auth-success;auth-failure;access-denial;refresh-outcome;admin-outcome;password-exclusion;token-exclusion;privacy-minimum;record-integrity;audit-correlation;retention-policy;audit-vs-debug"
+                    + "question-1, a, auth-success;auth-failure;access-denial;refresh-outcome;admin-outcome;password-exclusion;token-exclusion;privacy-minimum;record-integrity;audit-correlation;retention-policy;audit-vs-debug",
+            "Session 7.10 — Defense in Depth, defense-in-depth, 1, 'Session 7.9 — Logging, Auditing, and Privacy', "
+                    + "question-1, a, deny-default;independent-layers;database-invariants;domain-authorization;gateway-boundary;network-boundary;monitoring-signals;incident-handling;dependency-updates;vulnerability-triage;security-checklist",
+            "Session 8.1 — Security Test Strategy, security-test-strategy, 1, Session 7.10 — Defense in Depth, "
+                    + "question-1, a, test-unit;test-slice;test-mockmvc;test-integration;test-e2e;test-positive;test-negative;test-abuse-case;test-data"
     })
     void servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(String title, String key, int readingRelease, String otherTitle,
             String question, String option, String anchors) throws Exception {
@@ -759,7 +763,7 @@ class LearningIT {
 
     @Test void readsAllInteractiveReleasesAndRejectsInvalidMissionMutations() throws Exception {
         var catalog = new tools.jackson.databind.ObjectMapper().readTree(get("/catalog").body());
-        assertThat(catalog.size()).isEqualTo(51);
+        assertThat(catalog.size()).isEqualTo(53);
         for (var id : catalog) {
             var lesson = readResponse(get("/sessions/" + id.asString() + "/lesson"), 200);
             var snapshot = readResponse(get(missionPath(UUID.fromString(id.asString()), lesson.get("release").asInt())), 200);
