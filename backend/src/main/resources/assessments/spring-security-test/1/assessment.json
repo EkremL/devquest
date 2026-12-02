@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "spring-security-test",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Spring Security Test",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "context-inspector": "Explain how Spring Security Test installs and clears a synthetic security context.",
+      "authority-comparator": "Compare role shorthand and literal authorities against the rule's expected input.",
+      "request-workbench": "Exercise the intended request chain under explicit caller and proof conditions.",
+      "principal-compatibility": "Construct and inspect a test principal that matches the application's consumed contract.",
+      "security-test-repair": "Verify claim scope with realistic principals, the correct filters and meaningful negative cases."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "context-inspector",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A standalone MockMvc test omits security filters. What does a successful request establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The exercised MVC behavior, with security chain coverage still missing",
+          "b": "The production chain granted access",
+          "c": "The identity provider verified the caller",
+          "d": "Every public and protected route is configured correctly"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "context-inspector",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What principal does default @WithMockUser supply?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The application's custom domain principal",
+          "b": "A Spring Security User in a synthetic authentication",
+          "c": "An account loaded from the real database",
+          "d": "A verified bearer credential"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "authority-comparator",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Under default prefix rules, which authority is supplied by roles = EDITOR?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "EDITOR",
+          "b": "report:write",
+          "c": "ROLE_EDITOR",
+          "d": "ROLE_USER in addition to every custom role"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "request-workbench",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A MockMvc test supplies a reader with user(...). Which evidence is appropriate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The password hash was checked",
+          "b": "The bearer signature was verified",
+          "c": "All application identities map to the same principal",
+          "d": "The configured policy handled that supplied identity"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "request-workbench",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A suite uses a default authenticated request. How should one test explicitly require anonymous behavior?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Override that request with the anonymous fixture and inspect the configured entry point",
+          "b": "Keep the default principal and remove a permission only",
+          "c": "Set a misleading username that says anonymous",
+          "d": "Disable filters for the request"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "request-workbench",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A seeded writer gets 403 for POST in a chain with CSRF enabled. What comparison isolates proof handling?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add more authorities and keep the proof unchanged",
+          "b": "Keep the writer and request fixed and compare valid and missing CSRF fixtures",
+          "c": "Replace POST with GET",
+          "d": "Disable CSRF in the test configuration"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "principal-compatibility",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A controller expects WorkspaceUser, while the existing test uses the default mock user. What repair fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Give the generic user a role named WORKSPACE",
+          "b": "Mock the whole controller to return 204",
+          "c": "Use a test context factory that supplies the domain principal's required shape",
+          "d": "Remove the principal assertion"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "security-test-repair",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A suite uses an administrator fixture to verify a normal report editor. What should change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Give every fixture the same administrative role",
+          "b": "Check only a successful return",
+          "c": "Treat the fixture as proof of production role mapping",
+          "d": "Use an editor with precisely the necessary authority and include narrower denied fixtures"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "authority-comparator",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A test uses authorities = EDITOR but the rule requires hasRole EDITOR with the default prefix. What should it do to test the positive role path?",
+        "sample": "@WithMockUser(authorities = \"EDITOR\")",
+        "language": "java",
+        "choices": {
+          "a": "Use roles = EDITOR or supply ROLE_EDITOR explicitly",
+          "b": "Keep EDITOR and assume authorities expands it",
+          "c": "Disable authorization for the fixture",
+          "d": "Assert the role matches because the suffix matches"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "request-workbench",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "In a chain with CSRF checks before route authorization, an anonymous POST with no proof receives 403. Which second request tests the Basic entry point?",
+        "sample": "post(\"/reports\").with(csrf())",
+        "language": "java",
+        "choices": {
+          "a": "Supply a writer and valid proof",
+          "b": "Keep the request anonymous and provide valid CSRF fixture proof",
+          "c": "Leave proof missing and expect 401",
+          "d": "Disable the security filter chain"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "security-test-repair",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The corrected suite uses a custom WorkspaceUser and every policy case passes. What separate evidence is needed for production JWT-to-principal conversion?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add more custom factory cases only",
+          "b": "Assert the supplied object has a workspace field",
+          "c": "Exercise the actual configured conversion path with controlled fixtures",
+          "d": "Run the same tests against a production identity provider"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "security-test-repair",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Repair a protected POST suite that runs without the intended filters, seeds an administrator, and ignores CSRF. Explain the positive and negative cases and the limits of the repaired suite.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-test-support",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The configured security boundary did not run.",
+        "b": "The test omitted it.",
+        "c": "No such component ran.",
+        "d": "Only the selected MVC path ran."
+      },
+      "reason": "The configured security boundary did not run.",
+      "rubric": [],
+      "topics": [
+        "study-test-support"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-test-mock-user",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The default annotation does not construct it.",
+        "b": "The listener creates a test context.",
+        "c": "No user lookup is needed.",
+        "d": "The annotation does not run a bearer verifier."
+      },
+      "reason": "The listener creates a test context.",
+      "rubric": [],
+      "topics": [
+        "study-test-mock-user"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-test-authorities",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "This is the literal authority form.",
+        "b": "No permission mapping is defined here.",
+        "c": "The roles attribute prepends ROLE_.",
+        "d": "Explicit roles replace the default in this fixture."
+      },
+      "reason": "The roles attribute prepends ROLE_.",
+      "rubric": [],
+      "topics": [
+        "study-test-authorities"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-test-authenticated",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "No password proof was submitted.",
+        "b": "The request did not go through a bearer verifier.",
+        "c": "A single fixture cannot demonstrate conversion behavior.",
+        "d": "The fixture provides identity instead of exercising credential verification."
+      },
+      "reason": "The fixture provides identity instead of exercising credential verification.",
+      "rubric": [],
+      "topics": [
+        "study-test-authenticated"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-test-anonymous",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This removes the default identity from the case.",
+        "b": "That tests authenticated denial.",
+        "c": "The name does not decide the authentication type.",
+        "d": "That skips the very boundary under test."
+      },
+      "reason": "This removes the default identity from the case.",
+      "rubric": [],
+      "topics": [
+        "study-test-anonymous"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-test-csrf",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That cannot isolate proof handling.",
+        "b": "This changes the relevant proof while preserving authority.",
+        "c": "The method can change both matching and CSRF behavior.",
+        "d": "That removes evidence about the failing guard."
+      },
+      "reason": "This changes the relevant proof while preserving authority.",
+      "rubric": [],
+      "topics": [
+        "study-test-csrf"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-test-factory",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "An authority string does not change its type.",
+        "b": "That removes the principal consumer.",
+        "c": "The fixture now matches the consumed type and attributes.",
+        "d": "That conceals the contract mismatch."
+      },
+      "reason": "The fixture now matches the consumed type and attributes.",
+      "rubric": [],
+      "topics": [
+        "study-test-factory"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-test-realistic",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The branches remain difficult to distinguish.",
+        "b": "A broad principal can produce false confidence.",
+        "c": "Fixture construction does not run that conversion.",
+        "d": "Broad permission can conceal required policy checks."
+      },
+      "reason": "Broad permission can conceal required policy checks.",
+      "rubric": [],
+      "topics": [
+        "study-test-realistic"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-test-authorities",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The required string is ROLE_EDITOR.",
+        "b": "Authorities remain literal.",
+        "c": "This removes the rule under review.",
+        "d": "The comparison is against the complete required string."
+      },
+      "reason": "The required string is ROLE_EDITOR.",
+      "rubric": [],
+      "topics": [
+        "study-test-authorities"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-test-csrf",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That tests authorized access.",
+        "b": "The request reaches the identity boundary after proof succeeds.",
+        "c": "The CSRF guard still stops processing first.",
+        "d": "The entry point cannot participate."
+      },
+      "reason": "The request reaches the identity boundary after proof succeeds.",
+      "rubric": [],
+      "topics": [
+        "study-test-csrf"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-test-realistic",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Those checks do not exercise production conversion.",
+        "b": "The factory already manufactured that field.",
+        "c": "The custom factory supplies the resulting object directly.",
+        "d": "A controlled isolated setup is appropriate."
+      },
+      "reason": "The custom factory supplies the resulting object directly.",
+      "rubric": [],
+      "topics": [
+        "study-test-realistic"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-test-realistic",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use the selected chain with MockMvc Security integration. Seed a workspace-aware principal with the exact permitted authority for the positive case. Test anonymous with valid proof, a narrower denied identity, and a writer missing CSRF proof. Assert responses and whether the handler ran. Use a factory where the consumer requires a specific type. Keep credential verification and production principal conversion as separately configured tests.",
+      "rubric": [
+        "Use the correct filter integration.",
+        "Supply realistic positive and denied principal fixtures.",
+        "Distinguish CSRF, anonymous and authorization paths.",
+        "Identify credential validation and conversion gaps."
+      ],
+      "topics": [
+        "study-test-realistic"
+      ]
+    }
+  }
+}

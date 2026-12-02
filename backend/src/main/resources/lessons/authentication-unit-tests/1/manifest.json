@@ -1,0 +1,156 @@
+{
+  "key": "authentication-unit-tests",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 8 — Testing and Debugging",
+    "sessionTitle": "Session 8.2 — Authentication Unit Tests"
+  },
+  "objectives": {
+    "registration-trace": "Verify registration outcomes and required or prohibited calls.",
+    "account-matrix": "Assert successful issuance and prevent issuance on credential or state rejection.",
+    "assertion-inspector": "Distinguish real password-encoder checks, token issuance claims and deterministic expiry tests.",
+    "refresh-observation": "Prove refresh eligibility from a stable fixture and distinguish rejected proof from verified reuse.",
+    "regression-review": "Pair unit-level expected rotation interactions with real rollback and contention tests."
+  },
+  "sections": [
+    {
+      "anchor": "registration-trace",
+      "title": "Trace the registration dependencies",
+      "objectives": [
+        "registration-trace"
+      ]
+    },
+    {
+      "anchor": "account-matrix",
+      "title": "Separate account state from matching proof",
+      "objectives": [
+        "account-matrix"
+      ]
+    },
+    {
+      "anchor": "assertion-inspector",
+      "title": "Choose assertions that establish the guarantee",
+      "objectives": [
+        "assertion-inspector"
+      ]
+    },
+    {
+      "anchor": "refresh-observation",
+      "title": "Observe requested refresh transitions",
+      "objectives": [
+        "refresh-observation"
+      ]
+    },
+    {
+      "anchor": "regression-review",
+      "title": "Detect regressions and isolate the persistence claim",
+      "objectives": [
+        "regression-review"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 860,
+      "sourceLabel": "Registration-service tests",
+      "passages": [
+        "study-unit-registration"
+      ],
+      "objectives": [
+        "registration-trace"
+      ]
+    },
+    {
+      "sourceLine": 861,
+      "sourceLabel": "Password-hashing tests",
+      "passages": [
+        "study-unit-hash"
+      ],
+      "objectives": [
+        "assertion-inspector"
+      ]
+    },
+    {
+      "sourceLine": 862,
+      "sourceLabel": "Login-service tests",
+      "passages": [
+        "study-unit-login"
+      ],
+      "objectives": [
+        "account-matrix"
+      ]
+    },
+    {
+      "sourceLine": 863,
+      "sourceLabel": "Locked-account tests",
+      "passages": [
+        "study-unit-lock"
+      ],
+      "objectives": [
+        "account-matrix"
+      ]
+    },
+    {
+      "sourceLine": 864,
+      "sourceLabel": "Disabled-account tests",
+      "passages": [
+        "study-unit-disable"
+      ],
+      "objectives": [
+        "account-matrix"
+      ]
+    },
+    {
+      "sourceLine": 865,
+      "sourceLabel": "Token-generation tests",
+      "passages": [
+        "study-unit-generation"
+      ],
+      "objectives": [
+        "assertion-inspector"
+      ]
+    },
+    {
+      "sourceLine": 866,
+      "sourceLabel": "Token-validation tests",
+      "passages": [
+        "study-unit-validation"
+      ],
+      "objectives": [
+        "assertion-inspector"
+      ]
+    },
+    {
+      "sourceLine": 867,
+      "sourceLabel": "Refresh-service tests",
+      "passages": [
+        "study-unit-refresh"
+      ],
+      "objectives": [
+        "refresh-observation"
+      ]
+    },
+    {
+      "sourceLine": 868,
+      "sourceLabel": "Rotation tests",
+      "passages": [
+        "study-unit-rotation"
+      ],
+      "objectives": [
+        "regression-review"
+      ]
+    },
+    {
+      "sourceLine": 869,
+      "sourceLabel": "Reuse-detection tests",
+      "passages": [
+        "study-unit-reuse"
+      ],
+      "objectives": [
+        "refresh-observation"
+      ]
+    }
+  ]
+}

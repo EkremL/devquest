@@ -54,6 +54,8 @@ export const missionIds = [
   'classify-security-events', 'trace-committed-audit-events', 'project-minimal-event-fields', 'evaluate-audit-retention', 'correlate-audit-incident',
   'trace-independent-layer-paths', 'compare-control-independence', 'route-security-operations', 'prioritize-dependency-review', 'verify-layered-release',
   'explore-security-test-boundaries', 'detect-missing-auth-evidence', 'verify-security-scenario-matrix', 'inspect-isolated-test-fixtures', 'review-security-evidence-plan',
+  'trace-registration-unit', 'cover-account-unit-states', 'compare-auth-unit-assertions', 'trace-refresh-unit', 'detect-auth-unit-regressions',
+  'inspect-security-test-context', 'resolve-security-test-authorities', 'trace-test-request-security', 'diagnose-test-principal-type', 'repair-security-test-suite',
 ] as const
 
 export type MissionId = typeof missionIds[number]

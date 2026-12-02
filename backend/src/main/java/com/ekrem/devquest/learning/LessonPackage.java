@@ -78,7 +78,9 @@ class LessonPackage {
             "bind-query-values", "resolve-query-identifiers", "trace-stored-text-rendering", "validate-upload-boundary", "verify-injection-defenses",
             "classify-security-events", "trace-committed-audit-events", "project-minimal-event-fields", "evaluate-audit-retention", "correlate-audit-incident",
             "trace-independent-layer-paths", "compare-control-independence", "route-security-operations", "prioritize-dependency-review", "verify-layered-release",
-            "explore-security-test-boundaries", "detect-missing-auth-evidence", "verify-security-scenario-matrix", "inspect-isolated-test-fixtures", "review-security-evidence-plan");
+            "explore-security-test-boundaries", "detect-missing-auth-evidence", "verify-security-scenario-matrix", "inspect-isolated-test-fixtures", "review-security-evidence-plan",
+            "trace-registration-unit", "cover-account-unit-states", "compare-auth-unit-assertions", "trace-refresh-unit", "detect-auth-unit-regressions",
+            "inspect-security-test-context", "resolve-security-test-authorities", "trace-test-request-security", "diagnose-test-principal-type", "repair-security-test-suite");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -123,7 +125,9 @@ class LessonPackage {
                 load(json, "injection-and-browser-threat-context", 1),
                 load(json, "logging-auditing-and-privacy", 1),
                 load(json, "defense-in-depth", 1),
-                load(json, "security-test-strategy", 1)).flatMap(Optional::stream).toList();
+                load(json, "security-test-strategy", 1),
+                load(json, "authentication-unit-tests", 1),
+                load(json, "spring-security-test", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

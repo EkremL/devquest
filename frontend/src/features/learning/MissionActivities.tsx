@@ -56,6 +56,8 @@ import { QueryBindings, SortContracts, StoredTextTrace, UploadAdmission, Injecti
 import { AuditEventLedger, AuditCommitTrace, AuditSafeFields, AuditRetentionBoard, AuditIncidentReview } from './AuditPrivacyLab'
 import { LayeredReportTrace, IndependentGuards, LayeredOperations, DependencyReview, LayeredRelease } from './DefenseDepthLab'
 import { SecurityTestLayers, MissingFilterEvidence, SecurityScenarioMatrix, SecurityFixtureReview, SecurityEvidenceRelease } from './SecurityTestStrategyLab'
+import { RegistrationUnitTrace, AccountUnitMatrix, UnitAssertionBench, RefreshUnitTrace, AuthUnitRegression } from './AuthUnitLab'
+import { SecurityContextInspector, TestAuthorityBench, TestRequestTrace, TestPrincipalCompatibility, SpringTestRepair } from './SpringContextLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -614,6 +616,16 @@ const activities = {
   'verify-security-scenario-matrix': SecurityScenarioMatrix,
   'inspect-isolated-test-fixtures': SecurityFixtureReview,
   'review-security-evidence-plan': SecurityEvidenceRelease,
+  'trace-registration-unit': RegistrationUnitTrace,
+  'cover-account-unit-states': AccountUnitMatrix,
+  'compare-auth-unit-assertions': UnitAssertionBench,
+  'trace-refresh-unit': RefreshUnitTrace,
+  'detect-auth-unit-regressions': AuthUnitRegression,
+  'inspect-security-test-context': SecurityContextInspector,
+  'resolve-security-test-authorities': TestAuthorityBench,
+  'trace-test-request-security': TestRequestTrace,
+  'diagnose-test-principal-type': TestPrincipalCompatibility,
+  'repair-security-test-suite': SpringTestRepair,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

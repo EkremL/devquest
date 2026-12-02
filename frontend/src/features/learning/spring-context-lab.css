@@ -1,0 +1,21 @@
+.spring-context-lab {
+  background: radial-gradient(ellipse at top right, rgb(45 212 191 / 15%), transparent 66%), #10212b;
+  border-color: rgb(45 212 191 / 33%);
+}
+
+.context-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap: .65rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.context-values code {
+  padding: .8rem;
+  border: 1px solid rgb(45 212 191 / 25%);
+  border-radius: .6rem;
+  background: #0c1724;
+  color: #a7f3d0;
+  overflow-wrap: anywhere;
+}

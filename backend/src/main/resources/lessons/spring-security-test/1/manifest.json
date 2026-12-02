@@ -1,0 +1,136 @@
+{
+  "key": "spring-security-test",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 8 — Testing and Debugging",
+    "sessionTitle": "Session 8.3 — Spring Security Test"
+  },
+  "objectives": {
+    "context-inspector": "Explain how Spring Security Test installs and clears a synthetic security context.",
+    "authority-comparator": "Compare role shorthand and literal authorities against the rule's expected input.",
+    "request-workbench": "Exercise the intended request chain under explicit caller and proof conditions.",
+    "principal-compatibility": "Construct and inspect a test principal that matches the application's consumed contract.",
+    "security-test-repair": "Verify claim scope with realistic principals, the correct filters and meaningful negative cases."
+  },
+  "sections": [
+    {
+      "anchor": "context-inspector",
+      "title": "Inspect the test-installed SecurityContext",
+      "objectives": [
+        "context-inspector"
+      ]
+    },
+    {
+      "anchor": "authority-comparator",
+      "title": "Trace role and authority strings",
+      "objectives": [
+        "authority-comparator"
+      ]
+    },
+    {
+      "anchor": "request-workbench",
+      "title": "Separate anonymous, denied and CSRF outcomes",
+      "objectives": [
+        "request-workbench"
+      ]
+    },
+    {
+      "anchor": "principal-compatibility",
+      "title": "Fit the principal to the consumer",
+      "objectives": [
+        "principal-compatibility"
+      ]
+    },
+    {
+      "anchor": "security-test-repair",
+      "title": "Repair the suite's evidence gaps",
+      "objectives": [
+        "security-test-repair"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 873,
+      "sourceLabel": "`spring-security-test`",
+      "passages": [
+        "study-test-support"
+      ],
+      "objectives": [
+        "context-inspector"
+      ]
+    },
+    {
+      "sourceLine": 874,
+      "sourceLabel": "`@WithMockUser`",
+      "passages": [
+        "study-test-mock-user"
+      ],
+      "objectives": [
+        "context-inspector"
+      ]
+    },
+    {
+      "sourceLine": 875,
+      "sourceLabel": "Custom security context factory overview",
+      "passages": [
+        "study-test-factory"
+      ],
+      "objectives": [
+        "principal-compatibility"
+      ]
+    },
+    {
+      "sourceLine": 876,
+      "sourceLabel": "Authenticated requests",
+      "passages": [
+        "study-test-authenticated"
+      ],
+      "objectives": [
+        "request-workbench"
+      ]
+    },
+    {
+      "sourceLine": 877,
+      "sourceLabel": "Anonymous requests",
+      "passages": [
+        "study-test-anonymous"
+      ],
+      "objectives": [
+        "request-workbench"
+      ]
+    },
+    {
+      "sourceLine": 878,
+      "sourceLabel": "Authorities in tests",
+      "passages": [
+        "study-test-authorities"
+      ],
+      "objectives": [
+        "authority-comparator"
+      ]
+    },
+    {
+      "sourceLine": 879,
+      "sourceLabel": "CSRF test support",
+      "passages": [
+        "study-test-csrf"
+      ],
+      "objectives": [
+        "request-workbench"
+      ]
+    },
+    {
+      "sourceLine": 880,
+      "sourceLabel": "Avoiding unrealistic mocked identities",
+      "passages": [
+        "study-test-realistic"
+      ],
+      "objectives": [
+        "security-test-repair"
+      ]
+    }
+  ]
+}
