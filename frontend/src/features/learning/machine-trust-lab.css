@@ -1,0 +1,4 @@
+.machine-lab { --routing-border:#3f5b7f; }
+.machine-schedule { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:.7rem; }
+.machine-schedule li { padding:.7rem; border-left:3px solid #6fc6f2; border-radius:.5rem; background:#132239; overflow-wrap:anywhere; }
+.machine-schedule li:last-child { border-color:#b9a3fa; }

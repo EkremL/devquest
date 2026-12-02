@@ -101,7 +101,9 @@ class AssessmentEngine {
             Map.entry("token-issuance-and-validation", 1),
             Map.entry("rsa-and-jwks", 1),
             Map.entry("gateway-authentication", 1),
-            Map.entry("passing-user-identity-between-services", 1));
+            Map.entry("passing-user-identity-between-services", 1),
+            Map.entry("service-to-service-authentication", 1),
+            Map.entry("oauth-2-0-foundations", 1));
     private final Map<String, Map<Integer, Package>> releases = new HashMap<>();
 
     AssessmentEngine(ObjectMapper mapper, LessonPackage lessons) {

@@ -1,0 +1,13 @@
+.oauth-lab { --routing-border:#435785; }
+.oauth-sequence { list-style:none; padding:0; margin:0; display:grid; gap:.45rem; }
+.oauth-sequence li { display:grid; grid-template-columns:1.65rem minmax(0,1fr) auto; gap:.55rem; align-items:center; padding:.55rem; border-bottom:1px solid var(--routing-border); }
+.oauth-sequence li > span { text-align:center; color:#adc8fa; }
+.oauth-sequence li[data-step=current] { background:#1a304b; border-radius:.45rem; color:#dbf2ff; }
+.oauth-sequence li[data-step=observed] > small { color:#99f6e4; }
+.oauth-wire { min-width:0; border:1px solid var(--routing-border); border-radius:.85rem; padding:.8rem; background:#141d36; }
+.oauth-wire p { display:flex; align-items:center; gap:.55rem; margin:0; color:#c8dbff; }
+.oauth-wire p svg { flex:none; }
+.oauth-wire dl { margin:.65rem 0; }
+.oauth-wire dt { font-weight:700; }
+.oauth-wire dd { margin:0 0 .55rem; overflow-wrap:anywhere; }
+.oauth-wire code { color:#c4b5fd; }

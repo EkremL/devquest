@@ -66,6 +66,8 @@ export const missionIds = [
   'verify-rsa-evidence', 'inspect-public-key-set', 'trace-key-cache', 'schedule-key-overlap', 'review-key-incident',
   'trace-edge-decisions', 'compare-record-enforcement', 'inspect-relay-provenance', 'trace-edge-availability', 'verify-gateway-boundaries',
   'inspect-propagation-strategies', 'verify-recipient-and-scope', 'inspect-delegation-evidence', 'minimize-trace-metadata', 'review-propagation-contract',
+  'inspect-workload-boundaries', 'compare-machine-credentials', 'check-mutual-peer-trust', 'plan-machine-rotation', 'verify-service-permissions',
+  'trace-oauth-code-flow', 'verify-pkce-redemption', 'compare-oauth-token-paths', 'apply-scope-and-consent', 'review-oauth-protocol',
 ] as const
 
 export type MissionId = typeof missionIds[number]

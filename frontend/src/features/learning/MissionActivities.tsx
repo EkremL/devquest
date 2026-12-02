@@ -68,6 +68,8 @@ import { IssuedGrantFlow, SigningCapability, VerificationKeyHandoff, ServiceToke
 import { RsaEvidence, PublicSetInspector, KeyCacheTrace, RotationTimeline as JwkRotationTimeline, KeyIncidentReview } from './JwkRotationLab'
 import { EdgeDecisionTrace, RecordEnforcement, RelayProvenance, EdgeAvailability, GatewayBoundaryReview } from './GatewayTrustLab'
 import { PropagationStrategies, RecipientPrivilege, DelegationEvidence, CorrelationPrivacy, PropagationReview } from './IdentityPropagationLab'
+import { WorkloadBoundaryBench, MachineCredentialBoard, MutualPeerInspector, MachineRotationBench, WorkloadPermissionReview } from './MachineTrustLab'
+import { OAuthCodeTrace, PkceEvidenceBench, OAuthTokenPaths, OAuthScopeBench, OAuthProtocolReview } from './OAuthFoundationsLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -686,6 +688,16 @@ const activities = {
   'inspect-delegation-evidence': DelegationEvidence,
   'minimize-trace-metadata': CorrelationPrivacy,
   'review-propagation-contract': PropagationReview,
+  'inspect-workload-boundaries': WorkloadBoundaryBench,
+  'compare-machine-credentials': MachineCredentialBoard,
+  'check-mutual-peer-trust': MutualPeerInspector,
+  'plan-machine-rotation': MachineRotationBench,
+  'verify-service-permissions': WorkloadPermissionReview,
+  'trace-oauth-code-flow': OAuthCodeTrace,
+  'verify-pkce-redemption': PkceEvidenceBench,
+  'compare-oauth-token-paths': OAuthTokenPaths,
+  'apply-scope-and-consent': OAuthScopeBench,
+  'review-oauth-protocol': OAuthProtocolReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

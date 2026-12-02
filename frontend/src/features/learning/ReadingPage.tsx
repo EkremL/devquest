@@ -171,6 +171,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'verify-rsa-evidence' ? 'Inspect verification keys, schedule overlap, and diagnose a key-source outage' :
     missions[0] === 'trace-edge-decisions' ? 'Follow ingress decisions, inspect evidence provenance, and verify downstream policy' :
     missions[0] === 'inspect-propagation-strategies' ? 'Compare identity evidence, validate delegated access, and minimize what crosses each boundary' :
+    missions[0] === 'inspect-workload-boundaries' ? 'Trace machine identity, compare service credentials, and review narrow workload permissions' :
+    missions[0] === 'trace-oauth-code-flow' ? 'Trace authorization exchanges, verify S256, and test how each resource enforces its grant' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :
