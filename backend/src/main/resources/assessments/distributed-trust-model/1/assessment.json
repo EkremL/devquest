@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "distributed-trust-model",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Distributed Trust Model",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "distributed-topology": "Assign identity and resource responsibilities to the correct service.",
+      "credential-route": "Distinguish issuer, consumer and independent audience policy.",
+      "policy-placement": "Compare central and local policy decisions and enforcement.",
+      "failure-domains": "Differentiate unavailable issuance, routing and verification.",
+      "trust-design-review": "Specify defensive transport and verification boundaries."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "distributed-topology",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "In the fictional design the employee identity provider verifies an employee, and the application auth service decides grants for its own APIs. Which responsibility belongs to the auth service?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Route every resource request.",
+          "b": "Read report ownership on every report request.",
+          "c": "Issue the application credential after validating upstream identity evidence and applying grant policy.",
+          "d": "Create an identity result without relying on the configured integration."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "distributed-topology",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Reports owns current report relationships. A caller has a valid Reports credential. Who verifies that the caller may read a specific report?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The browser, using whether it renders the link.",
+          "b": "The identity provider, using the employee directory.",
+          "c": "The gateway, using the destination alone.",
+          "d": "Reports, using its authoritative resource policy."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "distributed-topology",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Ingress is centralized and the Reports database is private to the resource. What belongs at the gateway?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Apply ingress policy and send the request to the configured destination.",
+          "b": "Compute ownership from the public route.",
+          "c": "Issue credentials whenever a route matches.",
+          "d": "Treat a routed request as permanently authorized."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "distributed-topology",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An application needs employee authentication and application grants. A platform offers one service providing both. What is the correct architecture interpretation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An IdP must be a separate deployable for OAuth to apply.",
+          "b": "One deployment may perform both roles if each responsibility and trust contract is explicit.",
+          "c": "Application grants always replace login identity evidence.",
+          "d": "Combining roles removes the need to validate the intended audience."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "distributed-topology",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The console holds an access token scoped to Reports. It needs Archive next. Which behavior follows least privilege?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Send the Reports credential to both services so they can coordinate.",
+          "b": "Have the client assign its own broader audience.",
+          "c": "Obtain an appropriate Archive credential and send each credential only to its intended destination.",
+          "d": "Treat the gateway as the final resource for both grants."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "trust-design-review",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A service receives a request over authenticated TLS from an expected gateway. Which conclusion is justified?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The TLS peer is automatically the employee principal.",
+          "b": "The protected record belongs to the caller.",
+          "c": "The gateway’s network zone proves token validity.",
+          "d": "The connection has the configured peer assurance. User and resource decisions still require their own trusted inputs."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "credential-route",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The issuer wants Reports to accept a credential without letting the same grant cover Archive. Which design best supports that goal?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Issue a Reports-restricted audience and have both services validate their own configured audience.",
+          "b": "Put both resources behind the same route prefix.",
+          "c": "Issue one grant for both and rely only on expiration.",
+          "d": "Let the client choose a broader audience after issuance."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "credential-route",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The local verifier checks signature, issuer, time and intended audience. The report owner subsequently changes. What should Reports do on the next otherwise valid request?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Assume successfully verified evidence includes current ownership.",
+          "b": "Check the current ownership policy after token validation.",
+          "c": "Refresh the identity provider configuration before evaluating ownership.",
+          "d": "Trust any active credential and suppress local rules."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "policy-placement",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Reports evaluates policy remotely without a cached decision. Its own storage has up-to-date ownership, and the central policy service times out. What should the current design do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Conclude that a verified token settles ownership.",
+          "b": "Treat timeout as permission until the incident ends.",
+          "c": "Withhold protected access until a trusted policy verdict is available.",
+          "d": "Return every response as credential invalid."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "failure-domains",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Auth is offline. Gateway and Reports are healthy. A valid Reports credential has 45 seconds remaining. Reports has approved local verification material loaded, but a second architecture requires live introspection without caching. Which outcome is justified?",
+        "sample": "if (!reachable) return Result.DEPENDENCY_UNAVAILABLE;\nreturn local(introspection.get(), audience, now, owns);",
+        "language": "java",
+        "choices": {
+          "a": "Both paths fail because Auth must validate every credential.",
+          "b": "Both paths succeed until expiry.",
+          "c": "Local verification extends the credential lifetime until the service returns.",
+          "d": "The local path can still evaluate the request until credential expiry or another required boundary fails. Live introspection is unavailable."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "trust-design-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A team wants diagnostics for incorrectly routed requests without leaking bearer credentials. What evidence is appropriate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Retain sanitized request correlation, intended destination and verification category, and test transport and audience policy with fictional fixtures.",
+          "b": "Log the full credential only at the gateway.",
+          "c": "Capture complete identity-provider responses from real users.",
+          "d": "Trust internal network location and skip audience checks."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "trust-design-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A modular application is considering an auth service, gateway and two resource services. Write a defensive trust design describing what happens during an issuer outage and how you would test it. State one reason to remain a modular monolith.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-trust-auth-service",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The gateway owns routing.",
+        "b": "The resource has that authoritative policy data.",
+        "c": "Upstream identity verification and application credential issuance are distinct decisions.",
+        "d": "The trusted integration supplies verified upstream evidence."
+      },
+      "reason": "Upstream identity verification and application credential issuance are distinct decisions.",
+      "rubric": [],
+      "topics": [
+        "study-trust-auth-service"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-trust-resource",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Presentation is not an enforcement boundary.",
+        "b": "The directory does not own report ownership.",
+        "c": "Routing alone cannot decide access to an individual report.",
+        "d": "Credential validity does not establish record-level permission."
+      },
+      "reason": "Credential validity does not establish record-level permission.",
+      "rubric": [],
+      "topics": [
+        "study-trust-resource"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-trust-gateway",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The gateway owns the route and shared ingress policy while the resource owns record enforcement.",
+        "b": "The route does not establish ownership.",
+        "c": "Routing does not issue tokens.",
+        "d": "The resource still decides each operation."
+      },
+      "reason": "The gateway owns the route and shared ingress policy while the resource owns record enforcement.",
+      "rubric": [],
+      "topics": [
+        "study-trust-gateway"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-trust-idp",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "OAuth defines roles. Service topology is separate.",
+        "b": "Protocol and security roles need not correspond to separate deployables.",
+        "c": "Protected-resource access and login assertions serve distinct purposes.",
+        "d": "The accepting resource still enforces its contract."
+      },
+      "reason": "Protocol and security roles need not correspond to separate deployables.",
+      "rubric": [],
+      "topics": [
+        "study-trust-idp"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-trust-client",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Unnecessary bearer disclosure increases exposure and does not grant Archive access.",
+        "b": "The client cannot grant itself privileges.",
+        "c": "Audience restriction limits where a grant can be used, and the client must respect that destination.",
+        "d": "The actual audience restriction depends on resource policy."
+      },
+      "reason": "Audience restriction limits where a grant can be used, and the client must respect that destination.",
+      "rubric": [],
+      "topics": [
+        "study-trust-client"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-trust-boundaries",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The connection identifies a transport peer.",
+        "b": "Record ownership is application data.",
+        "c": "Token validation must follow its configured policy.",
+        "d": "Transport peer identity and end-user authorization are separate."
+      },
+      "reason": "Transport peer identity and end-user authorization are separate.",
+      "rubric": [],
+      "topics": [
+        "study-trust-boundaries"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-trust-issuer",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Issuer restriction only works when consumers enforce it.",
+        "b": "Transport routing does not establish token audiences.",
+        "c": "Expiration controls time, not destination.",
+        "d": "Audience is an issuer and consumer policy decision."
+      },
+      "reason": "Issuer restriction only works when consumers enforce it.",
+      "rubric": [],
+      "topics": [
+        "study-trust-issuer"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-trust-consumer",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Policy state has changed and is authoritative.",
+        "b": "Resource authorization can change independently of the credential’s validity.",
+        "c": "That does not update report ownership.",
+        "d": "Verified evidence does not imply permission for the requested record."
+      },
+      "reason": "Resource authorization can change independently of the credential’s validity.",
+      "rubric": [],
+      "topics": [
+        "study-trust-consumer"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-trust-policy",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Verification is a separate boundary.",
+        "b": "Missing policy evidence is not permission.",
+        "c": "Under the stated contract, a timeout yields no authorization decision.",
+        "d": "Dependency availability and invalid evidence are different diagnostic outcomes."
+      },
+      "reason": "Under the stated contract, a timeout yields no authorization decision.",
+      "rubric": [],
+      "topics": [
+        "study-trust-policy"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-trust-failures",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Local verification explicitly has no such per-request dependency.",
+        "b": "The introspection path lacks a required online result.",
+        "c": "An outage does not change token lifetime.",
+        "d": "Local verification and remote dependency behavior differ under the stated assumptions."
+      },
+      "reason": "Local verification and remote dependency behavior differ under the stated assumptions.",
+      "rubric": [],
+      "topics": [
+        "study-trust-failures"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-trust-network",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This supplies actionable boundary evidence without using secret values.",
+        "b": "A gateway log can still leak a bearer credential.",
+        "c": "That exposes personal evidence and is unnecessary for controlled fixtures.",
+        "d": "Network placement does not establish a credential’s intended use."
+      },
+      "reason": "This supplies actionable boundary evidence without using secret values.",
+      "rubric": [],
+      "topics": [
+        "study-trust-network"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-trust-boundaries",
+      "correct": [],
+      "feedback": {},
+      "reason": "Separate identity verification, application issuance, client transport, gateway routing and each resource’s verification and domain authorization. Require protected transport and constrain issuer, audience and lifetime. For existing access, local verification only works under explicit validity, material and revocation assumptions. Live introspection without caching stops when its dependency stops. Test wrong audience, expiry, denied ownership and component outages independently. Keep credentials out of diagnostics. Remain a monolith if deployment independence does not justify the operational failure and consistency costs.",
+      "rubric": [
+        "Assigns issuer, IdP, ingress and resource roles with concrete trust boundaries.",
+        "States local and remote outage assumptions and differentiates issuance from resource availability.",
+        "Includes negative audience, expiration and ownership checks and safe diagnostics.",
+        "States a concrete operational trade-off for staying integrated."
+      ],
+      "topics": [
+        "study-trust-boundaries"
+      ]
+    }
+  }
+}

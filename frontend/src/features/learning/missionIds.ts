@@ -60,6 +60,8 @@ export const missionIds = [
   'trace-bearer-resolution', 'verify-jwt-claim-matrix', 'distinguish-jwt-test-boundaries', 'trace-jwt-authority-mapping', 'detect-jwt-validation-regression',
   'trace-integration-startup', 'bind-integration-properties', 'inspect-postgres-constraints', 'trace-integration-auth-journey', 'repair-isolation-and-ci',
   'trace-security-decision', 'compare-security-matchers', 'position-observation-filter', 'diagnose-browser-security', 'review-debug-incident',
+  'repair-request-policy', 'restore-verified-context', 'inspect-credential-configuration', 'review-browser-contract', 'verify-configuration-repair',
+  'inspect-distributed-roles', 'trace-credential-route', 'compare-policy-placement', 'test-distributed-failures', 'review-network-trust',
 ] as const
 
 export type MissionId = typeof missionIds[number]

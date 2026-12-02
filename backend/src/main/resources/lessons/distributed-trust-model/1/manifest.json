@@ -1,0 +1,166 @@
+{
+  "key": "distributed-trust-model",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 9 — Separate Authentication Service Architecture",
+    "sessionTitle": "Session 9.1 — Distributed Trust Model"
+  },
+  "objectives": {
+    "distributed-topology": "Assign identity and resource responsibilities to the correct service.",
+    "credential-route": "Distinguish issuer, consumer and independent audience policy.",
+    "policy-placement": "Compare central and local policy decisions and enforcement.",
+    "failure-domains": "Differentiate unavailable issuance, routing and verification.",
+    "trust-design-review": "Specify defensive transport and verification boundaries."
+  },
+  "sections": [
+    {
+      "anchor": "distributed-topology",
+      "title": "Inspect the trust topology",
+      "objectives": [
+        "distributed-topology"
+      ]
+    },
+    {
+      "anchor": "credential-route",
+      "title": "Trace issuance and resource use",
+      "objectives": [
+        "credential-route"
+      ]
+    },
+    {
+      "anchor": "policy-placement",
+      "title": "Choose an authorization boundary",
+      "objectives": [
+        "policy-placement"
+      ]
+    },
+    {
+      "anchor": "failure-domains",
+      "title": "Exercise failure domains",
+      "objectives": [
+        "failure-domains"
+      ]
+    },
+    {
+      "anchor": "trust-design-review",
+      "title": "Review the trust design",
+      "objectives": [
+        "trust-design-review"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 966,
+      "sourceLabel": "Authentication service",
+      "passages": [
+        "study-trust-auth-service"
+      ],
+      "objectives": [
+        "distributed-topology"
+      ]
+    },
+    {
+      "sourceLine": 967,
+      "sourceLabel": "Resource service",
+      "passages": [
+        "study-trust-resource"
+      ],
+      "objectives": [
+        "distributed-topology"
+      ]
+    },
+    {
+      "sourceLine": 968,
+      "sourceLabel": "API gateway",
+      "passages": [
+        "study-trust-gateway"
+      ],
+      "objectives": [
+        "distributed-topology"
+      ]
+    },
+    {
+      "sourceLine": 969,
+      "sourceLabel": "Identity provider",
+      "passages": [
+        "study-trust-idp"
+      ],
+      "objectives": [
+        "distributed-topology"
+      ]
+    },
+    {
+      "sourceLine": 970,
+      "sourceLabel": "Client application",
+      "passages": [
+        "study-trust-client"
+      ],
+      "objectives": [
+        "distributed-topology"
+      ]
+    },
+    {
+      "sourceLine": 971,
+      "sourceLabel": "Trust boundaries",
+      "passages": [
+        "study-trust-boundaries"
+      ],
+      "objectives": [
+        "trust-design-review"
+      ]
+    },
+    {
+      "sourceLine": 972,
+      "sourceLabel": "Token issuer",
+      "passages": [
+        "study-trust-issuer"
+      ],
+      "objectives": [
+        "credential-route"
+      ]
+    },
+    {
+      "sourceLine": 973,
+      "sourceLabel": "Token consumer",
+      "passages": [
+        "study-trust-consumer"
+      ],
+      "objectives": [
+        "credential-route"
+      ]
+    },
+    {
+      "sourceLine": 974,
+      "sourceLabel": "Centralized versus local authorization",
+      "passages": [
+        "study-trust-policy"
+      ],
+      "objectives": [
+        "policy-placement"
+      ]
+    },
+    {
+      "sourceLine": 975,
+      "sourceLabel": "Failure domains",
+      "passages": [
+        "study-trust-failures"
+      ],
+      "objectives": [
+        "failure-domains"
+      ]
+    },
+    {
+      "sourceLine": 976,
+      "sourceLabel": "Network threats",
+      "passages": [
+        "study-trust-network"
+      ],
+      "objectives": [
+        "trust-design-review"
+      ]
+    }
+  ]
+}

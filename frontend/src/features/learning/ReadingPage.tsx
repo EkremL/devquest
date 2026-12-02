@@ -165,6 +165,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'trace-bearer-resolution' ? 'Trace bearer resolution, compare verifier evidence, and inspect mapped authorities' :
     missions[0] === 'trace-integration-startup' ? 'Trace integration startup, verify database effects, and repair isolation gaps' :
     missions[0] === 'trace-security-decision' ? 'Follow security decisions, isolate the failing layer, and review safe diagnostics' :
+    missions[0] === 'repair-request-policy' ? 'Repair configuration defects and prove the allowed and denied contracts' :
+    missions[0] === 'inspect-distributed-roles' ? 'Inspect service boundaries and prove how failures affect protected requests' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

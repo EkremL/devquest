@@ -1,0 +1,14 @@
+.repair-lab { --repair-line:#354b70; }
+.repair-controls,.repair-evidence { min-width:0; border:1px solid var(--repair-line); border-radius:.85rem; padding:.8rem 1rem; background:#131d32; }
+.repair-controls { display:grid; gap:.65rem; }
+.repair-controls legend { color:#bfdbfe; padding:0 .35rem; }
+.repair-controls label { display:flex; align-items:flex-start; gap:.6rem; }
+.repair-controls input { accent-color:#5eead4; flex:none; margin-top:.25rem; }
+.repair-evidence code { color:#c4b5fd; overflow-wrap:anywhere; }
+.repair-table { width:100%; table-layout:fixed; border-collapse:collapse; background:#11192d; }
+.repair-table :is(th,td) { padding:.6rem .45rem; text-align:left; border-bottom:1px solid var(--repair-line); overflow-wrap:anywhere; }
+.repair-table thead th { color:#bfdbfe; }
+.repair-table tr[data-pass=true] td:last-child { color:#99f6e4; }
+.repair-table tr[data-pass=false] td:last-child { color:#fcd34d; }
+.repair-case { background-image:linear-gradient(145deg,#152c4c88,transparent 55%,#31235488); }
+.repair-lab :focus-visible { outline:2px solid #5eead4; outline-offset:3px; }

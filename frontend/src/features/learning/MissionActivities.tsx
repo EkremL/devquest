@@ -62,6 +62,8 @@ import { EndpointPathTest, EndpointAuthorityMatrix, EndpointScopeTest, EndpointE
 import { BearerFixtureTrace, JwtClaimMatrix, JwtCoverageBench, JwtAuthorityEvidence, JwtRegressionReview } from './JwtTestsLab'
 import { IntegrationStartup, IntegrationBinding, RepositoryEvidence, AuthenticationIntegrationJourney, IntegrationCiReview } from './ContainerIntegrationLab'
 import { SecurityDecisionTrace, SecurityMatcherBench, FilterObservationBench, BrowserEvidenceDesk, DebugIncidentReview } from './SpringDebugLab'
+import { RequestPolicyRepair, VerifiedContextRepair, CredentialConfigInspector, BrowserPolicyReview, ConfigurationRegression } from './ConfigurationRepairLab'
+import { DistributedRoles, CredentialRoute, PolicyPlacement, FailureDomain, TrustBoundaryReview } from './DistributedTrustLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -650,6 +652,16 @@ const activities = {
   'position-observation-filter': FilterObservationBench,
   'diagnose-browser-security': BrowserEvidenceDesk,
   'review-debug-incident': DebugIncidentReview,
+  'repair-request-policy': RequestPolicyRepair,
+  'restore-verified-context': VerifiedContextRepair,
+  'inspect-credential-configuration': CredentialConfigInspector,
+  'review-browser-contract': BrowserPolicyReview,
+  'verify-configuration-repair': ConfigurationRegression,
+  'inspect-distributed-roles': DistributedRoles,
+  'trace-credential-route': CredentialRoute,
+  'compare-policy-placement': PolicyPlacement,
+  'test-distributed-failures': FailureDomain,
+  'review-network-trust': TrustBoundaryReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {
