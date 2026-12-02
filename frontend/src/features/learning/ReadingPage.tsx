@@ -163,6 +163,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'inspect-security-test-context' ? 'Inspect test identities, trace request decisions, and repair misleading security coverage' :
     missions[0] === 'trace-mvc-endpoint-contract' ? 'Trace protected routes, inspect organizational scope, and verify public errors' :
     missions[0] === 'trace-bearer-resolution' ? 'Trace bearer resolution, compare verifier evidence, and inspect mapped authorities' :
+    missions[0] === 'trace-integration-startup' ? 'Trace integration startup, verify database effects, and repair isolation gaps' :
+    missions[0] === 'trace-security-decision' ? 'Follow security decisions, isolate the failing layer, and review safe diagnostics' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

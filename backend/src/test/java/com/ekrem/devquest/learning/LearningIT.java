@@ -290,7 +290,7 @@ class LearningIT {
                         session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"),
                         session("Session 5.7 — Authorization Architecture"), session("Session 6.1 — Why Refresh Tokens Exist"),
                         session("Session 6.2 — Refresh-Token Model"), session("Session 6.3 — Refresh Flow"),
-                        session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"), session("Session 8.2 — Authentication Unit Tests"), session("Session 8.3 — Spring Security Test"), session("Session 8.4 — MockMvc Endpoint Tests"), session("Session 8.5 — JWT Security Tests"))));
+                        session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"), session("Session 8.2 — Authentication Unit Tests"), session("Session 8.3 — Spring Security Test"), session("Session 8.4 — MockMvc Endpoint Tests"), session("Session 8.5 — JWT Security Tests"), session("Session 8.6 — Testcontainers Integration Tests"), session("Session 8.7 — Debugging Spring Security"))));
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
         assertThat(lesson.body()).contains("http-401-and-403", "predict-the-response",
@@ -358,7 +358,7 @@ class LearningIT {
                 session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"),
                 session("Session 5.7 — Authorization Architecture"), session("Session 6.1 — Why Refresh Tokens Exist"),
                 session("Session 6.2 — Refresh-Token Model"), session("Session 6.3 — Refresh Flow"),
-                session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"), session("Session 8.2 — Authentication Unit Tests"), session("Session 8.3 — Spring Security Test"), session("Session 8.4 — MockMvc Endpoint Tests"), session("Session 8.5 — JWT Security Tests"));
+                session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"), session("Session 8.2 — Authentication Unit Tests"), session("Session 8.3 — Spring Security Test"), session("Session 8.4 — MockMvc Endpoint Tests"), session("Session 8.5 — JWT Security Tests"), session("Session 8.6 — Testcontainers Integration Tests"), session("Session 8.7 — Debugging Spring Security"));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
         assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":1", "\"readingRelease\":4")
@@ -470,7 +470,7 @@ class LearningIT {
 
     @Test @Transactional void identicalLabelInAnotherSessionDoesNotAcquireLink() {
         UUID id = pilotSession();
-        UUID other = session("Session 8.6 — Testcontainers Integration Tests");
+        UUID other = session("Session 8.8 — Common Configuration Mistakes");
         jdbc.update("""
                 UPDATE devquest.source_item_mapping m SET label='Meaning of 401 Unauthorized', source_line=257
                 FROM devquest.curriculum_node n WHERE n.id=m.node_id AND n.stable_id=? AND m.position=0
@@ -665,7 +665,11 @@ class LearningIT {
             "Session 8.4 — MockMvc Endpoint Tests, mockmvc-endpoint-tests, 1, Session 8.3 — Spring Security Test, "
                     + "question-1, a, mvc-public;mvc-protected;mvc-401;mvc-403;mvc-roles;mvc-permission;mvc-owner;mvc-manager;mvc-admin;mvc-errors",
             "Session 8.5 — JWT Security Tests, jwt-security-tests, 1, Session 8.4 — MockMvc Endpoint Tests, "
-                    + "question-1, a, jwt-missing;jwt-scheme;jwt-malformed;jwt-signature;jwt-expired;jwt-not-before;jwt-issuer;jwt-audience;jwt-required;jwt-authority;jwt-valid"
+                    + "question-1, a, jwt-missing;jwt-scheme;jwt-malformed;jwt-signature;jwt-expired;jwt-not-before;jwt-issuer;jwt-audience;jwt-required;jwt-authority;jwt-valid",
+            "Session 8.6 — Testcontainers Integration Tests, testcontainers-integration-tests, 1, Session 8.5 — JWT Security Tests, "
+                    + "question-1, a, tc-postgres;tc-properties;tc-migration;tc-repository;tc-registration;tc-login;tc-protected;tc-refresh;tc-isolation;tc-ci",
+            "Session 8.7 — Debugging Spring Security, debugging-spring-security, 1, Session 8.6 — Testcontainers Integration Tests, "
+                    + "question-1, b, debug-logging;debug-chain-log;debug-active-chain;debug-authentication;debug-authorities;debug-auth-failure;debug-access-denial;debug-matcher-order;debug-filter-order;debug-cors;debug-csrf;debug-safe-logs"
     })
     void servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(String title, String key, int readingRelease, String otherTitle,
             String question, String option, String anchors) throws Exception {
@@ -689,6 +693,13 @@ class LearningIT {
 
         var mapper = new tools.jackson.databind.ObjectMapper();
         var otherDraftBefore = get("/sessions/" + other + "/assessment/draft");
+        // A failed assertion can leave a guided answer locked in the dedicated test database.
+        var previous = mapper.readTree(get("/sessions/" + id + "/assessment/draft").body()).get("draft");
+        if (!previous.isNull()) {
+            String revision = "{\"id\":\"%s\",\"version\":%d}"
+                    .formatted(previous.get("id").asString(), previous.get("version").asLong());
+            assertThat(post(id, "draft/discard", revision).statusCode()).isEqualTo(200);
+        }
         var draft = mapper.readTree(post(id, "draft", "{}").body());
         String attempt = draft.get("id").asString();
         assertThat(draft.get("paper").get("key").asString()).isEqualTo(key);
@@ -771,7 +782,7 @@ class LearningIT {
 
     @Test void readsAllInteractiveReleasesAndRejectsInvalidMissionMutations() throws Exception {
         var catalog = new tools.jackson.databind.ObjectMapper().readTree(get("/catalog").body());
-        assertThat(catalog.size()).isEqualTo(57);
+        assertThat(catalog.size()).isEqualTo(59);
         for (var id : catalog) {
             var lesson = readResponse(get("/sessions/" + id.asString() + "/lesson"), 200);
             var snapshot = readResponse(get(missionPath(UUID.fromString(id.asString()), lesson.get("release").asInt())), 200);

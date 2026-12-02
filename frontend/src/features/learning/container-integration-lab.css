@@ -1,0 +1,20 @@
+.container-lab {
+  background: radial-gradient(ellipse at top right, rgb(56 189 248 / 15%), transparent 65%), #111d30;
+  border-color: rgb(56 189 248 / 34%);
+}
+
+.container-address {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap: .65rem;
+}
+
+.container-address code {
+  padding: .7rem;
+  background: #0c1526;
+  border: 1px solid rgb(56 189 248 / 26%);
+  border-radius: .6rem;
+  color: #bae6fd;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "debugging-spring-security",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Debugging Spring Security",
+    "context": "Investigate security diagnostics for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "decision-trace": "Identify the first failing boundary and the component responsible for the response.",
+      "matcher-bench": "Resolve the active chain and then the first applicable rule inside it.",
+      "observer-order": "Predict which filters execute and verify that observation never grants access.",
+      "browser-diagnostics": "Differentiate a CORS preflight from a CSRF-protected state change.",
+      "incident-review": "Correlate evidence, choose a specific repair and define safe diagnostics."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "incident-review",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A local test returns an unexpected denial, and you need a short first pass over Spring Security events. Which change best limits the investigation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Enable TRACE for the entire service.",
+          "b": "Enable DEBUG for org.springframework.security in the isolated test, then restore the baseline.",
+          "c": "Enable the web security debug mode permanently.",
+          "d": "Raise the controller logger to TRACE."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "decision-trace",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A startup diagnostic lists AuthorizationFilter. A correlated request trace ends at CsrfFilter with a denial. What did you establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "AuthorizationFilter issued the denial because it is listed.",
+          "b": "The controller denied the request after evaluating CSRF.",
+          "c": "The filter exists in a configured chain, but the observed request stopped before invoking it.",
+          "d": "All filters in the list still execute on every denied request."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "matcher-bench",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two chains are registered. The order-1 chain matches /api/** and the order-2 chain matches every request. Which policy applies to GET /api/reports at chain selection?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only the order-1 API chain is selected.",
+          "b": "Both chains contribute their filters in order.",
+          "c": "The fallback chain wins because its scope is broader.",
+          "d": "The AuthorizationFilter first compares both chains’ rules."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "decision-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A debugger displays a non-null Authentication whose isAuthenticated() returns true. How should you establish whether it represents a verified account?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Read the flag again inside the controller.",
+          "b": "Treat any non-null principal as a verified account.",
+          "c": "Infer it from the presence of a session cookie.",
+          "d": "Inspect the authentication type, trust classification, and component that established it."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "decision-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A trusted source grants REPORT_READ. The active rule checks hasAuthority(\"report:read\"). Assuming the rule matched, what explains a 403?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Spring Security strips underscores and punctuation before checking.",
+          "b": "The mapped value does not equal the authority required by the rule.",
+          "c": "hasAuthority automatically applied ROLE_ to both values.",
+          "d": "The authenticated user never reaches authorization."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "decision-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A BasicAuthenticationFilter trace records provider rejection before any authorization invocation. The fixture returns a Basic challenge. Which path should you investigate first?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The authentication filter’s failure handling and its configured entry point.",
+          "b": "The endpoint’s matched authority rule.",
+          "c": "The controller mapping for the failed request.",
+          "d": "The AccessDeniedHandler for a verified principal’s policy failure."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "decision-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A session principal is restored. The selected authorizeHttpRequests rule denies it and throws AccessDeniedException. The fixture has no remember-me authentication. What normally selects the response handler?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The authentication provider chooses a new principal.",
+          "b": "The controller catches the filter exception.",
+          "c": "ExceptionTranslationFilter uses its AccessDeniedHandler for this authenticated denial.",
+          "d": "CsrfFilter turns the authorization exception into a Basic challenge."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "matcher-bench",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The API chain is already selected. Its first rule denies GET /api/**, followed by a rule for GET /api/reports requiring report:read. Product policy permits report readers and denies other API reads. What change implements it?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Move the fallback chain first.",
+          "b": "Add a second API chain with the same scope and lower priority.",
+          "c": "Place the report rule after another API-wide deny.",
+          "d": "Place the exact report rule before the broader deny rule and exercise adjacent paths."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "observer-order",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An observer inserted after AuthorizationFilter sees successful requests but never authority denials. You need metadata about those denials and an established context. What should you do?",
+        "sample": "http.addFilterAfter(observer, AuthorizationFilter.class);",
+        "language": "java",
+        "choices": {
+          "a": "Increase the observer’s logger to TRACE.",
+          "b": "Observe immediately before AuthorizationFilter if the required context is established by then.",
+          "c": "Move it before every authentication filter.",
+          "d": "Move it into the report controller."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "browser-diagnostics",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A browser shows OPTIONS rejected before the authenticated POST is sent. The intended origin and method are allowed by the application policy. The current check requires session authentication before it evaluates CORS. What should change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Process the scoped CORS policy before the session-authentication check and retest OPTIONS and POST separately.",
+          "b": "Require the application to attach its CSRF proof to preflight.",
+          "c": "Install a different authority mapper for OPTIONS.",
+          "d": "Move the endpoint controller ahead of the servlet filters."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "browser-diagnostics",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "MockMvc POST uses a permitted test principal but returns 403. The configured CSRF filter rejects missing proof, and the authorization observer is never invoked. Which test pair verifies the observed boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Compare two authorities while both requests lack proof.",
+          "b": "Compare GET and POST with different test principals.",
+          "c": "Send the same principal and request with missing proof and with csrf(), and compare status and controller calls.",
+          "d": "Only assert that POST with proof returns 200."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "incident-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A signed-in report writer sees 403 in a browser. Telemetry currently stores full headers. Create a bounded diagnostic plan that distinguishes preflight, CSRF, and authorization. Specify what you would record and how you would verify the repair.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-debug-logging",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That collects unrelated events and increases exposure.",
+        "b": "A package-scoped, temporary level provides initial evidence with narrower exposure.",
+        "c": "That is a different, broad debug facility and exceeds the incident window.",
+        "d": "The failure can occur before controller invocation."
+      },
+      "reason": "A package-scoped, temporary level provides initial evidence with narrower exposure.",
+      "rubric": [],
+      "topics": [
+        "study-debug-logging"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-debug-chain-log",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The trace places the rejection before authorization.",
+        "b": "The request stopped inside the filter sequence.",
+        "c": "Configured presence and actual invocation are different evidence.",
+        "d": "A filter may terminate downstream processing."
+      },
+      "reason": "Configured presence and actual invocation are different evidence.",
+      "rubric": [],
+      "topics": [
+        "study-debug-chain-log"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-debug-active-chain",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "FilterChainProxy uses the first matching chain.",
+        "b": "Matching chains are not combined.",
+        "c": "The match is based on configured chain order.",
+        "d": "Request rules run inside the chain already selected."
+      },
+      "reason": "FilterChainProxy uses the first matching chain.",
+      "rubric": [],
+      "topics": [
+        "study-debug-active-chain"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-debug-authentication",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The flag alone still fails to distinguish anonymous state.",
+        "b": "Anonymous authentication can provide a non-null principal representation.",
+        "c": "A cookie being present is not proof that a context was restored or verified.",
+        "d": "Anonymous tokens can still show an authenticated flag. Trace the trusted producer and classification."
+      },
+      "reason": "Anonymous tokens can still show an authenticated flag. Trace the trusted producer and classification.",
+      "rubric": [],
+      "topics": [
+        "study-debug-authentication"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-debug-authorities",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That transformation is not implied by hasAuthority.",
+        "b": "hasAuthority checks the explicit authority value.",
+        "c": "The prefix convention is associated with role-specific checks.",
+        "d": "An authenticated principal can reach authorization and still be denied."
+      },
+      "reason": "hasAuthority checks the explicit authority value.",
+      "rubric": [],
+      "topics": [
+        "study-debug-authorities"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-debug-auth-failure",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This provider rejection precedes authorization and follows the fixture’s configured Basic failure path.",
+        "b": "The trace confirms authorization did not run.",
+        "c": "The controller is downstream of the failure.",
+        "d": "The evidenced failure happened during authentication."
+      },
+      "reason": "This provider rejection precedes authorization and follows the fixture’s configured Basic failure path.",
+      "rubric": [],
+      "topics": [
+        "study-debug-auth-failure"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-debug-access-denial",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The authentication outcome is already established.",
+        "b": "The controller has not been called.",
+        "c": "Under these assumptions, the translation filter delegates the access denial to its configured handler.",
+        "d": "The exception arose from request authorization, downstream of the CSRF decision."
+      },
+      "reason": "Under these assumptions, the translation filter delegates the access denial to its configured handler.",
+      "rubric": [],
+      "topics": [
+        "study-debug-access-denial"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-debug-matcher-order",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That changes chain selection and may shadow the API chain.",
+        "b": "The selected chain continues to own the request.",
+        "c": "The broad deny still matches before it.",
+        "d": "The first matching rule wins. Testing adjacent routes verifies the general policy still holds."
+      },
+      "reason": "The first matching rule wins. Testing adjacent routes verifies the general policy still holds.",
+      "rubric": [],
+      "topics": [
+        "study-debug-matcher-order"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-debug-filter-order",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Log verbosity cannot make an uninvoked filter execute.",
+        "b": "A denial can prevent all later filters from running. Verify ordering and earlier stop cases.",
+        "c": "That position may see no established principal.",
+        "d": "A denied request does not reach the controller."
+      },
+      "reason": "A denial can prevent all later filters from running. Verify ordering and earlier stop cases.",
+      "rubric": [],
+      "topics": [
+        "study-debug-filter-order"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-debug-cors",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Preflight eligibility is assessed without the application session. The actual request still has its own checks.",
+        "b": "CSRF proof belongs to the actual protected state-changing request.",
+        "c": "The evidence points to preflight order and absent session credentials.",
+        "d": "That cannot repair the filter-layer ordering and is not an appropriate architecture."
+      },
+      "reason": "Preflight eligibility is assessed without the application session. The actual request still has its own checks.",
+      "rubric": [],
+      "topics": [
+        "study-debug-cors"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-debug-csrf",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Both can stop at CSRF before authority is used.",
+        "b": "Changing method and identity obscures which boundary caused the rejection.",
+        "c": "The controlled change isolates CSRF while preserving the authentication and authorization inputs.",
+        "d": "The success path alone does not prove missing proof is rejected."
+      },
+      "reason": "The controlled change isolates CSRF while preserving the authentication and authorization inputs.",
+      "rubric": [],
+      "topics": [
+        "study-debug-csrf"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-debug-safe-logs",
+      "correct": [],
+      "feedback": {},
+      "reason": "Start by stopping raw header capture. Correlate the browser’s OPTIONS and POST using sanitized IDs. Reproduce with a fictional account. For an OPTIONS denial, check origin and method against scoped CORS policy and filter placement. For POST, locate CsrfFilter and proof presence without capturing values, then inspect the matched chain, trusted authentication category and exact non-secret authority metadata at authorization if reached. Exercise passing and denied fixtures and assert controller effects. Use temporary scoped logging, restore normal levels and retain only restricted sanitized evidence.",
+      "rubric": [
+        "Distinguishes a preflight result from a separate state-changing request.",
+        "Identifies CSRF and authorization boundaries and traces trusted state only if the relevant filter ran.",
+        "Excludes credentials, cookies, proof values, raw headers and payloads from evidence.",
+        "Names passing and failing test cases, controller assertions and how diagnostic logging is closed out."
+      ],
+      "topics": [
+        "study-debug-safe-logs"
+      ]
+    }
+  }
+}

@@ -60,6 +60,8 @@ import { RegistrationUnitTrace, AccountUnitMatrix, UnitAssertionBench, RefreshUn
 import { SecurityContextInspector, TestAuthorityBench, TestRequestTrace, TestPrincipalCompatibility, SpringTestRepair } from './SpringContextLab'
 import { EndpointPathTest, EndpointAuthorityMatrix, EndpointScopeTest, EndpointErrorAssertions, EndpointRegressionReview } from './EndpointTestsLab'
 import { BearerFixtureTrace, JwtClaimMatrix, JwtCoverageBench, JwtAuthorityEvidence, JwtRegressionReview } from './JwtTestsLab'
+import { IntegrationStartup, IntegrationBinding, RepositoryEvidence, AuthenticationIntegrationJourney, IntegrationCiReview } from './ContainerIntegrationLab'
+import { SecurityDecisionTrace, SecurityMatcherBench, FilterObservationBench, BrowserEvidenceDesk, DebugIncidentReview } from './SpringDebugLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -638,6 +640,16 @@ const activities = {
   'distinguish-jwt-test-boundaries': JwtCoverageBench,
   'trace-jwt-authority-mapping': JwtAuthorityEvidence,
   'detect-jwt-validation-regression': JwtRegressionReview,
+  'trace-integration-startup': IntegrationStartup,
+  'bind-integration-properties': IntegrationBinding,
+  'inspect-postgres-constraints': RepositoryEvidence,
+  'trace-integration-auth-journey': AuthenticationIntegrationJourney,
+  'repair-isolation-and-ci': IntegrationCiReview,
+  'trace-security-decision': SecurityDecisionTrace,
+  'compare-security-matchers': SecurityMatcherBench,
+  'position-observation-filter': FilterObservationBench,
+  'diagnose-browser-security': BrowserEvidenceDesk,
+  'review-debug-incident': DebugIncidentReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

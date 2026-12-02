@@ -1,0 +1,14 @@
+.debug-lab { --debug-edge: color-mix(in srgb, var(--accent-blue, #3b82f6) 35%, #263653); }
+.debug-panels { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 18rem),1fr)); gap:.8rem; }
+.debug-panels > section, .debug-record, .debug-plan { min-width:0; padding:1rem; border:1px solid var(--debug-edge); border-radius:.85rem; background:#10192c; }
+.debug-panels h4 { margin:0 0 .75rem; }
+.debug-lab code { overflow-wrap:anywhere; color:#bfdbfe; }
+.debug-lab .mx-switcher { align-items:start; }
+.debug-panels code { display:block; margin-top:.65rem; }
+.debug-case { background-image:linear-gradient(135deg,#16233f66,transparent 45%,#2b205766); }
+.debug-record { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; }
+.debug-record button { padding:.5rem .75rem; border:1px solid #496386; border-radius:.55rem; color:#e0eaff; }
+.debug-plan { display:grid; gap:.5rem; }
+.debug-plan legend { padding:0 .35rem; color:#bfdbfe; }
+.debug-lab input { accent-color:#5eead4; margin-right:.4rem; }
+.debug-lab :focus-visible { outline:2px solid #5eead4; outline-offset:3px; }

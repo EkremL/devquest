@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "testcontainers-integration-tests",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Testcontainers Integration Tests",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "integration-startup": "Identify runtime, database and application readiness independently.",
+      "dynamic-bindings": "Compare dynamic property suppliers and Boot service connection metadata.",
+      "schema-evidence": "Distinguish migration setup from actual persistence behavior.",
+      "auth-integration-journey": "Plan accepted and rejected authentication operations with actual stored-state checks.",
+      "isolation-review": "Correct shared state and runtime gaps before trusting an integration suite."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "integration-startup",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The runtime is reachable but PostgreSQL is still starting. What has actually passed?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only the runtime boundary",
+          "b": "The JDBC readiness check",
+          "c": "The Flyway migration",
+          "d": "The repository test"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "dynamic-bindings",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which source identifies a dynamically mapped database port?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A developer machine default port",
+          "b": "The running container's connection metadata",
+          "c": "The internal port alone",
+          "d": "The current Spring profile name"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "schema-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A context successfully applied Flyway migrations. What does that show?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "All writes satisfy domain policy",
+          "b": "Every repository query is correct",
+          "c": "The expected schema setup ran for the fixture",
+          "d": "HTTP authorization is enforced"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "schema-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A test must prove a duplicate raises a PostgreSQL uniqueness violation. Which setup fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Stub save to return an error",
+          "b": "Assert a migration file exists",
+          "c": "Check response JSON alone",
+          "d": "Run the real repository against an isolated migrated PostgreSQL fixture"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "auth-integration-journey",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A duplicate registration is expected to return 409. Which added check verifies data integrity?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Exactly one account row exists after the second request",
+          "b": "The response takes the same time",
+          "c": "The server writes a log line",
+          "d": "The application has a registration endpoint"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "auth-integration-journey",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An incorrect login returns the configured 401. Which optional grant observation strengthens it?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A token begins with a known prefix",
+          "b": "No new grant was committed",
+          "c": "The request body appears in a log",
+          "d": "A mocked authenticator was created"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "auth-integration-journey",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A protected read test seeds an already authenticated user. What scope should the report identify?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Actual password validation",
+          "b": "Production network behavior",
+          "c": "The chain and authorization behavior for the supplied identity",
+          "d": "All potential role mappings"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "auth-integration-journey",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two refresh operations compete for the same valid grant. Which assertion targets the core invariant?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Both threads invoked a repository",
+          "b": "No exceptions were logged",
+          "c": "A stub returned a successor twice",
+          "d": "One successor committed and predecessor no longer eligible"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "isolation-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A random-port HTTP test uses @Transactional on its test method. Why might rows survive?",
+        "sample": "@SpringBootTest(webEnvironment = RANDOM_PORT)",
+        "language": "java",
+        "choices": {
+          "a": "The service transaction executes separately",
+          "b": "PostgreSQL ignores rollback in tests",
+          "c": "A fresh container always disables transactions",
+          "d": "HTTP response status determines commit"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "isolation-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The required CI suite skips when it cannot find a container runtime. What should the release report say?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "All integration tests passed",
+          "b": "Infrastructure was unavailable and required integration evidence is missing",
+          "c": "Native unit tests prove container lifecycle",
+          "d": "Use a personal database silently"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "dynamic-bindings",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A JDBC test uses a Boot service connection. Its separately configured migrator points to an old host. What should change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Treat a running JDBC pool as proof Flyway used it",
+          "b": "Bake the test port into application properties",
+          "c": "Verify both data source targets and align them to the disposable fixture",
+          "d": "Disable migrations to keep the suite green"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "isolation-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design a CI integration suite for registration and simultaneous refresh. Include startup, properties, schema, negative effects, and cleanup.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-tc-postgres",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Database connections and Spring readiness are separate.",
+        "b": "A started service may not accept connections yet.",
+        "c": "It needs a usable database.",
+        "d": "The application has not exercised it."
+      },
+      "reason": "Database connections and Spring readiness are separate.",
+      "rubric": [],
+      "topics": [
+        "study-tc-postgres"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-tc-properties",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "It may connect to a different database.",
+        "b": "Use its published endpoint.",
+        "c": "Host mappings can differ.",
+        "d": "It contains no mapped port."
+      },
+      "reason": "Use its published endpoint.",
+      "rubric": [],
+      "topics": [
+        "study-tc-properties"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-tc-migration",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The schema run does not exercise business rules.",
+        "b": "Not every query was called.",
+        "c": "Business operations still need checks.",
+        "d": "Migration is outside this boundary."
+      },
+      "reason": "Business operations still need checks.",
+      "rubric": [],
+      "topics": [
+        "study-tc-migration"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-tc-repository",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The mock supplies the error.",
+        "b": "Nothing executed it.",
+        "c": "That does not establish the SQL constraint.",
+        "d": "The actual database can enforce the constraint."
+      },
+      "reason": "The actual database can enforce the constraint.",
+      "rubric": [],
+      "topics": [
+        "study-tc-repository"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-tc-registration",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The status alone does not show storage effects.",
+        "b": "Timing is independent of row count.",
+        "c": "Logging does not prove persisted state.",
+        "d": "That is outside the assertion."
+      },
+      "reason": "The status alone does not show storage effects.",
+      "rubric": [],
+      "topics": [
+        "study-tc-registration"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-tc-login",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A rejection should not issue it.",
+        "b": "This detects an issuance side effect.",
+        "c": "It can contain credentials and does not prove state.",
+        "d": "It does not establish persistence."
+      },
+      "reason": "This detects an issuance side effect.",
+      "rubric": [],
+      "topics": [
+        "study-tc-login"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-tc-protected",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Identity was supplied.",
+        "b": "The in-process request does not use it.",
+        "c": "Credential verification requires separate evidence.",
+        "d": "Only configured fixture roles were tested."
+      },
+      "reason": "Credential verification requires separate evidence.",
+      "rubric": [],
+      "topics": [
+        "study-tc-protected"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-tc-refresh",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Invocation is separate from persistence.",
+        "b": "That does not measure the result.",
+        "c": "That bypasses the atomic constraint.",
+        "d": "This measures committed lineage."
+      },
+      "reason": "This measures committed lineage.",
+      "rubric": [],
+      "topics": [
+        "study-tc-refresh"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-tc-isolation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The test's rollback does not own server writes.",
+        "b": "Rollback only applies to the corresponding transaction.",
+        "c": "Container hosting does not choose transaction scope.",
+        "d": "It is not a database transaction owner."
+      },
+      "reason": "The test's rollback does not own server writes.",
+      "rubric": [],
+      "topics": [
+        "study-tc-isolation"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-tc-ci",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The tests did not run.",
+        "b": "Skipped checks do not establish successful execution.",
+        "c": "They do not exercise it.",
+        "d": "That breaks test isolation."
+      },
+      "reason": "Skipped checks do not establish successful execution.",
+      "rubric": [],
+      "topics": [
+        "study-tc-ci"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-tc-properties",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The described paths differ.",
+        "b": "The next run can map another port.",
+        "c": "Connection data can be configured independently by component.",
+        "d": "The intended schema would be absent."
+      },
+      "reason": "Connection data can be configured independently by component.",
+      "rubric": [],
+      "topics": [
+        "study-tc-properties"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-tc-isolation",
+      "correct": [],
+      "feedback": {},
+      "reason": "Verify the runtime, mapped database and application context separately. Use a test-owned connection and apply the expected migrations. Check stored registration and duplicate behavior, real login effects and authorized access. Coordinate competing refreshes and assert exactly one committed successor. Clean fixtures using a strategy matching the server transaction scope. Report infrastructure failures separately.",
+      "rubric": [
+        "Connect each readiness boundary to evidence.",
+        "Require a disposable datasource and real migrations.",
+        "Assert stored state and one committed outcome.",
+        "Describe method isolation and CI failure behavior."
+      ],
+      "topics": [
+        "study-tc-isolation"
+      ]
+    }
+  }
+}
