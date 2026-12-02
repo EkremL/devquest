@@ -290,7 +290,7 @@ class LearningIT {
                         session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"),
                         session("Session 5.7 — Authorization Architecture"), session("Session 6.1 — Why Refresh Tokens Exist"),
                         session("Session 6.2 — Refresh-Token Model"), session("Session 6.3 — Refresh Flow"),
-                        session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"), session("Session 8.2 — Authentication Unit Tests"), session("Session 8.3 — Spring Security Test"), session("Session 8.4 — MockMvc Endpoint Tests"), session("Session 8.5 — JWT Security Tests"), session("Session 8.6 — Testcontainers Integration Tests"), session("Session 8.7 — Debugging Spring Security"), session("Session 8.8 — Common Configuration Mistakes"), session("Session 9.1 — Distributed Trust Model"), session("Session 9.2 — Token Issuance and Validation"), session("Session 9.3 — RSA and JWKS"))));
+                        session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"), session("Session 8.2 — Authentication Unit Tests"), session("Session 8.3 — Spring Security Test"), session("Session 8.4 — MockMvc Endpoint Tests"), session("Session 8.5 — JWT Security Tests"), session("Session 8.6 — Testcontainers Integration Tests"), session("Session 8.7 — Debugging Spring Security"), session("Session 8.8 — Common Configuration Mistakes"), session("Session 9.1 — Distributed Trust Model"), session("Session 9.2 — Token Issuance and Validation"), session("Session 9.3 — RSA and JWKS"), session("Session 9.4 — Gateway Authentication"), session("Session 9.5 — Passing User Identity Between Services"))));
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
         assertThat(lesson.body()).contains("http-401-and-403", "predict-the-response",
@@ -358,7 +358,7 @@ class LearningIT {
                 session("Session 5.5 — Ownership Checks"), session("Session 5.6 — Team and Manager Policies"),
                 session("Session 5.7 — Authorization Architecture"), session("Session 6.1 — Why Refresh Tokens Exist"),
                 session("Session 6.2 — Refresh-Token Model"), session("Session 6.3 — Refresh Flow"),
-                session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"), session("Session 8.2 — Authentication Unit Tests"), session("Session 8.3 — Spring Security Test"), session("Session 8.4 — MockMvc Endpoint Tests"), session("Session 8.5 — JWT Security Tests"), session("Session 8.6 — Testcontainers Integration Tests"), session("Session 8.7 — Debugging Spring Security"), session("Session 8.8 — Common Configuration Mistakes"), session("Session 9.1 — Distributed Trust Model"), session("Session 9.2 — Token Issuance and Validation"), session("Session 9.3 — RSA and JWKS"));
+                session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"), session("Session 8.2 — Authentication Unit Tests"), session("Session 8.3 — Spring Security Test"), session("Session 8.4 — MockMvc Endpoint Tests"), session("Session 8.5 — JWT Security Tests"), session("Session 8.6 — Testcontainers Integration Tests"), session("Session 8.7 — Debugging Spring Security"), session("Session 8.8 — Common Configuration Mistakes"), session("Session 9.1 — Distributed Trust Model"), session("Session 9.2 — Token Issuance and Validation"), session("Session 9.3 — RSA and JWKS"), session("Session 9.4 — Gateway Authentication"), session("Session 9.5 — Passing User Identity Between Services"));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
         assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":1", "\"readingRelease\":4")
@@ -470,7 +470,7 @@ class LearningIT {
 
     @Test @Transactional void identicalLabelInAnotherSessionDoesNotAcquireLink() {
         UUID id = pilotSession();
-        UUID other = session("Session 9.4 — Gateway Authentication");
+        UUID other = session("Session 9.6 — Service-to-Service Authentication");
         jdbc.update("""
                 UPDATE devquest.source_item_mapping m SET label='Meaning of 401 Unauthorized', source_line=257
                 FROM devquest.curriculum_node n WHERE n.id=m.node_id AND n.stable_id=? AND m.position=0
@@ -677,7 +677,11 @@ class LearningIT {
             "Session 9.2 — Token Issuance and Validation, token-issuance-and-validation, 1, Session 9.1 — Distributed Trust Model, "
                     + "question-1, a, issue-service;issue-consumers;issue-hmac;issue-shared-risk;issue-asymmetric;issue-private;issue-public;issue-distribution;issue-rotation;issue-audience;issue-issuer",
             "Session 9.3 — RSA and JWKS, rsa-and-jwks, 1, Session 9.2 — Token Issuance and Validation, "
-                    + "question-1, b, jw-rsa;jw-sign;jw-verify;jw-jwk;jw-set;jw-endpoint;jw-kid;jw-cache;jw-rotation;jw-unknown;jw-availability"
+                    + "question-1, b, jw-rsa;jw-sign;jw-verify;jw-jwk;jw-set;jw-endpoint;jw-kid;jw-cache;jw-rotation;jw-unknown;jw-availability",
+            "Session 9.4 — Gateway Authentication, gateway-authentication, 1, Session 9.3 — RSA and JWKS, "
+                    + "question-1, a, edge-authn;edge-authz;edge-resource;edge-layers;edge-relay;edge-enrich;edge-spoof;edge-network;edge-remove;edge-header-trust;edge-outage",
+            "Session 9.5 — Passing User Identity Between Services, passing-user-identity-between-services, 1, Session 9.4 — Gateway Authentication, "
+                    + "question-1, b, prop-forward;prop-exchange;prop-internal;prop-signed;prop-correlation;prop-actor;prop-audience;prop-scope;prop-privacy"
     })
     void servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(String title, String key, int readingRelease, String otherTitle,
             String question, String option, String anchors) throws Exception {
@@ -790,7 +794,7 @@ class LearningIT {
 
     @Test void readsAllInteractiveReleasesAndRejectsInvalidMissionMutations() throws Exception {
         var catalog = new tools.jackson.databind.ObjectMapper().readTree(get("/catalog").body());
-        assertThat(catalog.size()).isEqualTo(63);
+        assertThat(catalog.size()).isEqualTo(65);
         for (var id : catalog) {
             var lesson = readResponse(get("/sessions/" + id.asString() + "/lesson"), 200);
             var snapshot = readResponse(get(missionPath(UUID.fromString(id.asString()), lesson.get("release").asInt())), 200);

@@ -66,6 +66,8 @@ import { RequestPolicyRepair, VerifiedContextRepair, CredentialConfigInspector, 
 import { DistributedRoles, CredentialRoute, PolicyPlacement, FailureDomain, TrustBoundaryReview } from './DistributedTrustLab'
 import { IssuedGrantFlow, SigningCapability, VerificationKeyHandoff, ServiceTokenPolicy, DistributedGrantReview } from './IssuedTokenLab'
 import { RsaEvidence, PublicSetInspector, KeyCacheTrace, RotationTimeline as JwkRotationTimeline, KeyIncidentReview } from './JwkRotationLab'
+import { EdgeDecisionTrace, RecordEnforcement, RelayProvenance, EdgeAvailability, GatewayBoundaryReview } from './GatewayTrustLab'
+import { PropagationStrategies, RecipientPrivilege, DelegationEvidence, CorrelationPrivacy, PropagationReview } from './IdentityPropagationLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -674,6 +676,16 @@ const activities = {
   'trace-key-cache': KeyCacheTrace,
   'schedule-key-overlap': JwkRotationTimeline,
   'review-key-incident': KeyIncidentReview,
+  'trace-edge-decisions': EdgeDecisionTrace,
+  'compare-record-enforcement': RecordEnforcement,
+  'inspect-relay-provenance': RelayProvenance,
+  'trace-edge-availability': EdgeAvailability,
+  'verify-gateway-boundaries': GatewayBoundaryReview,
+  'inspect-propagation-strategies': PropagationStrategies,
+  'verify-recipient-and-scope': RecipientPrivilege,
+  'inspect-delegation-evidence': DelegationEvidence,
+  'minimize-trace-metadata': CorrelationPrivacy,
+  'review-propagation-contract': PropagationReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

@@ -1,0 +1,5 @@
+.propagation-lab { --routing-border:#495980; }
+.prop-field-grid { display:grid; gap:.65rem; }
+.prop-field-grid label { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); align-items:center; gap:.6rem; padding:.65rem .8rem; background:#141e34; border-left:2px solid #8b8ce3; border-radius:.4rem; }
+.prop-field-grid select { width:100%; padding:.5rem .65rem; color:#dbeafe; background:#0e182a; border:1px solid var(--routing-border); border-radius:.45rem; }
+.prop-field-grid label:nth-child(3) { border-color:#5eead4; }

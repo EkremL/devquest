@@ -1,0 +1,166 @@
+{
+  "key": "gateway-authentication",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 9 — Separate Authentication Service Architecture",
+    "sessionTitle": "Session 9.4 — Gateway Authentication"
+  },
+  "objectives": {
+    "edge-execution": "Separate gateway authentication and route authorization.",
+    "record-policy": "Use the resource decision after the gateway contract has passed.",
+    "relay-and-provenance": "Distinguish relay and trusted enrichment from caller claims.",
+    "gateway-availability": "Keep availability separate from route trust.",
+    "gateway-boundary-review": "Combine sanitation, trusted proof and independent resource authorization."
+  },
+  "sections": [
+    {
+      "anchor": "edge-execution",
+      "title": "Trace the ingress decision",
+      "objectives": [
+        "edge-execution"
+      ]
+    },
+    {
+      "anchor": "record-policy",
+      "title": "Verify the record permission",
+      "objectives": [
+        "record-policy"
+      ]
+    },
+    {
+      "anchor": "relay-and-provenance",
+      "title": "Inspect token and metadata provenance",
+      "objectives": [
+        "relay-and-provenance"
+      ]
+    },
+    {
+      "anchor": "gateway-availability",
+      "title": "Evaluate the dependency boundary",
+      "objectives": [
+        "gateway-availability"
+      ]
+    },
+    {
+      "anchor": "gateway-boundary-review",
+      "title": "Review the end-to-end gateway contract",
+      "objectives": [
+        "gateway-boundary-review"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 1008,
+      "sourceLabel": "Authentication at the gateway",
+      "passages": [
+        "study-edge-authn"
+      ],
+      "objectives": [
+        "edge-execution"
+      ]
+    },
+    {
+      "sourceLine": 1009,
+      "sourceLabel": "Authorization at the gateway",
+      "passages": [
+        "study-edge-authz"
+      ],
+      "objectives": [
+        "edge-execution"
+      ]
+    },
+    {
+      "sourceLine": 1010,
+      "sourceLabel": "Authorization in resource services",
+      "passages": [
+        "study-edge-resource"
+      ],
+      "objectives": [
+        "record-policy"
+      ]
+    },
+    {
+      "sourceLine": 1011,
+      "sourceLabel": "Defense in depth",
+      "passages": [
+        "study-edge-layers"
+      ],
+      "objectives": [
+        "record-policy"
+      ]
+    },
+    {
+      "sourceLine": 1012,
+      "sourceLabel": "Token relay",
+      "passages": [
+        "study-edge-relay"
+      ],
+      "objectives": [
+        "relay-and-provenance"
+      ]
+    },
+    {
+      "sourceLine": 1013,
+      "sourceLabel": "Header enrichment",
+      "passages": [
+        "study-edge-enrich"
+      ],
+      "objectives": [
+        "relay-and-provenance"
+      ]
+    },
+    {
+      "sourceLine": 1014,
+      "sourceLabel": "Header spoofing",
+      "passages": [
+        "study-edge-spoof"
+      ],
+      "objectives": [
+        "relay-and-provenance"
+      ]
+    },
+    {
+      "sourceLine": 1015,
+      "sourceLabel": "Trusted network boundaries",
+      "passages": [
+        "study-edge-network"
+      ],
+      "objectives": [
+        "gateway-availability"
+      ]
+    },
+    {
+      "sourceLine": 1016,
+      "sourceLabel": "Removing untrusted identity headers",
+      "passages": [
+        "study-edge-remove"
+      ],
+      "objectives": [
+        "gateway-boundary-review"
+      ]
+    },
+    {
+      "sourceLine": 1017,
+      "sourceLabel": "Why blindly trusting headers is dangerous",
+      "passages": [
+        "study-edge-header-trust"
+      ],
+      "objectives": [
+        "gateway-boundary-review"
+      ]
+    },
+    {
+      "sourceLine": 1018,
+      "sourceLabel": "Gateway outage implications",
+      "passages": [
+        "study-edge-outage"
+      ],
+      "objectives": [
+        "gateway-availability"
+      ]
+    }
+  ]
+}

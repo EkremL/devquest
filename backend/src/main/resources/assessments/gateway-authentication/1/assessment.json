@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "gateway-authentication",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Gateway Authentication",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "edge-execution": "Separate gateway authentication and route authorization.",
+      "record-policy": "Use the resource decision after the gateway contract has passed.",
+      "relay-and-provenance": "Distinguish relay and trusted enrichment from caller claims.",
+      "gateway-availability": "Keep availability separate from route trust.",
+      "gateway-boundary-review": "Combine sanitation, trusted proof and independent resource authorization."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "edge-execution",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A client reaches the public gateway. What independently establishes the caller identity for a JWT route?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verification against the configured credential trust policy.",
+          "b": "The route matched a path predicate.",
+          "c": "The caller provided a readable subject field.",
+          "d": "The source shares the gateway network."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "edge-execution",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An authenticated caller lacks the gateway permission to access Reports. Which component can reject before routing?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only the credential issuer.",
+          "b": "The gateway route policy.",
+          "c": "The target record repository.",
+          "d": "The client that serialized the request."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "record-policy",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The gateway permits Reports readers. A verified caller requests a report owned by another account. Who should decide the ownership condition?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The gateway using the route name.",
+          "b": "The authorization server from the issuance event alone.",
+          "c": "The Reports resource service using current domain data.",
+          "d": "The bearer credential’s transport layer."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "record-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An owner case passes. Which additional test most directly demonstrates layered authorization?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only verify a second owner succeeds.",
+          "b": "Only confirm the correct request was logged by the gateway.",
+          "c": "Only test a caller denied at the gateway.",
+          "d": "An admitted route with a verified non-owner is denied by the resource with no protected effect."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "relay-and-provenance",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A gateway relays an existing token intended for Reports. A route now points to Archive. Both services have the same trusted issuer. What changes in the relayed token?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Nothing. Archive must still reject a Reports-only audience under its configured policy.",
+          "b": "The audience changes to the route destination.",
+          "c": "Scopes are recomputed using Archive’s routes.",
+          "d": "A common issuer makes audience restrictions unnecessary."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "relay-and-provenance",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A platform wants a verified user context available to Reports. Which contract is defensible?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept a display label as the principal.",
+          "b": "Derive minimal context from verified evidence and require an explicitly trusted and authenticated intermediary contract at Reports.",
+          "c": "Copy arbitrary caller metadata into the context.",
+          "d": "Use every claim available to avoid negotiating a schema."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "relay-and-provenance",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An ingress diagnostic reports a caller-supplied identity annotation alongside a valid independently verified subject. What should drive policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Choose whichever has the newer value.",
+          "b": "Use the visible label for enrichment and authorization.",
+          "c": "Discard unsupported metadata and use only the independently verified subject.",
+          "d": "Treat the annotation as equivalent if the route is internal."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "gateway-availability",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A service confirms it receives traffic from an internal address range. It needs to trust a specific intermediary for context. Which control is still needed?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Treat a known subnet as proof of application identity.",
+          "b": "Disable business authorization after authenticating the peer.",
+          "c": "Trust every intermediary with the same reachability.",
+          "d": "Authenticate the expected peer and enforce the explicitly configured context and resource contract."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "gateway-boundary-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An ingress policy only intends to forward parsed Accept metadata to a fixture. Which regression demonstrates the boundary?",
+        "sample": "var outbound = new HttpHeaders();\noutbound.setAccept(inbound.getAccept());",
+        "language": "java",
+        "choices": {
+          "a": "Assert approved metadata remains and unsupported annotations are absent regardless of case and repetition.",
+          "b": "Assert the downstream metadata contains at least one field.",
+          "c": "Only test when the input has no annotations.",
+          "d": "Check equality of all incoming and outgoing fields."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "gateway-boundary-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An architecture review shows the receiving service removed caller metadata at ingress. Which follow-up is needed before treating downstream context as authentication?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Treat the removal step as proof of who produced later fields.",
+          "b": "Require evidence of the verified producer, expected recipient and validity, and apply independent resource authorization.",
+          "c": "Accept any asserted subject value after sanitation.",
+          "d": "Infer business authorization from a successful route response."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "gateway-availability",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "All public gateway replicas are unavailable. Reports and Auth are healthy and a client already holds a valid token. Which action follows this architecture?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Assume Auth can act as the resource gateway automatically.",
+          "b": "Declare Reports unavailable for every workflow.",
+          "c": "Restore a gateway replica with equivalent enforcement and keep independently approved routes under their own controls.",
+          "d": "Use a separate path without enforcing its policy."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "gateway-boundary-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A planned gateway release admits the correct reader to Reports. Its boundary review has only a success test and no record of how identity metadata, downstream authorization or gateway outages are handled. Write the missing release checks.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-edge-authn",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Authentication checks the signature and configured claim constraints.",
+        "b": "Matching chooses a route and supplies no proof of identity.",
+        "c": "Only verified evidence establishes the subject.",
+        "d": "Network placement alone does not prove identity."
+      },
+      "reason": "Authentication checks the signature and configured claim constraints.",
+      "rubric": [],
+      "topics": [
+        "study-edge-authn"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-edge-authz",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The issuer supplies grants and need not see the request.",
+        "b": "The gateway can enforce coarse operation access before forwarding.",
+        "c": "This request has not reached the resource.",
+        "d": "Client decisions cannot enforce server access."
+      },
+      "reason": "The gateway can enforce coarse operation access before forwarding.",
+      "rubric": [],
+      "topics": [
+        "study-edge-authz"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-edge-resource",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A route does not establish current ownership.",
+        "b": "Ownership may change independently of issuance.",
+        "c": "The destination controls authoritative record permissions.",
+        "d": "Credential transport does not enforce record policy."
+      },
+      "reason": "The destination controls authoritative record permissions.",
+      "rubric": [],
+      "topics": [
+        "study-edge-resource"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-edge-layers",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The additional success says little about separation of enforcement.",
+        "b": "Logging is not the business authorization decision.",
+        "c": "That never reaches the resource enforcement point.",
+        "d": "This isolates what the resource enforces after ingress passes."
+      },
+      "reason": "This isolates what the resource enforces after ingress passes.",
+      "rubric": [],
+      "topics": [
+        "study-edge-layers"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-edge-relay",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Relay transports the selected credential without rewriting claims.",
+        "b": "Routing cannot rewrite the issued token.",
+        "c": "Token relay is not privilege transformation.",
+        "d": "Issuer and audience answer separate questions."
+      },
+      "reason": "Relay transports the selected credential without rewriting claims.",
+      "rubric": [],
+      "topics": [
+        "study-edge-relay"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-edge-enrich",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The display label has no authentication provenance.",
+        "b": "Context provenance and consumer verification are separate from enrichment.",
+        "c": "Caller metadata is not verified identity.",
+        "d": "Unnecessary claims increase disclosure and policy ambiguity."
+      },
+      "reason": "Context provenance and consumer verification are separate from enrichment.",
+      "rubric": [],
+      "topics": [
+        "study-edge-enrich"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-edge-spoof",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Recency cannot establish provenance.",
+        "b": "A display value cannot serve both purposes.",
+        "c": "The annotation has no trusted authentication provenance.",
+        "d": "Internal routing grants no new proof."
+      },
+      "reason": "The annotation has no trusted authentication provenance.",
+      "rubric": [],
+      "topics": [
+        "study-edge-spoof"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-edge-network",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "An address range is not authenticated peer identity.",
+        "b": "Peer identity does not settle user permissions.",
+        "c": "Reachability and delegated trust are distinct.",
+        "d": "The network path is only one layer of evidence."
+      },
+      "reason": "The network path is only one layer of evidence.",
+      "rubric": [],
+      "topics": [
+        "study-edge-network"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-edge-remove",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A positive and negative test verify the allowlist invariant.",
+        "b": "That does not identify which fields crossed the boundary.",
+        "c": "That cannot demonstrate removal.",
+        "d": "Copying all fields would defeat the declared boundary."
+      },
+      "reason": "A positive and negative test verify the allowlist invariant.",
+      "rubric": [],
+      "topics": [
+        "study-edge-remove"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-edge-header-trust",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Input removal does not authenticate the producer.",
+        "b": "Metadata sanitation has removed input fields but has not established a principal.",
+        "c": "The accepting service still needs evidence appropriate to its policy.",
+        "d": "Route response alone does not settle record policy."
+      },
+      "reason": "Metadata sanitation has removed input fields but has not established a principal.",
+      "rubric": [],
+      "topics": [
+        "study-edge-header-trust"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-edge-outage",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Issuance does not provide the ingress route.",
+        "b": "An independently approved workflow may use a different path.",
+        "c": "A current token does not make the public ingress path reachable.",
+        "d": "Availability recovery cannot substitute for peer and resource authorization."
+      },
+      "reason": "A current token does not make the public ingress path reachable.",
+      "rubric": [],
+      "topics": [
+        "study-edge-outage"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-edge-header-trust",
+      "correct": [],
+      "feedback": {},
+      "reason": "Verify the gateway authenticates and enforces coarse route permission, then checks that unsupported metadata is discarded. At Reports confirm accepted recipient policy, verified context and independent ownership. Test verified owner, non-owner, denied route, unsupported metadata and invalid recipient with effect assertions. Compare gateway outage and controlled redundant recovery while independently authorized traffic remains under its own contract. Keep diagnostics redacted.",
+      "rubric": [
+        "Separates authentication, route authorization and record authorization.",
+        "Covers provenance and metadata handling with defensive tests.",
+        "Includes positive and negative cases and verifies protected effects.",
+        "Treats gateway recovery and independent internal policy as separate concerns."
+      ],
+      "topics": [
+        "study-edge-header-trust"
+      ]
+    }
+  }
+}

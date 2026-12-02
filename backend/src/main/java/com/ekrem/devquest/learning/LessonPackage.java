@@ -88,7 +88,9 @@ class LessonPackage {
             "repair-request-policy", "restore-verified-context", "inspect-credential-configuration", "review-browser-contract", "verify-configuration-repair",
             "inspect-distributed-roles", "trace-credential-route", "compare-policy-placement", "test-distributed-failures", "review-network-trust",
             "trace-issued-grant", "compare-signing-capability", "coordinate-verification-keys", "validate-service-token", "review-distributed-grant",
-            "verify-rsa-evidence", "inspect-public-key-set", "trace-key-cache", "schedule-key-overlap", "review-key-incident");
+            "verify-rsa-evidence", "inspect-public-key-set", "trace-key-cache", "schedule-key-overlap", "review-key-incident",
+            "trace-edge-decisions", "compare-record-enforcement", "inspect-relay-provenance", "trace-edge-availability", "verify-gateway-boundaries",
+            "inspect-propagation-strategies", "verify-recipient-and-scope", "inspect-delegation-evidence", "minimize-trace-metadata", "review-propagation-contract");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -143,7 +145,9 @@ class LessonPackage {
                 load(json, "common-configuration-mistakes", 1),
                 load(json, "distributed-trust-model", 1),
                 load(json, "token-issuance-and-validation", 1),
-                load(json, "rsa-and-jwks", 1)).flatMap(Optional::stream).toList();
+                load(json, "rsa-and-jwks", 1),
+                load(json, "gateway-authentication", 1),
+                load(json, "passing-user-identity-between-services", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

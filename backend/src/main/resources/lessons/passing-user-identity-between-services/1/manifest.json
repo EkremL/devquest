@@ -1,0 +1,146 @@
+{
+  "key": "passing-user-identity-between-services",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 9 — Separate Authentication Service Architecture",
+    "sessionTitle": "Session 9.5 — Passing User Identity Between Services"
+  },
+  "objectives": {
+    "propagation-strategies": "Compare unchanged credentials, standard exchange and separate evidence contracts.",
+    "recipient-privilege": "Reject audience mismatch under the receiving service policy.",
+    "signed-delegation": "Verify context and distinguish represented user and calling service.",
+    "privacy-manifest": "Classify necessary metadata and remove unrelated identity data.",
+    "propagation-contract": "Check privilege propagation and independent resource enforcement."
+  },
+  "sections": [
+    {
+      "anchor": "propagation-strategies",
+      "title": "Inspect propagation strategies",
+      "objectives": [
+        "propagation-strategies"
+      ]
+    },
+    {
+      "anchor": "recipient-privilege",
+      "title": "Verify the intended recipient",
+      "objectives": [
+        "recipient-privilege"
+      ]
+    },
+    {
+      "anchor": "signed-delegation",
+      "title": "Inspect signed delegation",
+      "objectives": [
+        "signed-delegation"
+      ]
+    },
+    {
+      "anchor": "privacy-manifest",
+      "title": "Minimize trace and policy data",
+      "objectives": [
+        "privacy-manifest"
+      ]
+    },
+    {
+      "anchor": "propagation-contract",
+      "title": "Review the delegated workflow",
+      "objectives": [
+        "propagation-contract"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 1022,
+      "sourceLabel": "Forwarding the original access token",
+      "passages": [
+        "study-prop-forward"
+      ],
+      "objectives": [
+        "propagation-strategies"
+      ]
+    },
+    {
+      "sourceLine": 1023,
+      "sourceLabel": "Token exchange overview",
+      "passages": [
+        "study-prop-exchange"
+      ],
+      "objectives": [
+        "propagation-strategies"
+      ]
+    },
+    {
+      "sourceLine": 1024,
+      "sourceLabel": "Internal identity token overview",
+      "passages": [
+        "study-prop-internal"
+      ],
+      "objectives": [
+        "propagation-strategies"
+      ]
+    },
+    {
+      "sourceLine": 1025,
+      "sourceLabel": "Signed identity context",
+      "passages": [
+        "study-prop-signed"
+      ],
+      "objectives": [
+        "signed-delegation"
+      ]
+    },
+    {
+      "sourceLine": 1026,
+      "sourceLabel": "Correlation identifiers",
+      "passages": [
+        "study-prop-correlation"
+      ],
+      "objectives": [
+        "privacy-manifest"
+      ]
+    },
+    {
+      "sourceLine": 1027,
+      "sourceLabel": "User impersonation risks",
+      "passages": [
+        "study-prop-actor"
+      ],
+      "objectives": [
+        "signed-delegation"
+      ]
+    },
+    {
+      "sourceLine": 1028,
+      "sourceLabel": "Downstream audience",
+      "passages": [
+        "study-prop-audience"
+      ],
+      "objectives": [
+        "recipient-privilege"
+      ]
+    },
+    {
+      "sourceLine": 1029,
+      "sourceLabel": "Least-privilege propagation",
+      "passages": [
+        "study-prop-scope"
+      ],
+      "objectives": [
+        "propagation-contract"
+      ]
+    },
+    {
+      "sourceLine": 1030,
+      "sourceLabel": "Avoiding excessive personal data",
+      "passages": [
+        "study-prop-privacy"
+      ],
+      "objectives": [
+        "privacy-manifest"
+      ]
+    }
+  ]
+}

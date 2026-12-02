@@ -169,6 +169,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'inspect-distributed-roles' ? 'Inspect service boundaries and prove how failures affect protected requests' :
     missions[0] === 'trace-issued-grant' ? 'Trace token custody, coordinate key delivery, and test who accepts the grant' :
     missions[0] === 'verify-rsa-evidence' ? 'Inspect verification keys, schedule overlap, and diagnose a key-source outage' :
+    missions[0] === 'trace-edge-decisions' ? 'Follow ingress decisions, inspect evidence provenance, and verify downstream policy' :
+    missions[0] === 'inspect-propagation-strategies' ? 'Compare identity evidence, validate delegated access, and minimize what crosses each boundary' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :
