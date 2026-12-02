@@ -1,0 +1,166 @@
+{
+  "key": "token-issuance-and-validation",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 9 — Separate Authentication Service Architecture",
+    "sessionTitle": "Session 9.2 — Token Issuance and Validation"
+  },
+  "objectives": {
+    "issuance-journey": "Trace issuance, local verification and independent resource authorization.",
+    "signing-custody": "Distinguish HMAC custody from private and public capabilities.",
+    "distribution-handoff": "Provision trusted keys and preserve the valid overlap.",
+    "consumer-policy": "Require the configured signature, issuer and audience.",
+    "distributed-validation-review": "Verify the conditions for approved and denied access."
+  },
+  "sections": [
+    {
+      "anchor": "issuance-journey",
+      "title": "Follow the issued grant",
+      "objectives": [
+        "issuance-journey"
+      ]
+    },
+    {
+      "anchor": "signing-custody",
+      "title": "Compare signing custody",
+      "objectives": [
+        "signing-custody"
+      ]
+    },
+    {
+      "anchor": "distribution-handoff",
+      "title": "Coordinate the key handoff",
+      "objectives": [
+        "distribution-handoff"
+      ]
+    },
+    {
+      "anchor": "consumer-policy",
+      "title": "Verify the consumer contract",
+      "objectives": [
+        "consumer-policy"
+      ]
+    },
+    {
+      "anchor": "distributed-validation-review",
+      "title": "Review the rollout",
+      "objectives": [
+        "distributed-validation-review"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 980,
+      "sourceLabel": "Auth service issues tokens",
+      "passages": [
+        "study-issue-service"
+      ],
+      "objectives": [
+        "issuance-journey"
+      ]
+    },
+    {
+      "sourceLine": 981,
+      "sourceLabel": "Resource services validate tokens",
+      "passages": [
+        "study-issue-consumers"
+      ],
+      "objectives": [
+        "distributed-validation-review"
+      ]
+    },
+    {
+      "sourceLine": 982,
+      "sourceLabel": "Shared-secret validation",
+      "passages": [
+        "study-issue-hmac"
+      ],
+      "objectives": [
+        "signing-custody"
+      ]
+    },
+    {
+      "sourceLine": 983,
+      "sourceLabel": "Risks of shared secrets",
+      "passages": [
+        "study-issue-shared-risk"
+      ],
+      "objectives": [
+        "signing-custody"
+      ]
+    },
+    {
+      "sourceLine": 984,
+      "sourceLabel": "Asymmetric-key validation",
+      "passages": [
+        "study-issue-asymmetric"
+      ],
+      "objectives": [
+        "signing-custody"
+      ]
+    },
+    {
+      "sourceLine": 985,
+      "sourceLabel": "Private signing key",
+      "passages": [
+        "study-issue-private"
+      ],
+      "objectives": [
+        "signing-custody"
+      ]
+    },
+    {
+      "sourceLine": 986,
+      "sourceLabel": "Public verification key",
+      "passages": [
+        "study-issue-public"
+      ],
+      "objectives": [
+        "signing-custody"
+      ]
+    },
+    {
+      "sourceLine": 987,
+      "sourceLabel": "Key distribution",
+      "passages": [
+        "study-issue-distribution"
+      ],
+      "objectives": [
+        "distribution-handoff"
+      ]
+    },
+    {
+      "sourceLine": 988,
+      "sourceLabel": "Key rotation",
+      "passages": [
+        "study-issue-rotation"
+      ],
+      "objectives": [
+        "distribution-handoff"
+      ]
+    },
+    {
+      "sourceLine": 989,
+      "sourceLabel": "Token audience per service",
+      "passages": [
+        "study-issue-audience"
+      ],
+      "objectives": [
+        "consumer-policy"
+      ]
+    },
+    {
+      "sourceLine": 990,
+      "sourceLabel": "Issuer validation",
+      "passages": [
+        "study-issue-issuer"
+      ],
+      "objectives": [
+        "consumer-policy"
+      ]
+    }
+  ]
+}

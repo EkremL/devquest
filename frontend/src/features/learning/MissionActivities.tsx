@@ -64,6 +64,8 @@ import { IntegrationStartup, IntegrationBinding, RepositoryEvidence, Authenticat
 import { SecurityDecisionTrace, SecurityMatcherBench, FilterObservationBench, BrowserEvidenceDesk, DebugIncidentReview } from './SpringDebugLab'
 import { RequestPolicyRepair, VerifiedContextRepair, CredentialConfigInspector, BrowserPolicyReview, ConfigurationRegression } from './ConfigurationRepairLab'
 import { DistributedRoles, CredentialRoute, PolicyPlacement, FailureDomain, TrustBoundaryReview } from './DistributedTrustLab'
+import { IssuedGrantFlow, SigningCapability, VerificationKeyHandoff, ServiceTokenPolicy, DistributedGrantReview } from './IssuedTokenLab'
+import { RsaEvidence, PublicSetInspector, KeyCacheTrace, RotationTimeline as JwkRotationTimeline, KeyIncidentReview } from './JwkRotationLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -662,6 +664,16 @@ const activities = {
   'compare-policy-placement': PolicyPlacement,
   'test-distributed-failures': FailureDomain,
   'review-network-trust': TrustBoundaryReview,
+  'trace-issued-grant': IssuedGrantFlow,
+  'compare-signing-capability': SigningCapability,
+  'coordinate-verification-keys': VerificationKeyHandoff,
+  'validate-service-token': ServiceTokenPolicy,
+  'review-distributed-grant': DistributedGrantReview,
+  'verify-rsa-evidence': RsaEvidence,
+  'inspect-public-key-set': PublicSetInspector,
+  'trace-key-cache': KeyCacheTrace,
+  'schedule-key-overlap': JwkRotationTimeline,
+  'review-key-incident': KeyIncidentReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

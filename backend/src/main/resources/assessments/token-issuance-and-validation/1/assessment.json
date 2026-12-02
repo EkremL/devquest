@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "token-issuance-and-validation",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Token Issuance and Validation",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "issuance-journey": "Trace issuance, local verification and independent resource authorization.",
+      "signing-custody": "Distinguish HMAC custody from private and public capabilities.",
+      "distribution-handoff": "Provision trusted keys and preserve the valid overlap.",
+      "consumer-policy": "Require the configured signature, issuer and audience.",
+      "distributed-validation-review": "Verify the conditions for approved and denied access."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "issuance-journey",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An application Auth service has verified an employee and granted Reports access. What should it issue to the client?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A signed, time-limited grant intended for Reports.",
+          "b": "A copy of the issuer’s private signing key",
+          "c": "A permission to any resource reachable through the gateway",
+          "d": "The current owner value for every report"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "distributed-validation-review",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Reports already has trusted verification material and uses no online introspection. Which component validates credentials on each Reports request?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The auth service must validate every request.",
+          "b": "The Reports resource service.",
+          "c": "The client verifies itself and hands over the result.",
+          "d": "The owner database verifies the signature."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "signing-custody",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An HS256 deployment distributes one secret to its issuer and two consumers. What capabilities does a consumer hold?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verification only, because the app never calls its signer",
+          "b": "Private-key signing only",
+          "c": "MAC verification and MAC creation with the same shared key.",
+          "d": "Encryption and decryption of each payload"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "signing-custody",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A resource's HMAC secret is confirmed exposed. What should responders inventory first?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only the service that first reported it",
+          "b": "Public verification-key consumers using a different key",
+          "c": "All accounts with expired tokens only",
+          "d": "Every issuer and consumer still trusting that shared key."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "signing-custody",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The security review requires public-key validation but reports still contain readable claim values. Which explanation fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Signing provides authenticity and integrity. Payload confidentiality is a separate operation.",
+          "b": "RSA signatures always encrypt the full claims body.",
+          "c": "The public key failed to decrypt the claims.",
+          "d": "The content is protected by audience validation alone."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "signing-custody",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The new Reports app validates RSA-signed credentials. What is the minimum signing-related material it needs?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The issuer private key so it can recompute signatures.",
+          "b": "Approved public verification material and verification policy.",
+          "c": "An HMAC secret derived from the private key.",
+          "d": "Any RSA public key carried by the request."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "signing-custody",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A public key arrives through an unapproved channel. An engineer can use it to validate a mathematical signature in the fixture. What remains missing?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Proof that the recipient holds a private key too.",
+          "b": "Approval of the resource’s database schema.",
+          "c": "Evidence that the key is bound to the configured issuer and allowed for this purpose.",
+          "d": "An encrypted copy of the same public information."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "distribution-handoff",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A deploy introduces a second API that consumes the same issuer's credentials. How should its verification material be configured?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Copy the Auth private key to the API.",
+          "b": "Treat any public key with a matching display name as equivalent.",
+          "c": "Let client configuration dictate the approved issuer.",
+          "d": "Use an approved distribution channel tied to the expected issuer and enforce the local token contract."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "distribution-handoff",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The next signer must activate at noon. Existing tokens remain valid beyond noon and consumers may update at different times. Which rollout preserves verified access?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Provision and confirm the next verification key before activation, then retain the old key through the acceptance window.",
+          "b": "Switch signing first and publish when all consumers fail.",
+          "c": "Remove the previous verification key at noon.",
+          "d": "Keep both private signing keys on every resource service."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "consumer-policy",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Reports and Archive share a trusted issuer and current key. A valid Reports credential reaches Archive. What should this policy do?",
+        "sample": "new JwtClaimValidator<List<String>>(\"aud\", values -> values != null && values.contains(\"archive\"));",
+        "language": "java",
+        "choices": {
+          "a": "Accept it because the issuer is trusted.",
+          "b": "Reject it because the configured audience does not include Archive.",
+          "c": "Accept it if its token lifetime remains long.",
+          "d": "Ask Reports if the subject currently owns a record."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "consumer-policy",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A decoder verifies RS256 and audience. Token validation unexpectedly accepts a credential with the wrong issuer in a controlled test sharing the same signing key. What needs to change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Replace the public verification key with the private key.",
+          "b": "Use the token’s issuer claim as the expected value.",
+          "c": "Add or repair the configured expected-issuer validator and preserve the other checks.",
+          "d": "Treat a successful audience check as the issuer check."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "distributed-validation-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Plan a rollout from a shared symmetric key to asymmetric grants for Reports and Archive. Describe what you provision and how you establish independent resource enforcement and safe rotation.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-issue-service",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Issuer policy defines its recipient and lifetime.",
+        "b": "The client needs the resulting credential only.",
+        "c": "Network reachability is separate from grant scope and audience.",
+        "d": "Current ownership is a resource policy responsibility."
+      },
+      "reason": "Issuer policy defines its recipient and lifetime.",
+      "rubric": [],
+      "topics": [
+        "study-issue-service"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-issue-consumers",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The stated local path has no online validation dependency.",
+        "b": "The consumer has local verification policy and the required material.",
+        "c": "The consumer must make its own trusted decision.",
+        "d": "The database can supply current authorization evidence, separately."
+      },
+      "reason": "The consumer has local verification policy and the required material.",
+      "rubric": [],
+      "topics": [
+        "study-issue-consumers"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-issue-hmac",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Application intent does not remove the mathematical capability.",
+        "b": "HS256 is a symmetric MAC algorithm.",
+        "c": "A symmetric keyed MAC uses the same secret in both directions.",
+        "d": "HS256 supplies a MAC, not payload encryption."
+      },
+      "reason": "A symmetric keyed MAC uses the same secret in both directions.",
+      "rubric": [],
+      "topics": [
+        "study-issue-hmac"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-issue-shared-risk",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The effect spans all use of the same secret.",
+        "b": "They do not rely on the exposed shared secret.",
+        "c": "Current and future acceptance under that key also matters.",
+        "d": "The same trust boundary extends to all holders and accepting services."
+      },
+      "reason": "The same trust boundary extends to all holders and accepting services.",
+      "rubric": [],
+      "topics": [
+        "study-issue-shared-risk"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-issue-asymmetric",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A JWS signs data without encrypting it.",
+        "b": "Signing does not encrypt the claims.",
+        "c": "Verification does not decrypt these claims.",
+        "d": "Audience limits acceptance, not visibility."
+      },
+      "reason": "A JWS signs data without encrypting it.",
+      "rubric": [],
+      "topics": [
+        "study-issue-asymmetric"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-issue-private",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The public key suffices for verification.",
+        "b": "Private signing custody stays with the issuer.",
+        "c": "That is a different design and increases shared secret custody.",
+        "d": "Integrity and issuer binding require trusted provisioning."
+      },
+      "reason": "Private signing custody stays with the issuer.",
+      "rubric": [],
+      "topics": [
+        "study-issue-private"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-issue-public",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The consumer should not need the signing key.",
+        "b": "Schema is unrelated to key provenance.",
+        "c": "Mathematical verification does not establish provenance.",
+        "d": "Confidentiality does not establish the source."
+      },
+      "reason": "Mathematical verification does not establish provenance.",
+      "rubric": [],
+      "topics": [
+        "study-issue-public"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-issue-distribution",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The API needs verification only.",
+        "b": "Names do not establish key provenance.",
+        "c": "The server owns its trust policy.",
+        "d": "This ties verification material to policy at the consumer."
+      },
+      "reason": "This ties verification material to policy at the consumer.",
+      "rubric": [],
+      "topics": [
+        "study-issue-distribution"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-issue-rotation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This covers both generations and allows acquisition time.",
+        "b": "That creates a gap in verification.",
+        "c": "Valid earlier tokens still need its verifier.",
+        "d": "Public verification material suffices."
+      },
+      "reason": "This covers both generations and allows acquisition time.",
+      "rubric": [],
+      "topics": [
+        "study-issue-rotation"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-issue-audience",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Issuer trust does not establish recipient intent.",
+        "b": "Cryptographic validity and intended recipient are separate checks.",
+        "c": "Lifetime does not change audience.",
+        "d": "That does not satisfy Archive’s audience requirement."
+      },
+      "reason": "Cryptographic validity and intended recipient are separate checks.",
+      "rubric": [],
+      "topics": [
+        "study-issue-audience"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-issue-issuer",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Key form does not fix the missing validator.",
+        "b": "That creates no independent expectation.",
+        "c": "Explicit issuer binding is part of this consumer’s policy.",
+        "d": "The claims represent different assertions."
+      },
+      "reason": "Explicit issuer binding is part of this consumer’s policy.",
+      "rubric": [],
+      "topics": [
+        "study-issue-issuer"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-issue-consumers",
+      "correct": [],
+      "feedback": {},
+      "reason": "Keep new private signing custody in Auth. Provision trusted public material with explicit issuer and per-resource audience validation and keep the old verification window until early grants expire under the chosen policy. Test approved route acceptance, a signed wrong-audience grant, invalid signature, a different issuer, time boundaries, and a verified non-owner. Preserve resource authorization and prepare a faster trust withdrawal path for confirmed compromise.",
+      "rubric": [
+        "Identifies signing and verification custody and the trust channel.",
+        "Specifies coordinated overlap and separate compromise handling.",
+        "Identifies issuer, audience and signature coverage with negative tests.",
+        "Separates credential acceptance from current ownership enforcement."
+      ],
+      "topics": [
+        "study-issue-consumers"
+      ]
+    }
+  }
+}

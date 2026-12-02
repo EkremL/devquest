@@ -1,0 +1,6 @@
+.jwk-lab .token-record code { color:#c4b5fd; overflow-wrap:anywhere; }
+.jwk-timeline { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:.6rem; }
+.jwk-timeline span { padding:.65rem; border-top:3px solid #41658e; background:#12203a; border-radius:.4rem; }
+.jwk-timeline span:nth-child(2) { border-color:#5eead4; }
+.jwk-timeline span:nth-child(3) { border-color:#c4b5fd; }
+.jwk-lab input[type=range] { width:min(100%,30rem); }

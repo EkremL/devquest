@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "rsa-and-jwks",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "RSA and JWKS",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "rsa-signature": "Distinguish signing custody, integrity and signature verification.",
+      "public-key-set": "Select candidates from trusted public material.",
+      "cache-path": "Explain cache and refresh decisions and safe handling of a miss.",
+      "rotation-window": "Cover both signing generations and account for acquisition.",
+      "rotation-incident": "Preserve verified access and withhold unverified access during failure."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "rsa-signature",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An issuer signs RSA tokens. The Reports service verifies them locally. Which allocation supports that design?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Both services require the private key.",
+          "b": "Auth keeps the private key and Reports receives the corresponding trusted public key.",
+          "c": "Reports derives a private key from the public key.",
+          "d": "Both services share a MAC secret instead."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "rsa-signature",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A compliance reviewer reads claims inside an RSA-signed JWT. Which property does the signature provide?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Confidentiality of the claims from token holders.",
+          "b": "Guaranteed current record ownership.",
+          "c": "Authenticity and integrity under the corresponding trusted signing key.",
+          "d": "Availability of key acquisition."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "rsa-signature",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A signature was generated over one fixture message. The verifier receives a different fixture message but the matching RSA public key. What should it observe?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verification succeeds whenever the public key matches.",
+          "b": "The verifier recovers the original message as plaintext.",
+          "c": "Verification depends only on the expiry field.",
+          "d": "The signature check fails for the different signed bytes."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "public-key-set",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A public RSA JWK is intended for signature verification. Which review evidence supports approving it?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "It contains public modulus and exponent, and its selection metadata matches the approved verification use.",
+          "b": "It contains the private exponent so every consumer can verify.",
+          "c": "It sets use to enc while being used for verification.",
+          "d": "Its key ID matches a request but no source is configured."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "public-key-set",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "During normal overlap, two RSA signing generations remain eligible. What public document should the issuer supply?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A private key array so either service can sign.",
+          "b": "One JWK Set with both eligible public verification keys in its keys array.",
+          "c": "One JWK with both private signing values merged.",
+          "d": "An unstructured list of accepted issuer names."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "public-key-set",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A team proposes allowing incoming JWT header metadata to choose where verification keys are fetched. What is the safe design?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use any HTTPS URL mentioned by the request.",
+          "b": "Treat a path that ends in keys as a trusted source.",
+          "c": "Resolve keys only from approved configured issuer endpoints.",
+          "d": "Fetch a unique URL for every key ID."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "public-key-set",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A published set contains two RSA public keys. Its incoming header requests reports-r2 and policy allows RS256. Which statement is correct?",
+        "sample": "NimbusJwtDecoder.withJwkSetUri(configuredUri).jwsAlgorithm(SignatureAlgorithm.RS256);",
+        "language": "java",
+        "choices": {
+          "a": "Treat the identifier string as verified proof.",
+          "b": "Infer the expected issuer from the identifier prefix.",
+          "c": "Accept any algorithm associated with that identifier.",
+          "d": "Use the identifier to select candidates inside the trusted set, then verify signature and enforce claims."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "cache-path",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A warm consumer has an eligible cached key under an explicit no-refresh-on-hit policy. A new consumer starts cold while the endpoint is down. What should happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The warm consumer can verify using the available eligible key. The cold consumer withholds verification.",
+          "b": "Both consumers invariably require an endpoint fetch.",
+          "c": "Both consumers trust any previously accepted subject.",
+          "d": "The cold consumer can rely on the cached decisions of other deployments automatically."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "rotation-window",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Signing switches at noon, distribution may take two minutes and old grants can be accepted through 12:15. What schedule fits this contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Publish and retire at noon.",
+          "b": "Publish by 11:58 and retain the old verification key until after 12:15.",
+          "c": "Publish at noon and retain the old key indefinitely.",
+          "d": "Publish by 11:58 and retire the previous key exactly at noon."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "cache-path",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An approved lookup completes successfully, but the requested ID has no eligible key in the trusted set. What should the verifier do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use the first unrelated key as an authorization decision.",
+          "b": "Treat any successfully parsed token as an authenticated principal.",
+          "c": "Withhold acceptance and diagnose the key publication or configuration mismatch.",
+          "d": "Return the request’s subject as temporarily verified until the next refresh."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "rotation-incident",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "During an outage, Reports can verify its own grant from a matching fresh cached key. Its test also has a correctly signed grant intended for Archive. What should Reports do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Allow any credential verified by any key in its cache.",
+          "b": "Assume the Archive credential is valid for Reports until the endpoint returns.",
+          "c": "Restart every resource before evaluating either grant.",
+          "d": "Continue applying issuer, time and Reports audience checks after signature verification."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "rotation-incident",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Reports uses a warm set containing R1 and R2. Archive starts cold. The trusted endpoint returns 503 during rotation. Design a verification matrix and state what key retirement can and cannot guarantee.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-jw-rsa",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The consumer only verifies.",
+        "b": "RSA signing needs private material and verification uses the public counterpart.",
+        "c": "That is not a supported verification step.",
+        "d": "That changes the requested RSA design."
+      },
+      "reason": "RSA signing needs private material and verification uses the public counterpart.",
+      "rubric": [],
+      "topics": [
+        "study-jw-rsa"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-jw-sign",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Signing does not encrypt the payload.",
+        "b": "Application authorization remains independent.",
+        "c": "JWS verifies the signed representation without encrypting it.",
+        "d": "Signature validity does not guarantee transport or endpoint availability."
+      },
+      "reason": "JWS verifies the signed representation without encrypting it.",
+      "rubric": [],
+      "topics": [
+        "study-jw-sign"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-jw-verify",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The verifier also checks message integrity.",
+        "b": "Signature verification does not decrypt the message.",
+        "c": "Cryptographic verification is separate from temporal validation.",
+        "d": "The signature covers the original message; the correct key alone is insufficient."
+      },
+      "reason": "The signature covers the original message; the correct key alone is insufficient.",
+      "rubric": [],
+      "topics": [
+        "study-jw-verify"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-jw-jwk",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A public RSA JWK supplies n and e without private signing parameters.",
+        "b": "A public verifier does not need private material.",
+        "c": "That conflicts with its declared purpose in this profile.",
+        "d": "The request’s key ID does not establish trust."
+      },
+      "reason": "A public RSA JWK supplies n and e without private signing parameters.",
+      "rubric": [],
+      "topics": [
+        "study-jw-jwk"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-jw-set",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Consumers need only public material.",
+        "b": "A set makes multiple public candidates available during controlled rotation.",
+        "c": "A JWK represents an individual key.",
+        "d": "Issuer names are not usable public verification keys."
+      },
+      "reason": "A set makes multiple public candidates available during controlled rotation.",
+      "rubric": [],
+      "topics": [
+        "study-jw-set"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-jw-endpoint",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "HTTPS alone does not make an arbitrary URL an approved issuer.",
+        "b": "The path name does not establish provenance.",
+        "c": "Key-source trust derives from deployment policy.",
+        "d": "The key identifier is a selector inside trusted material."
+      },
+      "reason": "Key-source trust derives from deployment policy.",
+      "rubric": [],
+      "topics": [
+        "study-jw-endpoint"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-jw-kid",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "An identifier is not a cryptographic result.",
+        "b": "Issuer is bound independently by configuration.",
+        "c": "Algorithm policy is enforced by the verifier.",
+        "d": "Key eligibility is only an input to verification."
+      },
+      "reason": "Key eligibility is only an input to verification.",
+      "rubric": [],
+      "topics": [
+        "study-jw-kid"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-jw-cache",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Availability depends on cache state and required retrieval.",
+        "b": "The stated warm policy can use its hit.",
+        "c": "Acceptance applies per credential and policy.",
+        "d": "This fixture supplies no shared cache."
+      },
+      "reason": "Availability depends on cache state and required retrieval.",
+      "rubric": [],
+      "topics": [
+        "study-jw-cache"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-jw-rotation",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "It leaves the new key unavailable and breaks old grants.",
+        "b": "It covers both propagation and previous-token acceptance.",
+        "c": "The new key still may be unavailable at activation.",
+        "d": "That cuts off otherwise eligible earlier grants."
+      },
+      "reason": "It covers both propagation and previous-token acceptance.",
+      "rubric": [],
+      "topics": [
+        "study-jw-rotation"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-jw-unknown",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "No eligible verified signature has been established.",
+        "b": "Parsing does not establish authenticity.",
+        "c": "An available endpoint does not guarantee an eligible key.",
+        "d": "A refresh delay does not establish trust."
+      },
+      "reason": "An available endpoint does not guarantee an eligible key.",
+      "rubric": [],
+      "topics": [
+        "study-jw-unknown"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-jw-availability",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Cryptographic verification does not imply intended audience.",
+        "b": "The outage leaves audience policy unchanged.",
+        "c": "A restart may lose usable cached material and cannot fix scope.",
+        "d": "Endpoint availability does not change the required token policy."
+      },
+      "reason": "Endpoint availability does not change the required token policy.",
+      "rubric": [],
+      "topics": [
+        "study-jw-availability"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-jw-availability",
+      "correct": [],
+      "feedback": {},
+      "reason": "For Reports, confirm correct key, issuer, audience and timing, then test a valid-looking wrong-audience fixture and the old accepted generation within its window. For cold Archive, withhold verification without a trusted key. Test unknown key separately against an available endpoint lacking it. Inspect warm and cold behavior separately. After old-key retirement, test a cold verifier and evaluate cache eviction according to configured policy. Emergency trust withdrawal needs coordination beyond source removal.",
+      "rubric": [
+        "States the warm and cold assumptions and fail-closed response.",
+        "Separates key selection, signature, claims and resource permission.",
+        "Covers wrong audience and unknown key independently from source availability.",
+        "Distinguishes planned retirement and distributed cache removal."
+      ],
+      "topics": [
+        "study-jw-availability"
+      ]
+    }
+  }
+}

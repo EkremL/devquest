@@ -167,6 +167,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'trace-security-decision' ? 'Follow security decisions, isolate the failing layer, and review safe diagnostics' :
     missions[0] === 'repair-request-policy' ? 'Repair configuration defects and prove the allowed and denied contracts' :
     missions[0] === 'inspect-distributed-roles' ? 'Inspect service boundaries and prove how failures affect protected requests' :
+    missions[0] === 'trace-issued-grant' ? 'Trace token custody, coordinate key delivery, and test who accepts the grant' :
+    missions[0] === 'verify-rsa-evidence' ? 'Inspect verification keys, schedule overlap, and diagnose a key-source outage' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :
