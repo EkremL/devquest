@@ -27,11 +27,26 @@ class FoundationIT {
     @Test
     void connectsToDedicatedTestDatabaseAndValidatesMigrations() {
         assertThat(jdbc.queryForObject("SELECT current_database()", String.class)).isEqualTo("devquest_test_db");
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("3");
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("6");
+        assertThat(jdbc.queryForList("""
+                SELECT script
+                FROM devquest.flyway_schema_history
+                WHERE version IS NOT NULL AND success
+                ORDER BY installed_rank
+                """, String.class)).containsExactly(
+                "V1__foundation.sql",
+                "V2__curriculum_and_progress.sql",
+                "V3__revision_history_and_retirement.sql",
+                "V4__assessment_draft.sql",
+                "V5__assessment_attempt.sql",
+                "V6__reading_mission_progress.sql");
         assertThat(flyway.validateWithResult().validationSuccessful).isTrue();
         assertThat(flyway.migrate().migrationsExecuted).isZero();
         assertThat(jdbc.queryForList("SELECT tablename FROM pg_tables WHERE schemaname = 'devquest'", String.class))
-                .containsExactlyInAnyOrder("flyway_schema_history", "curriculum", "curriculum_revision", "curriculum_node", "checklist_item", "source_item_mapping", "item_progress", "progress_event");
+                .containsExactlyInAnyOrder(
+                        "flyway_schema_history", "curriculum", "curriculum_revision", "curriculum_node",
+                        "checklist_item", "source_item_mapping", "item_progress", "progress_event",
+                        "assessment_draft", "assessment_attempt", "reading_mission_progress");
     }
 
     @Test

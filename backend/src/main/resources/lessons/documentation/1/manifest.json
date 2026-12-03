@@ -1,0 +1,156 @@
+{
+  "key": "documentation",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 10 — Final Hardening and Delivery",
+    "sessionTitle": "Session 10.2 — Documentation"
+  },
+  "objectives": {
+    "readme-evidence": "Separate published results, limitations and planned work.",
+    "documentation-diagrams": "Distinguish static topology from actual execution and failure paths.",
+    "api-documentation": "Represent the positive and rejected HTTP exchanges accurately.",
+    "decision-records": "Distinguish rationale, remaining risks and verification.",
+    "documentation-preview": "Align setup, test instructions, limitations and future work with evidence."
+  },
+  "sections": [
+    {
+      "anchor": "readme-evidence",
+      "title": "Classify README evidence",
+      "objectives": [
+        "readme-evidence"
+      ]
+    },
+    {
+      "anchor": "documentation-diagrams",
+      "title": "Assemble architecture and flow diagrams",
+      "objectives": [
+        "documentation-diagrams"
+      ]
+    },
+    {
+      "anchor": "api-documentation",
+      "title": "Review the API contract",
+      "objectives": [
+        "api-documentation"
+      ]
+    },
+    {
+      "anchor": "decision-records",
+      "title": "Connect decisions, risks and tests",
+      "objectives": [
+        "decision-records"
+      ]
+    },
+    {
+      "anchor": "documentation-preview",
+      "title": "Assemble a reproducible documentation package",
+      "objectives": [
+        "documentation-preview"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 1132,
+      "sourceLabel": "Update README",
+      "passages": [
+        "study-docs-readme"
+      ],
+      "objectives": [
+        "readme-evidence"
+      ]
+    },
+    {
+      "sourceLine": 1133,
+      "sourceLabel": "Add architecture diagrams",
+      "passages": [
+        "study-docs-architecture"
+      ],
+      "objectives": [
+        "documentation-diagrams"
+      ]
+    },
+    {
+      "sourceLine": 1134,
+      "sourceLabel": "Add request-flow diagrams",
+      "passages": [
+        "study-docs-flow"
+      ],
+      "objectives": [
+        "documentation-diagrams"
+      ]
+    },
+    {
+      "sourceLine": 1135,
+      "sourceLabel": "Add API examples",
+      "passages": [
+        "study-docs-api"
+      ],
+      "objectives": [
+        "api-documentation"
+      ]
+    },
+    {
+      "sourceLine": 1136,
+      "sourceLabel": "Add security decisions",
+      "passages": [
+        "study-docs-decisions"
+      ],
+      "objectives": [
+        "decision-records"
+      ]
+    },
+    {
+      "sourceLine": 1137,
+      "sourceLabel": "Add threat-model summary",
+      "passages": [
+        "study-docs-threats"
+      ],
+      "objectives": [
+        "decision-records"
+      ]
+    },
+    {
+      "sourceLine": 1138,
+      "sourceLabel": "Add local setup instructions",
+      "passages": [
+        "study-docs-setup"
+      ],
+      "objectives": [
+        "documentation-preview"
+      ]
+    },
+    {
+      "sourceLine": 1139,
+      "sourceLabel": "Add testing instructions",
+      "passages": [
+        "study-docs-tests"
+      ],
+      "objectives": [
+        "documentation-preview"
+      ]
+    },
+    {
+      "sourceLine": 1140,
+      "sourceLabel": "Add known limitations",
+      "passages": [
+        "study-docs-limits"
+      ],
+      "objectives": [
+        "documentation-preview"
+      ]
+    },
+    {
+      "sourceLine": 1141,
+      "sourceLabel": "Add future improvements",
+      "passages": [
+        "study-docs-future"
+      ],
+      "objectives": [
+        "documentation-preview"
+      ]
+    }
+  ]
+}

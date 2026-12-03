@@ -1,0 +1,156 @@
+{
+  "key": "delivery",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 10 — Final Hardening and Delivery",
+    "sessionTitle": "Session 10.3 — Delivery"
+  },
+  "objectives": {
+    "environment-launch": "Trace how a containerized application reaches a ready PostgreSQL instance.",
+    "migration-delivery": "Verify versioned migrations without rewriting applied history.",
+    "delivery-pipeline": "Distinguish completed tests from skipped or blocked required suites.",
+    "repository-hygiene": "Handle secrets, generated outputs and backups according to how they are stored.",
+    "release-handoff": "Tie candidate evidence to a revision and explain architecture and limitations."
+  },
+  "sections": [
+    {
+      "anchor": "environment-launch",
+      "title": "Rebuild the launch environment",
+      "objectives": [
+        "environment-launch"
+      ]
+    },
+    {
+      "anchor": "migration-delivery",
+      "title": "Compare clean and upgrade paths",
+      "objectives": [
+        "migration-delivery"
+      ]
+    },
+    {
+      "anchor": "delivery-pipeline",
+      "title": "Inspect required pipeline evidence",
+      "objectives": [
+        "delivery-pipeline"
+      ]
+    },
+    {
+      "anchor": "repository-hygiene",
+      "title": "Classify release contents",
+      "objectives": [
+        "repository-hygiene"
+      ]
+    },
+    {
+      "anchor": "release-handoff",
+      "title": "Resolve the release handoff",
+      "objectives": [
+        "release-handoff"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 1145,
+      "sourceLabel": "Add Docker Compose for PostgreSQL",
+      "passages": [
+        "study-deliver-compose"
+      ],
+      "objectives": [
+        "environment-launch"
+      ]
+    },
+    {
+      "sourceLine": 1146,
+      "sourceLabel": "Add environment-variable examples without secrets",
+      "passages": [
+        "study-deliver-env"
+      ],
+      "objectives": [
+        "environment-launch"
+      ]
+    },
+    {
+      "sourceLine": 1147,
+      "sourceLabel": "Add database migrations",
+      "passages": [
+        "study-deliver-migrate"
+      ],
+      "objectives": [
+        "migration-delivery"
+      ]
+    },
+    {
+      "sourceLine": 1148,
+      "sourceLabel": "Add CI test workflow",
+      "passages": [
+        "study-deliver-ci"
+      ],
+      "objectives": [
+        "delivery-pipeline"
+      ]
+    },
+    {
+      "sourceLine": 1149,
+      "sourceLabel": "Run all tests",
+      "passages": [
+        "study-deliver-tests"
+      ],
+      "objectives": [
+        "delivery-pipeline"
+      ]
+    },
+    {
+      "sourceLine": 1150,
+      "sourceLabel": "Check the repository for secrets",
+      "passages": [
+        "study-deliver-secrets"
+      ],
+      "objectives": [
+        "repository-hygiene"
+      ]
+    },
+    {
+      "sourceLine": 1151,
+      "sourceLabel": "Check the repository for generated files",
+      "passages": [
+        "study-deliver-generated"
+      ],
+      "objectives": [
+        "repository-hygiene"
+      ]
+    },
+    {
+      "sourceLine": 1152,
+      "sourceLabel": "Create the final release tag",
+      "passages": [
+        "study-deliver-tag"
+      ],
+      "objectives": [
+        "release-handoff"
+      ]
+    },
+    {
+      "sourceLine": 1153,
+      "sourceLabel": "Prepare a technical explanation of the system",
+      "passages": [
+        "study-deliver-technical"
+      ],
+      "objectives": [
+        "release-handoff"
+      ]
+    },
+    {
+      "sourceLine": 1154,
+      "sourceLabel": "Prepare an interview-style architecture explanation",
+      "passages": [
+        "study-deliver-interview"
+      ],
+      "objectives": [
+        "release-handoff"
+      ]
+    }
+  ]
+}

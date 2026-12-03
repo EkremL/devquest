@@ -74,6 +74,8 @@ import { OidcLoginTrace, OidcTokenRouter, OidcValidationBench, OidcDiscoveryBenc
 import { AccountLifecycleBench, IdentityPlatformExplorer, AuthenticationPolicyBench, IdentityStrategyBench, IdentityPlatformReview } from './IdentityPlatformLab'
 import { ArchitectureEvidenceDesk, WorkplaceDecisionTrace, CredentialProvenanceDesk, WorkplaceOutageBench, SafeArchitectureMap } from './ArchitectureMappingLab'
 import { ReleaseBoundaryAudit, ReleaseLifecycleBench, ResiliencePrivacyReview, ReleaseEvidenceReview, ReleaseDecisionConsole } from './ReleaseArchitectureLab'
+import { DocumentationEvidence, DocumentationFlow, ApiContractWorkshop, DecisionEvidenceWorkshop, DocumentationPreview } from './DocumentationWorkshop'
+import { DeliveryEnvironment, MigrationEvidence, PipelineEvidence, RepositoryHygiene, ReleaseHandoff } from './DeliveryCommandCenter'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -722,6 +724,16 @@ const activities = {
   'review-resilience-evidence': ResiliencePrivacyReview,
   'verify-release-test-evidence': ReleaseEvidenceReview,
   'decide-architecture-release': ReleaseDecisionConsole,
+  'classify-documentation-evidence': DocumentationEvidence,
+  'assemble-documentation-flow': DocumentationFlow,
+  'review-api-documentation': ApiContractWorkshop,
+  'connect-security-decision-evidence': DecisionEvidenceWorkshop,
+  'compose-documentation-preview': DocumentationPreview,
+  'reconstruct-delivery-environment': DeliveryEnvironment,
+  'compare-migration-paths': MigrationEvidence,
+  'inspect-required-ci-stages': PipelineEvidence,
+  'classify-release-contents': RepositoryHygiene,
+  'resolve-delivery-candidate': ReleaseHandoff,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

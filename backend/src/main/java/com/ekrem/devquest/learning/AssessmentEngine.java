@@ -107,7 +107,9 @@ class AssessmentEngine {
             Map.entry("openid-connect", 1),
             Map.entry("centralized-identity-providers", 1),
             Map.entry("workplace-architecture-mapping", 1),
-            Map.entry("architecture-review", 1));
+            Map.entry("architecture-review", 1),
+            Map.entry("documentation", 1),
+            Map.entry("delivery", 1));
     private final Map<String, Map<Integer, Package>> releases = new HashMap<>();
 
     AssessmentEngine(ObjectMapper mapper, LessonPackage lessons) {

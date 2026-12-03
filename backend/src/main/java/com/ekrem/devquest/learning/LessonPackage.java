@@ -96,7 +96,9 @@ class LessonPackage {
             "trace-oidc-login", "route-oidc-credentials", "validate-oidc-transaction", "inspect-provider-metadata", "review-oidc-identity",
             "trace-identity-lifecycle", "inspect-federated-platform", "evaluate-authentication-policy", "compare-platform-operations", "review-central-identity-design",
             "classify-architecture-evidence", "trace-workplace-decisions", "inspect-credential-provenance", "test-workplace-dependencies", "assemble-safe-architecture",
-            "audit-release-boundaries", "evaluate-release-token-lifecycle", "review-resilience-evidence", "verify-release-test-evidence", "decide-architecture-release");
+            "audit-release-boundaries", "evaluate-release-token-lifecycle", "review-resilience-evidence", "verify-release-test-evidence", "decide-architecture-release",
+            "classify-documentation-evidence", "assemble-documentation-flow", "review-api-documentation", "connect-security-decision-evidence", "compose-documentation-preview",
+            "reconstruct-delivery-environment", "compare-migration-paths", "inspect-required-ci-stages", "classify-release-contents", "resolve-delivery-candidate");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -159,7 +161,9 @@ class LessonPackage {
                 load(json, "openid-connect", 1),
                 load(json, "centralized-identity-providers", 1),
                 load(json, "workplace-architecture-mapping", 1),
-                load(json, "architecture-review", 1)).flatMap(Optional::stream).toList();
+                load(json, "architecture-review", 1),
+                load(json, "documentation", 1),
+                load(json, "delivery", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

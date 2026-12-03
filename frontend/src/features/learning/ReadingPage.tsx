@@ -177,6 +177,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'trace-identity-lifecycle' ? 'Trace account changes, inspect provider trust, and allocate long-term operating responsibilities' :
     missions[0] === 'classify-architecture-evidence' ? 'Trace a fictional request, classify evidence, and assemble a shareable architecture map' :
     missions[0] === 'audit-release-boundaries' ? 'Audit a release candidate and separate verified controls, blockers and bounded limitations' :
+    missions[0] === 'classify-documentation-evidence' ? 'Reconcile source evidence, build request diagrams, and compose a reproducible README preview' :
+    missions[0] === 'reconstruct-delivery-environment' ? 'Run a release evidence review, repair a candidate, and explain the security boundaries' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

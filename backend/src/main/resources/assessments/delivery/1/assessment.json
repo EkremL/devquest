@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "delivery",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Delivery",
+    "context": "Carry a fictional Reports API from a candidate build to an evidence-based release decision. All environments, outputs and candidate records in the missions are local fixtures.",
+    "objectives": {
+      "environment-launch": "Trace how a containerized application reaches a ready PostgreSQL instance.",
+      "migration-delivery": "Verify versioned migrations without rewriting applied history.",
+      "delivery-pipeline": "Distinguish completed tests from skipped or blocked required suites.",
+      "repository-hygiene": "Handle secrets, generated outputs and backups according to how they are stored.",
+      "release-handoff": "Tie candidate evidence to a revision and explain architecture and limitations."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "environment-launch",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A Reports container and PostgreSQL service share the same Compose network. What hostname should Reports use for this connection?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The PostgreSQL Compose service name.",
+          "b": "The Reports container’s loopback address.",
+          "c": "The Docker volume name.",
+          "d": "A random host port from another project."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "environment-launch",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A teammate needs a checklist of environment variables to start locally. What should be tracked?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A copied CI secret bundle encrypted with a password in the README.",
+          "b": "An example with variable names and empty or documented safe placeholders.",
+          "c": "The fully expanded output of Compose configuration.",
+          "d": "An ignored real environment file with its values pasted into setup instructions."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "migration-delivery",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A migration worked for a blank database, but an existing database reports a changed checksum for an already applied version. What should the maintainer do for the planned forward change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reapply the edited version by deleting its recorded row.",
+          "b": "Accept the clean install as sufficient and ignore the upgrade result.",
+          "c": "Restore the applied file and add a new versioned migration, then test both paths.",
+          "d": "Keep the edit and treat checksum repair as proof the new SQL ran."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "delivery-pipeline",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The project binds PostgreSQL tests to Maven Failsafe under an integration profile. What CI change proves that suite was selected and executed?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Run the integration profile only through the test phase.",
+          "b": "Run verify without the profile and review only Surefire reports.",
+          "c": "Start PostgreSQL and run compile with the profile.",
+          "d": "Enable the profile, provision isolated PostgreSQL, run through verify and require the Failsafe report."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "delivery-pipeline",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The candidate job is green. Its report says unit tests passed, integration skipped because a required service was unavailable. What is the defensible release decision?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Keep the gate closed pending the required suite on the same candidate.",
+          "b": "Approve because the service outage could not have changed the candidate.",
+          "c": "Approve if the previous commit passed the suite.",
+          "d": "Count the skipped suite as a pass with an environment note."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "repository-hygiene",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A valid private credential appears in an older commit, though the current branch tip excludes it. What is the first security priority?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add an ignore rule and wait for clients to update.",
+          "b": "Contain the exposure and revoke or rotate the credential.",
+          "c": "Rebuild with the same credential and delete the build logs.",
+          "d": "Retag the current branch tip so older contents are unreachable."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "repository-hygiene",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A release diff contains compiled output from a directory that is now ignored. Why did it appear, and which checks should follow?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Generated files are always included with annotated tags regardless of tracking.",
+          "b": "Ignore rules only activate after a tag is created.",
+          "c": "Already tracked entries survive ignore rules. Review tracked paths and the candidate diff.",
+          "d": "The artifact must be copied into a versioned migration directory."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "release-handoff",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Candidate B is newer than A. Required results passed for A, and a release record proposes a tag on B. When is B eligible under a revision-bound policy?",
+        "sample": "Candidate: fixture-b\nRequired suite report revision: fixture-a",
+        "language": "text",
+        "choices": {
+          "a": "When the same Maven command is shown for both revisions.",
+          "b": "When A’s passing logs are attached to B’s tag annotation.",
+          "c": "When B has no versioned migration changes.",
+          "d": "After B has its own complete evidence and the tag target is verified as B."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "release-handoff",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An interview reviewer asks how two callers with valid access tokens can receive different results for the same report. What explanation is accurate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reports validates the credential, then uses current authoritative ownership in its application service.",
+          "b": "The token issuer must hold the application’s current ownership table.",
+          "c": "Valid tokens always grant access to the report once a route matches.",
+          "d": "The database chooses which credential issuer is trusted."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "release-handoff",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Local security integration passed using controlled credentials. What should an interview answer about identity-provider failover say?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The fixture proves failover because the credential format was identical.",
+          "b": "The fixture results cover their cases, and failover requires a dedicated provider test.",
+          "c": "Failover is confirmed if the release gate passed.",
+          "d": "Failover is impossible whenever local token validation is enabled."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "release-handoff",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An interview reviewer asks what a passing owner-access test proves about requests from a caller with valid credentials who owns a different report. What evidence answers the question?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The successful response proves the service enforces ownership for every caller.",
+          "b": "A test with missing authentication is sufficient because both cases should fail.",
+          "c": "A test using a valid non-owner identity, checking the denial and that protected content is absent.",
+          "d": "The issuer’s token-generation logs prove all resource-level authorization decisions."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "release-handoff",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Prepare a technical handoff for a Reports API candidate that passes unit tests and clean installation but lacks an upgrade test. Explain identity and ownership boundaries, what release evidence is needed and what you would tell an interviewer about provider downtime.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-deliver-compose",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The service name resolves inside the shared network.",
+        "b": "Loopback stays within the Reports container.",
+        "c": "A volume identifies storage, not a network endpoint.",
+        "d": "The Compose service is reachable on its own network without that mapping."
+      },
+      "reason": "The service name resolves inside the shared network.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-compose"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-deliver-env",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A shared decryption password defeats separation of the secret.",
+        "b": "It communicates required inputs while credentials are supplied separately.",
+        "c": "Expanded values can disclose credentials.",
+        "d": "Publishing the values in instructions still exposes credentials."
+      },
+      "reason": "It communicates required inputs while credentials are supplied separately.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-env"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-deliver-migrate",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "This tampers with evidence of the application history.",
+        "b": "The failure affects environments with prior schema history.",
+        "c": "The prior checksum remains valid and the new transition is exercised.",
+        "d": "Changing recorded metadata is not execution of the new schema change."
+      },
+      "reason": "The prior checksum remains valid and the new transition is exercised.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-migrate"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-deliver-ci",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That phase does not reach the bound Failsafe goals.",
+        "b": "That evidence covers the configured unit suite.",
+        "c": "Compilation does not execute the suite.",
+        "d": "Selection, infrastructure, lifecycle and evidence are each explicit."
+      },
+      "reason": "Selection, infrastructure, lifecycle and evidence are each explicit.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-ci"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-deliver-tests",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A skip does not provide required behavioral evidence.",
+        "b": "The behavior remains untested regardless of the outage cause.",
+        "c": "Prior results refer to a different tested revision.",
+        "d": "Reporting the reason does not produce a test verdict."
+      },
+      "reason": "A skip does not provide required behavioral evidence.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-tests"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-deliver-secrets",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Future ignore behavior has no effect on a disclosed credential.",
+        "b": "The credential may have reached copies beyond the current branch view.",
+        "c": "Rebuilding does not change whether the credential can be used.",
+        "d": "Tagging the new tip does not contain distributed copies or revoke the credential."
+      },
+      "reason": "The credential may have reached copies beyond the current branch view.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-secrets"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-deliver-generated",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Tags refer to Git objects, which only include tracked content for a commit.",
+        "b": "Ignore behavior is independent of tags.",
+        "c": "An ignore rule does not untrack existing entries.",
+        "d": "Compiled artifacts belong in the designated publication channel."
+      },
+      "reason": "An ignore rule does not untrack existing entries.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-generated"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-deliver-tag",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The command alone says nothing about B’s outcomes.",
+        "b": "An annotation cannot change the tested revision.",
+        "c": "Other behaviors can still differ and the policy requires matching evidence.",
+        "d": "Eligibility depends on evidence matching the tagged revision."
+      },
+      "reason": "Eligibility depends on evidence matching the tagged revision.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-tag"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-deliver-technical",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Valid access evidence and a resource-specific decision are separate steps.",
+        "b": "The exercise assigns the ownership decision to the resource application.",
+        "c": "That omits the resource ownership rule.",
+        "d": "Resource-server configuration defines credential validation in the fixture."
+      },
+      "reason": "Valid access evidence and a resource-specific decision are separate steps.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-technical"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-deliver-interview",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Credential format does not exercise discovery, key rotation or recovery.",
+        "b": "The answer accurately scopes evidence and proposes the needed check.",
+        "c": "The gate proves only explicitly required evidence.",
+        "d": "Effects depend on keys, caching, timing, instance startup and policy."
+      },
+      "reason": "The answer accurately scopes evidence and proposes the needed check.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-interview"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-deliver-interview",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The positive path supplies no evidence for non-owner denial.",
+        "b": "A missing credential exercises authentication. The non-owner case exercises application authorization.",
+        "c": "The fixture exercises the relevant identity and ownership boundary and verifies the response disclosure limit.",
+        "d": "The issuer’s logs describe issuance. Reports makes the resource decision."
+      },
+      "reason": "The fixture exercises the relevant identity and ownership boundary and verifies the response disclosure limit.",
+      "rubric": [],
+      "topics": [
+        "study-deliver-interview"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-deliver-technical",
+      "correct": [],
+      "feedback": {},
+      "reason": "Keep the candidate blocked. Link the candidate revision to completed unit, security and PostgreSQL reports, including an upgrade from a supported schema with representative rows and a migration validation record. Verify contents and the candidate target before recording a release. The issuer supplies credentials, the resource server validates them, and the application service uses current ownership for resource authorization. Existing integration fixtures do not establish failover. Identify the separately controlled provider-down and key-availability cases that would test it.",
+      "rubric": [
+        "Makes a defensible decision and identifies the missing upgrade and revision-bound evidence.",
+        "Explains credential issuer, resource-server validation and application ownership responsibilities.",
+        "Distinguishes exercised fixture behavior from provider failover and proposes a relevant next test.",
+        "Connects repository review and candidate revision to the handoff."
+      ],
+      "topics": [
+        "study-deliver-technical"
+      ]
+    }
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "documentation",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Documentation",
+    "context": "Review the fictional Meridian Reports backend handoff against its checked API behavior and setup records.",
+    "objectives": {
+      "readme-evidence": "Separate published results, limitations and planned work.",
+      "documentation-diagrams": "Distinguish static topology from actual execution and failure paths.",
+      "api-documentation": "Represent the positive and rejected HTTP exchanges accurately.",
+      "decision-records": "Distinguish rationale, remaining risks and verification.",
+      "documentation-preview": "Align setup, test instructions, limitations and future work with evidence."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "readme-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A README claims the backend tolerates a provider outage. Evidence includes one owner-read test and an unexecuted outage plan. What should the README say?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The owner-read behavior was verified. Provider-outage behavior remains untested.",
+          "b": "The passing read proves provider resilience.",
+          "c": "The release is secure because future work is recorded.",
+          "d": "The outage was probably handled and can be marked as passed."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "documentation-diagrams",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which diagram best communicates long-lived dependencies across components?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A timeline for only one denied request.",
+          "b": "A labeled topology of client, issuer, service, storage and trust relationships.",
+          "c": "A list of endpoint response codes.",
+          "d": "A table of deployment addresses."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "documentation-diagrams",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An authorization-denied request reaches Reports but performs no storage read. How should the sequence diagram represent that?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Show a storage read with an empty response.",
+          "b": "Omit the authorization node because the route matched.",
+          "c": "Terminate the denied branch before the storage call.",
+          "d": "Draw only the successful request path."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "api-documentation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The fixture has no presented credential and returns a Bearer challenge. Which example matches the contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "403 Forbidden with a report body.",
+          "b": "200 OK with an empty report.",
+          "c": "404 Not Found because ownership is unknown.",
+          "d": "401 Unauthorized with the documented challenge and no report body."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "decision-records",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A team records an ADR choosing rotation. What belongs beside that decision?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Rationale, alternatives, trade-offs and the required verification.",
+          "b": "A blanket guarantee against all reuse.",
+          "c": "The new policy date only.",
+          "d": "A private signing key reproducibility example."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "decision-records",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Threat review identifies excessive access as a risk. Which evidence supports the intended ownership control?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A sign-in test succeeds.",
+          "b": "An authenticated non-owner is denied and the fixture records no protected effect.",
+          "c": "The risk appears in the ADR.",
+          "d": "The deployment inventory contains a database."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "documentation-preview",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A colleague follows setup instructions but the service starts before the database can accept connections. What should be added?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A screenshot of the application's login page.",
+          "b": "A longer arbitrary sleep without a check.",
+          "c": "A readiness check, expected result, and the required migration and startup order.",
+          "d": "A copy of the maintainer’s local credentials."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "documentation-preview",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Unit tests ran successfully. The integration profile was disabled. What should the testing section report?",
+        "sample": "Unit suite: PASS\nIntegration profile: not enabled",
+        "language": "text",
+        "choices": {
+          "a": "All tests passed because Maven exited successfully.",
+          "b": "Integration tests failed.",
+          "c": "Test coverage is complete because profiles exist.",
+          "d": "Unit tests passed. Integration verification did not run."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "documentation-preview",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A cache-expiry outcome was predicted but never measured. What entry belongs in the known limitations section?",
+        "sample": "HTTP/1.1 403 Forbidden\nRequest correlation: example-17",
+        "language": "http",
+        "choices": {
+          "a": "State expected behavior as a hypothesis and list the conditions and verification still needed.",
+          "b": "Claim observed behavior when the prediction matches the design.",
+          "c": "Place it in verified results because unit tests pass.",
+          "d": "Omit the item so readers assume normal behavior."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "documentation-preview",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A future exercise will verify live key rotation. What is an appropriate acceptance statement?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Check the box when the task is added to the backlog.",
+          "b": "Compare old and new key acceptance with explicit warm and cold cache conditions and capture actual results.",
+          "c": "Use the current illustrative diagram as all future evidence.",
+          "d": "Mark every consumer ready whenever any one accepts a token."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "api-documentation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An example documents 403 for a verified non-owner, but the corresponding trace shows a report record was read before the denial. What should the review do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Remove the side-effect detail and call the contract verified.",
+          "b": "Change the status to 200 so it matches the read.",
+          "c": "Record the contradiction and verify the required no-effect behavior before asserting that guarantee.",
+          "d": "Mark the behavior correct because it is a denied response."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "documentation-preview",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a handoff claiming all requests enforce record authorization and the system tolerates issuer outages. Only one owner test, a verified non-owner denial, and local setup evidence are available. Provide a corrected package plan.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-docs-readme",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The published scope matches the available evidence.",
+        "b": "The fixture did not exercise outage behavior.",
+        "c": "Planning and assurance are separate.",
+        "d": "An expectation cannot substitute for a result."
+      },
+      "reason": "The published scope matches the available evidence.",
+      "rubric": [],
+      "topics": [
+        "study-docs-readme"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-docs-architecture",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A scenario trace is useful separately.",
+        "b": "Topology records structural relationships.",
+        "c": "Codes do not establish connectivity or ownership.",
+        "d": "Locations alone do not explain relationships."
+      },
+      "reason": "Topology records structural relationships.",
+      "rubric": [],
+      "topics": [
+        "study-docs-architecture"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-docs-flow",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That changes the observed behavior.",
+        "b": "Route matching does not settle record permission.",
+        "c": "Show actual execution and absence of the protected effect.",
+        "d": "The denied branch is necessary to document this contrast."
+      },
+      "reason": "Show actual execution and absence of the protected effect.",
+      "rubric": [],
+      "topics": [
+        "study-docs-flow"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-docs-api",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "This conflicts with the declared missing-identity response.",
+        "b": "A successful status contradicts denied authentication.",
+        "c": "This fixture selects the authentication challenge first.",
+        "d": "Missing authentication follows the fixture's challenge path."
+      },
+      "reason": "Missing authentication follows the fixture's challenge path.",
+      "rubric": [],
+      "topics": [
+        "study-docs-api"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-docs-decisions",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The record should explain the choice and the evidence needed.",
+        "b": "The ADR cannot establish every runtime outcome.",
+        "c": "A date cannot explain risk or implementation.",
+        "d": "Private material does not belong in a decision record."
+      },
+      "reason": "The record should explain the choice and the evidence needed.",
+      "rubric": [],
+      "topics": [
+        "study-docs-decisions"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-docs-threats",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Authentication does not establish record access control.",
+        "b": "This tests the actual negative policy boundary.",
+        "c": "Listing it is not verification.",
+        "d": "Persistence does not verify policy."
+      },
+      "reason": "This tests the actual negative policy boundary.",
+      "rubric": [],
+      "topics": [
+        "study-docs-threats"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-docs-setup",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That cannot reproduce startup sequencing.",
+        "b": "Elapsed time does not establish readiness.",
+        "c": "Readiness and schema state are separate prerequisites.",
+        "d": "Secrets must remain outside documentation."
+      },
+      "reason": "Readiness and schema state are separate prerequisites.",
+      "rubric": [],
+      "topics": [
+        "study-docs-setup"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-docs-tests",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A build can succeed with integration tests excluded.",
+        "b": "Unperformed tests did not produce a failure result.",
+        "c": "Configuration does not verify execution.",
+        "d": "That records the executed scope and deferred evidence."
+      },
+      "reason": "That records the executed scope and deferred evidence.",
+      "rubric": [],
+      "topics": [
+        "study-docs-tests"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-docs-limits",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The entry should identify uncertainty and its scope.",
+        "b": "A plausible hypothesis is still unmeasured.",
+        "c": "The reported suite did not cover this behavior.",
+        "d": "The receiving team needs the unresolved boundary."
+      },
+      "reason": "The entry should identify uncertainty and its scope.",
+      "rubric": [],
+      "topics": [
+        "study-docs-limits"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-docs-future",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Planning is not verification.",
+        "b": "This gives future work an observable outcome.",
+        "c": "It does not observe live rollover.",
+        "d": "Consumers may operate under different cache states."
+      },
+      "reason": "This gives future work an observable outcome.",
+      "rubric": [],
+      "topics": [
+        "study-docs-future"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-docs-api",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That hides a relevant inconsistency.",
+        "b": "That weakens the declared policy instead of verifying it.",
+        "c": "A response status alone does not establish the security boundary.",
+        "d": "It leaves the protected effect unresolved."
+      },
+      "reason": "A response status alone does not establish the security boundary.",
+      "rubric": [],
+      "topics": [
+        "study-docs-api"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-docs-limits",
+      "correct": [],
+      "feedback": {},
+      "reason": "Document the issuer, verifier, resource policy and store as static roles. Show owner and non-owner sequence results and sanitized HTTP examples. Describe the tested denial without broadening the claim. Specify pinned tooling, environment placeholders, isolated database readiness, migrations, and separate test instructions. Mark issuer outage behavior as unperformed and record an owned future rehearsal. Link each decision to observed evidence or a limitation.",
+      "rubric": [
+        "Separates static architecture and tested request paths.",
+        "Documents sanitized API evidence and precise test scope.",
+        "Includes reproducible setup and testing prerequisites.",
+        "States the unperformed outage check and a testable future improvement."
+      ],
+      "topics": [
+        "study-docs-limits"
+      ]
+    }
+  }
+}
