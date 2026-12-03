@@ -70,6 +70,8 @@ import { EdgeDecisionTrace, RecordEnforcement, RelayProvenance, EdgeAvailability
 import { PropagationStrategies, RecipientPrivilege, DelegationEvidence, CorrelationPrivacy, PropagationReview } from './IdentityPropagationLab'
 import { WorkloadBoundaryBench, MachineCredentialBoard, MutualPeerInspector, MachineRotationBench, WorkloadPermissionReview } from './MachineTrustLab'
 import { OAuthCodeTrace, PkceEvidenceBench, OAuthTokenPaths, OAuthScopeBench, OAuthProtocolReview } from './OAuthFoundationsLab'
+import { OidcLoginTrace, OidcTokenRouter, OidcValidationBench, OidcDiscoveryBench, OidcIdentityReview } from './OidcTrustLab'
+import { AccountLifecycleBench, IdentityPlatformExplorer, AuthenticationPolicyBench, IdentityStrategyBench, IdentityPlatformReview } from './IdentityPlatformLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -698,6 +700,16 @@ const activities = {
   'compare-oauth-token-paths': OAuthTokenPaths,
   'apply-scope-and-consent': OAuthScopeBench,
   'review-oauth-protocol': OAuthProtocolReview,
+  'trace-oidc-login': OidcLoginTrace,
+  'route-oidc-credentials': OidcTokenRouter,
+  'validate-oidc-transaction': OidcValidationBench,
+  'inspect-provider-metadata': OidcDiscoveryBench,
+  'review-oidc-identity': OidcIdentityReview,
+  'trace-identity-lifecycle': AccountLifecycleBench,
+  'inspect-federated-platform': IdentityPlatformExplorer,
+  'evaluate-authentication-policy': AuthenticationPolicyBench,
+  'compare-platform-operations': IdentityStrategyBench,
+  'review-central-identity-design': IdentityPlatformReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

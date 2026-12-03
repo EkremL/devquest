@@ -1,0 +1,6 @@
+.platform-lab { --routing-border:#446079; }
+.platform-timeline { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.55rem; }
+.platform-timeline li { padding:.55rem .65rem; border-left:3px solid #526684; border-radius:.35rem; background:#14213a; }
+.platform-timeline li[data-reached=true] { border-color:#5eead4; color:#bcf9e7; }
+.platform-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; }
+.platform-actions button:not(.primary-button) { border:1px solid var(--routing-border); padding:.5rem .7rem; border-radius:.55rem; }

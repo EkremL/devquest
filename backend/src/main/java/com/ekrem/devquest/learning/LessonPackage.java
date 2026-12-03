@@ -92,7 +92,9 @@ class LessonPackage {
             "trace-edge-decisions", "compare-record-enforcement", "inspect-relay-provenance", "trace-edge-availability", "verify-gateway-boundaries",
             "inspect-propagation-strategies", "verify-recipient-and-scope", "inspect-delegation-evidence", "minimize-trace-metadata", "review-propagation-contract",
             "inspect-workload-boundaries", "compare-machine-credentials", "check-mutual-peer-trust", "plan-machine-rotation", "verify-service-permissions",
-            "trace-oauth-code-flow", "verify-pkce-redemption", "compare-oauth-token-paths", "apply-scope-and-consent", "review-oauth-protocol");
+            "trace-oauth-code-flow", "verify-pkce-redemption", "compare-oauth-token-paths", "apply-scope-and-consent", "review-oauth-protocol",
+            "trace-oidc-login", "route-oidc-credentials", "validate-oidc-transaction", "inspect-provider-metadata", "review-oidc-identity",
+            "trace-identity-lifecycle", "inspect-federated-platform", "evaluate-authentication-policy", "compare-platform-operations", "review-central-identity-design");
     private final Optional<Content> pilot;
     private final List<Content> published;
     private final List<Content> archived;
@@ -151,7 +153,9 @@ class LessonPackage {
                 load(json, "gateway-authentication", 1),
                 load(json, "passing-user-identity-between-services", 1),
                 load(json, "service-to-service-authentication", 1),
-                load(json, "oauth-2-0-foundations", 1)).flatMap(Optional::stream).toList();
+                load(json, "oauth-2-0-foundations", 1),
+                load(json, "openid-connect", 1),
+                load(json, "centralized-identity-providers", 1)).flatMap(Optional::stream).toList();
         archived = java.util.stream.Stream.concat(
                 java.util.stream.Stream.of("identity-and-access-vocabulary", "http-401-and-403")
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),

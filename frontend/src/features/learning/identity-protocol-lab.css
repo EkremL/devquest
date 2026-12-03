@@ -1,0 +1,5 @@
+.identity-protocol { --routing-border:#435a84; }
+.identity-steps { list-style:none; padding:0; margin:0; display:grid; gap:.4rem; }
+.identity-steps li { display:grid; grid-template-columns:1.5rem minmax(0,1fr) auto; gap:.65rem; align-items:center; padding:.6rem; border-bottom:1px solid var(--routing-border); }
+.identity-steps li[data-current=true] { border-radius:.5rem; background:#1b3150; color:#def1ff; }
+.identity-protocol code { color:#c4b5fd; overflow-wrap:anywhere; }
