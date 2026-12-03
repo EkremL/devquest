@@ -70,6 +70,8 @@ export const missionIds = [
   'trace-oauth-code-flow', 'verify-pkce-redemption', 'compare-oauth-token-paths', 'apply-scope-and-consent', 'review-oauth-protocol',
   'trace-oidc-login', 'route-oidc-credentials', 'validate-oidc-transaction', 'inspect-provider-metadata', 'review-oidc-identity',
   'trace-identity-lifecycle', 'inspect-federated-platform', 'evaluate-authentication-policy', 'compare-platform-operations', 'review-central-identity-design',
+  'classify-architecture-evidence', 'trace-workplace-decisions', 'inspect-credential-provenance', 'test-workplace-dependencies', 'assemble-safe-architecture',
+  'audit-release-boundaries', 'evaluate-release-token-lifecycle', 'review-resilience-evidence', 'verify-release-test-evidence', 'decide-architecture-release',
 ] as const
 
 export type MissionId = typeof missionIds[number]

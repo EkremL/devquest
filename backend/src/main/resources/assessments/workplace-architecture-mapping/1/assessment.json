@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "workplace-architecture-mapping",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Workplace Architecture Mapping",
+    "context": "An architecture team reconstructs the fictional Meridian Reports system from approved evidence records.",
+    "objectives": {
+      "evidence-desk": "Identify the provider and application issuer from records.",
+      "workplace-trace": "Locate authentication construction, authorization and data access.",
+      "credential-provenance": "Separate token claims, deployed verification policy and identity metadata.",
+      "failure-hypotheses": "Distinguish observed behavior from conditional availability.",
+      "safe-map": "Publish evidence-backed roles and explicitly mark unknowns."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "evidence-desk",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which record best establishes who handles interactive authentication?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Client registration naming the approved external provider.",
+          "b": "A protected API URL.",
+          "c": "An unverified token subject.",
+          "d": "The database connection name."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "evidence-desk",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Provider records show employee sign-in, while a distinct Auth service records a Reports grant. Who issued that application credential?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The external provider necessarily issued both.",
+          "b": "The Auth service.",
+          "c": "The gateway because it accepted the grant.",
+          "d": "Reports because it enforces permissions."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "workplace-trace",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A token can be decoded at the gateway. What establishes where trusted authentication is constructed?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A parseable token alone.",
+          "b": "A correlation value appearing twice.",
+          "c": "Verifier configuration and a trace linking successful verification to principal construction.",
+          "d": "A database query."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "workplace-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An authenticated reader passes ingress but requests a different owner's report. Which layer decides access?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The Auth issuer at sign-in alone.",
+          "b": "The gateway's route flag.",
+          "c": "The user interface's action state.",
+          "d": "Reports, using current ownership."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "credential-provenance",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The gateway retained a trace identifier and dropped unsupported identity metadata. Which value may authenticate the subject?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The independently verified credential under the receiver’s contract.",
+          "b": "The retained trace identifier.",
+          "c": "The oldest matching annotation.",
+          "d": "Any field carried on the internal network."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "workplace-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A trace ends at a gateway route denial. What conclusion can the review support?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reports must deny all requests on that route.",
+          "b": "The tested request was stopped before resource authorization.",
+          "c": "The token issuer was unavailable.",
+          "d": "All resource routes are proven protected."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "workplace-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A service has received verified subject evidence and current report membership. What responsibility should the map assign to Reports?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Issue a new identity assertion automatically.",
+          "b": "Render a permission check only in Console.",
+          "c": "Apply record-level policy before reading or changing protected state.",
+          "d": "Grant access whenever the data store is reachable."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "credential-provenance",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A token header says RS256. What evidence identifies the deployed validator architecture?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A token with an issuer-looking string.",
+          "b": "The same key identifier in a diagram.",
+          "c": "Access success from an uncorrelated request.",
+          "d": "Approved consumer configuration and evidence that its RSA verifier executed."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "failure-hypotheses",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Auth is unavailable. A Reports token is within its lifetime, gateway and Reports are healthy, and trusted local key material is usable. What claim is supported?",
+        "sample": "Auth: unavailable\nGateway: healthy\nReports: healthy\nExisting verification: local trusted material available",
+        "language": "text",
+        "choices": {
+          "a": "Existing requests can reach resource authorization under these assumptions, while new issuance is unavailable.",
+          "b": "All protected requests fail because Auth is down.",
+          "c": "All calls are allowed until expiry.",
+          "d": "The same holds after a verifier restarts with no trusted material."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "safe-map",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A team will share its review with people outside the system. Which artifact should be published?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The raw configuration with only passwords removed.",
+          "b": "A role-level diagram with synthetic identifiers, evidenced responsibilities and explicit unknowns.",
+          "c": "The inferred production topology as confirmed fact.",
+          "d": "A map of URLs and access logs with no responsibilities."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "workplace-trace",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The public route is restored after failover. An approved owner succeeds, but the team never tested a non-owner after that change. What is still unverified?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Who held the hypothetical role at the issuer.",
+          "b": "Whether the owner can resolve the route.",
+          "c": "Independent denial at the resource under the recovered path.",
+          "d": "Whether the failover can see the public host."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "safe-map",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Reconstruct the fictional flow for a mixed audience and name which outage behavior remains a hypothesis. Provide a safe publication boundary.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-map-external",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The record ties client login to a configured provider.",
+        "b": "The path says nothing about sign-in.",
+        "c": "Subject text does not establish the authenticator.",
+        "d": "Storage configuration is unrelated."
+      },
+      "reason": "The record ties client login to a configured provider.",
+      "rubric": [],
+      "topics": [
+        "study-map-external"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-map-issuer",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The two events have different owners in the evidence.",
+        "b": "The issuance event is direct evidence for this credential.",
+        "c": "Acceptance is not issuance.",
+        "d": "Enforcement does not create the credential."
+      },
+      "reason": "The issuance event is direct evidence for this credential.",
+      "rubric": [],
+      "topics": [
+        "study-map-issuer"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-map-validator",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Parsing does not prove verification.",
+        "b": "That links records without proving validation.",
+        "c": "The two records show both policy and execution.",
+        "d": "It does not establish credential processing."
+      },
+      "reason": "The two records show both policy and execution.",
+      "rubric": [],
+      "topics": [
+        "study-map-validator"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-map-policy",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Current ownership can change.",
+        "b": "A route admits the request, not the record.",
+        "c": "Presentation is not enforcement.",
+        "d": "The resource owns the record rule."
+      },
+      "reason": "The resource owns the record rule.",
+      "rubric": [],
+      "topics": [
+        "study-map-policy"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-map-headers",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Trace metadata has no authentication provenance.",
+        "b": "Its purpose is diagnostic correlation.",
+        "c": "Recency is unrelated to provenance.",
+        "d": "Network position does not establish identity."
+      },
+      "reason": "Trace metadata has no authentication provenance.",
+      "rubric": [],
+      "topics": [
+        "study-map-headers"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-map-gateway",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "No downstream policy result was observed.",
+        "b": "The downstream component was not reached for that request.",
+        "c": "Route denial does not imply issuer outage.",
+        "d": "The observation covers one route and input."
+      },
+      "reason": "The downstream component was not reached for that request.",
+      "rubric": [],
+      "topics": [
+        "study-map-gateway"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-map-resources",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The issuer has that responsibility.",
+        "b": "The service must enforce the operation.",
+        "c": "The resource owns the business authorization boundary.",
+        "d": "Availability is separate from authorization."
+      },
+      "reason": "The resource owns the business authorization boundary.",
+      "rubric": [],
+      "topics": [
+        "study-map-resources"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-map-keys",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The claims are unverified at that stage.",
+        "b": "The label does not show its key type or lookup.",
+        "c": "The result does not identify the verifier.",
+        "d": "A label alone cannot show configured trust or actual execution."
+      },
+      "reason": "A label alone cannot show configured trust or actual execution.",
+      "rubric": [],
+      "topics": [
+        "study-map-keys"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-map-failure",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The model separates acquisition, existing verification and resource policy.",
+        "b": "This existing path verifies locally.",
+        "c": "Resource rules still apply.",
+        "d": "That changes a specified assumption."
+      },
+      "reason": "The model separates acquisition, existing verification and resource policy.",
+      "rubric": [],
+      "topics": [
+        "study-map-failure"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-map-safe",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Endpoints and infrastructure details may be sensitive too.",
+        "b": "It preserves the decisions needed while omitting sensitive detail.",
+        "c": "Hypotheses need independent evidence.",
+        "d": "It leaks details and does not teach decisions."
+      },
+      "reason": "It preserves the decisions needed while omitting sensitive detail.",
+      "rubric": [],
+      "topics": [
+        "study-map-safe"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-map-policy",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That does not verify record denial.",
+        "b": "The passing test already established that outcome.",
+        "c": "Availability and a positive request do not establish the negative policy boundary.",
+        "d": "Reachability does not prove record policy."
+      },
+      "reason": "Availability and a positive request do not establish the negative policy boundary.",
+      "rubric": [],
+      "topics": [
+        "study-map-policy"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-map-safe",
+      "correct": [],
+      "feedback": {},
+      "reason": "Map client login through the external provider and a distinct application issuer, then show gateway verification and route authorization, independent resource authentication, ownership and protected storage. Identify which records support each boundary. State that existing access is conditional on valid local evidence and resource policy and that deployed cache lifetime needs evidence. Omit internal addresses, credentials and personal data.",
+      "rubric": [
+        "Separates external identity, application issuance and protected request processing.",
+        "Locates both authorization layers and authoritative data.",
+        "Labels failures as observed or conditional and states the conditions.",
+        "Uses generic roles and excludes sensitive source material."
+      ],
+      "topics": [
+        "study-map-safe"
+      ]
+    }
+  }
+}

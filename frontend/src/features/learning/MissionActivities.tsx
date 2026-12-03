@@ -72,6 +72,8 @@ import { WorkloadBoundaryBench, MachineCredentialBoard, MutualPeerInspector, Mac
 import { OAuthCodeTrace, PkceEvidenceBench, OAuthTokenPaths, OAuthScopeBench, OAuthProtocolReview } from './OAuthFoundationsLab'
 import { OidcLoginTrace, OidcTokenRouter, OidcValidationBench, OidcDiscoveryBench, OidcIdentityReview } from './OidcTrustLab'
 import { AccountLifecycleBench, IdentityPlatformExplorer, AuthenticationPolicyBench, IdentityStrategyBench, IdentityPlatformReview } from './IdentityPlatformLab'
+import { ArchitectureEvidenceDesk, WorkplaceDecisionTrace, CredentialProvenanceDesk, WorkplaceOutageBench, SafeArchitectureMap } from './ArchitectureMappingLab'
+import { ReleaseBoundaryAudit, ReleaseLifecycleBench, ResiliencePrivacyReview, ReleaseEvidenceReview, ReleaseDecisionConsole } from './ReleaseArchitectureLab'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -710,6 +712,16 @@ const activities = {
   'evaluate-authentication-policy': AuthenticationPolicyBench,
   'compare-platform-operations': IdentityStrategyBench,
   'review-central-identity-design': IdentityPlatformReview,
+  'classify-architecture-evidence': ArchitectureEvidenceDesk,
+  'trace-workplace-decisions': WorkplaceDecisionTrace,
+  'inspect-credential-provenance': CredentialProvenanceDesk,
+  'test-workplace-dependencies': WorkplaceOutageBench,
+  'assemble-safe-architecture': SafeArchitectureMap,
+  'audit-release-boundaries': ReleaseBoundaryAudit,
+  'evaluate-release-token-lifecycle': ReleaseLifecycleBench,
+  'review-resilience-evidence': ResiliencePrivacyReview,
+  'verify-release-test-evidence': ReleaseEvidenceReview,
+  'decide-architecture-release': ReleaseDecisionConsole,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

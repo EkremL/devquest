@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "architecture-review",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Architecture Review",
+    "context": "Review a fictional Spring Boot Reports release with mandatory controls and an optional external provider route.",
+    "objectives": {
+      "release-boundaries": "Verify credential acceptance and resource denial with no forbidden effects.",
+      "release-lifecycle": "Review expiry, renewal transactions and secret ownership.",
+      "release-resilience": "Explain failure behavior and minimize diagnostic output.",
+      "release-evidence": "Classify what passing and missing tests establish.",
+      "release-decision": "Combine evidence and identify blockers, dependency gaps and bounded deferrals."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "release-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The application accepts requests through an ingress and reads Records from a separate data store. What should its trust map capture?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Where evidence becomes trusted and where the protected record can be accessed.",
+          "b": "Only the names of deployment units.",
+          "c": "Only the externally visible route.",
+          "d": "Every internal address so trust can be inferred."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "release-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The collection of tests seeds principals directly in MockMvc. Which acceptance claim still needs evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A seeded verified owner can invoke the handler.",
+          "b": "The deployed verifier rejects credentials with an unexpected issuer or recipient.",
+          "c": "The controller serializes its known test response.",
+          "d": "The authorization rule runs against the seeded subject."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "release-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A verified caller can enter Reports but lacks the requested record's ownership. What should the release check assert?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The gateway would approve any Reports route.",
+          "b": "The record store can serve healthy reads.",
+          "c": "The independent record policy denies the operation and no protected effect occurs.",
+          "d": "An invalid token was rejected at ingress."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "release-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The team requires at most five minutes of existing-token validity. A freshly issued token can remain valid for its five-minute lifetime plus 30 seconds tolerated by the verifier. What follows?",
+        "sample": "lifetime.plus(clockTolerance).compareTo(budget) <= 0",
+        "language": "java",
+        "choices": {
+          "a": "The issuer's five-minute field is sufficient by itself.",
+          "b": "Refresh revocation makes remaining access validity zero.",
+          "c": "The five-minute requirement is impossible to verify.",
+          "d": "The configured bound exceeds the requirement by 30 seconds."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "release-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Refresh issuance writes a replacement and invalidates the previous credential. Which additional evidence reduces rollout uncertainty?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An isolated concurrent test for one committed successor and controlled revocation behavior.",
+          "b": "A mocked Boolean indicating successful renewal.",
+          "c": "A single access-token decoder test.",
+          "d": "A longer access lifetime."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "release-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A signing key must rotate without interrupting valid traffic. Which plan is defensible?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Publish the signing private key to every resource.",
+          "b": "Provision approved verifier material, verify adoption, and retire the old key under the declared policy.",
+          "c": "Use an undocumented transition date and no owner.",
+          "d": "Log key material to prove rollout occurred."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "release-resilience",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Incident analysis needs correlation across services and why a decision failed. What should the team retain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Raw bearer values for possible later replay.",
+          "b": "Complete user profiles for every denied request.",
+          "c": "A sanitized correlation identifier and bounded decision category.",
+          "d": "A read-only copy of the signing key."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "release-resilience",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A local token verifies correctly but Reports cannot retrieve required authoritative ownership. What is the appropriate modeled behavior?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Treat local signature verification as a record grant.",
+          "b": "Reuse the gateway route verdict.",
+          "c": "Disable policy for requests while the store is offline.",
+          "d": "Withhold the protected operation and signal the dependency failure under the contract."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "release-evidence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A release test passes with a valid owner and seeded principal. Which new test most directly closes the record-level evidence gap?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Hold route and verified credential fixed, vary current ownership, and assert denied requests have no effects.",
+          "b": "Add a second valid owner for another record.",
+          "c": "Change both issuer and ownership in the denied fixture.",
+          "d": "Check only that the data store started."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "release-decision",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A resolved transitive dependency is several releases old. An advisory applies only to a feature with deployment-dependent use. What should the reviewer do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Declare it compromised based solely on age.",
+          "b": "Verify version, exposure and applicability, assign an owner, and record mitigation or upgrade evidence.",
+          "c": "Ignore transitive dependencies when direct versions are recent.",
+          "d": "Treat a green test suite as evidence of advisory irrelevance."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "release-decision",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "All core gates passed. An optional provider integration still lacks interoperability evidence. The route is disabled, the scope and owner are documented, and review has an expiry. What is the correct modeled conclusion?",
+        "sample": "return limit.disabled() && now.isBefore(limit.reviewBy());",
+        "language": "java",
+        "choices": {
+          "a": "Unconditional readiness for all features.",
+          "b": "Approved operation of the optional route.",
+          "c": "Conditional release for the approved scope only.",
+          "d": "A security certification of the full system."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "release-decision",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "The candidate passes its owner test but has incomplete refresh, diagnostic, dependency and provider evidence. Produce a release decision and a bounded remediation plan.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-review-trust",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The map must locate verification and protected effects.",
+        "b": "Names do not describe the boundary decisions.",
+        "c": "Downstream checks and state remain unrepresented.",
+        "d": "Addresses are neither required for the conceptual map nor proof."
+      },
+      "reason": "The map must locate verification and protected effects.",
+      "rubric": [],
+      "topics": [
+        "study-review-trust"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-review-authentication",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That is covered by the modeled positive path.",
+        "b": "Seeded context tests do not exercise trust establishment.",
+        "c": "The tests may cover this separately.",
+        "d": "That is a policy test rather than a credential verification test."
+      },
+      "reason": "Seeded context tests do not exercise trust establishment.",
+      "rubric": [],
+      "topics": [
+        "study-review-authentication"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-review-authorization",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That cannot establish record authorization.",
+        "b": "Reachability and authorization are separate.",
+        "c": "Both denial and effect matter.",
+        "d": "That does not exercise a verified non-owner."
+      },
+      "reason": "Both denial and effect matter.",
+      "rubric": [],
+      "topics": [
+        "study-review-authorization"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-review-lifetime",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Verifier tolerance changes effective acceptance.",
+        "b": "Local access has an independent lifetime.",
+        "c": "A controlled time test can verify boundary behavior.",
+        "d": "The budget must account for the actual time tolerance."
+      },
+      "reason": "The budget must account for the actual time tolerance.",
+      "rubric": [],
+      "topics": [
+        "study-review-lifetime"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-review-refresh",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Concurrent state cannot be inferred from sequential success.",
+        "b": "The mock does not verify transactional effects.",
+        "c": "That does not verify refresh state transitions.",
+        "d": "That does not address duplicate renewal."
+      },
+      "reason": "Concurrent state cannot be inferred from sequential success.",
+      "rubric": [],
+      "topics": [
+        "study-review-refresh"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-review-secrets",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Verifiers should need only public material in this design.",
+        "b": "Custody, rollout and retirement need distinct evidence.",
+        "c": "The lifecycle requires clear ownership and verification.",
+        "d": "Use safe evidence of adoption without exposing secrets."
+      },
+      "reason": "Custody, rollout and retirement need distinct evidence.",
+      "rubric": [],
+      "topics": [
+        "study-review-secrets"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-review-logs",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Credentials are unsafe in logs and unnecessary here.",
+        "b": "That exceeds the defined purpose.",
+        "c": "The diagnostic evidence can be useful without exposing secrets.",
+        "d": "Secret storage is separate from diagnostic evidence."
+      },
+      "reason": "The diagnostic evidence can be useful without exposing secrets.",
+      "rubric": [],
+      "topics": [
+        "study-review-logs"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-review-failure",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The verification boundary does not prove ownership.",
+        "b": "Route permission cannot replace current record policy.",
+        "c": "Availability recovery must preserve mandatory enforcement.",
+        "d": "Current policy evidence is missing even though authentication succeeded."
+      },
+      "reason": "Current policy evidence is missing even though authentication succeeded.",
+      "rubric": [],
+      "topics": [
+        "study-review-failure"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-review-tests",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The comparison isolates authorization at the business boundary.",
+        "b": "It does not observe a non-owner denial.",
+        "c": "Early credential rejection could hide the policy behavior.",
+        "d": "Readiness does not demonstrate authorization."
+      },
+      "reason": "The comparison isolates authorization at the business boundary.",
+      "rubric": [],
+      "topics": [
+        "study-review-tests"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-review-dependencies",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Age does not prove vulnerability or exploitation.",
+        "b": "Dependency review is based on the effective version and actual scope.",
+        "c": "Transitive code can be in the deployed runtime.",
+        "d": "Tests do not replace applicability analysis."
+      },
+      "reason": "Dependency review is based on the effective version and actual scope.",
+      "rubric": [],
+      "topics": [
+        "study-review-dependencies"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-review-dependencies",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The provider path remains unverified.",
+        "b": "It is excluded and disabled.",
+        "c": "The unverified optional functionality is excluded under an explicit bounded deferral.",
+        "d": "The exercise only evaluates the declared requirements."
+      },
+      "reason": "The unverified optional functionality is excluded under an explicit bounded deferral.",
+      "rubric": [],
+      "topics": [
+        "study-review-dependencies"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-review-dependencies",
+      "correct": [],
+      "feedback": {},
+      "reason": "Block the core release while mandatory requirements are unverified. Test real credential rejection and current non-owner denial with no effects. Verify time budgets, atomic renewal and revocation and key custody. Keep only sanitized operational evidence, test dependency loss under explicit policy and triage resolved versions against approved advisories. Only defer the optional provider path if it is disabled, excluded, owned and time bounded.",
+      "rubric": [
+        "States core blockers and the release decision clearly.",
+        "Identifies lifecycle and dependency evidence with accurate boundaries.",
+        "Includes negative authorization and failure tests with no protected effects.",
+        "Sets evidence and conditions for an optional deferral."
+      ],
+      "topics": [
+        "study-review-dependencies"
+      ]
+    }
+  }
+}

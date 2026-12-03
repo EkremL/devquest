@@ -1,0 +1,4 @@
+.release-lab { --routing-border:#475a81; }
+.release-lab input[type=range] { width:min(100%,30rem); }
+.release-lab .routing-ledger dt { color:#c7c3ff; }
+.release-lab .routing-ledger > div { border-left:3px solid #7f8fce; }

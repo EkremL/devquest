@@ -1,0 +1,156 @@
+{
+  "key": "architecture-review",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 10 — Final Hardening and Delivery",
+    "sessionTitle": "Session 10.1 — Architecture Review"
+  },
+  "objectives": {
+    "release-boundaries": "Verify credential acceptance and resource denial with no forbidden effects.",
+    "release-lifecycle": "Review expiry, renewal transactions and secret ownership.",
+    "release-resilience": "Explain failure behavior and minimize diagnostic output.",
+    "release-evidence": "Classify what passing and missing tests establish.",
+    "release-decision": "Combine evidence and identify blockers, dependency gaps and bounded deferrals."
+  },
+  "sections": [
+    {
+      "anchor": "release-boundaries",
+      "title": "Audit protected boundaries",
+      "objectives": [
+        "release-boundaries"
+      ]
+    },
+    {
+      "anchor": "release-lifecycle",
+      "title": "Evaluate token lifetime and custody",
+      "objectives": [
+        "release-lifecycle"
+      ]
+    },
+    {
+      "anchor": "release-resilience",
+      "title": "Review resilience and privacy",
+      "objectives": [
+        "release-resilience"
+      ]
+    },
+    {
+      "anchor": "release-evidence",
+      "title": "Verify security test evidence",
+      "objectives": [
+        "release-evidence"
+      ]
+    },
+    {
+      "anchor": "release-decision",
+      "title": "Decide the release",
+      "objectives": [
+        "release-decision"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 1119,
+      "sourceLabel": "Review trust boundaries",
+      "passages": [
+        "study-review-trust"
+      ],
+      "objectives": [
+        "release-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 1120,
+      "sourceLabel": "Review authentication mechanisms",
+      "passages": [
+        "study-review-authentication"
+      ],
+      "objectives": [
+        "release-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 1121,
+      "sourceLabel": "Review authorization policies",
+      "passages": [
+        "study-review-authorization"
+      ],
+      "objectives": [
+        "release-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 1122,
+      "sourceLabel": "Review token lifetimes",
+      "passages": [
+        "study-review-lifetime"
+      ],
+      "objectives": [
+        "release-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 1123,
+      "sourceLabel": "Review refresh-token lifecycle",
+      "passages": [
+        "study-review-refresh"
+      ],
+      "objectives": [
+        "release-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 1124,
+      "sourceLabel": "Review secret management",
+      "passages": [
+        "study-review-secrets"
+      ],
+      "objectives": [
+        "release-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 1125,
+      "sourceLabel": "Review logs and personal data",
+      "passages": [
+        "study-review-logs"
+      ],
+      "objectives": [
+        "release-resilience"
+      ]
+    },
+    {
+      "sourceLine": 1126,
+      "sourceLabel": "Review failure behavior",
+      "passages": [
+        "study-review-failure"
+      ],
+      "objectives": [
+        "release-resilience"
+      ]
+    },
+    {
+      "sourceLine": 1127,
+      "sourceLabel": "Review test coverage",
+      "passages": [
+        "study-review-tests"
+      ],
+      "objectives": [
+        "release-evidence"
+      ]
+    },
+    {
+      "sourceLine": 1128,
+      "sourceLabel": "Review dependency versions",
+      "passages": [
+        "study-review-dependencies"
+      ],
+      "objectives": [
+        "release-decision"
+      ]
+    }
+  ]
+}
