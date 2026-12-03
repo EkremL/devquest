@@ -179,6 +179,9 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     missions[0] === 'audit-release-boundaries' ? 'Audit a release candidate and separate verified controls, blockers and bounded limitations' :
     missions[0] === 'classify-documentation-evidence' ? 'Reconcile source evidence, build request diagrams, and compose a reproducible README preview' :
     missions[0] === 'reconstruct-delivery-environment' ? 'Run a release evidence review, repair a candidate, and explain the security boundaries' :
+    missions[0] === 'place-learning-repository-files' ? 'Organize the practice repository, trace Git references, and verify a handoff' :
+    missions[0] === 'align-learning-java-toolchain' ? 'Trace toolchain evidence, resolve dependencies, and diagnose PostgreSQL connectivity' :
+    missions[0] === 'assemble-spring-learning-project' ? 'Trace startup, verify liveness and PostgreSQL separately, and review a project baseline' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
     labStyle === 'http' ? 'Construct requests, trace transport and diagnose responses' :
       labStyle === 'sessions' ? 'Operate a session from sign-in through expiration and logout' :

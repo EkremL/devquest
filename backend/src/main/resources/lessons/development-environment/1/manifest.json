@@ -1,0 +1,176 @@
+{
+  "key": "development-environment",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 0 — Project and Learning Setup",
+    "sessionTitle": "Session 0.2 — Development Environment"
+  },
+  "objectives": {
+    "toolchain-evidence": "Reconcile Java, Maven and IDE configuration with the project target.",
+    "managed-dependencies": "Select compatible security, validation and persistence dependencies.",
+    "database-profiles": "Identify which PostgreSQL endpoint each client actually uses.",
+    "environment-triage": "Use compiler processing and test diagnostics to isolate problems.",
+    "core-readiness": "Keep native setup evidence distinct from future container tests."
+  },
+  "sections": [
+    {
+      "anchor": "toolchain-evidence",
+      "title": "Align the toolchain",
+      "objectives": [
+        "toolchain-evidence"
+      ]
+    },
+    {
+      "anchor": "managed-dependencies",
+      "title": "Resolve managed capabilities",
+      "objectives": [
+        "managed-dependencies"
+      ]
+    },
+    {
+      "anchor": "database-profiles",
+      "title": "Compare database connection profiles",
+      "objectives": [
+        "database-profiles"
+      ]
+    },
+    {
+      "anchor": "environment-triage",
+      "title": "Diagnose the failing build layer",
+      "objectives": [
+        "environment-triage"
+      ]
+    },
+    {
+      "anchor": "core-readiness",
+      "title": "Evaluate core and container readiness",
+      "objectives": [
+        "core-readiness"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 22,
+      "sourceLabel": "Confirm Java 25",
+      "passages": [
+        "study-environment-java"
+      ],
+      "objectives": [
+        "toolchain-evidence"
+      ]
+    },
+    {
+      "sourceLine": 23,
+      "sourceLabel": "Confirm Spring Boot 4.x",
+      "passages": [
+        "study-environment-boot"
+      ],
+      "objectives": [
+        "toolchain-evidence"
+      ]
+    },
+    {
+      "sourceLine": 24,
+      "sourceLabel": "Confirm Maven",
+      "passages": [
+        "study-environment-maven"
+      ],
+      "objectives": [
+        "toolchain-evidence"
+      ]
+    },
+    {
+      "sourceLine": 25,
+      "sourceLabel": "Configure IntelliJ IDEA",
+      "passages": [
+        "study-environment-idea"
+      ],
+      "objectives": [
+        "toolchain-evidence"
+      ]
+    },
+    {
+      "sourceLine": 26,
+      "sourceLabel": "Configure PostgreSQL",
+      "passages": [
+        "study-environment-postgresql"
+      ],
+      "objectives": [
+        "database-profiles"
+      ]
+    },
+    {
+      "sourceLine": 27,
+      "sourceLabel": "Configure DataGrip",
+      "passages": [
+        "study-environment-datagrip"
+      ],
+      "objectives": [
+        "database-profiles"
+      ]
+    },
+    {
+      "sourceLine": 28,
+      "sourceLabel": "Add Lombok and enable annotation processing",
+      "passages": [
+        "study-environment-lombok"
+      ],
+      "objectives": [
+        "environment-triage"
+      ]
+    },
+    {
+      "sourceLine": 29,
+      "sourceLabel": "Add Bean Validation",
+      "passages": [
+        "study-environment-validation"
+      ],
+      "objectives": [
+        "managed-dependencies"
+      ]
+    },
+    {
+      "sourceLine": 30,
+      "sourceLabel": "Add Spring Security",
+      "passages": [
+        "study-environment-security"
+      ],
+      "objectives": [
+        "managed-dependencies"
+      ]
+    },
+    {
+      "sourceLine": 31,
+      "sourceLabel": "Add Spring Data JPA",
+      "passages": [
+        "study-environment-jpa"
+      ],
+      "objectives": [
+        "managed-dependencies"
+      ]
+    },
+    {
+      "sourceLine": 32,
+      "sourceLabel": "Add testing dependencies",
+      "passages": [
+        "study-environment-tests"
+      ],
+      "objectives": [
+        "environment-triage"
+      ]
+    },
+    {
+      "sourceLine": 33,
+      "sourceLabel": "Reserve Testcontainers for integration-testing lessons",
+      "passages": [
+        "study-environment-testcontainers"
+      ],
+      "objectives": [
+        "core-readiness"
+      ]
+    }
+  ]
+}

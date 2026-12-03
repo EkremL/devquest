@@ -74,6 +74,9 @@ export const missionIds = [
   'audit-release-boundaries', 'evaluate-release-token-lifecycle', 'review-resilience-evidence', 'verify-release-test-evidence', 'decide-architecture-release',
   'classify-documentation-evidence', 'assemble-documentation-flow', 'review-api-documentation', 'connect-security-decision-evidence', 'compose-documentation-preview',
   'reconstruct-delivery-environment', 'compare-migration-paths', 'inspect-required-ci-stages', 'classify-release-contents', 'resolve-delivery-candidate',
+  'place-learning-repository-files', 'assemble-learning-feedback-loop', 'reconcile-repository-claims', 'trace-learning-git-references', 'review-learning-repository-handoff',
+  'align-learning-java-toolchain', 'resolve-learning-project-dependencies', 'trace-setup-postgres-connections', 'diagnose-learning-environment', 'evaluate-core-environment-readiness',
+  'assemble-spring-learning-project', 'trace-learning-project-startup', 'compare-learning-health-and-database', 'verify-first-spring-behavior-test', 'review-learning-project-baseline',
 ] as const
 
 export type MissionId = typeof missionIds[number]

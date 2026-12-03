@@ -1,0 +1,396 @@
+{
+  "paper": {
+    "key": "repository-and-learning-workflow",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Repository and Learning Workflow",
+    "context": "Organize Report Ledger, a fictional Spring Security practice repository. Base every shared claim on inspected evidence.",
+    "objectives": {
+      "repository-boundaries": "Separate reproducible artifacts and private local material.",
+      "learning-evidence-loop": "Turn planned topics into observable implementation and tests.",
+      "working-project-docs": "Match README, templates and architecture records to their evidence.",
+      "repository-references": "Distinguish branch synchronization and local tags.",
+      "safe-repository-handoff": "Preserve the evidence and privacy boundaries of module notes."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "repository-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which file should a teammate clone to discover the environment variables without receiving your credentials?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A tracked example containing variable names and safe placeholders.",
+          "b": "A tracked dump of a configured shell environment.",
+          "c": "The actual local environment file with repository visibility set to private.",
+          "d": "An ignored example file that each teammate must guess."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "working-project-docs",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The team can start the application, but its authentication tests are planned for next week. What should the README say?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Describe authentication as verified because the application started.",
+          "b": "Record the verified startup and list authentication testing as planned.",
+          "c": "Leave out startup to avoid listing mixed results.",
+          "d": "Use the number of completed Roadmap boxes as a test report."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "learning-evidence-loop",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A learner can explain the denial behavior but has yet to implement the endpoint. What evidence do they have?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Implementation evidence because the explanation is accurate.",
+          "b": "Passing security regression evidence from reading the expected behavior.",
+          "c": "Conceptual evidence, with implementation and verification still open.",
+          "d": "A verified milestone because the topic is listed on the Roadmap."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "working-project-docs",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which addition makes a note about an intermittent test failure reproducible?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Record the last error line without its fixture.",
+          "b": "Record only the corrected patch.",
+          "c": "Write that the test has become flaky and skip the details.",
+          "d": "Record the fixture, command, observed failure and the hypothesis still to verify."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "working-project-docs",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A diagram shows a gateway rejecting invalid tokens, but only the service path has been tested. What should the architecture record say?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Label the gateway as intended behavior and identify the observed service evidence.",
+          "b": "Mark both paths observed because they share the same token format.",
+          "c": "Delete the gateway from the design until it passes.",
+          "d": "Treat the diagram itself as a verification artifact."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "repository-references",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "After committing locally you notice the remote branch still points to the prior revision. What follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The commit must be recreated on the remote first.",
+          "b": "A branch push is a separate operation that can update the remote reference.",
+          "c": "The remote branch will move when you annotate a local tag.",
+          "d": "The remote branch already has the commit because the working tree is clean."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "repository-references",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The lesson notes are available and both required tests passed on r1. The branch points to r2. Which revision can be tagged as verified today?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "r2, since it inherits the tests from r1.",
+          "b": "Both, because the tests have the same names.",
+          "c": "Only r1 if review and all other gate criteria cover r1.",
+          "d": "r2, once a branch push succeeds."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "safe-repository-handoff",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which version of a debugging note belongs in the shared module directory?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The original diagnostic export including database variables.",
+          "b": "Only the sentence 'problem fixed'.",
+          "c": "The private transcript plus a warning asking readers to ignore sensitive fields.",
+          "d": "A sanitized reproduction that retains commands, assumptions and observed behavior."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "repository-references",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An annotated local tag points to r1 and a typical branch-only push sends r2. What should the handoff state?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The remote branch advanced to r2 and the local tag still points to r1.",
+          "b": "The tag automatically advanced to r2 and was published.",
+          "c": "The old tag prevents any descendant from being pushed.",
+          "d": "The tag now shows both revisions."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "safe-repository-handoff",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A scan finds a valid credential in an earlier commit. The tip no longer contains it. What should the owner prioritize?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add its filename to .gitignore and keep the credential active.",
+          "b": "Contain exposure and revoke or rotate the credential, then follow the incident procedure.",
+          "c": "Move the prior revision off the default branch and keep using the value.",
+          "d": "Quietly remove the reference from the README only."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "working-project-docs",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The README advertises safe owner-only access. The test log records one permitted owner and no denied non-owner. What is the best release note?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Describe full coverage because the endpoint returned 200.",
+          "b": "Describe the feature as impossible to verify locally.",
+          "c": "Record the permitted case and schedule a valid non-owner denial test before making the stronger claim.",
+          "d": "Count the analysis of the denial requirement as a passing test."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "safe-repository-handoff",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A teammate wants to publish raw debugging notes and add a module tag today. The branch contains r2, but the available test result covers r1. Write a reproducible, safe handoff.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-setup-repository",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The shared contract can describe inputs independently of private values.",
+        "b": "It can disclose unrelated or sensitive values.",
+        "c": "Visibility limits access but does not constitute safe secret handling.",
+        "d": "It cannot reliably communicate the shared contract."
+      },
+      "reason": "The shared contract can describe inputs independently of private values.",
+      "rubric": [],
+      "topics": [
+        "study-setup-repository"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-setup-readme",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Startup does not exercise the authentication boundaries.",
+        "b": "The wording matches the evidence available.",
+        "c": "Known results are valuable when scoped accurately.",
+        "d": "Checklist status does not identify executed cases."
+      },
+      "reason": "The wording matches the evidence available.",
+      "rubric": [],
+      "topics": [
+        "study-setup-readme"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-setup-roadmap",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The explanation contains no observed implementation.",
+        "b": "No regression ran.",
+        "c": "Explaining behavior is distinct from implementing and running it.",
+        "d": "A plan entry supplies no execution result."
+      },
+      "reason": "Explaining behavior is distinct from implementing and running it.",
+      "rubric": [],
+      "topics": [
+        "study-setup-roadmap"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-setup-template",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The error alone misses important execution context.",
+        "b": "It lacks the conditions and result of the first observation.",
+        "c": "The label supplies no reproduction.",
+        "d": "The evidence gives another engineer a concrete experiment."
+      },
+      "reason": "The evidence gives another engineer a concrete experiment.",
+      "rubric": [],
+      "topics": [
+        "study-setup-template"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-setup-architecture",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The record separates design from observation.",
+        "b": "Token format cannot demonstrate gateway behavior.",
+        "c": "Intended boundaries can still be documented accurately.",
+        "d": "It describes the model without proving execution."
+      },
+      "reason": "The record separates design from observation.",
+      "rubric": [],
+      "topics": [
+        "study-setup-architecture"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-setup-commits",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Git transfers the commit as part of a branch update.",
+        "b": "A local commit only creates and records a local snapshot.",
+        "c": "The tag is another reference.",
+        "d": "A clean local tree does not establish remote state."
+      },
+      "reason": "A local commit only creates and records a local snapshot.",
+      "rubric": [],
+      "topics": [
+        "study-setup-commits"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-setup-module-tags",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Test code availability does not prove results for r2.",
+        "b": "Identical names do not bind output to a commit.",
+        "c": "Evidence must refer to the same recorded revision.",
+        "d": "A ref update does not run checks."
+      },
+      "reason": "Evidence must refer to the same recorded revision.",
+      "rubric": [],
+      "topics": [
+        "study-setup-module-tags"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-setup-notes",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That would carry private values into shared history.",
+        "b": "That removes the reasoning and reproduction.",
+        "c": "A warning does not remove the fields.",
+        "d": "The shared record can support quality without exposing local state."
+      },
+      "reason": "The shared record can support quality without exposing local state.",
+      "rubric": [],
+      "topics": [
+        "study-setup-notes"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-setup-module-tags",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "These references change independently under the stated branch push.",
+        "b": "A tag does not track a moving branch.",
+        "c": "A tag does not block branch updates.",
+        "d": "A tag references a particular object."
+      },
+      "reason": "These references change independently under the stated branch push.",
+      "rubric": [],
+      "topics": [
+        "study-setup-module-tags"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-setup-notes",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Ignore rules do not invalidate a disclosed credential.",
+        "b": "Existing copies can retain the original value.",
+        "c": "Copy exposure can survive branch changes.",
+        "d": "The credential was in source history, regardless of the README."
+      },
+      "reason": "Existing copies can retain the original value.",
+      "rubric": [],
+      "topics": [
+        "study-setup-notes"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-setup-readme",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A successful request does not verify a denial.",
+        "b": "A targeted fixture can exercise both outcomes.",
+        "c": "The positive case supports functional access only.",
+        "d": "Documentation and execution are distinct evidence."
+      },
+      "reason": "The positive case supports functional access only.",
+      "rubric": [],
+      "topics": [
+        "study-setup-readme"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-setup-notes",
+      "correct": [],
+      "feedback": {},
+      "reason": "Summarize the issue with fictional local inputs, commands, expected and observed behavior. Keep private artifacts outside the tracked tree, inspect staged files and contain any exposure. Record which tests ran and the exact r1 revision. Run the required positive and negative tests for r2 before tagging it and publishing any ref deliberately. Leave the unsupported claim open in the Roadmap evidence record.",
+      "rubric": [
+        "Explains how to sanitize and preserve reproducibility.",
+        "Ties each test result to its actual revision.",
+        "Identifies the missing gate and treats tag publication separately."
+      ],
+      "topics": [
+        "study-setup-notes"
+      ]
+    }
+  }
+}

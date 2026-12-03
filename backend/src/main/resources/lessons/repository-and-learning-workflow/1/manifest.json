@@ -1,0 +1,136 @@
+{
+  "key": "repository-and-learning-workflow",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 0 — Project and Learning Setup",
+    "sessionTitle": "Session 0.1 — Repository and Learning Workflow"
+  },
+  "objectives": {
+    "repository-boundaries": "Separate reproducible artifacts and private local material.",
+    "learning-evidence-loop": "Turn planned topics into observable implementation and tests.",
+    "working-project-docs": "Match README, templates and architecture records to their evidence.",
+    "repository-references": "Distinguish branch synchronization and local tags.",
+    "safe-repository-handoff": "Preserve the evidence and privacy boundaries of module notes."
+  },
+  "sections": [
+    {
+      "anchor": "repository-boundaries",
+      "title": "Assemble the repository",
+      "objectives": [
+        "repository-boundaries"
+      ]
+    },
+    {
+      "anchor": "learning-evidence-loop",
+      "title": "Build the learning workflow",
+      "objectives": [
+        "learning-evidence-loop"
+      ]
+    },
+    {
+      "anchor": "working-project-docs",
+      "title": "Review documentation claims",
+      "objectives": [
+        "working-project-docs"
+      ]
+    },
+    {
+      "anchor": "repository-references",
+      "title": "Trace commits and milestones",
+      "objectives": [
+        "repository-references"
+      ]
+    },
+    {
+      "anchor": "safe-repository-handoff",
+      "title": "Prepare a safe repository handoff",
+      "objectives": [
+        "safe-repository-handoff"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 11,
+      "sourceLabel": "Create the GitHub repository",
+      "passages": [
+        "study-setup-repository"
+      ],
+      "objectives": [
+        "repository-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 12,
+      "sourceLabel": "Add the README dashboard",
+      "passages": [
+        "study-setup-readme"
+      ],
+      "objectives": [
+        "working-project-docs"
+      ]
+    },
+    {
+      "sourceLine": 13,
+      "sourceLabel": "Add the complete roadmap",
+      "passages": [
+        "study-setup-roadmap"
+      ],
+      "objectives": [
+        "learning-evidence-loop"
+      ]
+    },
+    {
+      "sourceLine": 14,
+      "sourceLabel": "Add the lesson template",
+      "passages": [
+        "study-setup-template"
+      ],
+      "objectives": [
+        "working-project-docs"
+      ]
+    },
+    {
+      "sourceLine": 15,
+      "sourceLabel": "Add the architecture document",
+      "passages": [
+        "study-setup-architecture"
+      ],
+      "objectives": [
+        "working-project-docs"
+      ]
+    },
+    {
+      "sourceLine": 16,
+      "sourceLabel": "Define the commit convention",
+      "passages": [
+        "study-setup-commits"
+      ],
+      "objectives": [
+        "repository-references"
+      ]
+    },
+    {
+      "sourceLine": 17,
+      "sourceLabel": "Define module-completion tags",
+      "passages": [
+        "study-setup-module-tags"
+      ],
+      "objectives": [
+        "repository-references"
+      ]
+    },
+    {
+      "sourceLine": 18,
+      "sourceLabel": "Create the module note directories",
+      "passages": [
+        "study-setup-notes"
+      ],
+      "objectives": [
+        "safe-repository-handoff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "key": "project-baseline",
+  "release": 1,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 0 — Project and Learning Setup",
+    "sessionTitle": "Session 0.3 — Project Baseline"
+  },
+  "objectives": {
+    "bootstrap-project": "Place the entry point and choose managed compatible dependencies.",
+    "bootstrap-startup": "Separate compilation, context startup and service readiness.",
+    "bootstrap-probes": "Verify the intended HTTP policy and authenticated dedicated database connection.",
+    "bootstrap-first-test": "Separate context loading, HTTP checks and database integration.",
+    "bootstrap-baseline": "Explain verified behavior, limits and the next learning step."
+  },
+  "sections": [
+    {
+      "anchor": "bootstrap-project",
+      "title": "Assemble the project skeleton",
+      "objectives": [
+        "bootstrap-project"
+      ]
+    },
+    {
+      "anchor": "bootstrap-startup",
+      "title": "Trace application startup",
+      "objectives": [
+        "bootstrap-startup"
+      ]
+    },
+    {
+      "anchor": "bootstrap-probes",
+      "title": "Trace liveness and database probes",
+      "objectives": [
+        "bootstrap-probes"
+      ]
+    },
+    {
+      "anchor": "bootstrap-first-test",
+      "title": "Exercise the first application test",
+      "objectives": [
+        "bootstrap-first-test"
+      ]
+    },
+    {
+      "anchor": "bootstrap-baseline",
+      "title": "Review the versioned baseline",
+      "objectives": [
+        "bootstrap-baseline"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 37,
+      "sourceLabel": "Generate the minimal Spring Boot project",
+      "passages": [
+        "study-baseline-project"
+      ],
+      "objectives": [
+        "bootstrap-project"
+      ]
+    },
+    {
+      "sourceLine": 38,
+      "sourceLabel": "Verify the application starts",
+      "passages": [
+        "study-baseline-startup"
+      ],
+      "objectives": [
+        "bootstrap-startup"
+      ]
+    },
+    {
+      "sourceLine": 39,
+      "sourceLabel": "Verify the PostgreSQL connection",
+      "passages": [
+        "study-baseline-connection"
+      ],
+      "objectives": [
+        "bootstrap-probes"
+      ]
+    },
+    {
+      "sourceLine": 40,
+      "sourceLabel": "Create an initial health endpoint",
+      "passages": [
+        "study-baseline-health"
+      ],
+      "objectives": [
+        "bootstrap-probes"
+      ]
+    },
+    {
+      "sourceLine": 41,
+      "sourceLabel": "Add the first application test",
+      "passages": [
+        "study-baseline-test"
+      ],
+      "objectives": [
+        "bootstrap-first-test"
+      ]
+    },
+    {
+      "sourceLine": 42,
+      "sourceLabel": "Record the initial dependency versions",
+      "passages": [
+        "study-baseline-versions"
+      ],
+      "objectives": [
+        "bootstrap-baseline"
+      ]
+    },
+    {
+      "sourceLine": 43,
+      "sourceLabel": "Understand why Spring Boot manages Spring Security versions",
+      "passages": [
+        "study-baseline-managed-security"
+      ],
+      "objectives": [
+        "bootstrap-project"
+      ]
+    }
+  ]
+}

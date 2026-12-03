@@ -1,0 +1,396 @@
+{
+  "paper": {
+    "key": "project-baseline",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Project Baseline",
+    "context": "Bootstrap the fictional Report Ledger service using the evidence that each tool can actually supply.",
+    "objectives": {
+      "bootstrap-project": "Place the entry point and choose managed compatible dependencies.",
+      "bootstrap-startup": "Separate compilation, context startup and service readiness.",
+      "bootstrap-probes": "Verify the intended HTTP policy and authenticated dedicated database connection.",
+      "bootstrap-first-test": "Separate context loading, HTTP checks and database integration.",
+      "bootstrap-baseline": "Explain verified behavior, limits and the next learning step."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "bootstrap-project",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Where should the main application class live when the controller and repository use nested packages under com.example.ledger?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "At the application root package, above those feature packages.",
+          "b": "Beside the target directory in the default Java package.",
+          "c": "Inside com.example.ledger.testing under test source.",
+          "d": "In the resources folder with the shared configuration."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "bootstrap-startup",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Compilation succeeded and the jar exists. Which check supplies direct evidence of startup and reachable route behavior?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Compile a second time while offline.",
+          "b": "Launch the configured application and assert the expected response on its actual listening endpoint.",
+          "c": "Inspect the Maven artifact name.",
+          "d": "Count the public controller methods."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "bootstrap-probes",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which evidence confirms a PostgreSQL probe reached the intended database and user?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The server accepts TCP connections.",
+          "b": "DataGrip shows the configured connection label.",
+          "c": "An authenticated query returning current_database() and current_user.",
+          "d": "A test reports that a repository bean was injected."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "bootstrap-probes",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The approved fixture should allow unauthenticated GET /live only. Which security change expresses this scope?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Permit all requests then redact the liveness body.",
+          "b": "Turn off HTTP Basic without adding a route rule.",
+          "c": "Select the Actuator health group while using the unchanged custom route.",
+          "d": "Permit GET /live explicitly and keep authentication for the other requests."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "bootstrap-first-test",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The context-load test passes, but anonymous GET /live produces 401 under HTTP Basic. Which test isolates the first defect?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Exercise anonymous GET /live with filters active and specify the intended status and body.",
+          "b": "Add another test that only loads the same beans.",
+          "c": "Run the controller method directly and assert its return value.",
+          "d": "Disable the security filters in the MVC test only."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "bootstrap-baseline",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What version evidence should accompany a baseline handoff when updating an old managed framework?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Record only the major Java version and branch name.",
+          "b": "Record the exact revision, active tools, resolved framework versions and scope of verification.",
+          "c": "Record the desired upgrade versions as the versions actually tested.",
+          "d": "Record the names of the test suites without their environment."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "bootstrap-project",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The build uses Boot dependency management. An engineer wants to pin only spring-security-web to a different release without rationale. What should the review ask for?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Approve if one compiler invocation is successful.",
+          "b": "Give each transitive module an unrelated newer version.",
+          "c": "Inspect the resolved Security module set and prefer a coordinated alignment with test evidence.",
+          "d": "Move Security to test scope to remove the conflict."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "bootstrap-probes",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The process should survive a temporary database outage, while traffic requiring data should be withheld. Which probe design fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Make liveness always fail when any dependency is unavailable.",
+          "b": "Return 200 everywhere so both probes pass.",
+          "c": "Put the administrator password in the health response to diagnose access.",
+          "d": "Use process liveness separately from readiness that considers the required datastore."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "bootstrap-first-test",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The exact MockMvc web slice shows 200 on /live and 401 on /private. A reviewer claims this confirms the PostgreSQL migration. What evidence is missing?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An isolated PostgreSQL integration run verifying the configured datasource and expected schema.",
+          "b": "Another MockMvc check of the same responses.",
+          "c": "A Spring Boot version banner.",
+          "d": "A successful compile with PostgreSQL present in the dependency tree."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "bootstrap-startup",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The embedded server binds a port but the application later fails while creating persistence beans. What can you conclude?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The application is ready because a port was bound.",
+          "b": "Port binding occurred, and successful application readiness still needs to be established.",
+          "c": "Only the authenticated route can be considered ready.",
+          "d": "The build artifact has been verified end to end."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "bootstrap-probes",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The startup logs look healthy and an authenticated query returned the intended database name. Production-like code still gets a permission error on its migrated table. What is missing?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An additional connectivity test as the administrator.",
+          "b": "An exception in the liveness rule for all database paths.",
+          "c": "A representative operation as the application role after verifying migrations and grants.",
+          "d": "Pin a different Boot patch without gathering evidence."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "bootstrap-baseline",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Prepare a baseline handoff for a compiled project that starts, answers its anonymous liveness check, but has only connected as an administrator in a different database. Explain what's supported, what verification is needed, and what to record before beginning Module 1.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-baseline-project",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The default component scan starts from the application class package.",
+        "b": "A default-package scan is broader and less predictable.",
+        "c": "Test source is not the production application entry point.",
+        "d": "Java source locates the compiled class."
+      },
+      "reason": "The default component scan starts from the application class package.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-project"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-baseline-startup",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Compilation does not start the context.",
+        "b": "This exercises the running process and the route.",
+        "c": "The name says nothing about the running service.",
+        "d": "Declarations do not establish runtime availability."
+      },
+      "reason": "This exercises the running process and the route.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-startup"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-baseline-connection",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That does not establish database or user identity.",
+        "b": "It is a client label and does not describe the active app connection.",
+        "c": "Both values come from the active database session.",
+        "d": "An injected bean does not prove a successful query."
+      },
+      "reason": "Both values come from the active database session.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-connection"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-baseline-health",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The other routes would lose their security boundary.",
+        "b": "It changes credential handling but does not establish the exception.",
+        "c": "Actuator endpoint settings are separate from the custom route policy.",
+        "d": "The complete rule set limits the exception to the desired method and path."
+      },
+      "reason": "The complete rule set limits the exception to the desired method and path.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-health"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-baseline-test",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This confirms the exact policy mismatch observed.",
+        "b": "The outcome gives no new HTTP policy evidence.",
+        "c": "That skips Spring Security filters.",
+        "d": "That would omit the boundary relevant to the failure."
+      },
+      "reason": "This confirms the exact policy mismatch observed.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-test"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-baseline-versions",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The branch can move and the inputs remain incomplete.",
+        "b": "The record ties results to reproducible inputs and known limits.",
+        "c": "Intent and observed dependency resolution may differ.",
+        "d": "Test selection gives no reproducibility for dependency and configuration behavior."
+      },
+      "reason": "The record ties results to reproducible inputs and known limits.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-versions"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-baseline-managed-security",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A successful compile does not prove the integrated runtime is compatible.",
+        "b": "That increases dependency skew.",
+        "c": "A lone override may create skew between modules.",
+        "d": "It would also remove required runtime behavior."
+      },
+      "reason": "A lone override may create skew between modules.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-managed-security"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-baseline-health",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That can restart otherwise healthy processes during a shared outage.",
+        "b": "The probes would stop reporting actual conditions.",
+        "c": "An exposed credential is neither needed nor safe for diagnostics.",
+        "d": "These checks have different operational consequences."
+      },
+      "reason": "These checks have different operational consequences.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-health"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-baseline-test",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The web slice exercises HTTP behavior, not the real store.",
+        "b": "It still would not exercise the database.",
+        "c": "The banner cannot verify schema.",
+        "d": "Dependency resolution cannot prove migrations ran."
+      },
+      "reason": "The web slice exercises HTTP behavior, not the real store.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-test"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-baseline-startup",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The subsequent startup failure invalidates that inference.",
+        "b": "Port binding can precede full initialization.",
+        "c": "Neither route was shown to work after the context failure.",
+        "d": "The failure demonstrates an unverified runtime dependency."
+      },
+      "reason": "Port binding can precede full initialization.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-startup"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-baseline-connection",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A different role may have rights the app lacks.",
+        "b": "HTTP visibility does not change database grants.",
+        "c": "Role identity and table access are different checks.",
+        "d": "The observed permission issue requires checking the role and schema."
+      },
+      "reason": "Role identity and table access are different checks.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-connection"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-baseline-versions",
+      "correct": [],
+      "feedback": {},
+      "reason": "Record the exact candidate, Java, Maven, Boot and managed Spring Security versions and the observed startup/liveness environment. Give only the scoped HTTP result. Verify the intended isolated datasource using the application role, confirm the database and role, validate schema and a representative query with that role, and exercise the denied route alongside the liveness test. Attach outcomes and known limits. Use the verified baseline to begin Module 1, with authentication implementation still a separate increment.",
+      "rubric": [
+        "Separates compilation, startup, liveness and database evidence.",
+        "Identifies target database, application role and representative schema verification.",
+        "Names independent HTTP checks and reproducible version records."
+      ],
+      "topics": [
+        "study-baseline-versions"
+      ]
+    }
+  }
+}

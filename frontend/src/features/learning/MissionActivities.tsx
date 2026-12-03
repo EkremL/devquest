@@ -76,6 +76,9 @@ import { ArchitectureEvidenceDesk, WorkplaceDecisionTrace, CredentialProvenanceD
 import { ReleaseBoundaryAudit, ReleaseLifecycleBench, ResiliencePrivacyReview, ReleaseEvidenceReview, ReleaseDecisionConsole } from './ReleaseArchitectureLab'
 import { DocumentationEvidence, DocumentationFlow, ApiContractWorkshop, DecisionEvidenceWorkshop, DocumentationPreview } from './DocumentationWorkshop'
 import { DeliveryEnvironment, MigrationEvidence, PipelineEvidence, RepositoryHygiene, ReleaseHandoff } from './DeliveryCommandCenter'
+import { RepositoryExplorer, LearningSequence, DocumentationClaims, GitMilestone, RepositoryHandoff } from './RepositoryWorkshop'
+import { ToolchainInspector, DependencyPlan, DatabaseConnectivity, EnvironmentDiagnostics, EnvironmentReadiness } from './EnvironmentWorkshop'
+import { BootstrapLayout, StartupTrace, ProbeBehavior, FirstTestBench, BaselineReview } from './BaselineWorkshop'
 import type { MissionId, ReportActivity } from './missionIds'
 import './missions.css'
 
@@ -734,6 +737,21 @@ const activities = {
   'inspect-required-ci-stages': PipelineEvidence,
   'classify-release-contents': RepositoryHygiene,
   'resolve-delivery-candidate': ReleaseHandoff,
+  'place-learning-repository-files': RepositoryExplorer,
+  'assemble-learning-feedback-loop': LearningSequence,
+  'reconcile-repository-claims': DocumentationClaims,
+  'trace-learning-git-references': GitMilestone,
+  'review-learning-repository-handoff': RepositoryHandoff,
+  'align-learning-java-toolchain': ToolchainInspector,
+  'resolve-learning-project-dependencies': DependencyPlan,
+  'trace-setup-postgres-connections': DatabaseConnectivity,
+  'diagnose-learning-environment': EnvironmentDiagnostics,
+  'evaluate-core-environment-readiness': EnvironmentReadiness,
+  'assemble-spring-learning-project': BootstrapLayout,
+  'trace-learning-project-startup': StartupTrace,
+  'compare-learning-health-and-database': ProbeBehavior,
+  'verify-first-spring-behavior-test': FirstTestBench,
+  'review-learning-project-baseline': BaselineReview,
 } satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
 
 export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {

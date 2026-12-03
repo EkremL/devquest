@@ -1,0 +1,396 @@
+{
+  "paper": {
+    "key": "development-environment",
+    "release": 1,
+    "readingRelease": 1,
+    "title": "Development Environment",
+    "context": "Prepare a fictional Report Ledger development machine. Interpret each tool's output in the context of the process that produced it.",
+    "objectives": {
+      "toolchain-evidence": "Reconcile Java, Maven and IDE configuration with the project target.",
+      "managed-dependencies": "Select compatible security, validation and persistence dependencies.",
+      "database-profiles": "Identify which PostgreSQL endpoint each client actually uses.",
+      "environment-triage": "Use compiler processing and test diagnostics to isolate problems.",
+      "core-readiness": "Keep native setup evidence distinct from future container tests."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "toolchain-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two JDKs are installed. Which observations identify the compiler and runtime selected by the current terminal?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Resolve the commands and run java -version and javac -version.",
+          "b": "Read the newest directory name under the Java installation folder.",
+          "c": "Inspect the project SDK alone.",
+          "d": "Read the Java release value in the POM."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "toolchain-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which evidence identifies the Spring Boot version used by the Maven project?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Check the IntelliJ Spring plugin's release.",
+          "b": "Inspect its effective parent or dependency management and resolved artifacts.",
+          "c": "Check the JDK patch number.",
+          "d": "Read the PostgreSQL server version."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "toolchain-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The shell runs Java 25 but Maven reports Java 21. What is the immediate diagnostic target?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Increase the POM release target to 26.",
+          "b": "Change the database driver scope.",
+          "c": "Inspect the Maven launcher and runtime settings before rebuilding.",
+          "d": "Switch the IDE theme and retry."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "toolchain-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An IDE build uses a module JDK 21 while a shell build succeeds on JDK 25. What should you inspect?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The repository visibility settings.",
+          "b": "The application's datasource username.",
+          "c": "The downloaded JDBC driver alone.",
+          "d": "The project/module SDK and the IDE Maven runner configuration."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "database-profiles",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "PostgreSQL readiness says the server accepts connections. How do you prove the application role reaches the expected database?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Authenticate with its dedicated role using the intended database, and query current_database() and current_user.",
+          "b": "Run the readiness probe twice.",
+          "c": "Compare only the database server banners.",
+          "d": "Compile the service with JPA enabled."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "database-profiles",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "DataGrip connects using 55432, but the application uses 5432 and receives connection refused. Which first repair fits the evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reset the DataGrip password.",
+          "b": "Align the app profile's host and port with the intended listener.",
+          "c": "Add another persistence starter.",
+          "d": "Use the DataGrip data source name as the JDBC hostname."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "environment-triage",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A Java 25 build resolves Lombok, but generated methods are missing after annotation processing was removed. What is the appropriate repair?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Move Lombok to the database runtime.",
+          "b": "Replace only the Spring Security version.",
+          "c": "Restore explicit compiler registration of the Lombok processor and verify both builds.",
+          "d": "Treat IDE completion as proof that the Maven processor ran."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "managed-dependencies",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A valid ID is presented to an endpoint, but the caller lacks the required resource permission. How should the project handle it?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add a stricter length check to authorize the caller.",
+          "b": "Replace the role rule with a Bean Validation annotation.",
+          "c": "Disable security when validation passes.",
+          "d": "Keep input validation and a separate authorization decision."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "managed-dependencies",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A starter addition is accompanied by a direct Spring Security version override, with no compatibility evidence. Which plan improves diagnosis?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Restore managed versions, inspect the resolved graph and rerun targeted security tests.",
+          "b": "Keep the override because Maven emitted no compile error.",
+          "c": "Set random versions on all transitive Security dependencies.",
+          "d": "Remove tests that expect managed integration."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "managed-dependencies",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Maven resolves JPA successfully. The app reaches PostgreSQL, but its target database does not exist. What does that prove?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Resolve the same JPA artifact again before inspecting the URL.",
+          "b": "Dependency resolution and server reachability passed, while the selected database configuration still needs correction.",
+          "c": "Add unit tests to application runtime scope.",
+          "d": "Mark datasource readiness passed because the network connected."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "environment-triage",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A study branch works inside its tests but packages JUnit and Spring test tools with the application after a POM edit. What should the owner check?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Move the PostgreSQL driver to test scope instead.",
+          "b": "Change Maven's Java version only.",
+          "c": "Verify test scope on the test starter and inspect the packaged artifact.",
+          "d": "Add the test starter as a production requirement."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "core-readiness",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write a readiness note for a machine with a verified Java 25 build, a successful application-role query to native PostgreSQL, and no working container runtime. Include what you will execute later.",
+        "sample": "",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-environment-java",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The results belong to resolved terminal executables.",
+        "b": "Installed and selected Java may differ.",
+        "c": "It identifies the IDE setting only.",
+        "d": "The compilation target is not the running executable."
+      },
+      "reason": "The results belong to resolved terminal executables.",
+      "rubric": [],
+      "topics": [
+        "study-environment-java"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-environment-boot",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The plugin is separate from the app's dependencies.",
+        "b": "The configuration and resolved graph describe the build.",
+        "c": "It does not select Boot.",
+        "d": "It identifies the database, not the framework."
+      },
+      "reason": "The configuration and resolved graph describe the build.",
+      "rubric": [],
+      "topics": [
+        "study-environment-boot"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-environment-maven",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A larger target does not repair the JVM mismatch.",
+        "b": "It has no bearing on the launching JVM.",
+        "c": "Maven reports the JVM that launched it.",
+        "d": "The build path remains unchanged."
+      },
+      "reason": "Maven reports the JVM that launched it.",
+      "rubric": [],
+      "topics": [
+        "study-environment-maven"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-environment-idea",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "They cannot select a local SDK.",
+        "b": "It is read when opening a database connection.",
+        "c": "It does not select the IDE build toolchain.",
+        "d": "The IDE may launch a separate toolchain."
+      },
+      "reason": "The IDE may launch a separate toolchain.",
+      "rubric": [],
+      "topics": [
+        "study-environment-idea"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-environment-postgresql",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The authenticated query supplies role and database identity.",
+        "b": "The same server-level evidence omits the role and database.",
+        "c": "A version banner does not verify the selected database.",
+        "d": "Compilation executes no authenticated database query."
+      },
+      "reason": "The authenticated query supplies role and database identity.",
+      "rubric": [],
+      "topics": [
+        "study-environment-postgresql"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-environment-datagrip",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The connection refusal occurs before database authentication.",
+        "b": "Each client has its own connection coordinates.",
+        "c": "Classpath changes do not redirect the connection.",
+        "d": "That is a client-local label."
+      },
+      "reason": "Each client has its own connection coordinates.",
+      "rubric": [],
+      "topics": [
+        "study-environment-datagrip"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-environment-lombok",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The issue occurs during compilation.",
+        "b": "It does not invoke Lombok.",
+        "c": "Resolving the library and running its processor are separate.",
+        "d": "The terminal compile supplies independent evidence."
+      },
+      "reason": "Resolving the library and running its processor are separate.",
+      "rubric": [],
+      "topics": [
+        "study-environment-lombok"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-environment-validation",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "String length conveys no resource permission.",
+        "b": "Field constraints do not identify caller authority.",
+        "c": "The protected resource still requires a permission check.",
+        "d": "Input constraints and permission checks have distinct responsibilities."
+      },
+      "reason": "Input constraints and permission checks have distinct responsibilities.",
+      "rubric": [],
+      "topics": [
+        "study-environment-validation"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-environment-security",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This returns to a known version set and verifies the application's rules.",
+        "b": "Compilation does not establish runtime compatibility.",
+        "c": "Uncoordinated overrides can introduce more incompatibilities.",
+        "d": "That hides evidence about a potentially real compatibility issue."
+      },
+      "reason": "This returns to a known version set and verifies the application's rules.",
+      "rubric": [],
+      "topics": [
+        "study-environment-security"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-environment-jpa",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A successful artifact resolution cannot repair the database name.",
+        "b": "The observed database error occurs after resolving dependencies and reaching a server.",
+        "c": "Test visibility does not configure the database.",
+        "d": "The application did not complete the intended connection."
+      },
+      "reason": "The observed database error occurs after resolving dependencies and reaching a server.",
+      "rubric": [],
+      "topics": [
+        "study-environment-jpa"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-environment-tests",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That would affect runtime connectivity without fixing test packaging.",
+        "b": "Java version does not determine dependency scope.",
+        "c": "Scope determines classpath and packaging participation.",
+        "d": "It is needed for verification, rather than serving the application."
+      },
+      "reason": "Scope determines classpath and packaging participation.",
+      "rubric": [],
+      "topics": [
+        "study-environment-tests"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-environment-testcontainers",
+      "correct": [],
+      "feedback": {},
+      "reason": "Record the exact reproducible build and authenticated database evidence, then proceed with core development on the isolated native database. Report the container-dependent suite as deferred. On a supported runner, verify the runtime and PostgreSQL startup, run the selected Testcontainers integration cases and capture their actual outcomes. Keep the previously verified local evidence scoped to the environment used.",
+      "rubric": [
+        "Distinguishes native PostgreSQL evidence from container runtime readiness.",
+        "Explains core activities that can be verified now.",
+        "Names an executable container verification sequence with its prerequisites."
+      ],
+      "topics": [
+        "study-environment-testcontainers"
+      ]
+    }
+  }
+}
