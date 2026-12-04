@@ -1,0 +1,398 @@
+{
+  "paper": {
+    "key": "development-environment",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Development Environment",
+    "context": "Read each observation in the context of the process or client that produced it. All machines, roles and build receipts are fictional.",
+    "objectives": {
+      "toolchain-evidence": "Reconcile Java, Maven and IDE configuration with the project target.",
+      "managed-dependencies": "Select compatible security, validation and persistence dependencies.",
+      "database-profiles": "Identify which PostgreSQL endpoint each client actually uses.",
+      "environment-triage": "Use compiler processing and test diagnostics to isolate problems.",
+      "core-readiness": "Keep native setup evidence distinct from future container tests."
+    },
+    "questions": [
+      {
+        "id": "driver-observation",
+        "objective": "database-profiles",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A colleague shares the following DataGrip receipt. Which observation has already been established?",
+        "sample": "Client: DataGrip / SELECT current_database(), current_user → ledger, analyst",
+        "language": "text",
+        "choices": {
+          "a": "The service selected its local profile.",
+          "b": "The application driver opened a connection.",
+          "c": "The analyst queried the ledger database.",
+          "d": "The service role can read the ledger schema."
+        }
+      },
+      {
+        "id": "compiler-evidence",
+        "objective": "toolchain-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A terminal build needs a Java 25 compiler. Which command reports the compiler currently resolved by that shell?",
+        "sample": "Project SDK: 25 / Maven runner JRE: 21",
+        "language": "text",
+        "choices": {
+          "a": "javac -version",
+          "b": "java -version",
+          "c": "mvn -version",
+          "d": "mvn help:effective-pom"
+        }
+      },
+      {
+        "id": "managed-availability",
+        "objective": "toolchain-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The effective POM lists a managed validation starter. The dependency tree contains no validation libraries. What does the management entry establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The validator will be discovered when MVC starts.",
+          "b": "The starter is available to test compilation only.",
+          "c": "Validation was omitted from the packaged runtime.",
+          "d": "A version is available if the starter is declared."
+        }
+      },
+      {
+        "id": "compiler-owner",
+        "objective": "toolchain-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which change addresses this build while preserving its required release?",
+        "sample": "Shell javac 25 / mvn -version: Java 21 / compiler runs in-process / no toolchain / --release 25 rejected",
+        "language": "text",
+        "choices": {
+          "a": "Reimport the descriptor into the IDE.",
+          "b": "Launch Maven with the installed JDK 25.",
+          "c": "Switch the project language level to 25.",
+          "d": "Set the compiler target again in the POM."
+        }
+      },
+      {
+        "id": "independent-runner",
+        "objective": "toolchain-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An IDEA module builds on SDK 25. Its Maven tool window fails before tests while an external Maven invocation succeeds. What comparison best localizes the discrepancy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The module language level and the test source level.",
+          "b": "The IDE importer SDK and the module bytecode target.",
+          "c": "The JVM reported by the two Maven invocations.",
+          "d": "The terminal compiler version and the project SDK."
+        }
+      },
+      {
+        "id": "listener-identity",
+        "objective": "database-profiles",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The service received the following error. Which next observation most directly tests the reported failure?",
+        "sample": "FATAL: database \"ledger_satge\" does not exist",
+        "language": "text",
+        "choices": {
+          "a": "Whether the listener accepts another readiness probe.",
+          "b": "The resolved database name in the service profile.",
+          "c": "Which role DataGrip selected for its last query.",
+          "d": "Whether the driver is present in the service archive."
+        }
+      },
+      {
+        "id": "validation-boundary",
+        "objective": "managed-dependencies",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A form field has @NotBlank and a controller receives the bound request with @Valid. Which test directly checks input validation at that boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Send blank input through the authorized route and inspect its constraint error.",
+          "b": "Call the service with a blank field and inspect the repository transaction.",
+          "c": "Send valid input without a credential and inspect the public response.",
+          "d": "Verify the DTO retains its annotation after JSON deserialization."
+        }
+      },
+      {
+        "id": "missing-driver",
+        "objective": "managed-dependencies",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An isolated app starts repository scanning but cannot load its explicitly configured PostgreSQL driver class. What evidence should you collect first?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The database privileges of the application role.",
+          "b": "The JPA query built for the first repository method.",
+          "c": "The reachable port in the active JDBC profile.",
+          "d": "The driver entries on the application runtime classpath."
+        }
+      },
+      {
+        "id": "processor-differential",
+        "objective": "environment-triage",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Both clean builds use JDK 25 and the same source. Which configuration change targets the first differing stage?",
+        "sample": "Maven: @Getter resolves, getCode() compiled / IDEA compiler: @Getter resolves, getCode() missing / processor path imported in both / IDEA processing disabled",
+        "language": "text",
+        "choices": {
+          "a": "Add Lombok to the application runtime classpath.",
+          "b": "Enable processing for the IDEA compiler.",
+          "c": "Delegate version selection to the Boot parent.",
+          "d": "Register another Maven compiler processor path."
+        }
+      },
+      {
+        "id": "override-proof",
+        "objective": "managed-dependencies",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A service removed a local spring-security.version override. Which evidence supports both a return to managed versions and preservation of its configured route policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A clean compile and the unchanged controller source.",
+          "b": "An effective POM and a successful application startup.",
+          "c": "A resolved dependency tree and loaded security filter beans.",
+          "d": "The resolved Security graph and allowed/denied route tests."
+        }
+      },
+      {
+        "id": "green-suite",
+        "objective": "environment-triage",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "CI ran three JUnit unit tests. The container suite ran zero tests because its runtime was unavailable. A service-role query also passed against native PostgreSQL. Which release note fits this evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Unit and native SQL checks passed; container cases remain open.",
+          "b": "The database integration suite passed against the native substitute.",
+          "c": "The container tests passed discovery and confirmed database startup.",
+          "d": "Native SQL verifies the container bindings used by this revision."
+        }
+      },
+      {
+        "id": "handoff-review",
+        "objective": "core-readiness",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review the handoff. State what can proceed, identify the first unsupported claim, and specify the minimum observations needed to change your recommendation.",
+        "sample": "Revision R12: package and 3 unit tests passed. DataGrip returned ledger / analyst. The app reports a successful connection, with no catalog or role recorded. The container runtime is unavailable. Handoff requires service-role SQL against ledger.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "driver-observation": {
+      "anchor": "study-environment-datagrip",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "DataGrip did not launch the service or load its profile.",
+        "b": "The observation came from the desktop client’s driver.",
+        "c": "Both returned values belong to the connection that executed the query.",
+        "d": "The query identifies analyst and exercises no protected application table."
+      },
+      "reason": "Both returned values belong to the connection that executed the query.",
+      "rubric": [],
+      "topics": [
+        "study-environment-datagrip"
+      ]
+    },
+    "compiler-evidence": {
+      "anchor": "study-environment-java",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The shell resolves javac and that executable reports its own compiler version.",
+        "b": "This identifies the Java launcher on PATH. The shell can resolve javac from another installation.",
+        "c": "This identifies the Maven installation and its JVM.",
+        "d": "The effective model describes requested configuration, not the shell executable."
+      },
+      "reason": "The shell resolves javac and that executable reports its own compiler version.",
+      "rubric": [],
+      "topics": [
+        "study-environment-java"
+      ]
+    },
+    "managed-availability": {
+      "anchor": "study-environment-boot",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Discovery requires the relevant implementation on the classpath.",
+        "b": "A managed entry alone adds nothing to the test classpath.",
+        "c": "Packaging is a later stage. This observation shows no selected dependency.",
+        "d": "Management supplies version selection. Declaration or a transitive edge brings an artifact into the tree."
+      },
+      "reason": "Management supplies version selection. Declaration or a transitive edge brings an artifact into the tree.",
+      "rubric": [],
+      "topics": [
+        "study-environment-boot"
+      ]
+    },
+    "compiler-owner": {
+      "anchor": "study-environment-maven",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Reimporting the IDE model does not change a terminal Maven launcher.",
+        "b": "Here Maven uses the compiler of its own runtime. The switch supplies a compiler supporting release 25.",
+        "c": "The IDE model does not select the terminal build JVM.",
+        "d": "The requested release is already correct. The active compiler cannot supply it."
+      },
+      "reason": "Here Maven uses the compiler of its own runtime. The switch supplies a compiler supporting release 25.",
+      "rubric": [],
+      "topics": [
+        "study-environment-maven"
+      ]
+    },
+    "independent-runner": {
+      "anchor": "study-environment-idea",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "These settings do not identify the Maven process in either execution.",
+        "b": "The importer can use a different runtime from the runner.",
+        "c": "Run the same lifecycle and compare Maven version output in the two launch contexts.",
+        "d": "Those values can match even when the IDE Maven runner uses a different JVM."
+      },
+      "reason": "Run the same lifecycle and compare Maven version output in the two launch contexts.",
+      "rubric": [],
+      "topics": [
+        "study-environment-idea"
+      ]
+    },
+    "listener-identity": {
+      "anchor": "study-environment-postgresql",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The server already responded. A listener probe cannot identify the requested database.",
+        "b": "Compare the effective database name with the intended catalog. This failure reached the server with a specific name.",
+        "c": "The desktop role does not determine the service database name.",
+        "d": "A driver was able to communicate with PostgreSQL in this exchange."
+      },
+      "reason": "Compare the effective database name with the intended catalog. This failure reached the server with a specific name.",
+      "rubric": [],
+      "topics": [
+        "study-environment-postgresql"
+      ]
+    },
+    "validation-boundary": {
+      "anchor": "study-environment-validation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Hold access constant and exercise the validation path for the bound request.",
+        "b": "A service call may bypass MVC binding and validation.",
+        "c": "That experiment changes authentication and can stop before validation.",
+        "d": "Metadata alone does not demonstrate that this endpoint invokes validation."
+      },
+      "reason": "Hold access constant and exercise the validation path for the bound request.",
+      "rubric": [],
+      "topics": [
+        "study-environment-validation"
+      ]
+    },
+    "missing-driver": {
+      "anchor": "study-environment-jpa",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Role checks occur after the driver has opened a connection.",
+        "b": "The driver-class failure precedes executing a repository query.",
+        "c": "Port evidence matters when a driver is available to attempt transport.",
+        "d": "Dependency resolution, scope and packaging can leave a named driver unavailable at runtime."
+      },
+      "reason": "Dependency resolution, scope and packaging can leave a named driver unavailable at runtime.",
+      "rubric": [],
+      "topics": [
+        "study-environment-jpa"
+      ]
+    },
+    "processor-differential": {
+      "anchor": "study-environment-lombok",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The missing method is a compile-time symptom in a specific builder.",
+        "b": "The IDE sees the annotation and processor path. Enable its disabled processing step and repeat the same clean build.",
+        "c": "Selecting a library version does not enable the disabled compiler step.",
+        "d": "The Maven processing path already produced the method from this revision."
+      },
+      "reason": "The IDE sees the annotation and processor path. Enable its disabled processing step and repeat the same clean build.",
+      "rubric": [],
+      "topics": [
+        "study-environment-lombok"
+      ]
+    },
+    "override-proof": {
+      "anchor": "study-environment-security",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Compilation and controller text do not establish resolved versions or route enforcement.",
+        "b": "An effective model helps explain versions. Startup does not exercise the two access decisions.",
+        "c": "Bean presence does not demonstrate the intended outcome for either caller.",
+        "d": "Compare resolved dependencies with the managed set and exercise both sides of the configured boundary."
+      },
+      "reason": "Compare resolved dependencies with the managed set and exercise both sides of the configured boundary.",
+      "rubric": [],
+      "topics": [
+        "study-environment-security"
+      ]
+    },
+    "green-suite": {
+      "anchor": "study-environment-tests",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Report the executed observations separately and record the missing prerequisite.",
+        "b": "A native query is not execution of the selected container tests.",
+        "c": "Discovery or skipping cannot demonstrate database startup.",
+        "d": "A native query uses a different connection path from a disposable container binding."
+      },
+      "reason": "Report the executed observations separately and record the missing prerequisite.",
+      "rubric": [],
+      "topics": [
+        "study-environment-tests"
+      ]
+    },
+    "handoff-review": {
+      "anchor": "study-environment-testcontainers",
+      "correct": [],
+      "feedback": {},
+      "reason": "Build evidence supports using R12 for continued local diagnosis. Hold the database-dependent baseline sign-off until a query through the effective application data source returns ledger and the intended service role. The DataGrip receipt establishes only its own path. Record container tests as unexecuted. On a compatible runner start the disposable database and run the named integration cases before claiming their result.",
+      "rubric": [
+        "States which revision and checks actually ran.",
+        "Keeps the service path distinct from the desktop receipt and names both required SQL observations.",
+        "Bounds the handoff decision and identifies the missing runtime and test execution."
+      ],
+      "topics": [
+        "study-environment-testcontainers",
+        "study-environment-postgresql",
+        "study-environment-tests"
+      ]
+    }
+  }
+}

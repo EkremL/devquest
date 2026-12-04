@@ -77,6 +77,11 @@ export const missionIds = [
   'place-learning-repository-files', 'assemble-learning-feedback-loop', 'reconcile-repository-claims', 'trace-learning-git-references', 'review-learning-repository-handoff',
   'align-learning-java-toolchain', 'resolve-learning-project-dependencies', 'trace-setup-postgres-connections', 'diagnose-learning-environment', 'evaluate-core-environment-readiness',
   'assemble-spring-learning-project', 'trace-learning-project-startup', 'compare-learning-health-and-database', 'verify-first-spring-behavior-test', 'review-learning-project-baseline',
+  'compare-client-paths',
+  'trace-compiler-binding',
+  'repair-managed-graph',
+  'localize-missing-accessor',
+  'defend-environment-handoff',
 ] as const
 
 export type MissionId = typeof missionIds[number]

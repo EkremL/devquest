@@ -3,83 +3,7 @@ import { BadgeCheck, Braces, Clipboard, Fingerprint, Globe, KeyRound, Network, S
 import { CodeSample } from './CodeSample'
 import { Feedback, LabHeading, Switcher, TechnicalPath, type PathNode } from './MissionPrimitives'
 import { SecurityDecisionPlayground } from './SecurityDecisionPlayground'
-import { AccessClock, RefreshLedger, RevocationRoutes, TokenDispatch, TokenIncident } from './TokenLifecycleLab'
-import { ClaimsBench, EnvelopeInspector, JwtDesignReview, KeyBoundary, VerificationGate } from './JwtFoundationsLab'
-import { DefaultPolicyLab, EnforcementLab, FailureLab, PermissionMatrix, PolicyReleaseReview } from './PolicyLab'
-import { CarrierInspector, EncodingExplorer, HttpInvestigation, RequestBuilder, ResponseConsole, TransportExplorer } from './HttpLab'
-import { CookieWorkbench, DistributedSessionLab, LogoutLab, RotationExplorer, SessionIncident, SessionTimeMachine, SignInSequence } from './SessionControlLab'
-import { FilterPathDebugger, HandlerRouting, MatcherExplorer, MissingChallengeLab, RequestTriage,
-  ResponseContractLab, SecurityIncident } from './SecurityResponseLab'
-import { MechanismReview, MechanismRoute, StatePlacement, StorageAudit, WithdrawalBench } from './MechanismLab'
-import { AuthIncident, ContainmentProbe, ObservabilityAudit, SessionBoundary, SignalTriage } from './ThreatLab'
-import { BoundaryTrace, SpringContract, SpringDomain, SpringIdentity, SpringProtection } from './SpringBoundaryLab'
-import { ChainRouter, FilterOrder, ObserveChain, ServletCall, ServletDelegates } from './ServletFlowLab'
-import { ContextCabinet, ContextLifecycle, ContextRelease, ContextThreads, ContextTrust } from './ContextLab'
-import { AccountProjection, PasswordComparison, ProviderOutcome, ProviderRelease, ProviderRouter } from './ProviderLab'
-import { RestCaller, RestChain, RestExchanges, RestRelease, RestTrace } from './RestFixtureLab'
-import { BrowserGates, ConfigRelease, RouteInventory, RuleStack, SessionContinuity } from './ConfigReviewLab'
-import { AccountLifecycle, ConstraintProbe, IdentityGraph, IdentityReview, MembershipTrace } from './IdentityModelLab'
-import { PasswordRollout, UpgradeTrace, VerificationBench, VerifierInspector, WorkBudget } from './PasswordStorageLab'
-import { RegistrationBinding, RegistrationLayers, RegistrationRace, RegistrationReceipt, RegistrationWrite } from './RegistrationLab'
-import { AuthorityProjection, DetachedProjection, LoadedAccount, LoadedStatus, LookupFailures } from './UserLoadingLab'
-import { AccountGate, ContextContinuity, LoginAudit, LoginCommand, ManagerTrace } from './PasswordLoginLab'
-import { CredentialContracts, ErrorCorrelation, ErrorOwner, ErrorRelease, ProblemResponse } from './ApiErrorsLab'
-import { RevocationTrace, TokenClaims, TokenClock, TokenContractReview, TokenPurpose } from './TokenDesignLab'
-import { KeyCapabilities, KeyPolicy, KeyProvision, RotationTimeline, VerificationRelease } from './CryptoKeysLab'
-import { IssuanceClaims, IssuanceRelease, IssuanceTrace, RecipientPolicy, TokenResponse } from './AccessIssuanceLab'
-import { DecoderTrace, ValidationProfile, ValidationRelease, ValidationTriage, ValidationWindow } from './AccessValidationLab'
-import { BearerCarrier, BearerCleanup, BearerDispatch, BearerGrants, BearerProof } from './BearerFlowLab'
-import { DispatchMatrix, FilterEvidence, FilterHandoff, FilterOrdering, FilterReview } from './OnceFilterLab'
-import { ResourceConverter, ResourceOwnership, ResourceRelease, ResourceWire, ResourceWiring } from './ResourceServerLab'
-import { StatelessFreshness, StatelessLogout, StatelessRevocation, StatelessStorage, StatelessTrace } from './StatelessSessionLab'
-import { ModelMatrix, ModelRelationship, ModelAttributes, ModelEnforcement, ModelRollout } from './AuthorizationModelsLab'
-import { AuthorityComparator, AuthorityRelease, AuthoritySnapshot, AuthoritySources, RolePermissionProjection } from './SpringAuthoritiesLab'
-import { RequestGate, RequestMethod, RequestOrder, RequestFallback, RequestRegression } from './RequestAuthorizationLab'
-import { MethodActivation, MethodArguments, MethodTiming, MethodEntrypoints, MethodRelease } from './MethodSecurityLab'
-import { OwnershipEvidence, OwnershipOperations, OwnershipOverride, OwnershipBoundary, OwnershipRelease } from './OwnershipChecksLab'
-import { TeamRoster, TeamScope, TeamRefresh, TeamPolicyCallers, TeamRegression } from './TeamPoliciesLab'
-import { ArchitecturePlacement, ArchitectureTrace, ArchitectureAdapters, ArchitectureConsistency, ArchitectureRelease } from './AuthorizationArchitectureLab'
-import { AccessWindow, ContinuityCompare, CredentialDestination, ClientRenewalReview, RenewalRelease } from './RefreshFoundationsLab'
-import { RefreshEnvelope, RefreshStorage, RefreshEntity, RefreshRecordTimeline, RefreshModelRelease } from './RefreshModelLab'
-import { RenewalRequest, RenewalProof, RenewalEligibility, RenewalStaging, RenewalCommit } from './RefreshFlowLab'
-import { RotationTransition, RotationLineage, RotationReuse, RotationRace, RotationResponse } from './RotationReuseLab'
-import { LogoutBoundary, LogoutWindow, LogoutDenyList, LogoutScope, LogoutAccountReview } from './LogoutRevocationLab'
-import { DeviceDirectory, DeviceRevocation, DeviceQuota, DeviceEvidence, DeviceReleaseReview } from './DeviceSessionLab'
-import { CorsOrigin, CorsTrace, CorsPolicy, CorsCredentials, CorsRelease } from './CorsLab'
-import { CsrfInventory, CsrfTrace, CsrfCookiePolicy, CsrfRepositories, CsrfRelease } from './CsrfLab'
-import { TransportChannels, StorageLifecycle, ScriptBoundary, BffTrace, TransportRelease } from './TransportLab'
-import { EdgeTransport, HstsTimeline, ResponsePolicy, CacheCookie, EdgeRelease } from './HttpsLab'
-import { SecretSources, SecretAccess, SigningRotation, RepositoryBoundary, SecretRelease } from './SecretManagementLab'
-import { LoginBudgets, LockoutClock, ChallengeReview, LoginTelemetry, AbuseRelease } from './AbuseProtectionLab'
-import { ValidationPipeline, WritableProjection, PublicErrors, SafeErrorCorrelation, FailureRelease } from './SafeErrorsLab'
-import { QueryBindings, SortContracts, StoredTextTrace, UploadAdmission, InjectionRelease } from './InjectionBoundaryLab'
-import { AuditEventLedger, AuditCommitTrace, AuditSafeFields, AuditRetentionBoard, AuditIncidentReview } from './AuditPrivacyLab'
-import { LayeredReportTrace, IndependentGuards, LayeredOperations, DependencyReview, LayeredRelease } from './DefenseDepthLab'
-import { SecurityTestLayers, MissingFilterEvidence, SecurityScenarioMatrix, SecurityFixtureReview, SecurityEvidenceRelease } from './SecurityTestStrategyLab'
-import { RegistrationUnitTrace, AccountUnitMatrix, UnitAssertionBench, RefreshUnitTrace, AuthUnitRegression } from './AuthUnitLab'
-import { SecurityContextInspector, TestAuthorityBench, TestRequestTrace, TestPrincipalCompatibility, SpringTestRepair } from './SpringContextLab'
-import { EndpointPathTest, EndpointAuthorityMatrix, EndpointScopeTest, EndpointErrorAssertions, EndpointRegressionReview } from './EndpointTestsLab'
-import { BearerFixtureTrace, JwtClaimMatrix, JwtCoverageBench, JwtAuthorityEvidence, JwtRegressionReview } from './JwtTestsLab'
-import { IntegrationStartup, IntegrationBinding, RepositoryEvidence, AuthenticationIntegrationJourney, IntegrationCiReview } from './ContainerIntegrationLab'
-import { SecurityDecisionTrace, SecurityMatcherBench, FilterObservationBench, BrowserEvidenceDesk, DebugIncidentReview } from './SpringDebugLab'
-import { RequestPolicyRepair, VerifiedContextRepair, CredentialConfigInspector, BrowserPolicyReview, ConfigurationRegression } from './ConfigurationRepairLab'
-import { DistributedRoles, CredentialRoute, PolicyPlacement, FailureDomain, TrustBoundaryReview } from './DistributedTrustLab'
-import { IssuedGrantFlow, SigningCapability, VerificationKeyHandoff, ServiceTokenPolicy, DistributedGrantReview } from './IssuedTokenLab'
-import { RsaEvidence, PublicSetInspector, KeyCacheTrace, RotationTimeline as JwkRotationTimeline, KeyIncidentReview } from './JwkRotationLab'
-import { EdgeDecisionTrace, RecordEnforcement, RelayProvenance, EdgeAvailability, GatewayBoundaryReview } from './GatewayTrustLab'
-import { PropagationStrategies, RecipientPrivilege, DelegationEvidence, CorrelationPrivacy, PropagationReview } from './IdentityPropagationLab'
-import { WorkloadBoundaryBench, MachineCredentialBoard, MutualPeerInspector, MachineRotationBench, WorkloadPermissionReview } from './MachineTrustLab'
-import { OAuthCodeTrace, PkceEvidenceBench, OAuthTokenPaths, OAuthScopeBench, OAuthProtocolReview } from './OAuthFoundationsLab'
-import { OidcLoginTrace, OidcTokenRouter, OidcValidationBench, OidcDiscoveryBench, OidcIdentityReview } from './OidcTrustLab'
-import { AccountLifecycleBench, IdentityPlatformExplorer, AuthenticationPolicyBench, IdentityStrategyBench, IdentityPlatformReview } from './IdentityPlatformLab'
-import { ArchitectureEvidenceDesk, WorkplaceDecisionTrace, CredentialProvenanceDesk, WorkplaceOutageBench, SafeArchitectureMap } from './ArchitectureMappingLab'
-import { ReleaseBoundaryAudit, ReleaseLifecycleBench, ResiliencePrivacyReview, ReleaseEvidenceReview, ReleaseDecisionConsole } from './ReleaseArchitectureLab'
-import { DocumentationEvidence, DocumentationFlow, ApiContractWorkshop, DecisionEvidenceWorkshop, DocumentationPreview } from './DocumentationWorkshop'
-import { DeliveryEnvironment, MigrationEvidence, PipelineEvidence, RepositoryHygiene, ReleaseHandoff } from './DeliveryCommandCenter'
-import { RepositoryExplorer, LearningSequence, DocumentationClaims, GitMilestone, RepositoryHandoff } from './RepositoryWorkshop'
-import { ToolchainInspector, DependencyPlan, DatabaseConnectivity, EnvironmentDiagnostics, EnvironmentReadiness } from './EnvironmentWorkshop'
-import { BootstrapLayout, StartupTrace, ProbeBehavior, FirstTestBench, BaselineReview } from './BaselineWorkshop'
-import type { MissionId, ReportActivity } from './missionIds'
+import type { ReportActivity } from './missionIds'
 import './missions.css'
 
 const evidenceOptions = [
@@ -94,7 +18,7 @@ const evidenceResults = {
   invalid: { title: 'Session rejected', detail: 'An expired session did not establish a caller. The account name is still only a claim.', verifier: 'Session expired', principal: 'Not established', tone: 'rejected' },
 } as const
 
-function EvidenceCircuit({ report }: { report: ReportActivity }) {
+export function EvidenceCircuit({ report }: { report: ReportActivity }) {
   const [evidence, setEvidence] = useState<Evidence>('claim')
   const [runs, setRuns] = useState<Evidence[]>([])
   const [observed, setObserved] = useState(false)
@@ -153,7 +77,7 @@ const contextDetails = {
 type ContextField = keyof typeof contextDetails.anonymous
 const fields: ContextField[] = ['Authentication','Principal','Authorities']
 
-function ContextInspector({ report }: { report: ReportActivity }) {
+export function ContextInspector({ report }: { report: ReportActivity }) {
   const [context, setContext] = useState<Context>('anonymous')
   const [field, setField] = useState<ContextField>('Authentication')
   const [visits, setVisits] = useState<string[]>([])
@@ -189,7 +113,7 @@ function ContextInspector({ report }: { report: ReportActivity }) {
   </div>
 }
 
-function AccessExperiment({ report }: { report: ReportActivity }) {
+export function AccessExperiment({ report }: { report: ReportActivity }) {
   const [seen, setSeen] = useState({ allowed:false, blocked:false })
   return <div className="mx-access">
     <p className="mx-instruction">Correctly predict and run an allowed request and a blocked request. Compare the paths.</p>
@@ -249,7 +173,7 @@ const boundaryDetail = {
   resource:['Enforcement responsibility', 'The resource server must gate the data operation on the decision. These responsibilities can share a single physical application.'],
 } as const
 
-function BoundaryExplorer({ report }: { report: ReportActivity }) {
+export function BoundaryExplorer({ report }: { report: ReportActivity }) {
   const [source, setSource] = useState<Source>('claim')
   const [site, setSite] = useState('client')
   const [visited, setVisited] = useState<string[]>([])
@@ -284,7 +208,7 @@ const audit = [
   { id:'read', time:'02:13', label:'Protected read', summary:'The task read policy allowed the job.', detail:'resource = task:17\nverified.principal = nightly-exporter\ndisplay.actor = maya\ndecision = allow' },
 ] as const
 
-function AuditInvestigation({ report }: { report: ReportActivity }) {
+export function AuditInvestigation({ report }: { report: ReportActivity }) {
   const [selected, setSelected] = useState<typeof audit[number]['id']>('deploy')
   const [opened, setOpened] = useState<string[]>([])
   const [finding, setFinding] = useState<'maya'|'job'|null>(null)
@@ -332,7 +256,7 @@ const reviewReasons = [
   'The action grant passes. Task 17 is stored in South, outside the exporter’s North scope.',
 ]
 
-function RequestReview({ report }: { report: ReportActivity }) {
+export function RequestReview({ report }: { report: ReportActivity }) {
   const [result, setResult] = useState<number | null>(null)
   return <div className="mx-canvas mx-review">
     <LabHeading label="Final request review" title="Decide what gets through">
@@ -365,396 +289,16 @@ function RequestReview({ report }: { report: ReportActivity }) {
   </div>
 }
 
-const activities = {
+const identityActivities = {
   'verify-evidence': EvidenceCircuit,
   'inspect-context': ContextInspector,
   'decide-access': AccessExperiment,
   'trace-boundary': BoundaryExplorer,
   'attribute-request': AuditInvestigation,
   'review-request': RequestReview,
-  'build-export-grants': PermissionMatrix,
-  'repair-default-policy': DefaultPolicyLab,
-  'simulate-policy-failure': FailureLab,
-  'trace-export-enforcement': EnforcementLab,
-  'review-export-release': PolicyReleaseReview,
-  'build-http-request': RequestBuilder,
-  'inspect-basic-encoding': EncodingExplorer,
-  'trace-http-transport': TransportExplorer,
-  'inspect-http-carriers': CarrierInspector,
-  'diagnose-http-response': ResponseConsole,
-  'investigate-http-incident': HttpInvestigation,
-  'follow-session-signin': SignInSequence,
-  'inspect-session-cookie': CookieWorkbench,
-  'advance-session-clock': SessionTimeMachine,
-  'trace-shared-session': DistributedSessionLab,
-  'rotate-session-id': RotationExplorer,
-  'verify-session-logout': LogoutLab,
-  'investigate-session-incident': SessionIncident,
-  'triage-security-request': RequestTriage,
-  'trace-security-filters': FilterPathDebugger,
-  'route-security-handler': HandlerRouting,
-  'repair-security-response': ResponseContractLab,
-  'match-security-rule': MatcherExplorer,
-  'debug-lab-challenge': MissingChallengeLab,
-  'investigate-security-incident': SecurityIncident,
-  'dispatch-token-pair': TokenDispatch,
-  'validate-token-window': AccessClock,
-  'compare-token-revocation': RevocationRoutes,
-  'rotate-refresh-family': RefreshLedger,
-  'resolve-token-contract': TokenIncident,
-  'inspect-jwt-envelope': EnvelopeInspector,
-  'evaluate-jwt-claims': ClaimsBench,
-  'compare-jwt-keys': KeyBoundary,
-  'verify-jwt-policy': VerificationGate,
-  'review-jwt-architecture': JwtDesignReview,
-  'route-mechanism': MechanismRoute,
-  'probe-withdrawal': WithdrawalBench,
-  'trace-mechanism-state': StatePlacement,
-  'audit-mechanism-storage': StorageAudit,
-  'review-mechanism-choice': MechanismReview,
-  'triage-auth-signals': SignalTriage,
-  'verify-session-boundary': SessionBoundary,
-  'review-auth-observability': ObservabilityAudit,
-  'probe-auth-containment': ContainmentProbe,
-  'confirm-auth-incident': AuthIncident,
-  'cross-spring-boundary': BoundaryTrace,
-  'inspect-spring-evidence': SpringIdentity,
-  'compare-spring-protections': SpringProtection,
-  'audit-spring-policy': SpringDomain,
-  'review-spring-boundary': SpringContract,
-  'follow-servlet-call': ServletCall,
-  'inspect-servlet-delegates': ServletDelegates,
-  'route-servlet-chain': ChainRouter,
-  'order-servlet-observer': FilterOrder,
-  'confirm-servlet-evidence': ObserveChain,
-  'open-auth-context': ContextCabinet,
-  'compare-context-trust': ContextTrust,
-  'walk-context-lifecycle': ContextLifecycle,
-  'compare-context-threads': ContextThreads,
-  'review-context-cleanup': ContextRelease,
-  'route-auth-provider': ProviderRouter,
-  'inspect-provider-account': AccountProjection,
-  'compare-provider-proof': PasswordComparison,
-  'trace-provider-result': ProviderOutcome,
-  'review-provider-wiring': ProviderRelease,
-  'build-rest-chain': RestChain,
-  'send-rest-fixtures': RestExchanges,
-  'inspect-rest-caller': RestCaller,
-  'trace-rest-chain': RestTrace,
-  'review-rest-release': RestRelease,
-  'audit-config-order': RuleStack,
-  'probe-config-inventory': RouteInventory,
-  'compare-config-context': SessionContinuity,
-  'compare-config-browser': BrowserGates,
-  'review-config-release': ConfigRelease,
-  'inspect-identity-graph': IdentityGraph,
-  'trace-identity-memberships': MembershipTrace,
-  'inspect-account-lifecycle': AccountLifecycle,
-  'probe-identity-constraints': ConstraintProbe,
-  'review-identity-contract': IdentityReview,
-  'inspect-password-verifiers': VerifierInspector,
-  'budget-password-work': WorkBudget,
-  'trace-password-upgrade': UpgradeTrace,
-  'verify-password-evidence': VerificationBench,
-  'review-password-rollout': PasswordRollout,
-  'bind-registration-request': RegistrationBinding,
-  'race-registration-key': RegistrationRace,
-  'prepare-registration-write': RegistrationWrite,
-  'trace-registration-layers': RegistrationLayers,
-  'review-registration-receipt': RegistrationReceipt,
-  'inspect-loaded-account': LoadedAccount,
-  'map-loaded-authorities': AuthorityProjection,
-  'map-loaded-status': LoadedStatus,
-  'audit-loaded-failures': LookupFailures,
-  'detach-account-snapshot': DetachedProjection,
-  'construct-password-login': LoginCommand,
-  'trace-password-manager': ManagerTrace,
-  'probe-password-account': AccountGate,
-  'wire-password-context': ContextContinuity,
-  'audit-password-login': LoginAudit,
-  'shape-api-problems': ProblemResponse,
-  'compare-api-credential-errors': CredentialContracts,
-  'route-api-error-owner': ErrorOwner,
-  'trace-api-error-id': ErrorCorrelation,
-  'seal-api-error-contract': ErrorRelease,
-  'review-token-purpose': TokenPurpose,
-  'minimize-token-claims': TokenClaims,
-  'probe-token-time': TokenClock,
-  'trace-token-trust': RevocationTrace,
-  'approve-token-contract': TokenContractReview,
-  'compare-jwt-signing-roles': KeyCapabilities,
-  'audit-jwt-key-policy': KeyPolicy,
-  'prepare-jwt-key-material': KeyProvision,
-  'rotate-jwt-keyset': RotationTimeline,
-  'enforce-jwt-algorithm-boundary': VerificationRelease,
-  'assemble-access-token': IssuanceTrace,
-  'shape-access-claims': IssuanceClaims,
-  'bind-access-recipient': RecipientPolicy,
-  'project-access-response': TokenResponse,
-  'review-access-issuance': IssuanceRelease,
-  'trace-access-validation': DecoderTrace,
-  'test-access-time-validation': ValidationWindow,
-  'validate-access-profile': ValidationProfile,
-  'triage-access-rejection': ValidationTriage,
-  'compose-access-validators': ValidationRelease,
-  'inspect-bearer-carrier': BearerCarrier,
-  'trace-bearer-verification': BearerProof,
-  'map-bearer-grants': BearerGrants,
-  'deliver-bearer-context': BearerDispatch,
-  'audit-bearer-cleanup': BearerCleanup,
-  'inspect-once-dispatch': DispatchMatrix,
-  'route-once-filter-evidence': FilterEvidence,
-  'handoff-once-filter-context': FilterHandoff,
-  'order-once-filter-boundary': FilterOrdering,
-  'review-once-filter-design': FilterReview,
-  'wire-resource-server': ResourceWiring,
-  'map-resource-authorities': ResourceConverter,
-  'audit-resource-rejections': ResourceWire,
-  'compare-resource-owners': ResourceOwnership,
-  'release-resource-defaults': ResourceRelease,
-  'trace-stateless-requests': StatelessTrace,
-  'inspect-stateless-storage': StatelessStorage,
-  'compare-stateless-logout': StatelessLogout,
-  'choose-stateless-revocation': StatelessRevocation,
-  'test-stateless-freshness': StatelessFreshness,
-  'inspect-model-matrix': ModelMatrix,
-  'trace-model-relationships': ModelRelationship,
-  'evaluate-model-attributes': ModelAttributes,
-  'trace-model-enforcement': ModelEnforcement,
-  'release-model-policy': ModelRollout,
-  'inspect-authority-snapshot': AuthoritySnapshot,
-  'evaluate-authority-contract': AuthorityComparator,
-  'project-authority-roles': RolePermissionProjection,
-  'reconcile-authority-sources': AuthoritySources,
-  'release-authority-contract': AuthorityRelease,
-  'inspect-request-gates': RequestGate,
-  'compare-request-methods': RequestMethod,
-  'order-request-policy': RequestOrder,
-  'verify-request-fallback': RequestFallback,
-  'release-request-regression': RequestRegression,
-  'activate-method-guard': MethodActivation,
-  'inspect-method-arguments': MethodArguments,
-  'trace-method-result': MethodTiming,
-  'compare-method-entrypoints': MethodEntrypoints,
-  'release-method-policy': MethodRelease,
-  'trace-ownership-evidence': OwnershipEvidence,
-  'run-ownership-operation': OwnershipOperations,
-  'inspect-ownership-override': OwnershipOverride,
-  'compare-ownership-boundaries': OwnershipBoundary,
-  'release-ownership-contract': OwnershipRelease,
-  'trace-team-roster': TeamRoster,
-  'compare-team-scope': TeamScope,
-  'replay-team-membership': TeamRefresh,
-  'align-team-policy-callers': TeamPolicyCallers,
-  'release-team-regression': TeamRegression,
-  'place-authorization-controls': ArchitecturePlacement,
-  'trace-authorization-entry': ArchitectureTrace,
-  'wire-authorization-adapters': ArchitectureAdapters,
-  'align-authorization-entrypoints': ArchitectureConsistency,
-  'release-authorization-architecture': ArchitectureRelease,
-  'measure-refresh-access-window': AccessWindow,
-  'compare-refresh-continuity': ContinuityCompare,
-  'inspect-refresh-credential-purpose': CredentialDestination,
-  'review-refresh-client-types': ClientRenewalReview,
-  'release-refresh-foundations': RenewalRelease,
-  'inspect-refresh-secret-shape': RefreshEnvelope,
-  'choose-refresh-verifier': RefreshStorage,
-  'inspect-refresh-session-relations': RefreshEntity,
-  'trace-refresh-record-state': RefreshRecordTimeline,
-  'release-refresh-session-model': RefreshModelRelease,
-  'route-refresh-flow-request': RenewalRequest,
-  'verify-refresh-flow-proof': RenewalProof,
-  'trace-refresh-flow-eligibility': RenewalEligibility,
-  'stage-refresh-flow-results': RenewalStaging,
-  'release-refresh-flow-transaction': RenewalCommit,
-  'run-rotation-transition': RotationTransition,
-  'inspect-rotation-lineage': RotationLineage,
-  'trace-rotation-reuse': RotationReuse,
-  'serialize-rotation-writers': RotationRace,
-  'release-rotation-response': RotationResponse,
-  'inspect-logout-boundaries': LogoutBoundary,
-  'measure-logout-access-window': LogoutWindow,
-  'compare-logout-denylist': LogoutDenyList,
-  'apply-logout-device-scope': LogoutScope,
-  'release-logout-policy': LogoutAccountReview,
-  'inspect-device-directory': DeviceDirectory,
-  'revoke-one-device-grant': DeviceRevocation,
-  'schedule-device-admission': DeviceQuota,
-  'triage-session-evidence': DeviceEvidence,
-  'review-device-release': DeviceReleaseReview,
-  'compare-cors-origins': CorsOrigin,
-  'trace-cors-exchange': CorsTrace,
-  'repair-cors-allowlists': CorsPolicy,
-  'check-cors-credential-exposure': CorsCredentials,
-  'verify-cors-deployment': CorsRelease,
-  'inventory-ambient-credentials': CsrfInventory,
-  'trace-csrf-token-check': CsrfTrace,
-  'compare-cookie-site-policy': CsrfCookiePolicy,
-  'inspect-csrf-token-repositories': CsrfRepositories,
-  'verify-csrf-route-policy': CsrfRelease,
-  'inspect-credential-delivery': TransportChannels,
-  'compare-browser-storage-lifecycle': StorageLifecycle,
-  'audit-script-visibility': ScriptBoundary,
-  'trace-bff-boundary': BffTrace,
-  'verify-client-transport-design': TransportRelease,
-  'inspect-edge-transport': EdgeTransport,
-  'measure-hsts-lifetime': HstsTimeline,
-  'compose-browser-response-policy': ResponsePolicy,
-  'compare-cache-cookie-scope': CacheCookie,
-  'check-https-release': EdgeRelease,
-  'separate-secret-sources': SecretSources,
-  'verify-secret-access-matrix': SecretAccess,
-  'rotate-signing-key-safely': SigningRotation,
-  'trace-secret-exposure-response': RepositoryBoundary,
-  'review-secret-release': SecretRelease,
-  'compare-login-budgets': LoginBudgets,
-  'trace-lockout-and-backoff': LockoutClock,
-  'review-challenge-accessibility': ChallengeReview,
-  'triage-login-telemetry': LoginTelemetry,
-  'verify-abuse-response': AbuseRelease,
-  'trace-normalized-command': ValidationPipeline,
-  'project-allowed-write-fields': WritableProjection,
-  'compare-public-error-contracts': PublicErrors,
-  'link-redacted-diagnostics': SafeErrorCorrelation,
-  'verify-secure-failure': FailureRelease,
-  'bind-query-values': QueryBindings,
-  'resolve-query-identifiers': SortContracts,
-  'trace-stored-text-rendering': StoredTextTrace,
-  'validate-upload-boundary': UploadAdmission,
-  'verify-injection-defenses': InjectionRelease,
-  'classify-security-events': AuditEventLedger,
-  'trace-committed-audit-events': AuditCommitTrace,
-  'project-minimal-event-fields': AuditSafeFields,
-  'evaluate-audit-retention': AuditRetentionBoard,
-  'correlate-audit-incident': AuditIncidentReview,
-  'trace-independent-layer-paths': LayeredReportTrace,
-  'compare-control-independence': IndependentGuards,
-  'route-security-operations': LayeredOperations,
-  'prioritize-dependency-review': DependencyReview,
-  'verify-layered-release': LayeredRelease,
-  'explore-security-test-boundaries': SecurityTestLayers,
-  'detect-missing-auth-evidence': MissingFilterEvidence,
-  'verify-security-scenario-matrix': SecurityScenarioMatrix,
-  'inspect-isolated-test-fixtures': SecurityFixtureReview,
-  'review-security-evidence-plan': SecurityEvidenceRelease,
-  'trace-registration-unit': RegistrationUnitTrace,
-  'cover-account-unit-states': AccountUnitMatrix,
-  'compare-auth-unit-assertions': UnitAssertionBench,
-  'trace-refresh-unit': RefreshUnitTrace,
-  'detect-auth-unit-regressions': AuthUnitRegression,
-  'inspect-security-test-context': SecurityContextInspector,
-  'resolve-security-test-authorities': TestAuthorityBench,
-  'trace-test-request-security': TestRequestTrace,
-  'diagnose-test-principal-type': TestPrincipalCompatibility,
-  'repair-security-test-suite': SpringTestRepair,
-  'trace-mvc-endpoint-contract': EndpointPathTest,
-  'build-endpoint-authority-matrix': EndpointAuthorityMatrix,
-  'test-organizational-scope': EndpointScopeTest,
-  'inspect-endpoint-error-evidence': EndpointErrorAssertions,
-  'repair-endpoint-regression': EndpointRegressionReview,
-  'trace-bearer-resolution': BearerFixtureTrace,
-  'verify-jwt-claim-matrix': JwtClaimMatrix,
-  'distinguish-jwt-test-boundaries': JwtCoverageBench,
-  'trace-jwt-authority-mapping': JwtAuthorityEvidence,
-  'detect-jwt-validation-regression': JwtRegressionReview,
-  'trace-integration-startup': IntegrationStartup,
-  'bind-integration-properties': IntegrationBinding,
-  'inspect-postgres-constraints': RepositoryEvidence,
-  'trace-integration-auth-journey': AuthenticationIntegrationJourney,
-  'repair-isolation-and-ci': IntegrationCiReview,
-  'trace-security-decision': SecurityDecisionTrace,
-  'compare-security-matchers': SecurityMatcherBench,
-  'position-observation-filter': FilterObservationBench,
-  'diagnose-browser-security': BrowserEvidenceDesk,
-  'review-debug-incident': DebugIncidentReview,
-  'repair-request-policy': RequestPolicyRepair,
-  'restore-verified-context': VerifiedContextRepair,
-  'inspect-credential-configuration': CredentialConfigInspector,
-  'review-browser-contract': BrowserPolicyReview,
-  'verify-configuration-repair': ConfigurationRegression,
-  'inspect-distributed-roles': DistributedRoles,
-  'trace-credential-route': CredentialRoute,
-  'compare-policy-placement': PolicyPlacement,
-  'test-distributed-failures': FailureDomain,
-  'review-network-trust': TrustBoundaryReview,
-  'trace-issued-grant': IssuedGrantFlow,
-  'compare-signing-capability': SigningCapability,
-  'coordinate-verification-keys': VerificationKeyHandoff,
-  'validate-service-token': ServiceTokenPolicy,
-  'review-distributed-grant': DistributedGrantReview,
-  'verify-rsa-evidence': RsaEvidence,
-  'inspect-public-key-set': PublicSetInspector,
-  'trace-key-cache': KeyCacheTrace,
-  'schedule-key-overlap': JwkRotationTimeline,
-  'review-key-incident': KeyIncidentReview,
-  'trace-edge-decisions': EdgeDecisionTrace,
-  'compare-record-enforcement': RecordEnforcement,
-  'inspect-relay-provenance': RelayProvenance,
-  'trace-edge-availability': EdgeAvailability,
-  'verify-gateway-boundaries': GatewayBoundaryReview,
-  'inspect-propagation-strategies': PropagationStrategies,
-  'verify-recipient-and-scope': RecipientPrivilege,
-  'inspect-delegation-evidence': DelegationEvidence,
-  'minimize-trace-metadata': CorrelationPrivacy,
-  'review-propagation-contract': PropagationReview,
-  'inspect-workload-boundaries': WorkloadBoundaryBench,
-  'compare-machine-credentials': MachineCredentialBoard,
-  'check-mutual-peer-trust': MutualPeerInspector,
-  'plan-machine-rotation': MachineRotationBench,
-  'verify-service-permissions': WorkloadPermissionReview,
-  'trace-oauth-code-flow': OAuthCodeTrace,
-  'verify-pkce-redemption': PkceEvidenceBench,
-  'compare-oauth-token-paths': OAuthTokenPaths,
-  'apply-scope-and-consent': OAuthScopeBench,
-  'review-oauth-protocol': OAuthProtocolReview,
-  'trace-oidc-login': OidcLoginTrace,
-  'route-oidc-credentials': OidcTokenRouter,
-  'validate-oidc-transaction': OidcValidationBench,
-  'inspect-provider-metadata': OidcDiscoveryBench,
-  'review-oidc-identity': OidcIdentityReview,
-  'trace-identity-lifecycle': AccountLifecycleBench,
-  'inspect-federated-platform': IdentityPlatformExplorer,
-  'evaluate-authentication-policy': AuthenticationPolicyBench,
-  'compare-platform-operations': IdentityStrategyBench,
-  'review-central-identity-design': IdentityPlatformReview,
-  'classify-architecture-evidence': ArchitectureEvidenceDesk,
-  'trace-workplace-decisions': WorkplaceDecisionTrace,
-  'inspect-credential-provenance': CredentialProvenanceDesk,
-  'test-workplace-dependencies': WorkplaceOutageBench,
-  'assemble-safe-architecture': SafeArchitectureMap,
-  'audit-release-boundaries': ReleaseBoundaryAudit,
-  'evaluate-release-token-lifecycle': ReleaseLifecycleBench,
-  'review-resilience-evidence': ResiliencePrivacyReview,
-  'verify-release-test-evidence': ReleaseEvidenceReview,
-  'decide-architecture-release': ReleaseDecisionConsole,
-  'classify-documentation-evidence': DocumentationEvidence,
-  'assemble-documentation-flow': DocumentationFlow,
-  'review-api-documentation': ApiContractWorkshop,
-  'connect-security-decision-evidence': DecisionEvidenceWorkshop,
-  'compose-documentation-preview': DocumentationPreview,
-  'reconstruct-delivery-environment': DeliveryEnvironment,
-  'compare-migration-paths': MigrationEvidence,
-  'inspect-required-ci-stages': PipelineEvidence,
-  'classify-release-contents': RepositoryHygiene,
-  'resolve-delivery-candidate': ReleaseHandoff,
-  'place-learning-repository-files': RepositoryExplorer,
-  'assemble-learning-feedback-loop': LearningSequence,
-  'reconcile-repository-claims': DocumentationClaims,
-  'trace-learning-git-references': GitMilestone,
-  'review-learning-repository-handoff': RepositoryHandoff,
-  'align-learning-java-toolchain': ToolchainInspector,
-  'resolve-learning-project-dependencies': DependencyPlan,
-  'trace-setup-postgres-connections': DatabaseConnectivity,
-  'diagnose-learning-environment': EnvironmentDiagnostics,
-  'evaluate-core-environment-readiness': EnvironmentReadiness,
-  'assemble-spring-learning-project': BootstrapLayout,
-  'trace-learning-project-startup': StartupTrace,
-  'compare-learning-health-and-database': ProbeBehavior,
-  'verify-first-spring-behavior-test': FirstTestBench,
-  'review-learning-project-baseline': BaselineReview,
-} satisfies Record<MissionId, ComponentType<{ report: ReportActivity }>>
+} satisfies Record<string, ComponentType<{ report: ReportActivity }>>
 
-export function MissionActivity({ id, report }: { id: MissionId; report: ReportActivity }) {
-  const Activity = activities[id]
+export function MissionActivity({ id, report }: { id: keyof typeof identityActivities; report: ReportActivity }) {
+  const Activity = identityActivities[id]
   return <Activity report={report}/>
 }

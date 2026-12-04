@@ -704,8 +704,8 @@ class LearningIT {
                     + "question-1, a, deliver-compose;deliver-env;deliver-migrate;deliver-ci;deliver-tests;deliver-secrets;deliver-generated;deliver-tag;deliver-technical;deliver-interview",
             "Session 0.1 — Repository and Learning Workflow, repository-and-learning-workflow, 1, Session 10.3 — Delivery, "
                     + "question-1, a, setup-repository;setup-readme;setup-roadmap;setup-template;setup-architecture;setup-commits;setup-module-tags;setup-notes",
-            "Session 0.2 — Development Environment, development-environment, 1, Session 0.1 — Repository and Learning Workflow, "
-                    + "question-1, a, environment-java;environment-boot;environment-maven;environment-idea;environment-postgresql;environment-datagrip;environment-lombok;environment-validation;environment-security;environment-jpa;environment-tests;environment-testcontainers",
+            "Session 0.2 — Development Environment, development-environment, 2, Session 0.1 — Repository and Learning Workflow, "
+                    + "driver-observation, c, environment-java;environment-boot;environment-maven;environment-idea;environment-postgresql;environment-datagrip;environment-lombok;environment-validation;environment-security;environment-jpa;environment-tests;environment-testcontainers",
             "Session 0.3 — Project Baseline, project-baseline, 1, Session 0.2 — Development Environment, "
                     + "question-1, a, baseline-project;baseline-startup;baseline-connection;baseline-health;baseline-test;baseline-versions;baseline-managed-security"
     })
@@ -726,7 +726,7 @@ class LearningIT {
                 Arrays.stream(anchors.split(";")).map(anchor -> "study-" + anchor).toArray(String[]::new));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
-        assertThat(paper.body()).contains("\"readingRelease\":1")
+        assertThat(paper.body()).contains("\"readingRelease\":" + ("development-environment".equals(key) ? 2 : 1))
                 .doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"", "\"feedback\"");
 
         var mapper = new tools.jackson.databind.ObjectMapper();

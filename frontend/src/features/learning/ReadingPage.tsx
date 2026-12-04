@@ -6,13 +6,13 @@ import { ApiError } from '../curriculum/api'
 import { getAssessmentCatalog, getLesson, type FlowCase, type Lesson, type Outcome, type ReadingSection, type Span } from './api'
 import { InstructionFigure, OutcomeCards, ReadingPractice, RequestFlow } from './ReadingActivities'
 import { CodeSample } from './CodeSample'
-import { SecurityDecisionPlayground } from './SecurityDecisionPlayground'
-import { MissionActivity, PolicyWalkthrough } from './MissionActivities'
+import { loadReadingWorkshops, type ReadingWorkshops } from './readingWorkshops'
 import { ReadingMissionPanel } from './ReadingMissionPanel'
 import { useReadingProgress } from './useReadingProgress'
 import { isMissionId, type MissionId, type MissionState, type ReportActivity } from './missionIds'
 import { labForLesson } from './labs/catalog'
 import './reading.css'
+import './missions.css'
 
 export function ReadingPage() {
   const { sessionId = '' } = useParams()
@@ -28,7 +28,12 @@ export function ReadingPage() {
   })
   const anchor = location.hash.slice(1)
   const assessments = useQuery({ queryKey: ['learning','assessment-catalog'], queryFn: getAssessmentCatalog })
-  const chapters = query.data?.sections
+  const lesson = query.data
+  const workshops = useQuery({
+    queryKey: ['learning', 'workshop-code', lesson?.key, lesson?.release],
+    queryFn: () => loadReadingWorkshops(lesson!), enabled: Boolean(lesson), staleTime: Infinity, retry: false,
+  })
+  const chapters = workshops.data ? lesson?.sections : undefined
   const target = chapters?.some(s => s.anchor === anchor ||
     s.blocks.some(b => b.kind === 'passage' && b.text === anchor)) ? anchor : undefined
   const [visibleAnchor, setVisibleAnchor] = useState('')
@@ -87,17 +92,25 @@ export function ReadingPage() {
     </section>
   }
 
-  return <ReadingContent key={sessionId + ':' + query.data.release} lesson={query.data} checklist={checklist}
+  if (workshops.isError) return <section className="empty-state" role="alert"><h1>Workshop unavailable</h1>
+    <p>The lesson activities could not load.</p>
+    <button className="secondary-button" onClick={() => window.location.reload()}>Retry workshop</button>
+    <Link to={checklist}>Back to checklist</Link></section>
+  if (!workshops.data) return <p className="empty-state" role="status">Opening lesson activities…</p>
+
+  return <ReadingContent workshops={workshops.data} key={sessionId + ':' + query.data.release} lesson={query.data} checklist={checklist}
     visibleAnchor={visibleAnchor} missingAnchor={Boolean(anchor && !target)}
     hasAssessment={Array.isArray(assessments.data) && assessments.data.includes(sessionId)}/>
 }
 
-function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAssessment }: {
+function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAnchor, hasAssessment }: {
+  workshops: ReadingWorkshops
   lesson: Lesson; checklist: string; visibleAnchor: string; missingAnchor: boolean; hasAssessment: boolean
 }) {
   const location = useLocation()
   const navigate = useNavigate()
   const [replay, setReplay] = useState(0)
+  const [toolsOpen, setToolsOpen] = useState(false)
   const reader = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLElement>(null)
   const { session, sections, release, cases, outcomes, request, transport } = lesson
@@ -201,7 +214,8 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     return ()=>observer.disconnect()
   },[missionMode])
 
-  return <div ref={reader} className={'reading-page' + (missionMode ? ' mx-reader' : '')} data-lab={labStyle}>
+  const studio = missions[0] === 'compare-client-paths'
+  return <div ref={reader} className={'reading-page' + (missionMode ? ' mx-reader' : '')} data-lab={studio ? 'onboarding-studio' : labStyle}>
     <nav className="rd-crumbs" aria-label="Breadcrumb">
       <Link to="/roadmap">Roadmap</Link><ChevronRight size={13} />
       <Link to={`/roadmap/modules/${session.moduleId}`}>{session.moduleTitle.split(' — ')[0]}</Link><ChevronRight size={13} />
@@ -210,13 +224,21 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
     <header className="rd-hero">
       <div><div className="rd-kicker"><BookOpen size={16} aria-hidden="true"/> {missionMode ? 'Interactive reading · ' + sessionNumber : 'Reading workspace'}</div>
         <h1 id="reading-title" tabIndex={-1}>{title ?? session.title}</h1>
-        <p>{missionMode ? `${missionIntro} across ${missions.length} hands-on missions.` :
+        <p>{studio ? 'DataGrip connects. The service stops before its first query. Follow the evidence from each client.' : missionMode ? `${missionIntro} across ${missions.length} hands-on missions.` :
           <>{session.moduleTitle.split(' — ').at(-1)} <span> / </span> {sessionNumber}</>}</p>
       </div>
       {request && transport && <div className="rd-endpoint"><LockKeyhole size={19}/><div><small>{transport}</small><code>{request}</code></div></div>}
     </header>
     <div className="rd-layout">
-      <aside ref={rail} className="rd-rail">
+      <aside ref={rail} className="rd-rail" data-tools-open={toolsOpen || Boolean(progress.failure || progress.blocker.state === 'blocked')}>
+        {studio && <button type="button" className="dq-mobile-tools"
+          aria-expanded={toolsOpen || Boolean(progress.failure || progress.blocker.state === 'blocked')}
+          disabled={Boolean(progress.failure || progress.blocker.state === 'blocked')}
+          onClick={() => setToolsOpen(open => !open)}>
+          <ListTree size={17} aria-hidden="true"/>Lesson path &amp; progress
+          <span aria-live="polite">{progress.failure ? 'Retry needed' : progress.protecting ? 'Saving…' : progress.loading ? 'Loading…' : progress.snapshot?.updatedAt ? 'Saved · ' : ''}{states.filter(state => state === 'Activity completed').length} / {missions.length}</span>
+          <ChevronDown size={15} aria-hidden="true"/>
+        </button>}
         <nav aria-label="Lesson path" className="rd-path">
           <h2><ListTree size={17}/> Lesson path</h2>
           <ol>{sections.map((section, i) => <li key={section.anchor}>
@@ -245,7 +267,7 @@ function ReadingContent({ lesson, checklist, visibleAnchor, missingAnchor, hasAs
         {missingAnchor && <p role="status">This bookmark is unavailable. Showing the first section.</p>}
         {sections.map((section, i) => {
           const id = missions[i]
-          return <LessonSection key={section.anchor} experimentRun={replay + ':' + progress.resetEpoch}
+          return <LessonSection workshops={workshops} key={section.anchor} experimentRun={replay + ':' + progress.resetEpoch}
             section={section} number={i + 1} total={sections.length} cases={cases} outcomes={outcomes} request={request}
             mission={id ? { id, state: states[i], report: done => progress.report(id, done ?? false) } : undefined}/>
         })}
@@ -291,11 +313,14 @@ function TeachingNote({ title, spans }: { title: string; spans: Span[] }) {
     <div><h3>{title}</h3><p><Inline spans={spans}/></p></div></aside>
 }
 
-function LessonSection({ section, number, total, cases, outcomes, request, mission, experimentRun }: {
+function LessonSection({ workshops, section, number, total, cases, outcomes, request, mission, experimentRun }: {
+  workshops: ReadingWorkshops
   number: number; total: number; section: ReadingSection; cases: FlowCase[] | null; outcomes: Outcome[] | null; request: string | null
   mission?: { id: MissionId; state: MissionState; report: ReportActivity }
   experimentRun: string
 }) {
+  const Activity = mission && workshops.activities[mission.id]
+  const { SecurityDecision, PolicyWalkthrough } = workshops
   return <section className="rd-chapter" aria-labelledby={section.anchor}>
     <div className="rd-section-meta">{mission ? 'Mission' : 'Section'} {number} / {total}
       {mission && <span className="mx-mission-state" data-state={mission.state}>{mission.state}</span>}</div>
@@ -306,8 +331,8 @@ function LessonSection({ section, number, total, cases, outcomes, request, missi
         case 'outcomes': return outcomes && <OutcomeCards key={i} outcomes={outcomes}/>
         case 'request-flow': return cases && request && <RequestFlow key={experimentKey} cases={cases} request={request}/>
         case 'practice': return section.practice && <ReadingPractice key={experimentKey} practice={section.practice}/>
-        case 'security-decision': return <SecurityDecisionPlayground key={experimentKey}/>
-        case 'mission': return mission && <MissionActivity key={experimentKey} id={mission.id} report={mission.report}/>
+        case 'security-decision': return SecurityDecision && <SecurityDecision key={experimentKey}/>
+        case 'mission': return mission && Activity && <Activity key={experimentKey} report={mission.report}/>
         case 'visual': return block.visual && <InstructionFigure key={i} visual={block.visual}/>
         case 'evidence': return <table key={i} className="rd-evidence">
           <caption>Observed responses · hypothetical</caption>
@@ -318,7 +343,7 @@ function LessonSection({ section, number, total, cases, outcomes, request, missi
           </tr>)}</tbody>
         </table>
         case 'note': return <TeachingNote key={i} title={block.text!} spans={block.spans}/>
-        case 'code': return mission?.id === 'decide-access' && block.language === 'java'
+        case 'code': return PolicyWalkthrough && mission?.id === 'decide-access' && block.language === 'java'
           ? <PolicyWalkthrough key={experimentKey} text={block.text!}/>
           : <CodeSample key={i} language={block.language!} text={block.text!} wrap={!request}/>
         case 'passage': return <h3 key={i} className="rd-passage" id={block.text!} tabIndex={-1}><Inline spans={block.spans}/></h3>
