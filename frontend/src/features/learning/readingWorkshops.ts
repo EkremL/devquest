@@ -562,6 +562,9 @@ const byMission = {
     'localize-missing-accessor': 'AccessorTrace',
     'defend-environment-handoff': 'Handoff',
   }),
+  ...workshop(() => import('./WestQuayAtlas'), {
+    'west-quay-connection-atlas': 'WestQuayAtlas',
+  }),
 } satisfies Record<MissionId, Loader>
 
 export async function loadReadingWorkshops(lesson: Lesson) {

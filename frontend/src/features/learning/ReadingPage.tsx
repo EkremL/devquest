@@ -215,7 +215,8 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
   },[missionMode])
 
   const studio = missions[0] === 'compare-client-paths'
-  return <div ref={reader} className={'reading-page' + (missionMode ? ' mx-reader' : '')} data-lab={studio ? 'onboarding-studio' : labStyle}>
+  return <div ref={reader} className={'reading-page' + (missionMode ? ' mx-reader' : '')}
+    data-lab={studio ? 'onboarding-studio' : labStyle} data-west-quay={missions.includes('west-quay-connection-atlas') || undefined}>
     <nav className="rd-crumbs" aria-label="Breadcrumb">
       <Link to="/roadmap">Roadmap</Link><ChevronRight size={13} />
       <Link to={`/roadmap/modules/${session.moduleId}`}>{session.moduleTitle.split(' — ')[0]}</Link><ChevronRight size={13} />

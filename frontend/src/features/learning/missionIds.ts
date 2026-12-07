@@ -82,6 +82,7 @@ export const missionIds = [
   'repair-managed-graph',
   'localize-missing-accessor',
   'defend-environment-handoff',
+  'west-quay-connection-atlas',
 ] as const
 
 export type MissionId = typeof missionIds[number]
