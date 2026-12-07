@@ -1,0 +1,417 @@
+{
+  "paper": {
+    "key": "jwt-foundations",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "JWT Foundations",
+    "context": "Interpret fictional tokens and explicit resource-server policy. Treat claims as untrusted until all applicable checks pass.",
+    "objectives": {
+      "inspect-envelope": "Interpret JWT structure, integrity and confidentiality separately.",
+      "validate-claims": "Validate registered claims against an explicit token profile and clock.",
+      "reason-about-keys": "Reason about key distribution, signing capability and algorithm policy.",
+      "choose-authentication-design": "Choose a state model for authentication and immediate cancellation."
+    },
+    "questions": [
+      {
+        "id": "envelope-inspection",
+        "objective": "inspect-envelope",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A colleague sees readable department information after decoding a signed JWT from a test fixture. What does this demonstrate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Decoding the payload recovered the issuer’s signing key.",
+          "delta": "A signed payload remains readable. Confidentiality is separate.",
+          "beta": "Structured payload JSON proves the issuer approved the claims.",
+          "alpha": "The issuer failed to compute a signature."
+        }
+      },
+      {
+        "id": "scope-of-subject",
+        "objective": "validate-claims",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two configured issuers each use sub=42 for a different staff account. Which application identity key avoids conflating those subjects?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "The issued-at second because it accompanies the subject.",
+          "gamma": "The validated audience and subject pair.",
+          "alpha": "The validated issuer and subject pair.",
+          "beta": "The subject alone because all providers allocate global IDs."
+        }
+      },
+      {
+        "id": "claims-contract",
+        "objective": "validate-claims",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The API’s token profile requires exp. A correctly signed JWT omits exp. What is justified?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Reject the missing required exp claim.",
+          "delta": "Treat the issuer’s signing-key validity as the token’s lifetime.",
+          "beta": "Treat issued-at plus one cache interval as the token expiration.",
+          "alpha": "Accept it with a bounded lifetime derived from key rotation."
+        }
+      },
+      {
+        "id": "start-boundary",
+        "objective": "validate-claims",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A valid fixture has iat=20, nbf=60 and exp=300. The verifier uses no leeway and now=59. Why must it reject?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "The issuer becomes untrusted until second 60.",
+          "alpha": "Accept because the issue time is earlier than the current time.",
+          "gamma": "Accept because it has not yet reached the expiry time.",
+          "beta": "Reject until the not-before instant."
+        }
+      },
+      {
+        "id": "verify-intended-audience",
+        "objective": "validate-claims",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verifier trusts the token issuer and recognizes the signature, but aud contains only audit-api. The current resource is roster-api. Under a required audience policy, where should processing stop?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "At the controller only if the user lacks the action grant.",
+          "alpha": "Reject at the audience check.",
+          "gamma": "Accept based on the key shared by the two resource servers.",
+          "delta": "Accept after confirming a shared issuer and scope name."
+        }
+      },
+      {
+        "id": "share-capability",
+        "objective": "reason-about-keys",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A team gives the HMAC secret to three resource servers. Which consequence must their trust model include?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Each server receives only public verification capability.",
+          "beta": "Every resource can decrypt the protected payload using the shared key.",
+          "gamma": "Every holder can create a valid MAC.",
+          "delta": "Verification-only holders can rotate the signing key safely on their own."
+        }
+      },
+      {
+        "id": "publish-verifier-data",
+        "objective": "reason-about-keys",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A service only needs to verify tokens signed by an issuer with an asymmetric key pair. What verified configuration is sufficient for signature verification?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "The matched public key and configured verification algorithm.",
+          "delta": "The public key supplied with the token, if its identifier is a match.",
+          "gamma": "A symmetric secret sent as a payload claim.",
+          "alpha": "The private signing key copied to the resource."
+        }
+      },
+      {
+        "id": "expiry-comparison",
+        "objective": "validate-claims",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The token meets issuer, audience and signature requirements. Its exp is exactly the current instant under a no-leeway policy. What does the following predicate return?",
+        "sample": "return now.isBefore(expiresAt);",
+        "language": "java",
+        "choices": {
+          "beta": "true because issuer validation succeeded.",
+          "alpha": "true because issued tokens are valid at exactly exp.",
+          "gamma": "false. The token has not yet reached nbf.",
+          "delta": "false. The current time is at exp."
+        }
+      },
+      {
+        "id": "unexpected-algorithm",
+        "objective": "reason-about-keys",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A service is configured exclusively for the approved asymmetric verification profile. An incoming header names a different algorithm. What is the correct defensive handling?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Use another supported profile when the token’s key ID matches a configured key.",
+          "beta": "Reject the algorithm outside the configured profile.",
+          "delta": "Accept if the header has a JWT type value.",
+          "gamma": "Proceed to issuer and audience checks before deciding which key type to trust."
+        }
+      },
+      {
+        "id": "rejected-integrity",
+        "objective": "reason-about-keys",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A decoder displays credible claims and the configured algorithm name, but signature verification fails. Which outcome preserves the trust boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Use the incoming claims only for role checks.",
+          "beta": "Restore the subject from a prior gateway log and evaluate grants.",
+          "delta": "Reject authentication. Ignore the unverified claims for policy.",
+          "alpha": "Authorize if the audience and time window look right."
+        }
+      },
+      {
+        "id": "choose-session-state",
+        "objective": "choose-authentication-design",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A same-origin staff portal already has a reliable shared session store. Logout must invalidate the next protected request. An alternate design accepts valid JWTs locally for fifteen minutes with no current revocation input. Which design meets the requirement as stated?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Delete the JWT from the browser and rely on prior local verification rules.",
+          "delta": "Move the JWT from a header to a cookie.",
+          "gamma": "Shorten the JWT lifetime and leave local verification unchanged.",
+          "alpha": "Use shared session state and invalidate it at logout."
+        }
+      },
+      {
+        "id": "jwt-decision-record",
+        "objective": "choose-authentication-design",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write a verifier review. Name the first failing condition in each trace. Explain how claims become usable, what must be checked at the operation and what a next-request withdrawal requirement changes.",
+        "sample": "Reports expects RS256, a configured issuer, aud=reports, nbf=30 and exp=300. Trace X has valid integrity and aud=inventory. Trace Y has aud=reports and an altered payload. Trace Z is original but arrives at second 300. Product also requires client logout to end access on the next request.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "envelope-inspection": {
+      "anchor": "study-jwt-payload",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "gamma": "Payload decoding reverses an encoding and uses no signing material.",
+        "delta": "A compact signed JWT commonly encodes JSON without encrypting it. Reading it does not demonstrate successful verification or key disclosure.",
+        "beta": "The bytes can be parsed without proving their origin or integrity.",
+        "alpha": "Decoding does not test integrity."
+      },
+      "reason": "A compact signed JWT commonly encodes JSON without encrypting it. Reading it does not demonstrate successful verification or key disclosure.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-payload",
+        "study-payload-readability",
+        "study-signing-and-encryption"
+      ]
+    },
+    "scope-of-subject": {
+      "anchor": "study-subject",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "delta": "Issuance time is not a stable identity key.",
+        "gamma": "Audience identifies recipients. Two issuers can issue for the same recipient and still reuse a subject value.",
+        "alpha": "Subject identifiers can be unique within an issuer’s namespace. Use both validated values to distinguish accounts.",
+        "beta": "A subject is unique locally within the issuer’s context, unless independently global."
+      },
+      "reason": "Subject identifiers can be unique within an issuer’s namespace. Use both validated values to distinguish accounts.",
+      "rubric": [],
+      "topics": [
+        "study-subject",
+        "study-issuer",
+        "study-claims"
+      ]
+    },
+    "claims-contract": {
+      "anchor": "study-registered-claims",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "A signature check does not satisfy configured required-claim validation.",
+        "delta": "Key lifetime and the token’s local policy are separate.",
+        "beta": "An inferred lifetime does not satisfy this token profile’s required claim.",
+        "alpha": "Key lifetime is not this token’s validity period. The profile expressly requires exp."
+      },
+      "reason": "A signature check does not satisfy configured required-claim validation.",
+      "rubric": [],
+      "topics": [
+        "study-registered-claims",
+        "study-expires",
+        "study-jwt-signature"
+      ]
+    },
+    "start-boundary": {
+      "anchor": "study-not-before",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "delta": "Activation is evaluated after trust checks.",
+        "alpha": "iat gives creation time. It does not override the independent nbf check.",
+        "gamma": "An unexpired token can still be too early to use.",
+        "beta": "The profile requires now at or after nbf, even when iat is earlier."
+      },
+      "reason": "The profile requires now at or after nbf, even when iat is earlier.",
+      "rubric": [],
+      "topics": [
+        "study-not-before",
+        "study-issued-at"
+      ]
+    },
+    "verify-intended-audience": {
+      "anchor": "study-audience",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "The receiver mismatch must stop before policy decisions.",
+        "alpha": "An API must validate that it is the intended recipient before relying on the evidence.",
+        "gamma": "A trusted signing key does not make tokens for different receivers interchangeable.",
+        "delta": "Distinct resources can share issuer and scope names while having independent audience requirements."
+      },
+      "reason": "An API must validate that it is the intended recipient before relying on the evidence.",
+      "rubric": [],
+      "topics": [
+        "study-audience",
+        "study-issuer",
+        "study-jwt-header"
+      ]
+    },
+    "share-capability": {
+      "anchor": "study-symmetric",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "alpha": "HMAC verification uses the same secret as tag creation.",
+        "beta": "A MAC provides integrity; it does not encrypt claims.",
+        "gamma": "HMAC generation and verification use the same secret. Sharing it extends signing capability to each holder.",
+        "delta": "Every holder can generate MACs, and key rotation needs coordinated trust changes."
+      },
+      "reason": "HMAC generation and verification use the same secret. Sharing it extends signing capability to each holder.",
+      "rubric": [],
+      "topics": [
+        "study-symmetric",
+        "study-jwt-signature"
+      ]
+    },
+    "publish-verifier-data": {
+      "anchor": "study-asymmetric",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "beta": "A public-key verifier requires public verification material for the accepted signing algorithm. The private key remains with the signer.",
+        "delta": "An incoming key must not become trusted because of a token-provided identifier.",
+        "gamma": "Claims cannot configure trusted verification.",
+        "alpha": "This unnecessarily gives signing capability."
+      },
+      "reason": "A public-key verifier requires public verification material for the accepted signing algorithm. The private key remains with the signer.",
+      "rubric": [],
+      "topics": [
+        "study-asymmetric",
+        "study-algorithm"
+      ]
+    },
+    "expiry-comparison": {
+      "anchor": "study-expired",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "beta": "Issuer checks cannot override time.",
+        "alpha": "The deadline is exclusive.",
+        "gamma": "The failure at the stated point is the exclusive expiry boundary.",
+        "delta": "The comparison uses an exclusive upper bound. At exp the token is no longer within the allowed range."
+      },
+      "reason": "The comparison uses an exclusive upper bound. At exp the token is no longer within the allowed range.",
+      "rubric": [],
+      "topics": [
+        "study-expired",
+        "study-expires"
+      ]
+    },
+    "unexpected-algorithm": {
+      "anchor": "study-algorithm-confusion",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "A matching key ID does not authorize a different algorithm or key purpose.",
+        "beta": "A token-supplied alg cannot extend the resource server’s allowed algorithm or key-type set.",
+        "delta": "JWT type is not proof of the expected integrity mechanism.",
+        "gamma": "Unverified claims cannot redefine a trusted signing profile."
+      },
+      "reason": "A token-supplied alg cannot extend the resource server’s allowed algorithm or key-type set.",
+      "rubric": [],
+      "topics": [
+        "study-algorithm-confusion",
+        "study-algorithm",
+        "study-jwt-header"
+      ]
+    },
+    "rejected-integrity": {
+      "anchor": "study-invalid-signature",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "gamma": "Application roles must also come from trusted evidence.",
+        "beta": "A historical log cannot verify integrity of this token.",
+        "delta": "A failed integrity check leaves the decoded data untrusted even if time and audience look plausible.",
+        "alpha": "The claims have not passed integrity verification."
+      },
+      "reason": "A failed integrity check leaves the decoded data untrusted even if time and audience look plausible.",
+      "rubric": [],
+      "topics": [
+        "study-invalid-signature",
+        "study-jwt-payload",
+        "study-jwt-signature"
+      ]
+    },
+    "choose-session-state": {
+      "anchor": "study-jwt-or-session",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "Browser cleanup does not change resource acceptance.",
+        "delta": "Changing carriers does not change validity policy.",
+        "gamma": "A shorter window still permits an unexpired token during that window.",
+        "alpha": "For this requirement the next trusted lookup can observe invalidation across nodes. Local-only JWT verification by itself does not provide that cutoff."
+      },
+      "reason": "For this requirement the next trusted lookup can observe invalidation across nodes. Local-only JWT verification by itself does not provide that cutoff.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-or-session"
+      ]
+    },
+    "jwt-decision-record": {
+      "anchor": "study-jwt-or-session",
+      "correct": [],
+      "feedback": {},
+      "reason": "X fails audience even though the signature is valid. Y fails integrity; keep its decoded claims out of the policy decision. Z fails the exclusive expiry bound. A token that passes algorithm, signature, issuer, audience and time still requires action and resource authorization. A local-only acceptance check does not observe logout. Choose a shared session or require authoritative current revocation state on the protected path and test real withdrawal.",
+      "rubric": [
+        "Separates readable data, allowed algorithm, integrity, issuer, audience and exact expiry.",
+        "Identifies the trace-specific failures and the independent operation authorization.",
+        "Explains a deliberate withdrawal mechanism and a positive and negative verification case."
+      ],
+      "topics": [
+        "study-jwt-or-session",
+        "study-claims",
+        "study-audience",
+        "study-not-before",
+        "study-algorithm-confusion",
+        "study-payload-readability",
+        "study-signing-and-encryption"
+      ]
+    }
+  }
+}

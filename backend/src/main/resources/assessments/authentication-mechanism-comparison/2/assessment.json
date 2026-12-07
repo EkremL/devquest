@@ -1,0 +1,396 @@
+{
+  "paper": {
+    "key": "authentication-mechanism-comparison",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Authentication Mechanism Comparison",
+    "context": "Compare explicit rollout constraints for staff browsers, managed services and partner integrations.",
+    "objectives": {
+      "choose-evidence": "Choose evidence that matches the caller and trust boundary.",
+      "plan-withdrawal": "Compare request-time cancellation and availability guarantees.",
+      "place-state": "Distinguish issuance dependencies from the serving path.",
+      "protect-evidence": "Place each secret and trust artifact at the appropriate boundary.",
+      "make-decision": "Choose an authentication design from operational requirements."
+    },
+    "questions": [
+      {
+        "id": "session-reference",
+        "objective": "choose-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A browser sends a valid-looking session reference after the server removes its record. What should the application restore?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "The last principal with its permissions downgraded to read-only.",
+          "beta": "No authenticated context.",
+          "alpha": "The identity last attached to that browser’s cookie.",
+          "gamma": "The identity in the cookie name"
+        }
+      },
+      {
+        "id": "key-attribution",
+        "objective": "choose-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A partner uses one API key across all of its jobs. What can successful key verification establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The integration identity assigned to that key.",
+          "alpha": "Which employee initiated the job",
+          "delta": "The original host where the integration installed the key.",
+          "beta": "That it has permission for every endpoint"
+        }
+      },
+      {
+        "id": "opaque-record",
+        "objective": "plan-withdrawal",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A resource server uses uncached introspection. Its authority returns a valid response with active=false. What is justified?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Try local validation as a JWT to recover the request if it decodes.",
+          "delta": "Allow from the caller’s claimed scope",
+          "gamma": "Reuse status from the last HTTPS response because transport is still valid.",
+          "alpha": "Refuse the inactive credential."
+        }
+      },
+      {
+        "id": "strict-local",
+        "objective": "plan-withdrawal",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A payments API locally verifies a JWT signed by its configured issuer. The token names inventory as its only audience. What should happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Reject at the intended audience check.",
+          "alpha": "Accept since both APIs trust the issuer",
+          "gamma": "Derive the audience from the request Host and compare only that value.",
+          "beta": "Use a valid local subject record to map it to the Payments API."
+        }
+      },
+      {
+        "id": "gateway-proof",
+        "objective": "choose-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The gateway terminates mTLS. Application ingress can also be reached independently of the gateway. What closes the identity handoff gap?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Require HTTPS on all remaining routes and accept the forwarded identity header.",
+          "gamma": "Use the verified certificate identity as a direct application grant.",
+          "beta": "Accept identity only over the trusted gateway handoff.",
+          "delta": "Copy the gateway’s server private key to the application ingress."
+        }
+      },
+      {
+        "id": "issuer-outage",
+        "objective": "place-state",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "New OAuth issuance is unavailable, but an API has an unexpired JWT and cached trusted keys. What follows in the stated profile?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Existing credentials gain more lifetime automatically",
+          "alpha": "Evaluate existing JWTs locally while trusted keys remain usable.",
+          "beta": "Reject all existing access evidence as soon as issuance stops.",
+          "delta": "Replace the cached issuer key from metadata supplied by the token."
+        }
+      },
+      {
+        "id": "cached-cancellation",
+        "objective": "plan-withdrawal",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An API caches active introspection results for 60 seconds. Product promises no use more than 10 seconds after withdrawal. Which design addresses the conflict?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Set a ten-second cache TTL and ignore delayed issuer updates.",
+          "beta": "Require stricter TLS configuration for all calls to introspection.",
+          "delta": "Only shorten refresh token lifetime",
+          "gamma": "Bound total staleness to ten seconds, including propagation."
+        }
+      },
+      {
+        "id": "fanout-load",
+        "objective": "place-state",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A report request fans out to four downstream APIs. Each does one remote introspection without caching. What does replacing those checks with local JWT verification change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "It makes issuance independent of the identity platform",
+          "alpha": "Four application policy checks become unnecessary after key validation.",
+          "delta": "Four introspection reads disappear from this request path.",
+          "gamma": "Each downstream service no longer has any verification work."
+        }
+      },
+      {
+        "id": "storage-boundary",
+        "objective": "protect-evidence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An integration key was added to a compiled browser application. What is the right incident response?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Revoke the exposed key and move its replacement server-side.",
+          "gamma": "Restrict the old key to requests with an expected Origin header.",
+          "delta": "Encrypt the next key using decryption material packaged with the browser.",
+          "beta": "Move it from JavaScript to a frontend environment variable"
+        }
+      },
+      {
+        "id": "caller-split",
+        "objective": "choose-evidence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A workforce browser needs user presence. A scheduler runs unattended and must be independently revocable. How should credentials be assigned?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Make employee login issue credentials used by both clients.",
+          "alpha": "Give the scheduler a copy of an employee’s browser cookie",
+          "beta": "Assign distinct human and workload principals and revocation.",
+          "gamma": "Issue one production partner key and distinguish clients in audit fields."
+        }
+      },
+      {
+        "id": "offline-policy",
+        "objective": "make-decision",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Read the fixture. With a withdrawn grant and unreachable authority, which outcome follows for allows(false, false, true, 8, 9)?",
+        "sample": "boolean allows(boolean live, boolean reachable, boolean withdrawn, int now, int expiry) {\n    return now < expiry && (!live || (reachable && !withdrawn));\n}",
+        "language": "java",
+        "choices": {
+          "beta": "Denied because the authority is offline",
+          "alpha": "Denied at 8 by the withdrawal flag, even with liveLookup false.",
+          "gamma": "Allowed at 8. The local branch cannot observe withdrawal.",
+          "delta": "Allowed even at minute 9"
+        }
+      },
+      {
+        "id": "migration-record",
+        "objective": "make-decision",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write a cutover and rollback recommendation. Specify credentials, live state, what withdrawal must do across rollback, and which observations justify each step.",
+        "sample": "The staff portal requires next-request logout. A partner currently sends an opaque token. The replacement worker presents a managed client certificate. Both must coexist during staging. An incident withdraws the partner grant shortly before rollback restores the original route definition.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "session-reference": {
+      "anchor": "study-server-sessions",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "delta": "Changing the grants does not repair loss of authentication evidence.",
+        "beta": "A matching cookie only selects the session record. Once that record is gone, this request cannot restore its context.",
+        "alpha": "That would reuse context after its authoritative record was removed.",
+        "gamma": "The name chooses the cookie field, not an account."
+      },
+      "reason": "A matching cookie only selects the session record. Once that record is gone, this request cannot restore its context.",
+      "rubric": [],
+      "topics": [
+        "study-server-sessions"
+      ]
+    },
+    "key-attribution": {
+      "anchor": "study-api-keys",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "The verified key establishes the credential’s registered integration under this scheme, not which employee initiated a job.",
+        "alpha": "The credential is shared across jobs and carries no verified human evidence.",
+        "delta": "A successful bearer key lookup does not prove device provenance.",
+        "beta": "Authorization still depends on the key’s registered permissions."
+      },
+      "reason": "The verified key establishes the credential’s registered integration under this scheme, not which employee initiated a job.",
+      "rubric": [],
+      "topics": [
+        "study-api-keys"
+      ]
+    },
+    "opaque-record": {
+      "anchor": "study-opaque-access",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "The configured reference uses the trusted issuer lookup. Guessing another format bypasses that contract.",
+        "delta": "Authorization cannot rest on a claimed scope.",
+        "gamma": "Transport can be valid while the issuer rejects this individual credential.",
+        "alpha": "The required authoritative check answered inactive. This differs from a timeout with no answer."
+      },
+      "reason": "The required authoritative check answered inactive. This differs from a timeout with no answer.",
+      "rubric": [],
+      "topics": [
+        "study-opaque-access"
+      ]
+    },
+    "strict-local": {
+      "anchor": "study-jwt-access",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "delta": "Issuer and signature validation do not make an Inventory token usable at Payments.",
+        "alpha": "Shared issuer trust does not imply shared audiences.",
+        "gamma": "The verifier must compare the credential against its configured intended audience.",
+        "beta": "A matching subject cannot repair an audience mismatch."
+      },
+      "reason": "Issuer and signature validation do not make an Inventory token usable at Payments.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-access"
+      ]
+    },
+    "gateway-proof": {
+      "anchor": "study-mutual-tls",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "Server-authenticated HTTPS does not prove a caller is the trusted gateway.",
+        "gamma": "Authentication of the peer is separate from authorizing an operation.",
+        "beta": "The app must authenticate that path and reject requests trying to present gateway identity from other ingress.",
+        "delta": "Key reuse does not define who is permitted to assert forwarded client identity."
+      },
+      "reason": "The app must authenticate that path and reject requests trying to present gateway identity from other ingress.",
+      "rubric": [],
+      "topics": [
+        "study-mutual-tls"
+      ]
+    },
+    "issuer-outage": {
+      "anchor": "study-identity-providers",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "gamma": "The profile’s time bounds still hold.",
+        "alpha": "This local profile avoids issuing or introspecting each request. New token issuance can still be unavailable.",
+        "beta": "This would be an additional local rule. Failure to issue new tokens alone does not invalidate existing ones.",
+        "delta": "Untrusted token metadata cannot establish a trusted key."
+      },
+      "reason": "This local profile avoids issuing or introspecting each request. New token issuance can still be unavailable.",
+      "rubric": [],
+      "topics": [
+        "study-identity-providers"
+      ]
+    },
+    "cached-cancellation": {
+      "anchor": "study-revoke",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "alpha": "The total staleness can exceed ten seconds when upstream data is stale at cache fill time.",
+        "beta": "TLS protects the call. It does not reduce old decisions reused from cache.",
+        "delta": "The API is accepting a cached active access-token verdict.",
+        "gamma": "Count replication and cache delays together, and withhold protected data if the guarantee cannot be verified."
+      },
+      "reason": "Count replication and cache delays together, and withhold protected data if the guarantee cannot be verified.",
+      "rubric": [],
+      "topics": [
+        "study-revoke"
+      ]
+    },
+    "fanout-load": {
+      "anchor": "study-scaling",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "beta": "Issuance is unchanged.",
+        "alpha": "Trusted evidence is an input to each API’s local authorization.",
+        "delta": "This counts the specified downstream lookups. Each API still needs local verification and authorization.",
+        "gamma": "Local crypto and claim validation still use resources."
+      },
+      "reason": "This counts the specified downstream lookups. Each API still needs local verification and authorization.",
+      "rubric": [],
+      "topics": [
+        "study-scaling"
+      ]
+    },
+    "storage-boundary": {
+      "anchor": "study-storage",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "alpha": "A distributed browser bundle cannot keep a confidential integration secret. Remove the exposed credential and place the replacement at a controlled boundary.",
+        "gamma": "That is not a substitute for revoking and removing the leaked secret.",
+        "delta": "Material available to the bundle can be recovered by its recipients.",
+        "beta": "Values shipped to the browser remain accessible."
+      },
+      "reason": "A distributed browser bundle cannot keep a confidential integration secret. Remove the exposed credential and place the replacement at a controlled boundary.",
+      "rubric": [],
+      "topics": [
+        "study-storage"
+      ]
+    },
+    "caller-split": {
+      "anchor": "study-client-context",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "delta": "This ties autonomous workload operation and cancellation to the human credential.",
+        "alpha": "This conflates identities and lifecycle.",
+        "beta": "An unattended scheduler should not depend on a human session or share its credential lifecycle.",
+        "gamma": "The one key collapses their credential boundary even if logs use separate labels."
+      },
+      "reason": "An unattended scheduler should not depend on a human session or share its credential lifecycle.",
+      "rubric": [],
+      "topics": [
+        "study-client-context"
+      ]
+    },
+    "offline-policy": {
+      "anchor": "study-choose-mechanism",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "beta": "The live lookup branch is disabled.",
+        "alpha": "The condition uses withdrawal only when a live lookup is required.",
+        "gamma": "The explicit local branch ignores the live lookup conditions and only checks the expiry bound in this fixture.",
+        "delta": "The comparison is strict."
+      },
+      "reason": "The explicit local branch ignores the live lookup conditions and only checks the expiry bound in this fixture.",
+      "rubric": [],
+      "topics": [
+        "study-choose-mechanism"
+      ]
+    },
+    "migration-record": {
+      "anchor": "study-choose-mechanism",
+      "correct": [],
+      "feedback": {},
+      "reason": "Keep the browser on a shared session and protect state-changing requests. Keep the partner’s opaque reference behind an authenticated, sufficiently fresh issuer check. Give the managed worker its own certificate-backed principal and authorize separately at the service. Verify both in coexistence, legacy denial at cutover, and partner refusal after rollback because routing and grant state are independent. Test the continued managed and portal paths and the expected response when current status is unavailable.",
+      "rubric": [
+        "Identifies separate caller evidence, trust termination, authorization and revocation responsibilities.",
+        "Preserves current grant state across compatibility and rollback routing changes.",
+        "Names healthy and denied probes for both deployment stages and the required lookup failure."
+      ],
+      "topics": [
+        "study-choose-mechanism"
+      ]
+    }
+  }
+}

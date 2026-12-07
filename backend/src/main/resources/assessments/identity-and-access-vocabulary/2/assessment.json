@@ -1,0 +1,401 @@
+{
+  "paper": {
+    "key": "identity-and-access-vocabulary",
+    "release": 2,
+    "readingRelease": 6,
+    "title": "Identity and Access Vocabulary",
+    "context": "Determine what each service can prove about the caller, operation and resource in a fictional case-management system.",
+    "objectives": {
+      "trace-authentication": "Trace a claimed identity through credential verification to an authenticated actor.",
+      "evaluate-access": "Evaluate an access decision for an actor, action and resource using authoritative policy inputs.",
+      "distinguish-actors": "Distinguish the represented actor, the request sender and the principal used by Spring Security.",
+      "assign-responsibility": "Explain who verifies proof, who asserts identity and who guards the protected resource.",
+      "compare-request-paths": "Compare human and workload requests and diagnose a denial without expanding permissions."
+    },
+    "questions": [
+      {
+        "id": "unverified-account",
+        "objective": "trace-authentication",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A signed-out support form names account L-18. The directory finds L-18 and the request contains no other evidence. What can the service attribute to that entry?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "owner": "The author, provided L-18 owns the requested case.",
+          "identity": "The authenticated caller, provided the directory marks L-18 active.",
+          "identified": "The account the request claims to represent.",
+          "transport": "The verified sender of this form, provided it arrived over HTTPS."
+        }
+      },
+      {
+        "id": "sender-on-hop",
+        "objective": "distinguish-actors",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Lee schedules a report in the dashboard. At night the dashboard calls the Archive API using only its verified service credential. What should the Archive API record as the client and principal?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "dashboard": "Client: dashboard. Principal: dashboard-service.",
+          "user": "Client: dashboard. Principal: Lee.",
+          "browser": "Client: Lee’s browser. Principal: dashboard-service.",
+          "archive": "Client: Archive API. Principal: dashboard-service."
+        }
+      },
+      {
+        "id": "granted-action",
+        "objective": "evaluate-access",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A verified worker may create cases in North. A policy evaluation for GET /cases/18 returns DENY at the action check. Which configuration explains that outcome?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "scope": "Case 18 is stored in a neighboring workspace.",
+          "proof": "The verifier rejected the worker’s active credential.",
+          "client": "The worker uses a service rather than a browser to call the API.",
+          "action": "The worker holds case:create and this read requires case:read."
+        }
+      },
+      {
+        "id": "anonymous-context",
+        "objective": "distinguish-actors",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A Spring Security Servlet diagnostic sees the object below with anonymous handling enabled. Which branch correctly protects a route that requires a signed-in human?",
+        "sample": "Authentication type: AnonymousAuthenticationToken\nisAuthenticated(): true\nauthorities: ROLE_ANONYMOUS",
+        "language": "text",
+        "choices": {
+          "flag": "Treat a true authentication flag as a successful sign-in.",
+          "anonymous": "Use a non-anonymous requirement and enforce the human policy.",
+          "role": "Treat ROLE_ANONYMOUS as the ordinary signed-in baseline role.",
+          "display": "Decide from whether getPrincipal() produces a printable account name."
+        }
+      },
+      {
+        "id": "two-policy-inputs",
+        "objective": "evaluate-access",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A North caller has case:read. A lookup returns a case stored in South. This service checks workspace before it constructs the response. Which regression result demonstrates enforcement?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "scope": "The API rejects the operation and the response carries no case fields.",
+          "trace": "The API records a scope denial and returns the case with an audit flag.",
+          "client": "The dashboard hides the case after receiving the response.",
+          "identity": "A second credential check succeeds and returns the case."
+        }
+      },
+      {
+        "id": "validated-session",
+        "objective": "compare-request-paths",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A support console receives a request with the observations below. X-Contact names the person discussed in the case and is supplied by the client. Which input should a caller policy evaluate?",
+        "sample": "Verified browser session: support.ren\nX-Contact: laurel",
+        "language": "text",
+        "choices": {
+          "header": "laurel, because the case concerns Laurel.",
+          "union": "The union of the two users’ authorities.",
+          "browser": "The browser as an anonymous caller until Laurel also signs in.",
+          "session": "support.ren, because the verifier bound the session to Ren."
+        }
+      },
+      {
+        "id": "assertion-handoff",
+        "objective": "assign-responsibility",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An identity provider signs an assertion for a case service. The case service accepts this assertion type directly. Its local rule permits a read only within the principal’s assigned workspace. What belongs in the service boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "provider": "Verify the message and use issuer authentication as the sole access decision.",
+          "mapping": "Accept the subject and defer message validation until after the resource policy.",
+          "api": "Validate the assertion for this service, map its subject, then apply the case rule.",
+          "client": "Let the dashboard verify its own response and forward a subject header."
+        }
+      },
+      {
+        "id": "worker-denial",
+        "objective": "compare-request-paths",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A worker started receiving denials after its directory grants changed. The trace below is authoritative for the stored case and this request. Which observation best identifies the rejecting check?",
+        "sample": "Credential verification: accepted (ingest-service)\nEffective grants: case:write\nRequired grant: case:read\nScope comparison: not reached",
+        "language": "text",
+        "choices": {
+          "team": "Compare the case’s stored workspace with the worker’s membership.",
+          "mapping": "Compare the directory grant change with the required case:read action.",
+          "credential": "Compare the old and new credential validity windows at the verifier.",
+          "schedule": "Compare the permissions of the operators who created the schedule."
+        }
+      },
+      {
+        "id": "audit-attribution",
+        "objective": "distinguish-actors",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The UI, Scheduler and Archive API all log the same request ID. Mira created the schedule. The Scheduler sends its own authenticated request with an unverified X-User note. How should Archive link its read to the earlier event?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "join": "Record the Scheduler principal for the read and correlate it with Mira’s schedule event.",
+          "subject": "Record Mira as the caller and the Scheduler as a transport component.",
+          "id": "Treat the correlation ID as delegated identity proof for both actors.",
+          "archive": "Record the archive service itself as the read caller and retain the X-User note."
+        }
+      },
+      {
+        "id": "scope-correction",
+        "objective": "assign-responsibility",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A verified North worker with case:read can request a case by numeric ID. There is no database row filter. Its policy currently uses the workspace in an input header. What change should a code review require?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "route": "Compare the header with the workspace in the URL before evaluating case:read.",
+          "network": "Require the caller to arrive on a private interface before evaluating case:read.",
+          "issued": "Require a verified North membership and trust the requested workspace label.",
+          "stored": "Compare trusted caller membership with the stored case workspace before release."
+        }
+      },
+      {
+        "id": "downstream-subject",
+        "objective": "distinguish-actors",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The Reporting API authenticates Inez from an assertion intended for Reporting. It calls Storage using its own verified service identity and includes Inez’s customer reference as query data. What can Storage justify?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "upstream": "Use Inez as the principal because the reference describes her.",
+          "single": "Apply Inez’s Storage permissions because both services trust the same provider.",
+          "service": "Authorize reporting-service under Storage policy and treat Inez as the query subject.",
+          "neither": "Refuse to evaluate policy because a service identity cannot be a principal."
+        }
+      },
+      {
+        "id": "write-the-incident-review",
+        "objective": "evaluate-access",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write a short incident review. Explain who acted on each hop, how the API should authorize the read and which regression evidence would justify closing the incident.",
+        "sample": "Rae starts a subscription in a browser. Later subscription-worker presents a verified workload credential to the Case API. The worker has case:read and North membership. Case 32 is stored in East. The API receives a client-supplied requester label of Rae. A support report attributes the rejection to Rae’s failed login.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "unverified-account": {
+      "anchor": "study-credential",
+      "correct": [
+        "identified"
+      ],
+      "feedback": {
+        "owner": "Case ownership says nothing about who sent this request.",
+        "identity": "An active account is not proof that its owner made this request.",
+        "identified": "The lookup identifies the account named by the request. Independent proof is still needed.",
+        "transport": "Ordinary server-authenticated HTTPS authenticates the server to the client. It does not prove this form sender owns L-18."
+      },
+      "reason": "The lookup identifies the account named by the request. Independent proof is still needed.",
+      "rubric": [],
+      "topics": [
+        "study-credential"
+      ]
+    },
+    "sender-on-hop": {
+      "anchor": "study-client",
+      "correct": [
+        "dashboard"
+      ],
+      "feedback": {
+        "dashboard": "The dashboard makes this network call and its own verified credential identifies the service principal.",
+        "user": "Lee created the schedule. This request carries no validated evidence of user delegation.",
+        "browser": "The browser was involved when scheduling the job. It makes no call on this hop.",
+        "archive": "The Archive API receives the request. It is the server for this hop."
+      },
+      "reason": "The dashboard makes this network call and its own verified credential identifies the service principal.",
+      "rubric": [],
+      "topics": [
+        "study-client"
+      ]
+    },
+    "granted-action": {
+      "anchor": "study-authorization",
+      "correct": [
+        "action"
+      ],
+      "feedback": {
+        "scope": "Workspace can cause a separate denial. The observed decision stopped at the action check.",
+        "proof": "The stated verifier result established the worker identity.",
+        "client": "This fixture checks verified identity, an action grant and scope. Client type alone does not explain the action denial.",
+        "action": "An action grant authorizes only its configured action. A create grant does not imply a read in this policy."
+      },
+      "reason": "An action grant authorizes only its configured action. A create grant does not imply a read in this policy.",
+      "rubric": [],
+      "topics": [
+        "study-authorization"
+      ]
+    },
+    "anonymous-context": {
+      "anchor": "study-principal",
+      "correct": [
+        "anonymous"
+      ],
+      "feedback": {
+        "flag": "The flag on this anonymous token does not establish a human identity.",
+        "anonymous": "Spring can represent anonymous access with a non-null object. A non-anonymous gate plus the human policy handles the distinction.",
+        "role": "That role typically denotes anonymous handling. Granting it access would admit the wrong class of caller.",
+        "display": "Display names provide no proof of sign-in and the principal can be an anonymous marker."
+      },
+      "reason": "Spring can represent anonymous access with a non-null object. A non-anonymous gate plus the human policy handles the distinction.",
+      "rubric": [],
+      "topics": [
+        "study-principal"
+      ]
+    },
+    "two-policy-inputs": {
+      "anchor": "study-access-control",
+      "correct": [
+        "scope"
+      ],
+      "feedback": {
+        "scope": "The action grant passes, scope fails, and no protected data is released.",
+        "trace": "Logging the decision cannot compensate for leaking the resource.",
+        "client": "The API has already released the data at that point. A UI filter does not enforce the access boundary.",
+        "identity": "Additional verification does not change the stored scope mismatch."
+      },
+      "reason": "The action grant passes, scope fails, and no protected data is released.",
+      "rubric": [],
+      "topics": [
+        "study-access-control"
+      ]
+    },
+    "validated-session": {
+      "anchor": "study-human-to-service",
+      "correct": [
+        "session"
+      ],
+      "feedback": {
+        "header": "The person discussed in the case is not the authenticated caller.",
+        "union": "Client-supplied identity metadata does not grant permissions.",
+        "browser": "The verified session has already bound the request to a principal.",
+        "session": "Use the verified principal as the caller. Treat Laurel as case data."
+      },
+      "reason": "Use the verified principal as the caller. Treat Laurel as case data.",
+      "rubric": [],
+      "topics": [
+        "study-human-to-service"
+      ]
+    },
+    "assertion-handoff": {
+      "anchor": "study-identity-provider",
+      "correct": [
+        "api"
+      ],
+      "feedback": {
+        "provider": "The validated identity still needs to satisfy local action and resource policy.",
+        "mapping": "Caller policy must not operate on an unvalidated identity statement.",
+        "api": "This establishes a principal from appropriate verified evidence before authorizing the actual resource.",
+        "client": "This design has no trusted, authenticated identity assertion in that header."
+      },
+      "reason": "This establishes a principal from appropriate verified evidence before authorizing the actual resource.",
+      "rubric": [],
+      "topics": [
+        "study-identity-provider"
+      ]
+    },
+    "worker-denial": {
+      "anchor": "study-service-to-service",
+      "correct": [
+        "mapping"
+      ],
+      "feedback": {
+        "team": "That investigation may matter later. Scope was not reached on this evaluation.",
+        "mapping": "The verified worker reached authorization without the required read grant.",
+        "credential": "The verifier accepted the credential. The failure is downstream of authentication.",
+        "schedule": "The worker authenticates in its own right, and the trace shows no user delegation."
+      },
+      "reason": "The verified worker reached authorization without the required read grant.",
+      "rubric": [],
+      "topics": [
+        "study-service-to-service"
+      ]
+    },
+    "audit-attribution": {
+      "anchor": "study-service",
+      "correct": [
+        "join"
+      ],
+      "feedback": {
+        "join": "This preserves both facts at their own boundaries. Correlation alone does not turn a scheduling actor into an authenticated runtime caller.",
+        "subject": "The Archive API has no verified evidence that Mira is the caller at this boundary.",
+        "id": "Correlation ties records together. It does not authenticate a person or grant delegated authority.",
+        "archive": "That substitutes the receiving service for the caller whose evidence was verified."
+      },
+      "reason": "This preserves both facts at their own boundaries. Correlation alone does not turn a scheduling actor into an authenticated runtime caller.",
+      "rubric": [],
+      "topics": [
+        "study-service"
+      ]
+    },
+    "scope-correction": {
+      "anchor": "study-resource-server",
+      "correct": [
+        "stored"
+      ],
+      "feedback": {
+        "route": "Both values come from the request. They do not establish where the case is stored.",
+        "network": "Network position does not establish case ownership or workspace.",
+        "issued": "The caller membership is only one side of the scope comparison. The label is still untrusted.",
+        "stored": "Keep the action grant and enforce resource scope using server-established facts on both sides."
+      },
+      "reason": "Keep the action grant and enforce resource scope using server-established facts on both sides.",
+      "rubric": [],
+      "topics": [
+        "study-resource-server"
+      ]
+    },
+    "downstream-subject": {
+      "anchor": "study-subject",
+      "correct": [
+        "service"
+      ],
+      "feedback": {
+        "upstream": "The reference identifies the subject of the data. It does not authenticate her at Storage.",
+        "single": "A shared provider does not create a delegated identity assertion for this request.",
+        "service": "Reporting is the only verified caller at this boundary. Validated delegation would be a separate mechanism.",
+        "neither": "A configured service identity can be the principal and may receive app-specific grants."
+      },
+      "reason": "Reporting is the only verified caller at this boundary. Validated delegation would be a separate mechanism.",
+      "rubric": [],
+      "topics": [
+        "study-subject"
+      ]
+    },
+    "write-the-incident-review": {
+      "anchor": "study-resource-server",
+      "correct": [],
+      "feedback": {},
+      "reason": "Record Rae as the signed-in actor for subscription creation and subscription-worker as the verified principal for the later API read. The client label carries no delegated identity evidence. Authentication and the read grant passed. The stored East scope causes the authorization refusal in the Case API. Test a verified North worker reading a North case, the East denial with no case data and an unverified request that never reaches policy. Correlate events using safe IDs and verification outcomes without retaining credential values.",
+      "rubric": [
+        "Separates human, client, workload principal and subject of the incoming metadata.",
+        "Uses the actual verifier outcome, action grant and database workspace to identify the rejecting check.",
+        "Names one successful control, two different negative cases and safe cross-hop audit facts."
+      ],
+      "topics": [
+        "study-resource-server",
+        "study-identity",
+        "study-authentication",
+        "study-user",
+        "study-resource",
+        "study-authentication-server"
+      ]
+    }
+  }
+}

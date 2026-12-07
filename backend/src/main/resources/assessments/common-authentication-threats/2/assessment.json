@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "common-authentication-threats",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Common Authentication Threats",
+    "context": "Use sanitized observations and explicit defensive policies. State what the evidence establishes and preserve unknown attribution.",
+    "objectives": {
+      "read-auth-signals": "Distinguish focused guessing, suspected reuse and confirmed credential exposure.",
+      "trace-session-transition": "Verify that sign-in establishes a fresh session identity and logout invalidates it.",
+      "audit-observation": "Preserve diagnostic value without exposing account existence or credential material.",
+      "test-containment": "Separate age, withdrawal and proof requirements in the serving decision.",
+      "verify-auth-contract": "Verify a complete authentication boundary before reopening a protected route."
+    },
+    "questions": [
+      {
+        "id": "exposure-triage",
+        "objective": "read-auth-signals",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An incident owner confirms a workload credential was included in an exported support artifact. What should the service owner do first?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Restrict the artifact and wait to revoke until a protected read is confirmed.",
+          "gamma": "Relocate the artifact into a private evidence archive and leave active credentials unchanged.",
+          "beta": "Restrict the artifact and revoke the exposed credential.",
+          "delta": "Reset the affected operator’s password without altering the workload credential."
+        }
+      },
+      {
+        "id": "unique-passwords",
+        "objective": "read-auth-signals",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A team wants to reduce the effect of a password breach at an unrelated service. Which change addresses password reuse directly?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Use distinct passwords and screen new choices for known compromise.",
+          "beta": "Allow only long passwords while leaving reuse unaffected.",
+          "alpha": "Reduce how long an authenticated session remains active.",
+          "delta": "Rotate the application’s JWT key"
+        }
+      },
+      {
+        "id": "focused-pattern",
+        "objective": "read-auth-signals",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "One account shows a rapidly rising count of failed sign-ins and no success. What is the best immediate interpretation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Attribute the pattern to confirmed password reuse.",
+          "beta": "Treat the failure count as confirmation that the claimed account exists.",
+          "alpha": "Consider focused guessing and check per-account throttling.",
+          "gamma": "A bearer token was replayed"
+        }
+      },
+      {
+        "id": "distributed-review",
+        "objective": "read-auth-signals",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A service sees MFA challenges after unusual password successes across unrelated accounts. What is the sound next step?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Identify the original breach from the cross-account pattern alone.",
+          "delta": "Investigate possible reuse and preserve the required factor gate.",
+          "gamma": "Treat the factor as optional while comparing the successful first-step results.",
+          "alpha": "Treat each password success as proof of full authentication"
+        }
+      },
+      {
+        "id": "leak-scope",
+        "objective": "audit-observation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A token was copied into monitoring data. The gateway stopped recording the field. What additional concern remains?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The change removes earlier copies from downstream archives as well.",
+          "delta": "A readable token proves its signing key is compromised",
+          "gamma": "Protected transport means archived entries cannot contain bearer values.",
+          "beta": "Historical copies may remain and the credential may still work."
+        }
+      },
+      {
+        "id": "bound-proof",
+        "objective": "test-containment",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An API requires proof tied to the client’s certificate. A valid bearer-style credential alone reaches the API under the stated design. What should happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Grant access because the credential was recently issued",
+          "gamma": "Grant access if the token’s text matches a known format",
+          "alpha": "Withhold data until the required proof is verified.",
+          "delta": "Accept any trusted certificate alongside that token."
+        }
+      },
+      {
+        "id": "transition-check",
+        "objective": "trace-session-transition",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A regression suite tests the protection at successful sign-in. Which assertion directly checks the session-identity transition?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The old handle cannot restore the newly authenticated context.",
+          "alpha": "The browser has an HttpOnly cookie before sign-in",
+          "delta": "The server logs the old reference",
+          "beta": "The authenticated response includes the newly issued cookie."
+        }
+      },
+      {
+        "id": "contain-session",
+        "objective": "trace-session-transition",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The service owner confirms an already authenticated browser reference was exposed. What specifically cuts off that reference at the server?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Delete the browser cookie and wait for the server’s idle expiry.",
+          "delta": "Invalidate the affected server record and check that restoration fails.",
+          "alpha": "Set HttpOnly on newly issued cookies",
+          "gamma": "Keep the old session for auditing and change the login response wording."
+        }
+      },
+      {
+        "id": "observable-negative",
+        "objective": "audit-observation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Two login failures have identical JSON and status, but unknown accounts return much faster than wrong evidence. What is the review finding?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The app should document the account status in a public header",
+          "delta": "HTTPS prevents the requesting client from measuring response time.",
+          "beta": "Status and body equality make timing irrelevant to the public contract.",
+          "alpha": "The timing difference can still disclose account existence."
+        }
+      },
+      {
+        "id": "telemetry-shape",
+        "objective": "audit-observation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A team needs to investigate sign-in failures across a gateway and API. Which event shape best balances diagnosis and confidentiality?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Record correlation ID, time and a restricted diagnostic category.",
+          "delta": "Capture every failed form as a screenshot for debugging.",
+          "alpha": "Retain full headers in encrypted telemetry and restrict the viewer group.",
+          "gamma": "The session cookie with a visible account name"
+        }
+      },
+      {
+        "id": "deadline-and-state",
+        "objective": "test-containment",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Read the Java fixture. The current state is available and unrevoked, but now.equals(expiry) is true. What follows?",
+        "sample": "return now.isBefore(expiry) && stateAvailable && !revoked;",
+        "language": "java",
+        "choices": {
+          "delta": "Refuse only because one nanosecond must be added to now",
+          "gamma": "Refuse because the deadline is exclusive.",
+          "beta": "Accept if a previously required factor is already verified.",
+          "alpha": "Accept because the current state lookup found no revocation."
+        }
+      },
+      {
+        "id": "reopen-contract",
+        "objective": "verify-auth-contract",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write the reopening decision. Identify what the evidence establishes, contain the affected credential, and explain what verification is required before allowing protected work again.",
+        "sample": "A support artifact included one live session credential. A subsequent read used that record, but the individual behind the request is unknown. The login service also builds a full principal after a correct password while the required factor is still pending. Two public failure paths expose different wording.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "exposure-triage": {
+      "anchor": "study-credential-theft",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "Exposure establishes enough reason to contain an active credential even if misuse is still unconfirmed.",
+        "gamma": "Moving the artifact does not make a copied live credential unusable.",
+        "beta": "Contain the copy and close the live capability independently. Preserve safe audit evidence and verify that the serving path refuses the affected credential.",
+        "delta": "The exposed material belongs to an integration. Changing a human password does not cancel that credential."
+      },
+      "reason": "Contain the copy and close the live capability independently. Preserve safe audit evidence and verify that the serving path refuses the affected credential.",
+      "rubric": [],
+      "topics": [
+        "study-credential-theft"
+      ]
+    },
+    "unique-passwords": {
+      "anchor": "study-password-reuse",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "Unique credentials limit reuse across services. Screening helps keep known compromised values out.",
+        "beta": "Long reused credentials can still cross service boundaries after disclosure.",
+        "alpha": "This bounds session exposure, but it does not reduce password reuse across services.",
+        "delta": "The affected control is the user’s password."
+      },
+      "reason": "Unique credentials limit reuse across services. Screening helps keep known compromised values out.",
+      "rubric": [],
+      "topics": [
+        "study-password-reuse"
+      ]
+    },
+    "focused-pattern": {
+      "anchor": "study-brute-force",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "delta": "A concentration of failed attempts alone does not establish that the values were previously exposed.",
+        "beta": "A system may record attempts against an identifier it does not recognize.",
+        "alpha": "The failures are consistent with guessing. They justify defensive review without establishing an actor or source.",
+        "gamma": "No token evidence was described."
+      },
+      "reason": "The failures are consistent with guessing. They justify defensive review without establishing an actor or source.",
+      "rubric": [],
+      "topics": [
+        "study-brute-force"
+      ]
+    },
+    "distributed-review": {
+      "anchor": "study-stuffing",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "beta": "Aggregates can motivate investigation without attributing a source.",
+        "delta": "Unusual partial successes justify correlation with redacted defensive evidence. MFA challenges are not proof of completed authentication.",
+        "gamma": "That introduces unauthorized access rather than preserving the required policy.",
+        "alpha": "A later factor still gates full authentication."
+      },
+      "reason": "Unusual partial successes justify correlation with redacted defensive evidence. MFA challenges are not proof of completed authentication.",
+      "rubric": [],
+      "topics": [
+        "study-stuffing"
+      ]
+    },
+    "leak-scope": {
+      "anchor": "study-token-leakage",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "A capture change affects new records; historical storage has separate retention and access policies.",
+        "delta": "Disclosure of a token does not prove loss of the private key.",
+        "gamma": "TLS protects the connection and cannot undo endpoint-side capture.",
+        "beta": "Redacting future logs does not revoke an existing token or remove earlier copies. Investigate both state and retention."
+      },
+      "reason": "Redacting future logs does not revoke an existing token or remove earlier copies. Investigate both state and retention.",
+      "rubric": [],
+      "topics": [
+        "study-token-leakage"
+      ]
+    },
+    "bound-proof": {
+      "anchor": "study-replay",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "Freshness alone does not establish possession proof.",
+        "gamma": "Representation does not prove identity.",
+        "alpha": "Under the named policy a token alone cannot satisfy holder proof. Keep the binding check at the serving boundary.",
+        "delta": "The certificate must satisfy the required binding, not only a general trust check."
+      },
+      "reason": "Under the named policy a token alone cannot satisfy holder proof. Keep the binding check at the serving boundary.",
+      "rubric": [],
+      "topics": [
+        "study-replay"
+      ]
+    },
+    "transition-check": {
+      "anchor": "study-fixation",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "Check that the identifier changed and that the old one no longer binds to the authenticated record.",
+        "alpha": "Cookie accessibility does not confirm rotation.",
+        "delta": "Logging secrets worsens exposure and does not validate rotation.",
+        "beta": "That checks the new value, but the old handle may remain usable without a negative test."
+      },
+      "reason": "Check that the identifier changed and that the old one no longer binds to the authenticated record.",
+      "rubric": [],
+      "topics": [
+        "study-fixation"
+      ]
+    },
+    "contain-session": {
+      "anchor": "study-hijacking",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "beta": "The old server-side association stays usable in the meantime.",
+        "delta": "Browser cookie settings and local deletion cannot revoke a copied live handle.",
+        "alpha": "That limits script access, but does not withdraw a current server-side record.",
+        "gamma": "The response wording has no effect on the stored session."
+      },
+      "reason": "Browser cookie settings and local deletion cannot revoke a copied live handle.",
+      "rubric": [],
+      "topics": [
+        "study-hijacking"
+      ]
+    },
+    "observable-negative": {
+      "anchor": "study-enumeration",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "gamma": "That would disclose the information directly.",
+        "delta": "HTTPS secures the connection and does not hide duration from its endpoints.",
+        "beta": "Timing is observable independently of status and body.",
+        "alpha": "Consistent bodies alone do not remove an externally observable difference in execution."
+      },
+      "reason": "Consistent bodies alone do not remove an externally observable difference in execution.",
+      "rubric": [],
+      "topics": [
+        "study-enumeration"
+      ]
+    },
+    "telemetry-shape": {
+      "anchor": "study-logging",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "beta": "These fields support joining events without storing authenticators. Keep the diagnostic reason access-controlled.",
+        "delta": "Form images can include personal information and credential material beyond diagnostic needs.",
+        "alpha": "Encryption at rest does not make raw credentials necessary or remove access risk.",
+        "gamma": "The session reference is itself sensitive evidence."
+      },
+      "reason": "These fields support joining events without storing authenticators. Keep the diagnostic reason access-controlled.",
+      "rubric": [],
+      "topics": [
+        "study-logging"
+      ]
+    },
+    "deadline-and-state": {
+      "anchor": "study-expiration",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "delta": "No adjustment is needed to evaluate equality.",
+        "gamma": "The Java predicate uses isBefore, which is false when both instants are equal.",
+        "beta": "Verified factors do not override expiry of the evidence.",
+        "alpha": "A favorable state check does not override the independent deadline."
+      },
+      "reason": "The Java predicate uses isBefore, which is false when both instants are equal.",
+      "rubric": [],
+      "topics": [
+        "study-expiration"
+      ]
+    },
+    "reopen-contract": {
+      "anchor": "study-broken-flow",
+      "correct": [],
+      "feedback": {},
+      "reason": "Restrict the artifact and invalidate the single affected session across serving nodes. Keep redacted provenance and acknowledge that the read does not attribute a person. Delay the authenticated principal until all required factors complete and enforce authorization on the protected operation. Align public failure behavior, keep restricted reason categories, and test unknown account, rejected primary evidence, pending or rejected second factor, a revoked handle and a properly authenticated success. Observe response, data and server-side state and investigate timing and retention separately.",
+      "rubric": [
+        "Separates established exposure and session use from unknown attribution.",
+        "Contains the server-side record and prevents premature principal promotion.",
+        "Specifies public and restricted evidence and positive and negative acceptance tests."
+      ],
+      "topics": [
+        "study-missing-revocation",
+        "study-broken-flow"
+      ]
+    }
+  }
+}

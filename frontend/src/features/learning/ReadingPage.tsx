@@ -218,6 +218,11 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
 
   const studio = missions[0] === 'compare-client-paths'
   const compactTools = missions[0] === 'stage-repository-artifacts' || missions[0] === 'assemble-boot-layer-bench'
+    || missions[0] === 'send-identity-evidence' || missions[0] === 'shape-export-perimeter'
+    || missions[0] === 'capture-report-exchanges' || missions[0] === 'observe-session-cookie-and-record'
+    || missions[0] === 'route-access-and-renewal'
+    || missions[0] === 'inspect-protected-jwt-bytes'
+    || missions[0] === 'fit-mechanisms-to-client-boundaries' || missions[0] === 'correlate-auth-incident-evidence'
   return <div ref={reader} className={'reading-page' + (missionMode ? ' mx-reader' : '')}
     data-lab={studio ? 'onboarding-studio' : labStyle} data-west-quay={missions.includes('west-quay-connection-atlas') || undefined}
     data-compact-tools={compactTools || undefined}>

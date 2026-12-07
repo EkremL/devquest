@@ -33,9 +33,9 @@ class LessonPackageTest {
         var manifest = lesson.getManifest();
         assertThat(manifest.getBinding().getModuleTitle()).isEqualTo("Module 1 — Authentication Foundations");
         assertThat(manifest.getBinding().getSessionTitle()).isEqualTo("Session 1.1 — Identity and Access Vocabulary");
-        assertThat(manifest.getRelease()).isEqualTo(5);
+        assertThat(manifest.getRelease()).isEqualTo(6);
         assertThat(lesson.getSections()).hasSize(6);
-        for (int release : new int[]{1, 2, 3, 4}) {
+        for (int release : new int[]{1, 2, 3, 4, 5}) {
             var archived = packages.releases(release).stream()
                     .filter(candidate -> manifest.getKey().equals(candidate.getManifest().getKey()))
                     .findFirst().orElseThrow();
@@ -57,6 +57,10 @@ class LessonPackageTest {
                 .filter(block -> block.getVisual() != null).map(block -> block.getVisual().getLayout()))
                 .containsExactly("trace", "comparison", "flow", "stepper", "trace");
         assertThat(lesson.getSections().stream().flatMap(chapter -> chapter.getBlocks().stream())
+                .filter(block -> "mission".equals(block.getKind())).map(LessonPackage.Block::getText))
+                .containsExactly("send-identity-evidence", "inspect-context", "decide-access", "trace-boundary", "attribute-request", "reconstruct-night-dispatch");
+        var archivedInteractive = packages.releases(5).stream().filter(candidate -> manifest.getKey().equals(candidate.getManifest().getKey())).findFirst().orElseThrow();
+        assertThat(archivedInteractive.getSections().stream().flatMap(chapter -> chapter.getBlocks().stream())
                 .filter(block -> "mission".equals(block.getKind())).map(LessonPackage.Block::getText))
                 .containsExactly("verify-evidence", "inspect-context", "decide-access", "trace-boundary", "attribute-request", "review-request");
         assertThat(manifest.getTopics()).extracting(LessonPackage.Topic::getSourceLabel).containsExactly(
@@ -90,12 +94,12 @@ class LessonPackageTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"security-philosophy, 12, 5", "http-authentication-basics, 11, 6", "stateful-authentication, 15, 7"})
-    void interactiveLaboratoriesPreserveThePublishedTopicAndChapterIdentities(String key, int topics, int missions) {
+    @CsvSource({"security-philosophy, 3, 12, 5", "http-authentication-basics, 3, 11, 6", "stateful-authentication, 3, 15, 7"})
+    void interactiveLaboratoriesPreserveThePublishedTopicAndChapterIdentities(String key, int release, int topics, int missions) {
         var packages = new LessonPackage(new ObjectMapper());
         var active = packages.published().stream().filter(lesson -> key.equals(lesson.getManifest().getKey())).findFirst().orElseThrow();
         var archive = packages.releases(1).stream().filter(lesson -> key.equals(lesson.getManifest().getKey())).findFirst().orElseThrow();
-        assertThat(active.getManifest().getRelease()).isEqualTo(2);
+        assertThat(active.getManifest().getRelease()).isEqualTo(release);
         assertThat(active.getManifest().getBinding()).isEqualTo(archive.getManifest().getBinding());
         assertThat(active.getManifest().getTopics()).hasSize(topics).isEqualTo(archive.getManifest().getTopics());
         assertThat(active.getSections()).hasSize(missions).allSatisfy(section ->

@@ -1,0 +1,410 @@
+{
+  "paper": {
+    "key": "stateless-and-token-based-authentication",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Stateless and Token-Based Authentication",
+    "context": "Compare resource verification, renewal and withdrawal in a fictional report system. Each scenario states which authority can be consulted.",
+    "objectives": {
+      "place-credentials": "Trace issuer, access and refresh responsibilities across requests.",
+      "validate-evidence": "Choose trustworthy validation inputs for opaque and self-contained evidence.",
+      "manage-lifecycle": "Reason about expiry, withdrawal, rotation and reuse.",
+      "design-state-boundaries": "Design where authentication and grant state are checked for operational guarantees."
+    },
+    "questions": [
+      {
+        "id": "independent-request",
+        "objective": "place-credentials",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A resource instance handles each request using evidence sent on that request. It still loads a report from a database. Which property describes its request authentication?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The instance needs a login session because it reads application data.",
+          "delta": "A cancelled grant is visible immediately on every instance.",
+          "beta": "No prior client login state is required on that instance.",
+          "gamma": "It no longer needs to authenticate after the first successful request."
+        }
+      },
+      {
+        "id": "reference-validation",
+        "objective": "validate-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The API receives a random-looking credential issued as an opaque reference. The configured authorization server exposes an authenticated lookup. Where should the API learn its current active status?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "An authenticated issuer introspection response.",
+          "alpha": "From the length and alphabet of the reference.",
+          "beta": "A previous successful response for the same report and reference.",
+          "delta": "The active status of the API’s connection to the issuer."
+        }
+      },
+      {
+        "id": "choose-target",
+        "objective": "place-credentials",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A client has an expired access token and a still-valid refresh credential. The documented contract accepts the refresh credential at the issuer only. What should the client do before retrying a protected GET?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Present the refresh credential to the protected GET.",
+          "alpha": "Renew at the issuer and send the new access token to the API.",
+          "gamma": "Send the expired token to the API and ask it to extend the grant.",
+          "delta": "Present the refresh credential alongside the expired token on the protected GET."
+        }
+      },
+      {
+        "id": "expiry-edge",
+        "objective": "manage-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A valid local access credential expires at second 300, with no clock leeway. At now=300 the application evaluates the following guard. What must happen?",
+        "sample": "return now.isBefore(expiresAt);",
+        "language": "java",
+        "choices": {
+          "alpha": "It passes until the clock reaches 301.",
+          "gamma": "It passes until the next full second because the timestamp is rounded.",
+          "beta": "It passes if the trusted issuer’s network is reachable.",
+          "delta": "It fails at the boundary."
+        }
+      },
+      {
+        "id": "verify-claims",
+        "objective": "validate-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A protected API receives a signed, correctly shaped token whose audience identifies another service. Signing keys are trusted by both services. Which decision is justified?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Refuse the token because its audience excludes this API.",
+          "alpha": "Accept it if the signature verifies under the shared issuer.",
+          "delta": "Accept if both APIs expose the same scope name.",
+          "gamma": "Accept after mapping the subject to a local report account."
+        }
+      },
+      {
+        "id": "respect-issuer",
+        "objective": "place-credentials",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An issuer is asked for a broader access scope than the approved grant permits. Its policy requires explicit approval for new scopes. What should issuance use?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Let the receiving API infer a permitted scope from the requested operation.",
+          "gamma": "Copy the widest scope from a previously issued credential for this client.",
+          "alpha": "Issue for the approved scope and intended resource.",
+          "beta": "The requested scope if the existing client authenticated."
+        }
+      },
+      {
+        "id": "lookup-failure",
+        "objective": "design-state-boundaries",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An opaque-token API requires current introspection. Its issuer times out and no cache is authorized. Which diagnostic statement and decision fit the evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The issuer declared the token inactive. Return the configured refusal.",
+          "delta": "Accept claims submitted by the client until the issuer responds again.",
+          "gamma": "Withhold data and report that introspection is unavailable.",
+          "beta": "The token is active because it was accepted yesterday."
+        }
+      },
+      {
+        "id": "rotate-and-confirm",
+        "objective": "manage-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A legitimate client refreshes once and gets a replacement handle. Its first exchange committed, but its response was lost. The issuer models strict one-time rotation with family closure on a retired handle. What can happen if the client reuses that handle?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Create a second independent grant for the retrying client.",
+          "delta": "Reject the retired handle and close its family under the stated policy.",
+          "beta": "It succeeds because the client did not receive the response.",
+          "gamma": "Continue the family until its next successful refresh."
+        }
+      },
+      {
+        "id": "withdrawal-gap",
+        "objective": "manage-lifecycle",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An issuer cancels a grant. An API independently accepts a valid self-contained access token for another two minutes and has no revocation feed. What change satisfies an immediate withdrawal requirement?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Shorten future credentials to one minute with the same validation design.",
+          "gamma": "Rotate refresh evidence so the issuer refuses any new access issuance.",
+          "delta": "Keep the local verifier and ask legitimate clients to delete their copies.",
+          "beta": "Consult current authoritative grant state before releasing data."
+        }
+      },
+      {
+        "id": "ttl-diagnosis",
+        "objective": "design-state-boundaries",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An API verifies tokens locally using trusted keys. Operations rotate those keys, and a refresh service tracks grants in a database. A reviewer says the architecture has no security state. What is the precise correction?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Local admission avoids login-session lookup. Issuer and key state remain.",
+          "delta": "Replacing the API process refreshes all grants automatically.",
+          "gamma": "Local signature verification requires a session for the subject on the API.",
+          "beta": "Local verification proves the database is unnecessary everywhere."
+        }
+      },
+      {
+        "id": "contain-exposure",
+        "objective": "manage-lifecycle",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Audit reports indicate a live bearer access credential was accidentally exposed. This API locally recognizes it until expiry and does not consult the issuer. Which response describes containment honestly?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Revoke only the refresh handle and announce that API access ended immediately.",
+          "gamma": "Close the exposure and use an effective resource-side cutoff if required.",
+          "beta": "Wait for expiry and leave the exposure source unchanged.",
+          "delta": "Rotate only the renewal credential and shorten the next access lifetime."
+        }
+      },
+      {
+        "id": "review-dispatch",
+        "objective": "design-state-boundaries",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write a release recommendation. Describe the grant and credential path, distinguish cancellation from expiration, and specify a dependency-failure response and regression evidence.",
+        "sample": "The report API instances share no login session. Current certificates can validate self-contained access credentials locally. The issuer owns refresh. The contract now requires a selected grant cancellation to prevent the next protected read, including while the status service is unavailable.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "independent-request": {
+      "anchor": "study-stateless-request",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "Reading application data says nothing about how authentication state is established.",
+        "delta": "Revocation visibility depends on the verification policy and freshness. Stateless request handling alone does not guarantee it.",
+        "beta": "The request carries its own evidence. Business storage and verifier dependencies are separate from per-client login state.",
+        "gamma": "Each request needs its own accepted evidence."
+      },
+      "reason": "The request carries its own evidence. Business storage and verifier dependencies are separate from per-client login state.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-request",
+        "study-state-boundaries"
+      ]
+    },
+    "reference-validation": {
+      "anchor": "study-opaque",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "The trusted issuer can report whether its opaque reference is active for this use.",
+        "alpha": "Presentation format has no active-state semantics.",
+        "beta": "Prior acceptance cannot establish current status when the contract expects a fresh lookup.",
+        "delta": "Transport readiness does not establish whether this particular token remains active."
+      },
+      "reason": "The trusted issuer can report whether its opaque reference is active for this use.",
+      "rubric": [],
+      "topics": [
+        "study-opaque",
+        "study-introspection"
+      ]
+    },
+    "choose-target": {
+      "anchor": "study-refresh",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "The resource does not accept refresh evidence.",
+        "alpha": "Refresh evidence belongs to the issuer. The resource API validates access evidence for its own use.",
+        "gamma": "The stated API is a resource and does not renew access evidence.",
+        "delta": "Sending both would disclose renewal evidence at the wrong boundary."
+      },
+      "reason": "Refresh evidence belongs to the issuer. The resource API validates access evidence for its own use.",
+      "rubric": [],
+      "topics": [
+        "study-refresh",
+        "study-access"
+      ]
+    },
+    "expiry-edge": {
+      "anchor": "study-expiration",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "alpha": "The exact expiry instant is already excluded.",
+        "gamma": "The fixture gives the exact deadline and assumes zero leeway.",
+        "beta": "Transport availability cannot change the local expiration predicate.",
+        "delta": "isBefore is false when both instants are equal."
+      },
+      "reason": "isBefore is false when both instants are equal.",
+      "rubric": [],
+      "topics": [
+        "study-expiration"
+      ]
+    },
+    "verify-claims": {
+      "anchor": "study-validation",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "beta": "A valid signature under a trusted issuer does not bind a token to an unintended audience.",
+        "alpha": "Integrity does not establish token applicability.",
+        "delta": "Scope describes permitted operations. Identical scope spelling does not make audiences interchangeable.",
+        "gamma": "A local account does not correct a mismatch in the token’s intended receiver."
+      },
+      "reason": "A valid signature under a trusted issuer does not bind a token to an unintended audience.",
+      "rubric": [],
+      "topics": [
+        "study-validation",
+        "study-self-contained"
+      ]
+    },
+    "respect-issuer": {
+      "anchor": "study-issuance",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "delta": "The issuer should not issue a broader credential under the stated policy.",
+        "gamma": "An earlier issuance does not establish approval for this grant and resource.",
+        "alpha": "Client authentication does not replace grant checks. Keep issuance within approved authorization.",
+        "beta": "Client identity does not approve wider access."
+      },
+      "reason": "Client authentication does not replace grant checks. Keep issuance within approved authorization.",
+      "rubric": [],
+      "topics": [
+        "study-issuance",
+        "study-access"
+      ]
+    },
+    "lookup-failure": {
+      "anchor": "study-introspection",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "alpha": "No issuer decision was received.",
+        "delta": "Those claims were not verified with the configured authority.",
+        "gamma": "No live decision is available. The configured service-error path retains the security boundary.",
+        "beta": "Historic acceptance does not satisfy the current lookup rule."
+      },
+      "reason": "No live decision is available. The configured service-error path retains the security boundary.",
+      "rubric": [],
+      "topics": [
+        "study-introspection",
+        "study-revocation"
+      ]
+    },
+    "rotate-and-confirm": {
+      "anchor": "study-rotation",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "alpha": "That would treat reused evidence as permission to create a new grant.",
+        "delta": "The committed exchange already retired the old handle. The issuer cannot infer from a second presentation that the first response was lost.",
+        "beta": "The issuer already committed the rotation.",
+        "gamma": "That contradicts the explicit one-time rotation and reuse response."
+      },
+      "reason": "The committed exchange already retired the old handle. The issuer cannot infer from a second presentation that the first response was lost.",
+      "rubric": [],
+      "topics": [
+        "study-rotation",
+        "study-replay"
+      ]
+    },
+    "withdrawal-gap": {
+      "anchor": "study-revocation",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "Existing valid credentials can still be accepted. Shorter expiry bounds a window.",
+        "gamma": "That can stop future renewal without changing acceptance of an already issued access token.",
+        "delta": "Client deletion cannot force every holder of existing bearer evidence to stop using it.",
+        "beta": "A fresh decision adds the withdrawal signal to the actual protected read."
+      },
+      "reason": "A fresh decision adds the withdrawal signal to the actual protected read.",
+      "rubric": [],
+      "topics": [
+        "study-revocation",
+        "study-state-boundaries"
+      ]
+    },
+    "ttl-diagnosis": {
+      "anchor": "study-state-boundaries",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "alpha": "The issuer stores grants, and verifier key material and configuration remain security state.",
+        "delta": "A restart does not rewrite the issuer’s grants or invalidate otherwise acceptable credentials.",
+        "gamma": "A protected self-contained credential may be validated without an API login session.",
+        "beta": "The issuer still needs its grant state."
+      },
+      "reason": "The issuer stores grants, and verifier key material and configuration remain security state.",
+      "rubric": [],
+      "topics": [
+        "study-state-boundaries",
+        "study-self-contained"
+      ]
+    },
+    "contain-exposure": {
+      "anchor": "study-replay",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "alpha": "The current API acceptance path does not learn of that action.",
+        "gamma": "Prevent further disclosure and replacement issuance as needed. A local verifier needs an actual revocation control for immediate cutoff of existing tokens.",
+        "beta": "Remove the source and handle incident containment separately.",
+        "delta": "That improves future credentials but does not end use of this existing one."
+      },
+      "reason": "Prevent further disclosure and replacement issuance as needed. A local verifier needs an actual revocation control for immediate cutoff of existing tokens.",
+      "rubric": [],
+      "topics": [
+        "study-replay",
+        "study-revocation"
+      ]
+    },
+    "review-dispatch": {
+      "anchor": "study-state-boundaries",
+      "correct": [],
+      "feedback": {},
+      "reason": "Issue bounded access evidence for the intended resource. Keep refresh and rotation at the issuer. The resource validates the credential and requires a fresh grant decision for the protected read. Cancellation is a policy update before the normal expiry; fresh checks make it visible. On authority outage withhold the data and report unavailability rather than asserting an inactive decision. Test a healthy grant, read before and after cancellation, the exact expiry boundary, and a status timeout with no data emitted.",
+      "rubric": [
+        "Separates renewal, access validation and actual authorization by component.",
+        "Names the fresh decision required by the withdrawal guarantee and a safe outage response.",
+        "Includes healthy, withdrawn, exact-expiry and unavailable regression observations."
+      ],
+      "topics": [
+        "study-state-boundaries",
+        "study-validation",
+        "study-introspection",
+        "study-issuance",
+        "study-rotation",
+        "study-revocation"
+      ]
+    }
+  }
+}

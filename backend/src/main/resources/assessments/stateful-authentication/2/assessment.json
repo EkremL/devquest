@@ -1,0 +1,419 @@
+{
+  "paper": {
+    "key": "stateful-authentication",
+    "release": 2,
+    "readingRelease": 3,
+    "title": "Stateful Authentication",
+    "context": "Use browser cookie observations, server records and relevant Java behavior to diagnose fictional roster sessions.",
+    "objectives": {
+      "model-session-state": "Distinguish browser-held session identifiers from server-held authentication state.",
+      "trace-session-lifecycle": "Trace session creation, lookup, expiry and logout through a Java servlet application.",
+      "design-session-storage": "Explain how multiple application instances share session state and handle missing or unavailable state.",
+      "protect-session-credentials": "Choose session identifier rotation, storage controls and cookie attributes for their distinct security purposes."
+    },
+    "questions": [
+      {
+        "id": "where-authentication-lives",
+        "objective": "model-session-state",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A scheduling app returns a cookie after verifying a user. The cookie has an opaque random-looking value and the application uses a server-side session store. Which state must remain readable on the next request to restore the signed-in identity?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "The verified password kept in the browser for each subsequent request.",
+          "delta": "The cookie attributes repeated by the browser on each request.",
+          "gamma": "The live session record and its saved security context.",
+          "alpha": "The response body of the original login saved by the browser."
+        }
+      },
+      {
+        "id": "lookup-without-creation",
+        "objective": "trace-session-lifecycle",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A metrics filter needs to detect an existing session for this request while keeping public traffic from allocating session records. Which Servlet call fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "request.getRequestedSessionId() != null",
+          "alpha": "request.getSession(false)",
+          "beta": "request.getSession(true)",
+          "gamma": "request.getSession()"
+        }
+      },
+      {
+        "id": "read-httponly",
+        "objective": "protect-session-credentials",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A same-origin browser script cannot read an HttpOnly session cookie through document.cookie. The cookie otherwise matches a same-origin HTTPS request made by that script. What should the tester observe?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "The matching request may still carry the cookie.",
+          "beta": "The browser changes the request to a top-level navigation.",
+          "alpha": "The browser suppresses the cookie on script-initiated requests.",
+          "gamma": "The browser attaches the cookie name while redacting its value."
+        }
+      },
+      {
+        "id": "save-custom-login-context",
+        "objective": "trace-session-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A custom sign-in handler in a Spring Security 7.1 application verifies the operator and sets authentication in SecurityContextHolder. The current request sees the identity. The next request presents a valid session cookie but restores no context. The app uses explicit save with a session-backed repository. Which change directly addresses this failure?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Increase the browser cookie lifetime and reissue the same identifier.",
+          "delta": "Keep subsequent requests on the node that performed authentication.",
+          "gamma": "Create the session earlier, before the handler receives the verified identity.",
+          "beta": "Save the context through the configured SecurityContextRepository."
+        }
+      },
+      {
+        "id": "absolute-boundary",
+        "objective": "trace-session-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The roster policy expires at 15 minutes idle or 8 hours after authentication, whichever comes first. Login was at 08:00 and the last server-recorded activity was at 15:59. At exactly 16:00 the browser presents its matching cookie. What follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Allow the read because the most recent activity was one minute ago.",
+          "alpha": "Reject the read at the eight-hour limit.",
+          "delta": "Renew both deadlines on the new request because the cookie still matches.",
+          "gamma": "The session stays usable if the cookie has no Max-Age."
+        }
+      },
+      {
+        "id": "server-side-logout",
+        "objective": "trace-session-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "After a logout request the browser deletes its cookie. A controlled server-side test still finds the corresponding authenticated session record valid. What should the logout change do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Invalidate the session and clear the saved and current context.",
+          "alpha": "Change the cookie path to / so the browser can delete more state.",
+          "delta": "Expire the cookie again when the browser reaches the sign-in page.",
+          "beta": "Reduce the idle timeout while retaining the old authenticated record."
+        }
+      },
+      {
+        "id": "after-provider-return",
+        "objective": "protect-session-credentials",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A browser returns from another site via a top-level HTTPS GET. The application requires its host-only pre-login cookie on that request and wants normal cross-site subresource requests to omit it. Assume supported modern browser behavior and no extra privacy restrictions. Which explicit SameSite value satisfies the stated delivery policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "None with Secure",
+          "alpha": "Strict",
+          "beta": "Lax",
+          "delta": "Omit SameSite and specify Secure."
+        }
+      },
+      {
+        "id": "different-node-after-rollout",
+        "objective": "design-session-storage",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Node A uses process-local session storage. Node B runs the same build and can serve an authorized roster request only after its own sign-in. The deployment must allow a live session created on A to continue on B without affinity. Which architecture satisfies that requirement?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Route each browser to whichever node processed login.",
+          "delta": "Use a compatible shared session repository for both nodes.",
+          "alpha": "Give both nodes the same cookie name and independent local stores.",
+          "beta": "Replicate the account database and keep session records process-local."
+        }
+      },
+      {
+        "id": "identity-boundary-ledger",
+        "objective": "protect-session-credentials",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A test ledger shows an existing anonymous session, then accepted evidence, then authenticated state saved under the same session identifier. The cookie's flags are correct. What needs to change at the sign-in boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Keep the identifier but shorten the cookie's client lifetime.",
+          "gamma": "Start a second authenticated record and leave both IDs associated with it.",
+          "delta": "Narrow the cookie path but leave the authenticated record under the old ID.",
+          "alpha": "Rotate the session ID at sign-in and retire the old handle."
+        }
+      },
+      {
+        "id": "respond-to-session-exposure",
+        "objective": "protect-session-credentials",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A restricted support export accidentally included a live authenticated session identifier. Logs show no password disclosure. Which immediate action cuts off use of that exposed credential across application nodes?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Revoke the affected record in the shared store and require sign-in again.",
+          "gamma": "Remove the support export and preserve the session to avoid interruption.",
+          "alpha": "Add a second check at browser delivery while leaving existing records valid.",
+          "delta": "Enable sign-in rotation for future sessions only."
+        }
+      },
+      {
+        "id": "unavailable-is-not-a-miss",
+        "objective": "design-session-storage",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Every node uses a single shared session repository. A protected roster request includes the expected cookie. The repository reports a timeout, and the request has no other accepted authentication evidence. Which handling preserves the stated security policy and gives operations useful evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Reuse a process-local identity from a previous request with that ID.",
+          "gamma": "Withhold the roster and distinguish a timeout from a record miss.",
+          "delta": "Redirect to sign-in and mark the stored record as expired.",
+          "beta": "Consider the session valid because the cookie reached the application."
+        }
+      },
+      {
+        "id": "review-the-roster-session",
+        "objective": "trace-session-lifecycle",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write a rollout review. Use the evidence below to explain the intermittent response, identify the logout defect and propose checks for independent lookup, idle and absolute limits, timeout and safe diagnostics.",
+        "sample": "A recent login on node A issues an eligible ROSTER_SESSION cookie. The same browser sends it before expiry to A and B. A restores the operator; B reports a local repository miss. Later browser logout removes the cookie, but a controlled verifier still finds the original record authenticated on A.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "where-authentication-lives": {
+      "anchor": "study-server-side-state",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "beta": "With sessions, the browser presents the opaque handle rather than the password on later requests.",
+        "delta": "The request carries the cookie pair. Attributes govern browser delivery and do not restore server context.",
+        "gamma": "The cookie selects a server record. Restoring authentication requires that record and the configured saved context.",
+        "alpha": "A historical browser response does not restore the current server-side security context."
+      },
+      "reason": "The cookie selects a server record. Restoring authentication requires that record and the configured saved context.",
+      "rubric": [],
+      "topics": [
+        "study-server-side-state",
+        "study-session-identifiers",
+        "study-session-cookies"
+      ]
+    },
+    "lookup-without-creation": {
+      "anchor": "study-session-lookup",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "delta": "This checks for an identifier supplied with the request. It does not prove an existing valid session.",
+        "alpha": "It returns a valid existing session or null without creation.",
+        "beta": "This can allocate a new session on a miss.",
+        "gamma": "The no-argument call can allocate too."
+      },
+      "reason": "It returns a valid existing session or null without creation.",
+      "rubric": [],
+      "topics": [
+        "study-session-lookup",
+        "study-session-creation"
+      ]
+    },
+    "read-httponly": {
+      "anchor": "study-cookie-httponly",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "delta": "HttpOnly limits script-facing access through document.cookie while allowing the browser to attach a matching cookie.",
+        "beta": "The flag does not change how the request was initiated.",
+        "alpha": "Script access to the value and eligibility for delivery are distinct browser checks.",
+        "gamma": "A matching cookie includes its value in the request. HttpOnly is not a network redaction."
+      },
+      "reason": "HttpOnly limits script-facing access through document.cookie while allowing the browser to attach a matching cookie.",
+      "rubric": [],
+      "topics": [
+        "study-cookie-httponly",
+        "study-cookie-attributes"
+      ]
+    },
+    "save-custom-login-context": {
+      "anchor": "study-session-creation",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "The next request already sends a valid handle. The problem is the missing context in the record.",
+        "delta": "The premise uses one node already. Affinity cannot save the context.",
+        "gamma": "A record alone does not persist the authenticated context. It must be saved when available.",
+        "beta": "With the stated explicit-save configuration, setting the current holder alone does not persist the context to the next request."
+      },
+      "reason": "With the stated explicit-save configuration, setting the current holder alone does not persist the context to the next request.",
+      "rubric": [],
+      "topics": [
+        "study-session-creation",
+        "study-session-lookup"
+      ]
+    },
+    "absolute-boundary": {
+      "anchor": "study-session-expiration",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "This satisfies only the idle limit. The absolute limit is already reached.",
+        "alpha": "The absolute deadline is exclusive in this fixture. The recent activity affects only the idle window.",
+        "delta": "The recorded login deadline remains fixed. A browser can send a cookie after a server expiry.",
+        "gamma": "Browser retention does not override server lifetime policy."
+      },
+      "reason": "The absolute deadline is exclusive in this fixture. The recent activity affects only the idle window.",
+      "rubric": [],
+      "topics": [
+        "study-session-expiration"
+      ]
+    },
+    "server-side-logout": {
+      "anchor": "study-session-logout",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "The verified logout flow must remove the server-side authorization evidence as well as the browser handle.",
+        "alpha": "Client cleanup alone does not remove the server record.",
+        "delta": "The server still associates the old credential with a usable session. Deleting another client copy cannot end that association.",
+        "beta": "This reduces the interval during which the credential might still work. It does not invalidate the existing record at logout."
+      },
+      "reason": "The verified logout flow must remove the server-side authorization evidence as well as the browser handle.",
+      "rubric": [],
+      "topics": [
+        "study-session-logout",
+        "study-session-invalidation"
+      ]
+    },
+    "after-provider-return": {
+      "anchor": "study-cookie-samesite",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "gamma": "That admits cross-site delivery more broadly than the stated policy.",
+        "alpha": "This excludes the stated cross-site navigation.",
+        "beta": "This permits the safe top-level navigation while excluding ordinary cross-site subresources.",
+        "delta": "The transport restriction alone cannot express intended site behavior. An explicit Lax rule matches the stated supported browser conditions."
+      },
+      "reason": "This permits the safe top-level navigation while excluding ordinary cross-site subresources.",
+      "rubric": [],
+      "topics": [
+        "study-cookie-samesite",
+        "study-cookie-secure",
+        "study-cookie-attributes"
+      ]
+    },
+    "different-node-after-rollout": {
+      "anchor": "study-shared-session-storage",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "gamma": "That is affinity and violates the requirement.",
+        "delta": "B needs to read the same live security context and observe expiry and invalidation. A shared cookie name alone cannot provide that state.",
+        "alpha": "A browser can present the same identifier, but B still cannot find A’s record.",
+        "beta": "Both nodes can know the same users and still have different session state."
+      },
+      "reason": "B needs to read the same live security context and observe expiry and invalidation. A shared cookie name alone cannot provide that state.",
+      "rubric": [],
+      "topics": [
+        "study-shared-session-storage",
+        "study-session-lookup",
+        "study-session-invalidation"
+      ]
+    },
+    "identity-boundary-ledger": {
+      "anchor": "study-session-fixation",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "It remains the same key at the identity transition.",
+        "gamma": "The old handle still restores the authenticated association.",
+        "delta": "Browser path limits do not retire an old handle presented to the service.",
+        "alpha": "The anonymous handle must stop resolving to authenticated state. Rotation preserves that boundary when implemented with the configured strategy."
+      },
+      "reason": "The anonymous handle must stop resolving to authenticated state. Rotation preserves that boundary when implemented with the configured strategy.",
+      "rubric": [],
+      "topics": [
+        "study-session-fixation",
+        "study-session-identifiers",
+        "study-session-creation"
+      ]
+    },
+    "respond-to-session-exposure": {
+      "anchor": "study-session-theft",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "beta": "Future lookups on any participating node must refuse the exposed active identifier.",
+        "gamma": "Removing evidence of the disclosure does not make the exposed credential unusable.",
+        "alpha": "A browser-side flag does not revoke a live identifier that has already been disclosed.",
+        "delta": "It addresses future sign-in transitions, leaving the current session live."
+      },
+      "reason": "Future lookups on any participating node must refuse the exposed active identifier.",
+      "rubric": [],
+      "topics": [
+        "study-session-theft",
+        "study-session-invalidation",
+        "study-session-fixation"
+      ]
+    },
+    "unavailable-is-not-a-miss": {
+      "anchor": "study-shared-session-storage",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "alpha": "Stale state cannot establish current authentication under this policy.",
+        "gamma": "No usable context was restored. Report a bounded repository error without logging the identifier.",
+        "delta": "A timeout cannot establish expiry. Record unavailability separately even if the user later needs to sign in.",
+        "beta": "Delivery supplies a lookup key, not the missing repository result."
+      },
+      "reason": "No usable context was restored. Report a bounded repository error without logging the identifier.",
+      "rubric": [],
+      "topics": [
+        "study-shared-session-storage",
+        "study-session-lookup"
+      ]
+    },
+    "review-the-roster-session": {
+      "anchor": "study-session-logout",
+      "correct": [],
+      "feedback": {},
+      "reason": "Trace cookie issuance and delivery without recording its value, then distinguish repository lookup from authentication restoration and authorization. Confirm the nodes use the same compatible repository and verify positive cross-node lookup, expiry visibility and outage behavior. Use the configured logout flow to invalidate the record and clear security state, and verify the old session no longer authenticates on either node. Test idle and absolute lifetime separately, including recent activity just before the absolute limit. Test a changed identifier at sign-in and matching cookie scope and flags at the browser boundary. Record a correlation ID, node, cookie presence, lifecycle outcome and bounded state-store or policy reason. Exclude raw cookie values and passwords.",
+      "rubric": [
+        "Separate cookie delivery, session lookup, context restoration and authorization.",
+        "Explain what must be shared across nodes and verify healthy and unavailable cases.",
+        "Make server-side invalidation observable on both nodes after logout.",
+        "Test both timeout rules and the authentication identifier transition.",
+        "Choose safe diagnostics and name the browser cookie controls you would verify.",
+        "Names the serving node and repository outcome in diagnostics and omits the live handle."
+      ],
+      "topics": [
+        "study-session-logout",
+        "study-shared-session-storage",
+        "study-session-expiration",
+        "study-session-invalidation",
+        "study-session-fixation",
+        "study-cookie-samesite",
+        "study-session-cookies"
+      ]
+    }
+  }
+}

@@ -1,0 +1,398 @@
+{
+  "paper": {
+    "key": "security-philosophy",
+    "release": 2,
+    "readingRelease": 3,
+    "title": "Security Philosophy",
+    "context": "Reason about the boundaries, guards and release evidence of a fictional export service.",
+    "objectives": {
+      "identify-exposure": "Trace an export request across trust boundaries and identify assets, exposure and controls.",
+      "constrain-policy": "Design narrow permissions and safe defaults for an export operation.",
+      "fail-without-disclosure": "Choose independent enforcement layers and preserve confidentiality when a decision cannot be made.",
+      "place-enforcement": "Separate authentication evidence, trust decisions, written policy and runtime enforcement."
+    },
+    "questions": [
+      {
+        "id": "asset-in-the-status",
+        "objective": "identify-exposure",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A dashboard hides export content until a user can prove workspace membership. Which response also needs that check when workspace activity is private?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "html": "A public release note listing the supported export formats.",
+          "protect": "A status response containing a workspace’s file title and job state.",
+          "ready": "An infrastructure endpoint reporting whether the process is alive.",
+          "format": "A schema of possible job states with no particular workspace or job."
+        }
+      },
+      {
+        "id": "boundary-evidence",
+        "objective": "identify-exposure",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A caller chooses export 52 and claims North in a query field. Which two values belong in the tenant guard?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "query": "The query tenant and the tenant claimed when the session was requested.",
+          "stored": "The query tenant and the stored export tenant.",
+          "id": "The account’s display tenant and the route prefix containing the export ID.",
+          "verified": "Current verified membership and the tenant loaded for export 52."
+        }
+      },
+      {
+        "id": "threat-requirement",
+        "objective": "identify-exposure",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A design review requires confidentiality of both the file and its metadata. Which acceptance case tests that property directly?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "policy": "A South caller requests the North export’s metadata and bytes. Neither response reveals export information.",
+          "code": "A South caller receives 403 from a file route after sign-in.",
+          "north": "A North caller downloads an export in its own workspace.",
+          "menu": "The dashboard hides the download and status actions from a South caller."
+        }
+      },
+      {
+        "id": "cleanup-credentials",
+        "objective": "constrain-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A scheduled cleanup removes expired artifacts in West. The storage API supports tenant and expiry predicates. Which capability would you grant?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "west": "Delete any artifact in West.",
+          "expire": "Delete expired artifacts in all workspaces.",
+          "expire-west": "Delete expired artifacts in West.",
+          "owner": "Read and delete West artifacts owned by the scheduler."
+        }
+      },
+      {
+        "id": "new-operation",
+        "objective": "constrain-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An authenticated caller with download permission requests an export preview after a deployment. The new operation has no matching rule. Which behavior meets the specified deny-by-default model?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "subset": "Evaluate the download rule because preview returns fewer bytes.",
+          "session": "Allow preview once the caller refreshes the same session.",
+          "tenant": "Allow preview when the export belongs to the caller’s tenant.",
+          "deny": "Refuse preview until policy explicitly grants it."
+        }
+      },
+      {
+        "id": "fresh-environment",
+        "objective": "constrain-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Publishing links is optional and requires review per workspace. Which check catches a factory default that violates the product requirement?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "off": "Create a workspace with no sharing settings. Publishing is disabled and new exports are private.",
+          "config": "Open a workspace with an explicit sharing-disabled override and try to publish.",
+          "hide": "Create a new workspace and verify that the share button starts hidden.",
+          "existing": "Check that enabling approved sharing still works after importing an older configuration."
+        }
+      },
+      {
+        "id": "independent-layers",
+        "objective": "fail-without-disclosure",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A corrupted service permit incorrectly authorizes North to read a South file. Storage can bind a caller to a dedicated tenant partition. Which extra control can still stop the read?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "service": "Have another filter trust the same service permit.",
+          "client": "Require the request header to name the same workspace at both layers.",
+          "scoped": "Enforce the tenant partition independently at storage.",
+          "audited": "Record the tenant IDs after the byte stream opens."
+        }
+      },
+      {
+        "id": "decision-unavailable",
+        "objective": "fail-without-disclosure",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "This service requires current membership and maps an unavailable lookup to 503. The login check passed. Which probe result shows safe failure?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "denied": "403 with no file bytes and a policy-denied log entry.",
+          "deny": "503 with no storage call and a bounded dependency diagnostic.",
+          "cached": "200 with the previous permit because its last check passed.",
+          "retry": "401 with an authentication challenge and an open storage stream during retry."
+        }
+      },
+      {
+        "id": "worker-surface",
+        "objective": "identify-exposure",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The UI no longer shows a batch-publish button. An unused queue handler still issues public links for service jobs. What best reduces exposure without changing supported workflows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "audit": "Add audit fields to the handler and alert on successful completions.",
+          "throttle": "Reduce the handler’s processing concurrency during business hours.",
+          "hide": "Remove the command from the developer-facing list of queue message types.",
+          "remove": "Remove the queue binding and retire the associated publish grant."
+        }
+      },
+      {
+        "id": "auth-is-not-scope",
+        "objective": "place-enforcement",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The API trusts a gateway’s verified principal. A worker has the right subject and action, but its membership was removed after the gateway observation. Current membership is mandatory. Which fact decides the download?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "policy": "The current server-side membership compared with the stored export tenant.",
+          "sub": "The stable subject in the gateway’s authenticated identity.",
+          "action": "The grant and the workspace indicated by the requested path.",
+          "session": "The gateway timestamp if it is newer than the exported file."
+        }
+      },
+      {
+        "id": "enforcement-failure",
+        "objective": "place-enforcement",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A test observes this execution. The policy uses correct membership, action and stored target inputs. What should the patch change?",
+        "sample": "Decision: DENY\nStorage.open(): invoked\nResponse body: started",
+        "language": "text",
+        "choices": {
+          "rule": "Add a second identity check inside the policy evaluator.",
+          "store": "Mask the exception raised by a denied storage call.",
+          "guard": "Gate the storage call and response creation on an explicit permit.",
+          "response": "Replace the response status after the first chunk is written."
+        }
+      },
+      {
+        "id": "review-the-export-release",
+        "objective": "place-enforcement",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write a release recommendation. State the trust boundaries, the minimum scope, the enforcement fix and the evidence that demonstrates the fix.",
+        "sample": "A valid West caller has export:download. The current membership service timed out. A recent rollout allowed the application to open a stream whenever it could not resolve membership. The parallel cleanup identity can publish links and delete exports in all tenants. It only needs to expire West files.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "asset-in-the-status": {
+      "anchor": "study-assets",
+      "correct": [
+        "protect"
+      ],
+      "feedback": {
+        "html": "A public release note contains no workspace-specific asset.",
+        "protect": "Titles and job state reveal activity even when the file bytes stay private.",
+        "ready": "Process liveness is a different endpoint with no workspace activity in this fixture.",
+        "format": "A generic schema is different from the state of an identified workspace’s job."
+      },
+      "reason": "Titles and job state reveal activity even when the file bytes stay private.",
+      "rubric": [],
+      "topics": [
+        "study-assets"
+      ]
+    },
+    "boundary-evidence": {
+      "anchor": "study-trust-boundaries",
+      "correct": [
+        "verified"
+      ],
+      "feedback": {
+        "query": "Both are caller-controlled claims unless separately verified and bound.",
+        "stored": "Only the stored export tenant is authoritative in that pair.",
+        "id": "Neither display text nor path text establishes authoritative membership and resource scope.",
+        "verified": "Each value is sourced by the server for the exact caller and resource under consideration."
+      },
+      "reason": "Each value is sourced by the server for the exact caller and resource under consideration.",
+      "rubric": [],
+      "topics": [
+        "study-trust-boundaries"
+      ]
+    },
+    "threat-requirement": {
+      "anchor": "study-threat-modeling",
+      "correct": [
+        "policy"
+      ],
+      "feedback": {
+        "policy": "The test names the actor, protected data, negative operations and observable confidentiality outcome.",
+        "code": "This checks the file route status. It does not exercise metadata or verify the actual bodies.",
+        "north": "The positive case is needed, but it does not exercise the confidentiality boundary.",
+        "menu": "The UI can hide actions independently of whether the server would release information."
+      },
+      "reason": "The test names the actor, protected data, negative operations and observable confidentiality outcome.",
+      "rubric": [],
+      "topics": [
+        "study-threat-modeling"
+      ]
+    },
+    "cleanup-credentials": {
+      "anchor": "study-least-privilege",
+      "correct": [
+        "expire-west"
+      ],
+      "feedback": {
+        "west": "The job only needs to delete expired artifacts. Otherwise it could delete current files.",
+        "expire": "The expiry restriction is useful, but the job operates only in West.",
+        "expire-west": "This scopes the grant to its required operation, tenant and lifecycle state.",
+        "owner": "The read grant is unnecessary and scheduler ownership does not express the expiry requirement."
+      },
+      "reason": "This scopes the grant to its required operation, tenant and lifecycle state.",
+      "rubric": [],
+      "topics": [
+        "study-least-privilege"
+      ]
+    },
+    "new-operation": {
+      "anchor": "study-deny-by-default",
+      "correct": [
+        "deny"
+      ],
+      "feedback": {
+        "subset": "A smaller response can still disclose protected information and is a distinct operation.",
+        "session": "Fresh authentication does not supply a missing operation grant.",
+        "tenant": "Resource scope is required but does not substitute for a missing action rule.",
+        "deny": "An unmatched operation remains closed. Add and review its own policy before exposing it."
+      },
+      "reason": "An unmatched operation remains closed. Add and review its own policy before exposing it.",
+      "rubric": [],
+      "topics": [
+        "study-deny-by-default"
+      ]
+    },
+    "fresh-environment": {
+      "anchor": "study-secure-defaults",
+      "correct": [
+        "off"
+      ],
+      "feedback": {
+        "off": "This observes initial state before any administrative review or configuration.",
+        "config": "This tests the configured override, not the factory default.",
+        "hide": "The API or storage might still allow public links. The UI alone does not establish the result.",
+        "existing": "This checks opt-in migration behavior, not default privacy of a fresh workspace."
+      },
+      "reason": "This observes initial state before any administrative review or configuration.",
+      "rubric": [],
+      "topics": [
+        "study-secure-defaults"
+      ]
+    },
+    "independent-layers": {
+      "anchor": "study-defense-in-depth",
+      "correct": [
+        "scoped"
+      ],
+      "feedback": {
+        "service": "Both layers would inherit the corrupted decision.",
+        "client": "Agreement does not make caller-supplied metadata authoritative.",
+        "scoped": "The storage constraint provides a separate limit even if the service made the wrong decision.",
+        "audited": "This may document the incident but cannot prevent the exposure."
+      },
+      "reason": "The storage constraint provides a separate limit even if the service made the wrong decision.",
+      "rubric": [],
+      "topics": [
+        "study-defense-in-depth"
+      ]
+    },
+    "decision-unavailable": {
+      "anchor": "study-secure-failure",
+      "correct": [
+        "deny"
+      ],
+      "feedback": {
+        "denied": "Keeping the stream closed is safe, but that trace misclassifies unknown membership as a decided refusal.",
+        "deny": "This follows the error contract, keeps the protected operation closed and provides diagnostic evidence.",
+        "cached": "The policy requires current confirmation. A cached permit cannot satisfy this fixture.",
+        "retry": "Authentication has already passed, and no file should open while required authorization is unavailable."
+      },
+      "reason": "This follows the error contract, keeps the protected operation closed and provides diagnostic evidence.",
+      "rubric": [],
+      "topics": [
+        "study-secure-failure"
+      ]
+    },
+    "worker-surface": {
+      "anchor": "study-attack-surface",
+      "correct": [
+        "remove"
+      ],
+      "feedback": {
+        "audit": "This helps detection while keeping the unused entry point reachable.",
+        "throttle": "This changes throughput without removing the exposed capability.",
+        "hide": "The handler still accepts messages if it remains registered.",
+        "remove": "This eliminates the unused entry point and the job capability behind it."
+      },
+      "reason": "This eliminates the unused entry point and the job capability behind it.",
+      "rubric": [],
+      "topics": [
+        "study-attack-surface"
+      ]
+    },
+    "auth-is-not-scope": {
+      "anchor": "study-authentication-and-trust",
+      "correct": [
+        "policy"
+      ],
+      "feedback": {
+        "policy": "Identity can still be correctly verified while permissions have changed. The current required authorization fact is decisive.",
+        "sub": "A stable subject identifies the caller and supplies no current workspace permit.",
+        "action": "The action grant does not establish resource scope, and the path is an input claim.",
+        "session": "Relative timestamps do not establish membership or authorization."
+      },
+      "reason": "Identity can still be correctly verified while permissions have changed. The current required authorization fact is decisive.",
+      "rubric": [],
+      "topics": [
+        "study-authentication-and-trust"
+      ]
+    },
+    "enforcement-failure": {
+      "anchor": "study-policy-enforcement",
+      "correct": [
+        "guard"
+      ],
+      "feedback": {
+        "rule": "The policy decision is already correct. The handler fails to honor it.",
+        "store": "The trace already shows data emission and does not establish a storage exception.",
+        "guard": "The protected action must sit behind the enforced decision. Assert no call and no bytes for denied cases.",
+        "response": "Changing the status cannot undo bytes already released."
+      },
+      "reason": "The protected action must sit behind the enforced decision. Assert no call and no bytes for denied cases.",
+      "rubric": [],
+      "topics": [
+        "study-policy-enforcement"
+      ]
+    },
+    "review-the-export-release": {
+      "anchor": "study-authentication-and-policy",
+      "correct": [],
+      "feedback": {},
+      "reason": "Keep identity verification separate from current membership and the stored record tenant. Refuse to start the protected stream on an unavailable decision and return the generic service error defined by this application. Limit cleanup to expiration of eligible West files. Test a healthy West read, a cross-tenant refusal, an unmatched publish and a lookup timeout. For each denied operation verify the storage side effect as well as the response. Probe an independently scoped storage boundary with a synthetic cross-tenant case.",
+      "rubric": [
+        "Distinguishes verified identity, current membership, stored tenant and the policy decision.",
+        "Closes the protected operation on timeout and gives cleanup only the required action and scope.",
+        "Specifies positive, cross-tenant, unmatched and outage tests with both response and side-effect checks."
+      ],
+      "topics": [
+        "study-authentication-and-policy",
+        "study-policy-enforcement",
+        "study-secure-failure",
+        "study-defense-in-depth"
+      ]
+    }
+  }
+}

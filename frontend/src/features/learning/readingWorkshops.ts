@@ -25,12 +25,20 @@ const byMission = {
     'attribute-request': 'AuditInvestigation',
     'review-request': 'RequestReview',
   }),
+  ...workshop(() => import('./IdentityDispatch'), {
+    'send-identity-evidence': 'EvidenceDispatch',
+    'reconstruct-night-dispatch': 'NightDispatch',
+  }),
   ...workshop(() => import('./PolicyLab'), {
     'build-export-grants': 'PermissionMatrix',
     'repair-default-policy': 'DefaultPolicyLab',
     'simulate-policy-failure': 'FailureLab',
     'trace-export-enforcement': 'EnforcementLab',
     'review-export-release': 'PolicyReleaseReview',
+  }),
+  ...workshop(() => import('./ExportPerimeter'), {
+    'shape-export-perimeter': 'ExportReach',
+    'verify-export-perimeter': 'ExportRehearsal',
   }),
   ...workshop(() => import('./HttpLab'), {
     'build-http-request': 'RequestBuilder',
@@ -40,6 +48,10 @@ const byMission = {
     'diagnose-http-response': 'ResponseConsole',
     'investigate-http-incident': 'HttpInvestigation',
   }),
+  ...workshop(() => import('./HttpExchangeTheater'), {
+    'capture-report-exchanges': 'ExchangeRecorder',
+    'replay-report-rollout': 'ReportRollout',
+  }),
   ...workshop(() => import('./SessionControlLab'), {
     'follow-session-signin': 'SignInSequence',
     'inspect-session-cookie': 'CookieWorkbench',
@@ -48,6 +60,10 @@ const byMission = {
     'rotate-session-id': 'RotationExplorer',
     'verify-session-logout': 'LogoutLab',
     'investigate-session-incident': 'SessionIncident',
+  }),
+  ...workshop(() => import('./SessionChronograph'), {
+    'observe-session-cookie-and-record': 'SessionLedger',
+    'rehearse-session-failover': 'SessionFailover',
   }),
   ...workshop(() => import('./SecurityResponseLab'), {
     'triage-security-request': 'RequestTriage',
@@ -65,12 +81,20 @@ const byMission = {
     'rotate-refresh-family': 'RefreshLedger',
     'resolve-token-contract': 'TokenIncident',
   }),
+  ...workshop(() => import('./CredentialJourneys'), {
+    'route-access-and-renewal': 'CredentialRoutes',
+    'measure-credential-withdrawal': 'WithdrawalContract',
+  }),
   ...workshop(() => import('./JwtFoundationsLab'), {
     'inspect-jwt-envelope': 'EnvelopeInspector',
     'evaluate-jwt-claims': 'ClaimsBench',
     'compare-jwt-keys': 'KeyBoundary',
     'verify-jwt-policy': 'VerificationGate',
     'review-jwt-architecture': 'JwtDesignReview',
+  }),
+  ...workshop(() => import('./JwtTokenBench'), {
+    'inspect-protected-jwt-bytes': 'InspectJwtToken',
+    'diagnose-jwt-verifier-gates': 'JwtVerificationBench',
   }),
   ...workshop(() => import('./MechanismLab'), {
     'route-mechanism': 'MechanismRoute',
@@ -79,12 +103,20 @@ const byMission = {
     'audit-mechanism-storage': 'StorageAudit',
     'review-mechanism-choice': 'MechanismReview',
   }),
+  ...workshop(() => import('./MechanismStudio'), {
+    'fit-mechanisms-to-client-boundaries': 'MechanismDecisionStudio',
+    'rehearse-mechanism-cutover': 'MechanismCutover',
+  }),
   ...workshop(() => import('./ThreatLab'), {
     'triage-auth-signals': 'SignalTriage',
     'verify-session-boundary': 'SessionBoundary',
     'review-auth-observability': 'ObservabilityAudit',
     'probe-auth-containment': 'ContainmentProbe',
     'confirm-auth-incident': 'AuthIncident',
+  }),
+  ...workshop(() => import('./AuthenticationIncidentDesk'), {
+    'correlate-auth-incident-evidence': 'IncidentTimeline',
+    'verify-auth-incident-reopening': 'ReopeningReview',
   }),
   ...workshop(() => import('./SpringBoundaryLab'), {
     'cross-spring-boundary': 'BoundaryTrace',

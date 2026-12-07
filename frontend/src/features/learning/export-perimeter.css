@@ -1,0 +1,71 @@
+.reading-page .rd-article:has(.export-perimeter) { max-width: none; }
+.reading-page .rd-article:has(.export-perimeter) .rd-chapter > :is(p,h3,.rd-note,.rd-disclosure) { max-width: 72ch; }
+.export-perimeter {
+  --ep-blue: color-mix(in srgb, var(--color-electric-blue) 45%, var(--color-foreground));
+  container-type: inline-size;
+  padding: clamp(14px, 3cqw, 26px);
+  border-block: 1px solid var(--color-border-strong);
+  background: linear-gradient(155deg, var(--color-background), var(--color-surface));
+}
+.export-perimeter :is(h3,p,ul) { margin: 0; }
+.ep-heading p:first-child {
+  color: var(--color-mint);
+  font: 650 .72rem/1.5 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.export-perimeter .ep-heading h3 { margin-block: 5px 8px; font-size: clamp(1.42rem, 4cqw, 2.15rem); line-height: 1.13; letter-spacing: -.035em; }
+.ep-heading p:last-child { max-width: 64ch; color: var(--color-muted); font-size: .9rem; line-height: 1.5; }
+.ep-reach { display: grid; grid-template-columns: minmax(90px, .42fr) minmax(0, 1fr); align-items: center; margin-block: 18px; }
+.ep-worker {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 12px 4px;
+  border-block: 1px solid var(--color-border-strong);
+  border-right: 2px solid var(--color-border-strong);
+  background: var(--gradient-card), var(--color-surface);
+}
+.ep-worker svg { color: var(--color-soft-purple); }
+.ep-worker code { color: var(--color-muted); font-size: .73rem; }
+.ep-outlets { position: relative; display: grid; gap: 6px; }
+.ep-outlets::before { content: ''; position: absolute; inset: 0 auto 0 0; border-left: 2px solid var(--color-border-strong); pointer-events: none; }
+.ep-outlet { display: grid; grid-template-columns: clamp(14px, 5cqw, 45px) minmax(0, 1fr); align-items: center; }
+.ep-wire { border-top: 2px solid var(--color-mint); }
+.ep-outlet[data-outcome=exposed] .ep-wire { border-color: var(--color-warning); }
+.ep-outlet[data-outcome=closed] .ep-wire { border-color: var(--color-border-strong); border-top-style: dashed; }
+.export-perimeter button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface-raised);
+  font-size: .83rem;
+  text-align: left;
+}
+.export-perimeter button svg { color: var(--ep-blue); }
+.export-perimeter button small { display: block; color: var(--color-muted); font-size: .73rem; line-height: 1.45; }
+.export-perimeter button:is(:hover,[aria-pressed=true]) { border-color: var(--color-border-strong); background: var(--gradient-selection), var(--color-surface-raised); }
+.export-perimeter button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.ep-outlet[data-outcome=exposed] button > small,.ep-receipts [data-result=fail] small { color: var(--color-warning); }
+.ep-outlet[data-outcome=expected] button > small,.ep-receipts [data-result=pass] small { color: var(--color-mint); }
+.ep-outlet[data-outcome=closed] button { background: var(--color-background); }
+.ep-cutaway { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); margin-block: 16px; background: var(--color-surface); }
+.ep-switches,.ep-receipts { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 8px; }
+.export-perimeter .ep-switches { list-style: none; border-right: 2px dashed var(--color-border-strong); padding: 8px; }
+.ep-switches button { width: 100%; }
+.ep-switches button[aria-pressed=true] > small { color: var(--color-mint); }
+.ep-receipts button { grid-template-columns: auto minmax(0, 1fr); }
+.export-perimeter .ep-feedback { border-left: 2px solid var(--color-aqua-teal); padding: 8px 10px; background: var(--color-background); font-size: .85rem; line-height: 1.5; }
+.ep-feedback strong { color: var(--color-mint); }
+@container (max-width: 440px) {
+  .ep-reach { grid-template-columns: minmax(68px, .35fr) minmax(0, 1fr); }
+  .ep-outlet button { grid-template-columns: auto minmax(0, 1fr); gap: 3px 6px; }
+  .ep-outlet button > small { grid-column: 2; }
+  .ep-cutaway { grid-template-columns: 1fr; }
+  .export-perimeter .ep-switches { border-right: 0; border-bottom: 2px dashed var(--color-border-strong); }
+}

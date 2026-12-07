@@ -1,0 +1,47 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { expect, it, vi } from 'vitest'
+import { EvidenceDispatch, NightDispatch } from './IdentityDispatch'
+
+const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
+const feedback = () => screen.getByRole('status')
+
+it('keeps the account label fixed and establishes a principal only for accepted proof', () => {
+  const report = vi.fn()
+  render(<EvidenceDispatch report={report}/>)
+  click(/Send the name alone/)
+  expect(screen.getByText('No authenticated caller')).toBeVisible()
+  click(/Present the current session/)
+  expect(screen.getByText('maya.north')).toBeVisible()
+  expect(screen.getByText('Maya')).toBeVisible()
+  expect(report).toHaveBeenLastCalledWith(false)
+  click(/Present the retired session/)
+  expect(screen.queryByText('maya.north')).not.toBeInTheDocument()
+  expect(feedback()).toHaveTextContent('before any grant or workspace check')
+  expect(report).toHaveBeenLastCalledWith(true)
+})
+
+it('aggregates only confirmed traces and reveals skipped checks after an incorrect prediction', () => {
+  const report = vi.fn()
+  render(<NightDispatch report={report}/>)
+  expect(screen.getByRole('button', { name: 'Release task' })).toBeDisabled()
+  click('Inspect receipt')
+  click('Release task')
+  expect(feedback()).toHaveTextContent('stored South record')
+  expect(feedback()).toHaveTextContent('0 of 4 traces confirmed')
+  click(/Match workspace/)
+  expect(feedback()).toHaveTextContent('1 of 4 traces confirmed')
+  click(/02:14/)
+  click('Inspect receipt')
+  click('Verify proof')
+  expect(feedback()).toHaveTextContent('Neither authorization check ran')
+  click(/02:16/)
+  click('Inspect receipt')
+  click('Release task')
+  expect(feedback()).toHaveTextContent('3 of 4 traces confirmed')
+  expect(report).toHaveBeenLastCalledWith(false)
+  click(/02:19/)
+  click('Inspect receipt')
+  click('Require task:read')
+  expect(feedback()).toHaveTextContent('scope was never evaluated')
+  expect(report).toHaveBeenLastCalledWith(true)
+})

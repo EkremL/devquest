@@ -28,9 +28,9 @@ class AssessmentEngineTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"http-401-and-403, 3", "identity-and-access-vocabulary, 1", "security-philosophy, 1",
-            "http-authentication-basics, 1", "stateful-authentication, 1", "stateless-and-token-based-authentication, 1",
-            "jwt-foundations, 1", "authentication-mechanism-comparison, 1", "common-authentication-threats, 1",
+    @CsvSource({"http-401-and-403, 3", "identity-and-access-vocabulary, 2", "security-philosophy, 2",
+            "http-authentication-basics, 2", "stateful-authentication, 2", "stateless-and-token-based-authentication, 2",
+            "jwt-foundations, 2", "authentication-mechanism-comparison, 2", "common-authentication-threats, 2",
             "what-spring-security-does, 1", "servlet-filter-architecture, 1", "security-context-and-authentication-model, 1",
             "authentication-components, 1", "initial-secured-rest-api, 1",
             "security-configuration-principles, 1", "identity-data-model, 1", "password-storage, 1", "registration-api, 1", "database-backed-user-loading, 1",
@@ -71,6 +71,38 @@ class AssessmentEngineTest {
 
     @Test void redesignedRepositoryGradesAgainstReadingTwo() throws Exception {
         verifyGrading("repository-and-learning-workflow", 2, 2, 8);
+    }
+
+    @Test void identityDispatchAssessmentGradesAgainstReadingSix() throws Exception {
+        verifyGrading("identity-and-access-vocabulary", 2, 6, 16);
+    }
+
+    @Test void exportPerimeterAssessmentGradesAgainstReadingThree() throws Exception {
+        verifyGrading("security-philosophy", 2, 3, 12);
+    }
+
+    @Test void exchangeTheaterAssessmentGradesAgainstReadingThree() throws Exception {
+        verifyGrading("http-authentication-basics", 2, 3, 11);
+    }
+
+    @Test void sessionChronographAssessmentGradesAgainstReadingThree() throws Exception {
+        verifyGrading("stateful-authentication", 2, 3, 15);
+    }
+
+    @Test void credentialJourneysAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("stateless-and-token-based-authentication", 2, 2, 13);
+    }
+
+    @Test void jwtBenchAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("jwt-foundations", 2, 2, 20);
+    }
+
+    @Test void mechanismStudioAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("authentication-mechanism-comparison", 2, 2, 11);
+    }
+
+    @Test void incidentDeskAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("common-authentication-threats", 2, 2, 13);
     }
 
     @Test void redesignedBaselineGradesAgainstReadingTwo() throws Exception {

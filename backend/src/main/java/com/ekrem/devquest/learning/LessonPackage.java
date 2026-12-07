@@ -24,6 +24,14 @@ class LessonPackage {
     private static final String TOKEN = "[a-z][a-z0-9]*(?:-[a-z0-9]+)*";
     private static final Set<String> MISSIONS = Set.of(
             "verify-evidence", "inspect-context", "decide-access", "trace-boundary", "attribute-request", "review-request",
+            "send-identity-evidence", "reconstruct-night-dispatch",
+            "shape-export-perimeter", "verify-export-perimeter",
+            "capture-report-exchanges", "replay-report-rollout",
+            "observe-session-cookie-and-record", "rehearse-session-failover",
+            "route-access-and-renewal", "measure-credential-withdrawal",
+            "inspect-protected-jwt-bytes", "diagnose-jwt-verifier-gates",
+            "fit-mechanisms-to-client-boundaries", "rehearse-mechanism-cutover",
+            "correlate-auth-incident-evidence", "verify-auth-incident-reopening",
             "build-export-grants", "repair-default-policy", "simulate-policy-failure", "trace-export-enforcement", "review-export-release",
             "build-http-request", "inspect-basic-encoding", "trace-http-transport", "inspect-http-carriers",
             "diagnose-http-response", "investigate-http-incident",
@@ -111,11 +119,11 @@ class LessonPackage {
 
     LessonPackage(ObjectMapper json) {
         pilot = load(json, "http-401-and-403", 5);
-        published = java.util.stream.Stream.of(load(json, "identity-and-access-vocabulary", 5),
-                load(json, "security-philosophy", 2), load(json, "http-authentication-basics", 2),
-                load(json, "stateful-authentication", 2), load(json, "stateless-and-token-based-authentication", 1),
-                load(json, "jwt-foundations", 1), load(json, "authentication-mechanism-comparison", 1),
-                load(json, "common-authentication-threats", 1),
+        published = java.util.stream.Stream.of(load(json, "identity-and-access-vocabulary", 6),
+                load(json, "security-philosophy", 3), load(json, "http-authentication-basics", 3),
+                load(json, "stateful-authentication", 3), load(json, "stateless-and-token-based-authentication", 2),
+                load(json, "jwt-foundations", 2), load(json, "authentication-mechanism-comparison", 2),
+                load(json, "common-authentication-threats", 2),
                 load(json, "what-spring-security-does", 1), load(json, "servlet-filter-architecture", 1),
                 load(json, "security-context-and-authentication-model", 1), load(json, "authentication-components", 1),
                 load(json, "initial-secured-rest-api", 1), load(json, "security-configuration-principles", 1), pilot,
@@ -178,8 +186,14 @@ class LessonPackage {
                         .flatMap(key -> java.util.stream.IntStream.rangeClosed(1, 4).mapToObj(release -> load(json, key, release))),
                 java.util.stream.Stream.of(load(json, "development-environment", 1), load(json, "development-environment", 2),
                         load(json, "repository-and-learning-workflow", 1), load(json, "project-baseline", 1),
-                        load(json, "security-philosophy", 1), load(json, "http-authentication-basics", 1),
-                        load(json, "stateful-authentication", 1)))
+                        load(json, "security-philosophy", 1), load(json, "security-philosophy", 2),
+                        load(json, "http-authentication-basics", 1), load(json, "http-authentication-basics", 2),
+                        load(json, "stateful-authentication", 1), load(json, "stateful-authentication", 2),
+                        load(json, "stateless-and-token-based-authentication", 1),
+                        load(json, "jwt-foundations", 1),
+                        load(json, "authentication-mechanism-comparison", 1),
+                        load(json, "common-authentication-threats", 1),
+                        load(json, "identity-and-access-vocabulary", 5)))
                 .flatMap(Optional::stream).toList();
     }
 

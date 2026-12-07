@@ -1,0 +1,410 @@
+{
+  "paper": {
+    "key": "http-authentication-basics",
+    "release": 2,
+    "readingRelease": 3,
+    "title": "HTTP Authentication Basics",
+    "context": "Correlate fictional client, proxy and origin observations. Use the response contract and verified fixture behavior to identify where each request stopped.",
+    "objectives": {
+      "read-the-exchange": "Identify the authentication evidence, challenge and direction of each field in an HTTP exchange.",
+      "compare-credential-carriers": "Explain how Basic, Bearer, cookies and a login body carry different evidence.",
+      "protect-credentials": "Choose transport and diagnostic practices that keep credentials private.",
+      "classify-http-outcomes": "Diagnose protocol outcomes from response status, headers and the documented request contract."
+    },
+    "questions": [
+      {
+        "id": "pair-the-exchange",
+        "objective": "read-the-exchange",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two identical requests reach different upstream instances within one millisecond. Which log field can pair the failed response with the exact request?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The immediately preceding request line in the combined proxy log.",
+          "beta": "The unique request ID propagated across that exchange.",
+          "alpha": "The authentication realm plus the route that both requests share.",
+          "delta": "The matching host, method and Accept field."
+        }
+      },
+      {
+        "id": "first-authentication-reply",
+        "objective": "read-the-exchange",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An origin sends 401 with WWW-Authenticate: Basic realm=\"archive\". An HTTPS client is configured for that realm and route. Which field presents the requested evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Authorization with the Basic scheme.",
+          "beta": "WWW-Authenticate with the encoded user and password.",
+          "gamma": "Content-Type with the supported credential scheme.",
+          "alpha": "Cookie with the credentials encoded for this realm."
+        }
+      },
+      {
+        "id": "read-a-bearer-field",
+        "objective": "compare-credential-carriers",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A request trace shows an opaque Bearer value reached the intended HTTPS API. There is no verifier trace. What can the engineer conclude?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "The caller verified successfully because the token is opaque.",
+          "delta": "The receiving API is within the token’s audience.",
+          "gamma": "The API restored a session after finding the token.",
+          "alpha": "The request presented Bearer evidence."
+        }
+      },
+      {
+        "id": "base64-diagnostic",
+        "objective": "compare-credential-carriers",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A Basic client sends the same encoded value on consecutive HTTPS requests. A developer proposes preserving the whole header in restricted logs to make failures reproducible. What diagnostic captures useful evidence without retaining credentials?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Keep the header in an encrypted log available only to service owners.",
+          "gamma": "Log a request ID, field presence, Basic scheme and verifier outcome.",
+          "alpha": "Log the last few characters of the encoded credential and the account name.",
+          "beta": "Decode and log the user and password only on rejected requests."
+        }
+      },
+      {
+        "id": "login-contract",
+        "objective": "compare-credential-carriers",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The login endpoint requires JSON and establishes a server session after verifying the body. The client instead sends form data and the endpoint records a body format rejection before looking up a user. What change addresses that observed failure?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Replace the field names with a Basic Authorization header.",
+          "gamma": "Change Accept to application/json and preserve the form body.",
+          "alpha": "Send JSON using the endpoint’s declared media type.",
+          "delta": "Retry after changing to a verified account, using the same form body."
+        }
+      },
+      {
+        "id": "cookie-route",
+        "objective": "compare-credential-carriers",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A secure login sets REPORT_SESSION with Path=/portal. The browser calls https://reports.example.test/api/files on the same host. The API expects this cookie and sees none. Which evidence explains the first failure without assuming a server bug?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Path=/portal excludes /api/files.",
+          "alpha": "The Secure attribute requires a different origin from the login page.",
+          "beta": "The browser drops the cookie because /api/files returns JSON.",
+          "gamma": "A host-only cookie excludes a second path on the same host."
+        }
+      },
+      {
+        "id": "hop-after-tls",
+        "objective": "protect-credentials",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A client sends a password over HTTPS. A gateway terminates TLS and forwards to the login backend. Which change addresses the risk that a backend-bound hop exposes the password?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Base64-encode the body fields before forwarding.",
+          "alpha": "Increase TLS strength only on the browser-to-gateway hop.",
+          "delta": "Validate Content-Type before passing the request to the backend.",
+          "beta": "Require validated TLS on the gateway-to-backend hop."
+        }
+      },
+      {
+        "id": "jobs-and-limits",
+        "objective": "classify-http-outcomes",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A job API documents POST /report-jobs as non-idempotent. One POST returns 201 with Location. A later polling GET returns 429 with Retry-After. What should the client do under this contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Repeat the POST after the stated interval to obtain a new Location.",
+          "alpha": "Keep the created job and retry its GET per the guidance.",
+          "gamma": "Renew the credential before polling because the limiter proved it expired.",
+          "delta": "Poll any earlier cached Location until a 200 arrives."
+        }
+      },
+      {
+        "id": "challenge-on-forbidden",
+        "objective": "classify-http-outcomes",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A service records successful Bearer validation and returns 403 with a Bearer insufficient_scope parameter. A retry loop reacts solely to the presence of WWW-Authenticate. What correction follows from the recorded evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Refresh the same permission set on every response containing the field.",
+          "delta": "Omit Authorization on the next request to collect an anonymous challenge.",
+          "gamma": "Review the accepted token’s grant and the endpoint’s required scope.",
+          "beta": "Classify the response as unauthenticated whenever that header is present."
+        }
+      },
+      {
+        "id": "code-path-on-401",
+        "objective": "classify-http-outcomes",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The service follows this routing fragment. Its documented 401 should advertise Bearer, but the client capture lacks a challenge. Where should you compare first?",
+        "sample": "if (!credentialAccepted) {\n    return unauthorized();\n}\nreturn evaluateReportPermission();",
+        "language": "java",
+        "choices": {
+          "delta": "The origin’s unauthorized response and the client-facing 401.",
+          "alpha": "The report permission check after identity is established.",
+          "gamma": "The client retry policy and the argument passed to the permission method.",
+          "beta": "The successful report serializer and the client’s success media type."
+        }
+      },
+      {
+        "id": "proxy-or-origin",
+        "objective": "read-the-exchange",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An outbound proxy returns 407 and Proxy-Authenticate, before the request reaches a report origin that uses Bearer. The client already has a report token. Which action keeps the trust boundaries intact?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Treat the response as an origin denial because the target URL is the report service.",
+          "beta": "Use the report token in Proxy-Authorization to satisfy both checks.",
+          "gamma": "Ask the origin to add an access-token scope for proxy authentication.",
+          "alpha": "Handle the proxy challenge separately. Keep the report token for the origin."
+        }
+      },
+      {
+        "id": "review-a-report-rollout",
+        "objective": "classify-http-outcomes",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write the incident handoff for these exchanges. Explain which component consumes each credential, the two different failure decisions, and the verification you would request with secret values redacted.",
+        "sample": "A browser posts JSON over HTTPS to /portal/login and obtains a portal-scoped cookie. A scheduled client reaches a Bearer-protected /api/reports route. The client captures 401 with a Bearer challenge. After it presents a token the report verifier accepts, the origin records 403 and Bearer insufficient_scope.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "pair-the-exchange": {
+      "anchor": "study-request-and-response",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "gamma": "Concurrent calls can complete out of order across instances.",
+        "beta": "Correlate the response and exact request by a unique ID. Timestamp and shared headers are insufficient when the calls overlap.",
+        "alpha": "Realm and route identify a service contract, not one request.",
+        "delta": "Those attributes describe both requests, so they cannot distinguish them."
+      },
+      "reason": "Correlate the response and exact request by a unique ID. Timestamp and shared headers are insufficient when the calls overlap.",
+      "rubric": [],
+      "topics": [
+        "study-request-and-response"
+      ]
+    },
+    "first-authentication-reply": {
+      "anchor": "study-www-authenticate",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "delta": "The client sends Basic evidence in Authorization. The server issued the challenge in WWW-Authenticate.",
+        "beta": "This is the origin’s challenge field, not the ordinary request carrier.",
+        "gamma": "Content-Type describes representation, not the client’s authentication evidence.",
+        "alpha": "Basic defines Authorization. A cookie belongs to a separate application mechanism."
+      },
+      "reason": "The client sends Basic evidence in Authorization. The server issued the challenge in WWW-Authenticate.",
+      "rubric": [],
+      "topics": [
+        "study-www-authenticate",
+        "study-authentication-headers",
+        "study-authorization-header"
+      ]
+    },
+    "read-a-bearer-field": {
+      "anchor": "study-bearer-auth",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "Its representation does not prove validity.",
+        "delta": "Arrival at an API is not evidence of intended audience.",
+        "gamma": "This is one possible architecture and cannot be inferred from the field alone.",
+        "alpha": "The presence of the field establishes what was presented. The verifier and policy still decide trust and access."
+      },
+      "reason": "The presence of the field establishes what was presented. The verifier and policy still decide trust and access.",
+      "rubric": [],
+      "topics": [
+        "study-bearer-auth"
+      ]
+    },
+    "base64-diagnostic": {
+      "anchor": "study-basic-auth",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "delta": "That still creates a persistent credential store. TLS and restricted access do not make the header necessary.",
+        "gamma": "This retains correlation and classification without keeping the reversible password representation.",
+        "alpha": "Partial secret retention is unnecessary and can still disclose data.",
+        "beta": "The password remains sensitive even when rejected."
+      },
+      "reason": "This retains correlation and classification without keeping the reversible password representation.",
+      "rubric": [],
+      "topics": [
+        "study-basic-auth",
+        "study-https-boundary"
+      ]
+    },
+    "login-contract": {
+      "anchor": "study-login-body",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "The stated endpoint consumes a JSON login body.",
+        "gamma": "Accept concerns the response. The endpoint first needs the expected request representation.",
+        "alpha": "The observed failure occurred when reading the request format, before verification.",
+        "delta": "The current parser cannot reach the account fields. Different credentials do not repair the format."
+      },
+      "reason": "The observed failure occurred when reading the request format, before verification.",
+      "rubric": [],
+      "topics": [
+        "study-login-body"
+      ]
+    },
+    "cookie-route": {
+      "anchor": "study-cookie-credentials",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "delta": "The path condition is false even on the correct host and scheme.",
+        "alpha": "Secure constrains the scheme. The request already uses HTTPS.",
+        "beta": "Cookie selection does not depend on a future response body’s media type.",
+        "gamma": "A host-only cookie limits hosts. Path matching independently excludes this particular request."
+      },
+      "reason": "The path condition is false even on the correct host and scheme.",
+      "rubric": [],
+      "topics": [
+        "study-cookie-credentials"
+      ]
+    },
+    "hop-after-tls": {
+      "anchor": "study-https-boundary",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "gamma": "Encoding supplies no transit confidentiality.",
+        "alpha": "That protects the first connection and does nothing for the exposed downstream segment.",
+        "delta": "Parsing controls are useful, but do not encrypt a transport segment.",
+        "beta": "The password is plaintext at the gateway. The new connection needs its own transport protection. Logging remains a separate boundary."
+      },
+      "reason": "The password is plaintext at the gateway. The new connection needs its own transport protection. Logging remains a separate boundary.",
+      "rubric": [],
+      "topics": [
+        "study-https-boundary"
+      ]
+    },
+    "jobs-and-limits": {
+      "anchor": "study-http-statuses",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "This can create another job and doesn't resolve polling.",
+        "alpha": "The POST already created a resource. Apply the retry behavior to the rate-limited polling operation.",
+        "gamma": "429 alone records a rate limit, not an authentication failure.",
+        "delta": "The creation response identified the current job. Another job may be unrelated."
+      },
+      "reason": "The POST already created a resource. Apply the retry behavior to the rate-limited polling operation.",
+      "rubric": [],
+      "topics": [
+        "study-http-statuses"
+      ]
+    },
+    "challenge-on-forbidden": {
+      "anchor": "study-challenge-or-denial",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "alpha": "Refreshing identical scope does not change the refused action.",
+        "delta": "A separate anonymous probe can clarify the contract, but the present failure is the grant of an already accepted credential.",
+        "gamma": "A 403 with Bearer insufficient_scope and accepted verification points to authorization. Repeating an unchanged credential does not address the missing grant.",
+        "beta": "A Bearer insufficient-scope response can carry the header alongside a 403."
+      },
+      "reason": "A 403 with Bearer insufficient_scope and accepted verification points to authorization. Repeating an unchanged credential does not address the missing grant.",
+      "rubric": [],
+      "topics": [
+        "study-challenge-or-denial",
+        "study-www-authenticate",
+        "study-bearer-auth"
+      ]
+    },
+    "code-path-on-401": {
+      "anchor": "study-http-statuses",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "delta": "Check the actual early return and then the downstream response for rewriting. Neither the accepted branch nor its serializer explains the origin challenge.",
+        "alpha": "The observed branch returns before that check.",
+        "gamma": "Retry cannot supply a missing response field, and the permission method was skipped.",
+        "beta": "That code is downstream of the failing branch and not reached here."
+      },
+      "reason": "Check the actual early return and then the downstream response for rewriting. Neither the accepted branch nor its serializer explains the origin challenge.",
+      "rubric": [],
+      "topics": [
+        "study-http-statuses",
+        "study-challenge-or-denial",
+        "study-www-authenticate"
+      ]
+    },
+    "proxy-or-origin": {
+      "anchor": "study-authentication-headers",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "delta": "The proxy returned 407 before the origin processed the request.",
+        "beta": "The token is intended for the report origin.",
+        "gamma": "Scope at the origin is not evidence intended for the proxy’s independent authentication mechanism.",
+        "alpha": "407 identifies the proxy as the verifier. Use configured proxy authentication only for that hop, and preserve the origin token for its intended API."
+      },
+      "reason": "407 identifies the proxy as the verifier. Use configured proxy authentication only for that hop, and preserve the origin token for its intended API.",
+      "rubric": [],
+      "topics": [
+        "study-authentication-headers",
+        "study-authorization-header"
+      ]
+    },
+    "review-a-report-rollout": {
+      "anchor": "study-challenge-or-denial",
+      "correct": [],
+      "feedback": {},
+      "reason": "The portal's login body is processed by that endpoint and the browser returns its scoped cookie to matching routes. The batch API announces Bearer in WWW-Authenticate. An intended, accepted token goes in its Authorization request field over TLS. The 401 directs attention to applicable evidence and validation. Given the accepted token, the following 403 directs attention to grant and resource policy. Record correlation IDs, endpoint, field presence, scheme, verifier outcome and a bounded policy reason. Verify the missing-evidence response and challenge, the valid-but-underprivileged denial and success with a correctly scoped token. Check transport boundaries and omit tokens, login bodies and cookie values.",
+      "rubric": [
+        "Assign the login body, portal cookie and Bearer token to the intended receivers.",
+        "Explain the 401 and the later 403 using the stated verifier result.",
+        "Distinguish the challenge and request credential fields.",
+        "Give a privacy-preserving diagnostic plan and account for TLS.",
+        "Include separate missing-evidence, permission-denial and success cases.",
+        "Explains how to correlate both hops with a request ID and which headers, bodies and cookie values must be redacted."
+      ],
+      "topics": [
+        "study-challenge-or-denial",
+        "study-login-body",
+        "study-cookie-credentials",
+        "study-https-boundary",
+        "study-authorization-header"
+      ]
+    }
+  }
+}

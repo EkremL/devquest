@@ -85,6 +85,14 @@ export const missionIds = [
   'west-quay-connection-atlas',
   'stage-repository-artifacts', 'bind-learning-observations', 'review-repository-diff', 'move-verified-references', 'reconstruct-remote-handoff',
   'assemble-boot-layer-bench', 'step-boot-execution-track', 'compare-boot-probe-streams', 'trace-baseline-http-assertions', 'reconstruct-baseline-launch',
+  'send-identity-evidence', 'reconstruct-night-dispatch',
+  'shape-export-perimeter', 'verify-export-perimeter',
+  'capture-report-exchanges', 'replay-report-rollout',
+  'observe-session-cookie-and-record', 'rehearse-session-failover',
+  'route-access-and-renewal', 'measure-credential-withdrawal',
+  'inspect-protected-jwt-bytes', 'diagnose-jwt-verifier-gates',
+  'fit-mechanisms-to-client-boundaries', 'rehearse-mechanism-cutover',
+  'correlate-auth-incident-evidence', 'verify-auth-incident-reopening',
 ] as const
 
 export type MissionId = typeof missionIds[number]

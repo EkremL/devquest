@@ -318,7 +318,10 @@ class LearningIT {
         var before = progressSnapshot();
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
-        assertThat(lesson.body()).contains("\"key\":\"identity-and-access-vocabulary\"", "\"release\":5", "TaskReadPolicy", "decide-access");
+        assertThat(lesson.body()).contains("\"key\":\"identity-and-access-vocabulary\"", "\"release\":6", "TaskReadPolicy", "send-identity-evidence", "reconstruct-night-dispatch");
+        var fifth = get("/sessions/" + id + "/lesson?release=5");
+        assertThat(fifth.statusCode()).isEqualTo(200);
+        assertThat(fifth.body()).contains("\"release\":5", "verify-evidence", "review-request").doesNotContain("send-identity-evidence");
         var fourth = get("/sessions/" + id + "/lesson?release=4");
         assertThat(fourth.statusCode()).isEqualTo(200);
         assertThat(fourth.body()).contains("\"release\":4", "security-decision").doesNotContain("verify-evidence");
@@ -361,7 +364,7 @@ class LearningIT {
                 session("Session 6.4 — Token Rotation and Reuse Detection"), session("Session 6.5 — Logout and Revocation"), session("Session 6.6 — Multiple Devices and Session Management"), session("Session 7.1 — CORS"), session("Session 7.2 — CSRF"), session("Session 7.3 — Token Transport and Browser Storage"), session("Session 7.4 — HTTPS and Security Headers"), session("Session 7.5 — Secret and Key Management"), session("Session 7.6 — Brute Force and Abuse Protection"), session("Session 7.7 — Safe Error Handling and Validation"), session("Session 7.8 — Injection and Browser Threat Context"), session("Session 7.9 — Logging, Auditing, and Privacy"), session("Session 7.10 — Defense in Depth"), session("Session 8.1 — Security Test Strategy"), session("Session 8.2 — Authentication Unit Tests"), session("Session 8.3 — Spring Security Test"), session("Session 8.4 — MockMvc Endpoint Tests"), session("Session 8.5 — JWT Security Tests"), session("Session 8.6 — Testcontainers Integration Tests"), session("Session 8.7 — Debugging Spring Security"), session("Session 8.8 — Common Configuration Mistakes"), session("Session 9.1 — Distributed Trust Model"), session("Session 9.2 — Token Issuance and Validation"), session("Session 9.3 — RSA and JWKS"), session("Session 9.4 — Gateway Authentication"), session("Session 9.5 — Passing User Identity Between Services"), session("Session 9.6 — Service-to-Service Authentication"), session("Session 9.7 — OAuth 2.0 Foundations"), session("Session 9.8 — OpenID Connect"), session("Session 9.9 — Centralized Identity Providers"), session("Session 9.10 — Workplace Architecture Mapping"), session("Session 10.1 — Architecture Review"), session("Session 10.2 — Documentation"), session("Session 10.3 — Delivery"), session("Session 0.1 — Repository and Learning Workflow"), session("Session 0.2 — Development Environment"), session("Session 0.3 — Project Baseline"));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
-        assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":1", "\"readingRelease\":4")
+        assertThat(paper.body()).contains("identity-and-access-vocabulary", "\"release\":2", "\"readingRelease\":6")
                 .doesNotContain("\"correct\"", "\"rubric\"", "\"reason\"", "\"feedback\"");
         assertThat(progressSnapshot()).isEqualTo(before);
     }
@@ -374,7 +377,7 @@ class LearningIT {
         var draft = mapper.readTree(post(id,"draft","{}").body());
         String attempt = draft.get("id").asString();
         assertThat(draft.get("paper").get("key").asString()).isEqualTo("identity-and-access-vocabulary");
-        assertThat(draft.get("paper").get("release").asInt()).isOne();
+        assertThat(draft.get("paper").get("release").asInt()).isEqualTo(2);
         assertThat(mapper.readTree(post(id,"draft","{}").body()).get("id").asString()).isEqualTo(attempt);
         String edit = """
                 {"id":"%s","version":%d,"position":"@review","answers":[
@@ -546,25 +549,6 @@ class LearningIT {
 
     @ParameterizedTest
     @CsvSource({
-            "Session 1.3 — HTTP Authentication Basics, http-authentication-basics, 2, Session 1.4 — Stateful Authentication, "
-                    + "pair-the-exchange, beta, request-and-response;authentication-headers;authorization-header;www-authenticate;"
-                    + "basic-auth;bearer-auth;cookie-credentials;login-body;https-boundary;http-statuses;challenge-or-denial",
-            "Session 1.4 — Stateful Authentication, stateful-authentication, 2, Session 1.3 — HTTP Authentication Basics, "
-                    + "where-authentication-lives, gamma, server-side-state;session-identifiers;session-cookies;session-creation;"
-                    + "session-lookup;session-expiration;session-invalidation;session-logout;shared-session-storage;session-fixation;"
-                    + "session-theft;cookie-attributes;cookie-httponly;cookie-secure;cookie-samesite",
-            "Session 1.5 — Stateless and Token-Based Authentication, stateless-and-token-based-authentication, 1, "
-                    + "Session 1.6 — JWT Foundations, independent-request, beta, "
-                    + "stateless-request;opaque;self-contained;access;refresh;issuance;validation;expiration;revocation;rotation;replay;introspection;state-boundaries",
-            "Session 1.6 — JWT Foundations, jwt-foundations, 1, Session 1.5 — Stateless and Token-Based Authentication, "
-                    + "envelope-inspection, delta, jwt-header;jwt-payload;jwt-signature;claims;registered-claims;subject;issued-at;expires;"
-                    + "not-before;issuer;audience;signing-and-encryption;payload-readability;symmetric;asymmetric;algorithm;invalid-signature;"
-                    + "expired;algorithm-confusion;jwt-or-session",
-            "Session 1.7 — Authentication Mechanism Comparison, authentication-mechanism-comparison, 1, Session 1.8 — Common Authentication Threats, "
-                    + "session-reference, beta, server-sessions;opaque-access;jwt-access;api-keys;mutual-tls;identity-providers;revoke;scaling;storage;client-context;choose-mechanism",
-            "Session 1.8 — Common Authentication Threats, common-authentication-threats, 1, Session 1.7 — Authentication Mechanism Comparison, "
-                    + "exposure-triage, beta, credential-theft;password-reuse;brute-force;stuffing;token-leakage;replay;fixation;hijacking;"
-                    + "enumeration;logging;expiration;missing-revocation;broken-flow",
             "Session 2.1 — What Spring Security Does, what-spring-security-does, 1, Session 1.8 — Common Authentication Threats, "
                     + "verified-caller, beta, authentication-support;authorization-support;common-protection;servlet-integration;before-controller;business-rules;framework-protocol",
             "Session 2.2 — Servlet Filter Architecture, servlet-filter-architecture, 1, Session 2.1 — What Spring Security Does, "
@@ -726,7 +710,9 @@ class LearningIT {
                 Arrays.stream(anchors.split(";")).map(anchor -> "study-" + anchor).toArray(String[]::new));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
-        assertThat(paper.body()).contains("\"readingRelease\":" + (Set.of("development-environment", "repository-and-learning-workflow", "project-baseline").contains(key) ? readingRelease : 1))
+        assertThat(paper.body()).contains("\"readingRelease\":" + (Set.of("development-environment", "repository-and-learning-workflow", "project-baseline",
+                "http-authentication-basics", "stateful-authentication", "stateless-and-token-based-authentication",
+                "jwt-foundations", "authentication-mechanism-comparison", "common-authentication-threats").contains(key) ? readingRelease : 1))
                 .doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"", "\"feedback\"");
 
         var mapper = new tools.jackson.databind.ObjectMapper();
@@ -761,13 +747,63 @@ class LearningIT {
         assertThat(progressSnapshot()).isEqualTo(before);
     }
 
+    @Test void servesHttpTheaterLinksAndIsolatesItsAssessmentHistory() throws Exception {
+        servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(
+                "Session 1.3 — HTTP Authentication Basics", "http-authentication-basics", 3,
+                "Session 1.4 — Stateful Authentication", "pair-the-exchange", "beta",
+                "request-and-response;authentication-headers;authorization-header;www-authenticate;"
+                        + "basic-auth;bearer-auth;cookie-credentials;login-body;https-boundary;http-statuses;challenge-or-denial");
+    }
+
+    @Test void servesChronographLinksAndIsolatesItsAssessmentHistory() throws Exception {
+        servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(
+                "Session 1.4 — Stateful Authentication", "stateful-authentication", 3,
+                "Session 1.3 — HTTP Authentication Basics", "where-authentication-lives", "gamma",
+                "server-side-state;session-identifiers;session-cookies;session-creation;"
+                        + "session-lookup;session-expiration;session-invalidation;session-logout;shared-session-storage;session-fixation;"
+                        + "session-theft;cookie-attributes;cookie-httponly;cookie-secure;cookie-samesite");
+    }
+
+    @Test void servesCredentialJourneysLinksAndIsolatesItsAssessmentHistory() throws Exception {
+        servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(
+                "Session 1.5 — Stateless and Token-Based Authentication", "stateless-and-token-based-authentication", 2,
+                "Session 1.6 — JWT Foundations", "independent-request", "beta",
+                "stateless-request;opaque;self-contained;access;refresh;issuance;validation;expiration;revocation;rotation;replay;introspection;state-boundaries");
+    }
+
+    @Test void servesJwtBenchLinksAndIsolatesItsAssessmentHistory() throws Exception {
+        servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(
+                "Session 1.6 — JWT Foundations", "jwt-foundations", 2, "Session 1.5 — Stateless and Token-Based Authentication",
+                "envelope-inspection", "delta", "jwt-header;jwt-payload;jwt-signature;claims;registered-claims;subject;issued-at;expires;"
+                        + "not-before;issuer;audience;signing-and-encryption;payload-readability;symmetric;asymmetric;algorithm;invalid-signature;"
+                        + "expired;algorithm-confusion;jwt-or-session");
+    }
+
+    @Test void servesMechanismStudioLinksAndIsolatesItsAssessmentHistory() throws Exception {
+        servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(
+                "Session 1.7 — Authentication Mechanism Comparison", "authentication-mechanism-comparison", 2,
+                "Session 1.8 — Common Authentication Threats", "session-reference", "beta",
+                "server-sessions;opaque-access;jwt-access;api-keys;mutual-tls;identity-providers;revoke;scaling;storage;client-context;choose-mechanism");
+    }
+
+    @Test void servesIncidentDeskLinksAndIsolatesItsAssessmentHistory() throws Exception {
+        servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(
+                "Session 1.8 — Common Authentication Threats", "common-authentication-threats", 2,
+                "Session 1.7 — Authentication Mechanism Comparison", "exposure-triage", "beta",
+                "credential-theft;password-reuse;brute-force;stuffing;token-leakage;replay;fixation;hijacking;"
+                        + "enumeration;logging;expiration;missing-revocation;broken-flow");
+    }
+
     @Test void servesPhilosophyLinksAndIsolatesItsAssessmentHistory() throws Exception {
         UUID id = philosophySession();
         UUID other = session("Session 1.1 — Identity and Access Vocabulary");
         String before = progressSnapshot();
         var reading = get("/sessions/" + id + "/lesson");
         assertThat(reading.statusCode()).isEqualTo(200);
-        assertThat(reading.body()).contains("\"key\":\"security-philosophy\"", "\"release\":2", "ExportReadPolicy", "trace-export-enforcement");
+        assertThat(reading.body()).contains("\"key\":\"security-philosophy\"", "\"release\":3", "ExportReadPolicy", "shape-export-perimeter", "verify-export-perimeter");
+        var previous = get("/sessions/" + id + "/lesson?release=2");
+        assertThat(previous.statusCode()).isEqualTo(200);
+        assertThat(previous.body()).contains("build-export-grants", "review-export-release").doesNotContain("shape-export-perimeter");
         var archive = get("/sessions/" + id + "/lesson?release=1");
         assertThat(archive.statusCode()).isEqualTo(200);
         assertThat(archive.body()).contains("\"release\":1", "study-policy-enforcement").doesNotContain("trace-export-enforcement");
@@ -783,7 +819,7 @@ class LearningIT {
         var mapper = new tools.jackson.databind.ObjectMapper();
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
-        assertThat(paper.body()).contains("\"readingRelease\":1").doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"");
+        assertThat(paper.body()).contains("\"readingRelease\":3").doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"");
         var draft = mapper.readTree(post(id,"draft","{}").body());
         String attempt = draft.get("id").asString();
         assertThat(draft.get("paper").get("key").asString()).isEqualTo("security-philosophy");
