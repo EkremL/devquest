@@ -1,0 +1,400 @@
+{
+  "paper": {
+    "key": "project-baseline",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Project Baseline",
+    "context": "Diagnose a fictional Spring Boot practice project. Treat compilation, context creation, HTTP behavior, SQL and test evidence as distinct observations.",
+    "objectives": {
+      "bootstrap-project": "Place the entry point and choose managed compatible dependencies.",
+      "bootstrap-startup": "Separate compilation, context startup and service readiness.",
+      "bootstrap-probes": "Verify the intended HTTP policy and authenticated dedicated database connection.",
+      "bootstrap-first-test": "Separate context loading, HTTP checks and database integration.",
+      "bootstrap-baseline": "Explain verified behavior, limits and the next learning step."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "bootstrap-project",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A controller compiles but is outside the root package used by ordinary Boot component scanning. What is the smallest structural correction for this project?",
+        "sample": "Application: example.ledger · Controller: example.diagnostics",
+        "language": "text",
+        "choices": {
+          "a": "Put the controller in test sources.",
+          "b": "Move it under example.ledger.",
+          "c": "Turn on Maven debug logging.",
+          "d": "Move the main class into the test package."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "bootstrap-startup",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A clean build has compiled the JAR. Which observation is still untested?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The source was accepted by javac.",
+          "b": "The compile classpath was sufficient.",
+          "c": "The artifact was written by the build.",
+          "d": "A deployed route serves requests."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "bootstrap-project",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The POM inherits the Boot parent and declares the Security starter. What establishes the actual resolved Security module versions?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The resolved Maven dependency tree.",
+          "b": "The runtime JDK reported by Maven.",
+          "c": "The active application profile name.",
+          "d": "The annotation on the security bean."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "bootstrap-probes",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A lazy-connection fixture returns 200 alive while its authenticated SQL query is refused. Which claim follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The database is ready because the HTTP response succeeded.",
+          "b": "The process is down because its dependency is unreachable.",
+          "c": "The live route responded, but SQL is unavailable.",
+          "d": "Authentication failed before HTTP routing."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "bootstrap-probes",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A service log says its TCP connection to PostgreSQL succeeded. Which check establishes the configured catalog and role?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Run pg_isready against the configured host and port.",
+          "b": "Query current_database() and current_user through the app datasource.",
+          "c": "Read the driver and target profile from runtime logs.",
+          "d": "Query the catalog and role through the desktop client."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "bootstrap-startup",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "This fixture requires a successful database probe during startup. Its log ends before the HTTP listening event. Which step best localizes the failure?",
+        "sample": "Compile passed · context creation began · explicit SQL validator rejected connection",
+        "language": "text",
+        "choices": {
+          "a": "Probe the listener and expected catalog selected by the fixture.",
+          "b": "Inspect whether MVC mapped the GET /live handler.",
+          "c": "Compare the controller package with the scan root.",
+          "d": "Check whether the web filter challenges anonymous calls."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "bootstrap-first-test",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "In the given HTTP Basic fixture, an anonymous GET /live returns 401 and the controller is mapped. What change meets the stated liveness policy while preserving the protected endpoint?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Permit request access to both liveness and private routes.",
+          "b": "Disable MockMvc security filters in the slice.",
+          "c": "Require Basic credentials on all liveness probes.",
+          "d": "Permit all only for GET /live."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "bootstrap-baseline",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A teammate upgrades Spring Boot and supplies a cached dependency-tree capture from the previous revision. What belongs in the new baseline record?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The prior dependency tree copied under the new commit name.",
+          "b": "The version banner of the IDE and the repository tag.",
+          "c": "The candidate’s resolved versions and test results.",
+          "d": "The version of the laptop PostgreSQL client alone."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "bootstrap-first-test",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A MockMvc slice permits /live and denies /private for anonymous requests. Which additional observation is required before claiming this app can use its dedicated database?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Query the target through the configured application datasource.",
+          "b": "Repeat the MockMvc slice under the build profile.",
+          "c": "Assert the datasource URL appears in sample configuration.",
+          "d": "Run an unauthenticated HTTP request against the server."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "bootstrap-probes",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A custom liveness endpoint includes the database host and stack trace in its public response during an outage. What repair preserves its purpose?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Make public liveness rerun the dependency query before responding.",
+          "b": "Keep liveness minimal and report readiness separately.",
+          "c": "Return detailed dependency errors from the existing public endpoint.",
+          "d": "Make all health routes succeed when optional SQL is unavailable."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "bootstrap-startup",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The server is listening, context load passed and anonymous GET /live returns 404. Under the supplied method and security configuration, which investigation fits the response?",
+        "sample": "GET /live is explicitly permitted. The controller package was moved.",
+        "language": "text",
+        "choices": {
+          "a": "Trace which filter might be suppressing the authenticated response.",
+          "b": "Compare the caller’s permissions with the security policy.",
+          "c": "Verify the connection and table permission through the datasource.",
+          "d": "Check whether the scan registered the handler."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "bootstrap-baseline",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write a baseline handoff for this revision. Explain the first observation you would obtain, the smallest justified repair and the independent evidence that would allow the next engineer to proceed.",
+        "sample": "The JAR compiles and the process listens. Anonymous GET /live is permitted but returns 404. The live controller now resides outside the main scan root. An old SQL receipt names staging. One context-loading test passed.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-baseline-project",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Test sources do not ship as production controllers.",
+        "b": "The default scan includes descendants of the application root package.",
+        "c": "Logging changes what is observed, not what is discovered.",
+        "d": "Test packaging would move the application away from its intended production entry point."
+      },
+      "reason": "The default scan includes descendants of the application root package.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-project"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-baseline-startup",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A clean successful compile exercised javac.",
+        "b": "Compile success establishes enough dependencies for that phase.",
+        "c": "The premise states that the artifact was built.",
+        "d": "Serving a request requires a configured running application."
+      },
+      "reason": "Serving a request requires a configured running application.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-startup"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-baseline-managed-security",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The dependency tree identifies selected artifacts and versions.",
+        "b": "Maven’s launcher does not report resolved modules.",
+        "c": "A runtime profile is separate from normal Maven dependency resolution.",
+        "d": "The bean declaration describes policy wiring rather than artifact versions."
+      },
+      "reason": "The dependency tree identifies selected artifacts and versions.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-managed-security"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-baseline-health",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The liveness response is independent of SQL in this fixture.",
+        "b": "The observed route proves process liveness despite the dependency failure.",
+        "c": "It reports the two distinct observations at their actual scope.",
+        "d": "Refused SQL transport says nothing about route authentication."
+      },
+      "reason": "It reports the two distinct observations at their actual scope.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-health"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-baseline-connection",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A listener can accept a socket without selecting the intended catalog.",
+        "b": "The query returns the values from the application’s own authenticated connection.",
+        "c": "The driver version is independent of connection identity.",
+        "d": "Desktop-client evidence belongs to a different connection."
+      },
+      "reason": "The query returns the values from the application’s own authenticated connection.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-connection"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-baseline-startup",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The failure occurred at the configured SQL prerequisite.",
+        "b": "A route change cannot fix this earlier dependency gate.",
+        "c": "Component discovery is separate from the observed validation failure.",
+        "d": "The HTTP filter is not the failing component here."
+      },
+      "reason": "The failure occurred at the configured SQL prerequisite.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-startup"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-baseline-test",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The private route must remain protected.",
+        "b": "Disabling the filter skips the policy being tested.",
+        "c": "The contract requires anonymous liveness.",
+        "d": "The method-and-path rule permits the intended observation and leaves other requests behind the boundary."
+      },
+      "reason": "The method-and-path rule permits the intended observation and leaves other requests behind the boundary.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-test"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-baseline-versions",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Evidence from the original revision does not verify the upgrade.",
+        "b": "Neither observation identifies the built dependency graph.",
+        "c": "The review must connect the actual build and checks to the revision being recommended.",
+        "d": "The client tool version does not identify the server or dependency set."
+      },
+      "reason": "The review must connect the actual build and checks to the revision being recommended.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-versions"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-baseline-test",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "An authenticated application query supplies independent database evidence.",
+        "b": "The slice still exercises HTTP policy rather than a real SQL connection.",
+        "c": "Configuration text does not prove that the application used it.",
+        "d": "Request handling alone does not identify the SQL connection."
+      },
+      "reason": "An authenticated application query supplies independent database evidence.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-test"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-baseline-health",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Additional SQL checks broaden liveness and do not fix disclosure.",
+        "b": "A narrow liveness contract avoids making SQL and internal details part of the public signal.",
+        "c": "Internal diagnostics require a separate access boundary.",
+        "d": "This would corrupt route semantics and potentially hide failures."
+      },
+      "reason": "A narrow liveness contract avoids making SQL and internal details part of the public signal.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-health"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-baseline-startup",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The 404 occurs at the HTTP route boundary, not role selection in SQL.",
+        "b": "The request is already permitted by its exact policy.",
+        "c": "The missing route is an outstanding behavioral failure.",
+        "d": "A missing mapping fits both the package change and the response."
+      },
+      "reason": "A missing mapping fits both the package change and the response.",
+      "rubric": [],
+      "topics": [
+        "study-baseline-startup"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-baseline-versions",
+      "correct": [],
+      "feedback": {},
+      "reason": "Reproduce the no-handler response on the recorded revision, place the controller under the scan root and relaunch. Verify anonymous liveness and the protected-route negative case under the stated policy. Query the intended dedicated catalog and role through the application datasource, because old staging evidence cannot prove the target. Record the exact versions, revision, executed tests and remaining gaps.",
+      "rubric": [
+        "Distinguishes the context, listening port and actual mapped response.",
+        "Repairs component discovery and checks both HTTP cases on the new revision.",
+        "Verifies current dedicated SQL and records exact toolchain, dependencies and limitations."
+      ],
+      "topics": [
+        "study-baseline-versions",
+        "study-baseline-startup",
+        "study-baseline-connection",
+        "study-baseline-health",
+        "study-baseline-test"
+      ]
+    }
+  }
+}

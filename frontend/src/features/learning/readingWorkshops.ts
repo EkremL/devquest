@@ -565,6 +565,20 @@ const byMission = {
   ...workshop(() => import('./WestQuayAtlas'), {
     'west-quay-connection-atlas': 'WestQuayAtlas',
   }),
+  ...workshop(() => import('./RepositoryPress'), {
+    'stage-repository-artifacts': 'IndexWorkshop',
+    'bind-learning-observations': 'EvidenceDiary',
+    'review-repository-diff': 'DocumentationProof',
+    'move-verified-references': 'ReferenceRail',
+    'reconstruct-remote-handoff': 'ReceivingDesk',
+  }),
+  ...workshop(() => import('./ApplicationBootLab'), {
+    'assemble-boot-layer-bench': 'BuildBay',
+    'step-boot-execution-track': 'StartupTheater',
+    'compare-boot-probe-streams': 'ProbeStation',
+    'trace-baseline-http-assertions': 'TestTrace',
+    'reconstruct-baseline-launch': 'BaselineInvestigation',
+  }),
 } satisfies Record<MissionId, Loader>
 
 export async function loadReadingWorkshops(lesson: Lesson) {

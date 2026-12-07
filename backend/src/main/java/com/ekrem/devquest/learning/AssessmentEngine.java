@@ -110,9 +110,9 @@ class AssessmentEngine {
             Map.entry("architecture-review", 1),
             Map.entry("documentation", 1),
             Map.entry("delivery", 1),
-            Map.entry("repository-and-learning-workflow", 1),
+            Map.entry("repository-and-learning-workflow", 2),
             Map.entry("development-environment", 3),
-            Map.entry("project-baseline", 1));
+            Map.entry("project-baseline", 2));
     private final Map<String, Map<Integer, Package>> releases = new HashMap<>();
 
     AssessmentEngine(ObjectMapper mapper, LessonPackage lessons) {

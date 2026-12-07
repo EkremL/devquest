@@ -193,6 +193,8 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
     missions[0] === 'classify-documentation-evidence' ? 'Reconcile source evidence, build request diagrams, and compose a reproducible README preview' :
     missions[0] === 'reconstruct-delivery-environment' ? 'Run a release evidence review, repair a candidate, and explain the security boundaries' :
     missions[0] === 'place-learning-repository-files' ? 'Organize the practice repository, trace Git references, and verify a handoff' :
+    missions[0] === 'stage-repository-artifacts' ? 'Prepare a shared snapshot, edit a claim, and verify what a reviewer can clone' :
+    missions[0] === 'assemble-boot-layer-bench' ? 'Trace a startup, compare independent probes, and repair an unregistered route' :
     missions[0] === 'align-learning-java-toolchain' ? 'Trace toolchain evidence, resolve dependencies, and diagnose PostgreSQL connectivity' :
     missions[0] === 'assemble-spring-learning-project' ? 'Trace startup, verify liveness and PostgreSQL separately, and review a project baseline' :
     labStyle === 'policy' ? 'Build, break and repair a workspace export policy' :
@@ -215,8 +217,10 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
   },[missionMode])
 
   const studio = missions[0] === 'compare-client-paths'
+  const compactTools = missions[0] === 'stage-repository-artifacts' || missions[0] === 'assemble-boot-layer-bench'
   return <div ref={reader} className={'reading-page' + (missionMode ? ' mx-reader' : '')}
-    data-lab={studio ? 'onboarding-studio' : labStyle} data-west-quay={missions.includes('west-quay-connection-atlas') || undefined}>
+    data-lab={studio ? 'onboarding-studio' : labStyle} data-west-quay={missions.includes('west-quay-connection-atlas') || undefined}
+    data-compact-tools={compactTools || undefined}>
     <nav className="rd-crumbs" aria-label="Breadcrumb">
       <Link to="/roadmap">Roadmap</Link><ChevronRight size={13} />
       <Link to={`/roadmap/modules/${session.moduleId}`}>{session.moduleTitle.split(' — ')[0]}</Link><ChevronRight size={13} />
@@ -232,7 +236,7 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
     </header>
     <div className="rd-layout">
       <aside ref={rail} className="rd-rail" data-tools-open={toolsOpen || Boolean(progress.failure || progress.blocker.state === 'blocked')}>
-        {studio && <button type="button" className="dq-mobile-tools"
+        {(studio || compactTools) && <button type="button" className="dq-mobile-tools"
           aria-expanded={toolsOpen || Boolean(progress.failure || progress.blocker.state === 'blocked')}
           disabled={Boolean(progress.failure || progress.blocker.state === 'blocked')}
           onClick={() => setToolsOpen(open => !open)}>

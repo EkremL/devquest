@@ -83,6 +83,8 @@ export const missionIds = [
   'localize-missing-accessor',
   'defend-environment-handoff',
   'west-quay-connection-atlas',
+  'stage-repository-artifacts', 'bind-learning-observations', 'review-repository-diff', 'move-verified-references', 'reconstruct-remote-handoff',
+  'assemble-boot-layer-bench', 'step-boot-execution-track', 'compare-boot-probe-streams', 'trace-baseline-http-assertions', 'reconstruct-baseline-launch',
 ] as const
 
 export type MissionId = typeof missionIds[number]

@@ -1,0 +1,399 @@
+{
+  "paper": {
+    "key": "repository-and-learning-workflow",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Repository and Learning Workflow",
+    "context": "A colleague will clone a fictional learning repository. Use the supplied tree, commit and evidence records to decide what they can reproduce.",
+    "objectives": {
+      "repository-boundaries": "Separate reproducible artifacts and private local material.",
+      "learning-evidence-loop": "Turn planned topics into observable implementation and tests.",
+      "working-project-docs": "Match README, templates and architecture records to their evidence.",
+      "repository-references": "Distinguish branch synchronization and local tags.",
+      "safe-repository-handoff": "Preserve the evidence and privacy boundaries of module notes."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "repository-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A teammate changed README after staging it. Which action updates the content of the next commit?",
+        "sample": "Index: README v2 / working tree: README v3",
+        "language": "text",
+        "choices": {
+          "a": "Commit the current index.",
+          "b": "Push the current branch.",
+          "c": "Stage README again.",
+          "d": "Inspect the staged patch."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "repository-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Your local repository already has its first commit. Which GitHub setup avoids a separate initial history?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Create the remote without initializing files.",
+          "b": "Initialize the remote README with the same name.",
+          "c": "Create the remote with a license commit.",
+          "d": "Create a remote default branch from a template."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "working-project-docs",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which README sentence matches this evidence?",
+        "sample": "e18 · three liveness tests passed · authorization test not run",
+        "language": "text",
+        "choices": {
+          "a": "e18 passed the primary security checks.",
+          "b": "e18 verified the protected endpoints.",
+          "c": "e18 completed the access-control milestone.",
+          "d": "e18 passed three liveness tests."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "working-project-docs",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An edge in the architecture diagram shows the browser connecting to PostgreSQL. The HTTP client calls the service, and the service owns the data source. Which edit captures the observed boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Describe PostgreSQL as the web frontend.",
+          "b": "Draw browser → service → PostgreSQL.",
+          "c": "Move the database behind the browser box.",
+          "d": "Remove the service from the data path."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "learning-evidence-loop",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An approved export request returned 200. What supplies the missing evidence for the access boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Run an anonymous export against the same revision.",
+          "b": "Repeat the approved request with another record.",
+          "c": "Confirm the Roadmap topic is marked complete.",
+          "d": "Run the approved request after renaming the test."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "working-project-docs",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A note contains a passing negative test from r1. The candidate changes route security at r2. How should the note be updated?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Replace r1 in the note with r2.",
+          "b": "Use the old result after comparing the README.",
+          "c": "Retest r2 and keep the r1 result as history.",
+          "d": "Retain only the observed status code."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "repository-references",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which subject most helps a reviewer select the commit that adds a denied-path test?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "chore: update module files",
+          "b": "feat: finish user access",
+          "c": "test: improve baseline",
+          "d": "test: cover anonymous export denial"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "safe-repository-handoff",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The index already contains private notes. What is required before this unpublished commit can safely exclude them?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add an ignore rule and keep the index.",
+          "b": "Remove the notes from the index.",
+          "c": "Move the notes and keep the old staged snapshot.",
+          "d": "Create a local tag on the last clean commit."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "repository-references",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The branch push advanced origin/main to r4. The local milestone tag points at tested r4. A reviewer needs the tag. This fixture disables automatic tag-following. What remains?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Push main a second time.",
+          "b": "Recreate the tag from the remote branch.",
+          "c": "Explicitly push the milestone tag.",
+          "d": "Fetch the tag back from the remote."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "safe-repository-handoff",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A previously shared candidate had unsafe notes. A clean head now excludes them. Which report accurately describes the clean head?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The new snapshot excludes the notes.",
+          "b": "The published history no longer contains the notes.",
+          "c": "The notes are now ignored in earlier checkouts.",
+          "d": "Tagging the clean head removed the old revision."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "repository-references",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A milestone has already been published for the previous candidate. The verified revision is newer. How can you offer a reliable new reference and keep old links working?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Move the published tag and ask everyone to refresh.",
+          "b": "Publish the newer branch and declare the old tag equivalent.",
+          "c": "Delete the old tag before pushing the branch.",
+          "d": "Publish a distinct tag for the verified revision."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "safe-repository-handoff",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write a release note for the receiving engineer. Separate the current working tree, the remote clone, and the previously published milestone. Specify the checks that would justify a fresh milestone.",
+        "sample": "Remote main is r4. module-00-rc1 points to r2. The r4 checkout lacks the runbook. The local candidate r5 includes it and excludes private notes. Only liveness at r4 is recorded.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-setup-repository",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The index would still provide v2.",
+        "b": "A push publishes existing commits.",
+        "c": "Staging again copies the latest version into the index.",
+        "d": "Inspection shows v2 and leaves the index intact."
+      },
+      "reason": "Staging again copies the latest version into the index.",
+      "rubric": [],
+      "topics": [
+        "study-setup-repository"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-setup-repository",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "An empty repository has no competing initial commit.",
+        "b": "An identically named file still belongs to a new commit.",
+        "c": "A license commit creates its own initial history.",
+        "d": "A template typically brings an initial snapshot."
+      },
+      "reason": "An empty repository has no competing initial commit.",
+      "rubric": [],
+      "topics": [
+        "study-setup-repository"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-setup-readme",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "No security policy result was observed.",
+        "b": "No protected endpoint check occurred.",
+        "c": "The milestone requires evidence that is still absent.",
+        "d": "The statement preserves the tested scope and revision."
+      },
+      "reason": "The statement preserves the tested scope and revision.",
+      "rubric": [],
+      "topics": [
+        "study-setup-readme"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-setup-architecture",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Database storage and the user-facing endpoint have different owners.",
+        "b": "The diagram should show both connections and their participants.",
+        "c": "A different layout would still imply the wrong connection.",
+        "d": "The service opens the database connection."
+      },
+      "reason": "The diagram should show both connections and their participants.",
+      "rubric": [],
+      "topics": [
+        "study-setup-architecture"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-setup-roadmap",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A negative case distinguishes a protected route from a public route that also returns 200.",
+        "b": "More successful inputs do not test refusal.",
+        "c": "Progress metadata does not execute the boundary.",
+        "d": "Changing the name does not change the exercised boundary."
+      },
+      "reason": "A negative case distinguishes a protected route from a public route that also returns 200.",
+      "rubric": [],
+      "topics": [
+        "study-setup-roadmap"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-setup-template",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Renaming old evidence misattributes its provenance.",
+        "b": "A README comparison does not execute the behavior.",
+        "c": "Results should bind to the revision that actually ran.",
+        "d": "A naked status cannot identify its tested revision or boundary."
+      },
+      "reason": "Results should bind to the revision that actually ran.",
+      "rubric": [],
+      "topics": [
+        "study-setup-template"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-setup-commits",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The subject omits the behavioral scope.",
+        "b": "The change supplies one test, not a whole capability.",
+        "c": "The subject does not name the boundary.",
+        "d": "It names the request condition and expected decision."
+      },
+      "reason": "It names the request condition and expected decision.",
+      "rubric": [],
+      "topics": [
+        "study-setup-commits"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-setup-notes",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Ignore rules do not remove staged content.",
+        "b": "Change the candidate snapshot and verify its staged paths.",
+        "c": "A file move alone does not correct the staged snapshot.",
+        "d": "A tag on another commit does not alter the index."
+      },
+      "reason": "Change the candidate snapshot and verify its staged paths.",
+      "rubric": [],
+      "topics": [
+        "study-setup-notes"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-setup-module-tags",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The unchanged branch destination does not publish the tag.",
+        "b": "The existing local tag already names the tested revision.",
+        "c": "Branch and tag references have independent publication.",
+        "d": "The remote does not yet hold that tag."
+      },
+      "reason": "Branch and tag references have independent publication.",
+      "rubric": [],
+      "topics": [
+        "study-setup-module-tags"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-setup-notes",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "It states precisely what was verified at the new revision.",
+        "b": "Prior commits can still retain the content.",
+        "c": "A later rule cannot alter prior snapshots.",
+        "d": "A tag adds a reference and does not remove prior commits."
+      },
+      "reason": "It states precisely what was verified at the new revision.",
+      "rubric": [],
+      "topics": [
+        "study-setup-notes"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-setup-module-tags",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Existing clones can retain the original association.",
+        "b": "The old tag still names its original revision.",
+        "c": "Old readers lose their shared reference.",
+        "d": "Each label then identifies one immutable reviewed tree."
+      },
+      "reason": "Each label then identifies one immutable reviewed tree.",
+      "rubric": [],
+      "topics": [
+        "study-setup-module-tags"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-setup-notes",
+      "correct": [],
+      "feedback": {},
+      "reason": "Place the runbook and a bounded README in the actual staged candidate, inspect it for private files and commit it. Run named positive and negative checks on that exact revision. Publish the intended branch and a distinct verified tag once the evidence supports it. Verify the clone resolves to the published revision. Preserve the earlier reference. The r4 liveness result cannot verify r5 or establish route authorization.",
+      "rubric": [
+        "Separates working, candidate and remote snapshots.",
+        "Requires both the safe artifacts and current behavioral evidence.",
+        "Names separate branch and new milestone publication and verifies the receiving clone."
+      ],
+      "topics": [
+        "study-setup-notes",
+        "study-setup-module-tags",
+        "study-setup-readme",
+        "study-setup-roadmap"
+      ]
+    }
+  }
+}

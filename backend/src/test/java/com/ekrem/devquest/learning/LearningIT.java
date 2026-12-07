@@ -702,12 +702,12 @@ class LearningIT {
                     + "question-1, a, docs-readme;docs-architecture;docs-flow;docs-api;docs-decisions;docs-threats;docs-setup;docs-tests;docs-limits;docs-future",
             "Session 10.3 — Delivery, delivery, 1, Session 10.2 — Documentation, "
                     + "question-1, a, deliver-compose;deliver-env;deliver-migrate;deliver-ci;deliver-tests;deliver-secrets;deliver-generated;deliver-tag;deliver-technical;deliver-interview",
-            "Session 0.1 — Repository and Learning Workflow, repository-and-learning-workflow, 1, Session 10.3 — Delivery, "
-                    + "question-1, a, setup-repository;setup-readme;setup-roadmap;setup-template;setup-architecture;setup-commits;setup-module-tags;setup-notes",
+            "Session 0.1 — Repository and Learning Workflow, repository-and-learning-workflow, 2, Session 10.3 — Delivery, "
+                    + "question-1, c, setup-repository;setup-readme;setup-roadmap;setup-template;setup-architecture;setup-commits;setup-module-tags;setup-notes",
             "Session 0.2 — Development Environment, development-environment, 3, Session 0.1 — Repository and Learning Workflow, "
                     + "driver-observation, c, environment-java;environment-boot;environment-maven;environment-idea;environment-postgresql;environment-datagrip;environment-lombok;environment-validation;environment-security;environment-jpa;environment-tests;environment-testcontainers",
-            "Session 0.3 — Project Baseline, project-baseline, 1, Session 0.2 — Development Environment, "
-                    + "question-1, a, baseline-project;baseline-startup;baseline-connection;baseline-health;baseline-test;baseline-versions;baseline-managed-security"
+            "Session 0.3 — Project Baseline, project-baseline, 2, Session 0.2 — Development Environment, "
+                    + "question-1, b, baseline-project;baseline-startup;baseline-connection;baseline-health;baseline-test;baseline-versions;baseline-managed-security"
     })
     void servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(String title, String key, int readingRelease, String otherTitle,
             String question, String option, String anchors) throws Exception {
@@ -726,7 +726,7 @@ class LearningIT {
                 Arrays.stream(anchors.split(";")).map(anchor -> "study-" + anchor).toArray(String[]::new));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
-        assertThat(paper.body()).contains("\"readingRelease\":" + ("development-environment".equals(key) ? readingRelease : 1))
+        assertThat(paper.body()).contains("\"readingRelease\":" + (Set.of("development-environment", "repository-and-learning-workflow", "project-baseline").contains(key) ? readingRelease : 1))
                 .doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"", "\"feedback\"");
 
         var mapper = new tools.jackson.databind.ObjectMapper();
