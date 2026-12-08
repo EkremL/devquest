@@ -46,7 +46,7 @@ class AssessmentEngine {
 
     private static final String PILOT = "http-401-and-403";
     private static final Map<String, Integer> ACTIVE_RELEASES = Map.ofEntries(
-            Map.entry(PILOT, 3),
+            Map.entry(PILOT, 4),
             Map.entry("identity-and-access-vocabulary", 2),
             Map.entry("security-philosophy", 2),
             Map.entry("http-authentication-basics", 2),
@@ -55,15 +55,15 @@ class AssessmentEngine {
             Map.entry("jwt-foundations", 2),
             Map.entry("authentication-mechanism-comparison", 2),
             Map.entry("common-authentication-threats", 2),
-            Map.entry("what-spring-security-does", 1),
-            Map.entry("servlet-filter-architecture", 1),
-            Map.entry("security-context-and-authentication-model", 1),
-            Map.entry("authentication-components", 1),
-            Map.entry("initial-secured-rest-api", 1),
-            Map.entry("security-configuration-principles", 1),
-            Map.entry("identity-data-model", 1), Map.entry("password-storage", 1), Map.entry("registration-api", 1),
-            Map.entry("database-backed-user-loading", 1), Map.entry("username-and-password-authentication", 1),
-            Map.entry("exception-handling-and-validation", 1), Map.entry("token-design", 1), Map.entry("cryptographic-keys-and-algorithms", 1),
+            Map.entry("what-spring-security-does", 2),
+            Map.entry("servlet-filter-architecture", 2),
+            Map.entry("security-context-and-authentication-model", 2),
+            Map.entry("authentication-components", 2),
+            Map.entry("initial-secured-rest-api", 2),
+            Map.entry("security-configuration-principles", 2),
+            Map.entry("identity-data-model", 2), Map.entry("password-storage", 2), Map.entry("registration-api", 2),
+            Map.entry("database-backed-user-loading", 2), Map.entry("username-and-password-authentication", 2),
+            Map.entry("exception-handling-and-validation", 2), Map.entry("token-design", 1), Map.entry("cryptographic-keys-and-algorithms", 1),
             Map.entry("access-token-generation", 1), Map.entry("access-token-validation", 1), Map.entry("bearer-authentication-flow", 1),
             Map.entry("custom-once-per-request-filter", 1), Map.entry("spring-resource-server-approach", 1),
             Map.entry("stateless-session-management", 1), Map.entry("authorization-models", 1),
@@ -160,7 +160,7 @@ class AssessmentEngine {
         boolean pilot = PILOT.equals(lessonKey);
         boolean original = pilot && paper.release == 1;
         require(lessonKey.equals(paper.key) && paper.release >= 1 && paper.release <= ACTIVE_RELEASES.getOrDefault(lessonKey, 0));
-        require(pilot || (paper.readingRelease != null && paper.readingRelease > 0 && paper.title != null &&
+        require((pilot && paper.release <= 3) || (paper.readingRelease != null && paper.readingRelease > 0 && paper.title != null &&
                 !paper.title.isBlank() && paper.context != null && !paper.context.isBlank()));
         require(paper.questions.size() == (original ? 6 : 12));
         var ids = new HashSet<String>();

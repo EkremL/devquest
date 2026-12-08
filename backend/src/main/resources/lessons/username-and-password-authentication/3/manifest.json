@@ -1,0 +1,166 @@
+{
+  "key": "username-and-password-authentication",
+  "release": 3,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 3 — User Registration and Login",
+    "sessionTitle": "Session 3.5 — Username and Password Authentication"
+  },
+  "objectives": {
+    "shape-login-command": "Separate client evidence from trusted authentication state.",
+    "trace-password-provider": "Identify the manager, provider and independent password comparison.",
+    "test-login-decision": "Compare valid proof, incorrect proof and blocked identity outcomes.",
+    "wire-login-continuity": "Distinguish a successful manager result, current context and session continuity.",
+    "audit-login-contract": "Keep credential failures neutral and make internal events useful."
+  },
+  "sections": [
+    {
+      "anchor": "shape-login-command",
+      "title": "Construct the login command",
+      "objectives": [
+        "shape-login-command"
+      ]
+    },
+    {
+      "anchor": "trace-password-provider",
+      "title": "Trace verification ownership",
+      "objectives": [
+        "trace-password-provider"
+      ]
+    },
+    {
+      "anchor": "test-login-decision",
+      "title": "Probe the account and credential gates",
+      "objectives": [
+        "test-login-decision"
+      ]
+    },
+    {
+      "anchor": "wire-login-continuity",
+      "title": "Carry identity into the next request",
+      "objectives": [
+        "wire-login-continuity"
+      ]
+    },
+    {
+      "anchor": "audit-login-contract",
+      "title": "Review the login incident",
+      "objectives": [
+        "audit-login-contract"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 347,
+      "sourceLabel": "Login request DTO",
+      "passages": [
+        "study-login-request"
+      ],
+      "objectives": [
+        "shape-login-command"
+      ]
+    },
+    {
+      "sourceLine": 348,
+      "sourceLabel": "Login response DTO",
+      "passages": [
+        "study-login-response"
+      ],
+      "objectives": [
+        "shape-login-command"
+      ]
+    },
+    {
+      "sourceLine": 349,
+      "sourceLabel": "`UsernamePasswordAuthenticationToken`",
+      "passages": [
+        "study-login-token"
+      ],
+      "objectives": [
+        "shape-login-command"
+      ]
+    },
+    {
+      "sourceLine": 350,
+      "sourceLabel": "`AuthenticationManager`",
+      "passages": [
+        "study-login-manager"
+      ],
+      "objectives": [
+        "trace-password-provider"
+      ]
+    },
+    {
+      "sourceLine": 351,
+      "sourceLabel": "`DaoAuthenticationProvider`",
+      "passages": [
+        "study-login-provider"
+      ],
+      "objectives": [
+        "trace-password-provider"
+      ]
+    },
+    {
+      "sourceLine": 352,
+      "sourceLabel": "Password verification flow",
+      "passages": [
+        "study-login-password-check"
+      ],
+      "objectives": [
+        "trace-password-provider"
+      ]
+    },
+    {
+      "sourceLine": 353,
+      "sourceLabel": "Account-state verification flow",
+      "passages": [
+        "study-login-account-check"
+      ],
+      "objectives": [
+        "test-login-decision"
+      ]
+    },
+    {
+      "sourceLine": 354,
+      "sourceLabel": "Authentication success",
+      "passages": [
+        "study-login-success"
+      ],
+      "objectives": [
+        "wire-login-continuity"
+      ]
+    },
+    {
+      "sourceLine": 355,
+      "sourceLabel": "Authentication failure",
+      "passages": [
+        "study-login-failure"
+      ],
+      "objectives": [
+        "wire-login-continuity"
+      ]
+    },
+    {
+      "sourceLine": 356,
+      "sourceLabel": "Safe external error messages",
+      "passages": [
+        "study-login-public-errors"
+      ],
+      "objectives": [
+        "audit-login-contract"
+      ]
+    },
+    {
+      "sourceLine": 357,
+      "sourceLabel": "Internal audit events",
+      "passages": [
+        "study-login-audit"
+      ],
+      "objectives": [
+        "audit-login-contract"
+      ]
+    }
+  ]
+}

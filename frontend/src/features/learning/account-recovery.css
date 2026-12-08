@@ -1,0 +1,46 @@
+[data-account-recovery] .rd-hero {
+  padding: .4rem 1rem .55rem;
+  border: none;
+  border-inline-start: 3px solid #ac93e8;
+  border-radius: 0;
+  background: linear-gradient(100deg, #232745, transparent 85%);
+}
+[data-account-recovery] .rd-hero h1 { font-size: clamp(1.6rem, 3.5vw, 2.8rem); }
+[data-account-recovery] .rd-hero p { margin-block: .25rem 0; }
+[data-account-recovery] .rd-chapter > p { max-width: 68ch; }
+.als {
+  --als-ink: #edf4ff;
+  --als-muted: #b2c4df;
+  --als-signal: #9ff1db;
+  --als-caution: #ffd199;
+  --als-code: #d4c1ff;
+  --als-line: #415779;
+  position: relative;
+  min-inline-size: 0;
+  padding: clamp(15px, 3vw, 30px);
+  color: var(--als-ink);
+  background: #141f36;
+  border: 1px solid var(--als-line);
+  border-radius: 15px;
+}
+.rd-article .als > h3 { margin: 0 0 .45rem; font-size: clamp(1.24rem, 3.1vw, 1.95rem); line-height: 1.12; letter-spacing: -.035em; }
+.reading-page .rd-article .als > p { margin: .45rem 0; color: var(--als-muted); font-size: .93rem; line-height: 1.55; }
+.als code { font-family: var(--rd-mono, monospace); overflow-wrap: anywhere; }
+.als button {
+  min-height: 44px;
+  padding: 6px 10px;
+  color: var(--als-ink);
+  background: #192b47;
+  border: 1px solid var(--als-line);
+  border-radius: 7px;
+  font: inherit;
+  cursor: pointer;
+}
+.als button:focus-visible, .als input:focus-visible { outline: 2px solid var(--als-signal); outline-offset: 3px; }
+.als button:not(:disabled):hover { background: #293d60; border-color: #899fc2; }
+.als button[aria-pressed="true"] { color: var(--als-signal); background: #19414f; border-color: #70b7b8; }
+.als button:disabled { opacity: .5; cursor: default; }
+.als-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 10px; }
+.als > [role="status"] { padding-inline-start: 10px; border-inline-start: 2px solid var(--als-signal); }
+.als-workbench-icon { display: inline-block; width: .91em; height: .91em; color: var(--als-code); vertical-align: -.08em; margin-inline-end: .2em; }
+@media(prefers-reduced-motion:reduce) { .als *, .als *::before, .als *::after { transition: none !important; animation: none !important; } }

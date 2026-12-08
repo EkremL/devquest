@@ -1,0 +1,417 @@
+{
+  "paper": {
+    "key": "http-401-and-403",
+    "release": 4,
+    "objectives": {
+      "predict-status": "Predict when a protected endpoint returns 401, 403, or 200 under the stated policy.",
+      "explain-evidence": "Explain what a Basic challenge tells the client and why valid credentials alone may be insufficient.",
+      "interpret-challenge": "Use the status and challenge together to explain the client's next decision.",
+      "compare-exchanges": "Identify which change to a request explains a different outcome.",
+      "trace-handlers": "Trace three failure paths to their configured response handlers.",
+      "limit-disclosure": "Design a consistent response that preserves protocol evidence and limits disclosure.",
+      "diagnose-challenge": "Distinguish handler selection from response-writing faults and propose a discriminating check."
+    },
+    "questions": [
+      {
+        "id": "reader-policy",
+        "objective": "predict-status",
+        "type": "single",
+        "prompt": "A password reset succeeds. A fresh Basic request authenticates the same task creator, whose only authority is TASK_CREATE. Predict the protected summary response.",
+        "choices": {
+          "challenge": "401 with a Basic challenge",
+          "summary": "200 with the summary",
+          "refusal": "403 and the public denial code.",
+          "retry": "401 until the client signs in again through the same realm."
+        },
+        "sample": "",
+        "language": "http",
+        "difficulty": "Foundation"
+      },
+      {
+        "id": "interpret-challenge",
+        "objective": "interpret-challenge",
+        "type": "single",
+        "prompt": "A client records only this response. Which incident note is supported by the wire evidence?",
+        "choices": {
+          "offered": "The response advertises Basic for the Task API realm.",
+          "authorized": "The client authenticated but lacks the read authority.",
+          "rejected": "The provider received and rejected this client’s submitted password.",
+          "anonymous": "The client omitted Authorization, which made exception translation invoke the writer.",
+          "account": "The realm identifies the directory account used for the request."
+        },
+        "sample": "HTTP/1.1 401 Unauthorized\nWWW-Authenticate: Basic realm=\"Task API\"",
+        "language": "http",
+        "difficulty": "Foundation"
+      },
+      {
+        "id": "interpret-refusal",
+        "objective": "explain-evidence",
+        "prompt": "An unfamiliar HTTP service returns this exchange. You have no server trace or configuration. Which conclusion can you defend?",
+        "sample": "HTTP/1.1 403 Forbidden\nContent-Type: application/json\n\n{\"code\":\"access_denied\"}",
+        "language": "http",
+        "choices": {
+          "identified": "The service verified the caller's identity.",
+          "refused": "The service refused the request.",
+          "authority": "The account lacks TASK_READ.",
+          "retry": "The next request must present Basic credentials."
+        },
+        "type": "single",
+        "difficulty": "Foundation"
+      },
+      {
+        "id": "handler-selection",
+        "objective": "trace-handlers",
+        "type": "single",
+        "prompt": "With no existing session, one request omits Authorization and another supplies a wrong Basic password. Which entry points handle them, in that order?",
+        "choices": {
+          "both": "basicWriter, basicWriter",
+          "denied": "refusalWriter, anonymousWriter",
+          "same": "anonymousWriter, anonymousWriter",
+          "split": "anonymousWriter, basicWriter"
+        },
+        "sample": "http.httpBasic(b -> b.authenticationEntryPoint(basicWriter))\n    .exceptionHandling(e -> e\n        .authenticationEntryPoint(anonymousWriter)\n        .accessDeniedHandler(refusalWriter));",
+        "language": "java",
+        "difficulty": "Intermediate"
+      },
+      {
+        "id": "silent-controller",
+        "objective": "trace-handlers",
+        "prompt": "The following trace is from one request. What should happen next in the pilot chain?",
+        "sample": "Basic authentication: accepted\nGranted authorities: TASK_CREATE\nAuthorizationFilter: access denied\nMVC handler invocations: 0",
+        "language": "text",
+        "choices": {
+          "controller": "MVC translates the exception into the public JSON body.",
+          "denial": "Exception translation invokes the configured denial handler.",
+          "anonymous": "Exception translation challenges for fresh credentials despite the verified authentication.",
+          "basic": "The Basic filter invokes its entry point."
+        },
+        "type": "single",
+        "difficulty": "Intermediate"
+      },
+      {
+        "id": "policy-change",
+        "objective": "compare-exchanges",
+        "prompt": "Both synthetic users authenticate. One has TASK_CREATE, the other TASK_READ. Only the summary rule changes as shown. Predict the ordered pair of statuses (creator, reader).",
+        "sample": "http.authorizeHttpRequests(r -> r\n    .requestMatchers(HttpMethod.GET, \"/api/tasks/summary\")\n    .hasAuthority(\"TASK_CREATE\")\n    .anyRequest().denyAll());",
+        "language": "java",
+        "choices": {
+          "both": "200, 200",
+          "none": "403, 403",
+          "reversed": "200, 403",
+          "original": "403, 200"
+        },
+        "type": "single",
+        "difficulty": "Intermediate"
+      },
+      {
+        "id": "public-error-schema",
+        "objective": "limit-disclosure",
+        "type": "single",
+        "prompt": "The writer already sets 401 and the Basic challenge before flushing JSON. Clients need one stable code for every credential failure. Which public body meets that contract without disclosing account or provider details?",
+        "choices": {
+          "cause": "Return login_failed with the provider exception class.",
+          "stable": "Return only the stable login_failed code.",
+          "account": "Return different codes for an unknown account and a bad password, with a shared message.",
+          "message": "Return a localized generic message as the only field.",
+          "provider": "Return login_failed and the name of the authentication provider."
+        },
+        "sample": "{\"code\":\"login_failed\",\"reason\":\"Account exists; password mismatch\",\"provider\":\"DirectoryProvider\"}",
+        "language": "json",
+        "difficulty": "Intermediate"
+      },
+      {
+        "id": "committed-response",
+        "objective": "limit-disclosure",
+        "prompt": "The fixture's serializer flushes its output. Which ordering reliably sends the challenge and JSON together?",
+        "sample": "response.setStatus(401);\nwriteAndFlushJson(response, error);\nresponse.setHeader(\"WWW-Authenticate\", challenge);",
+        "language": "java",
+        "choices": {
+          "before": "Set status, challenge and media type before serialization.",
+          "mvc": "Have MVC append the header after the exception translator flushes JSON.",
+          "body": "Include the scheme in a JSON field after serialization.",
+          "second": "Call sendError after the serializer to finish the 401."
+        },
+        "type": "single",
+        "difficulty": "Intermediate"
+      },
+      {
+        "id": "missing-challenge",
+        "objective": "diagnose-challenge",
+        "type": "single",
+        "prompt": "After a JSON redesign, a direct request without credentials gets 401 with no challenge. A wrong password still gets the expected Basic challenge. Which investigation best isolates the regression?",
+        "choices": {
+          "rule": "Relax the authorization rule and repeat the request.",
+          "controller": "Compare the controller response serializer in both requests after authentication.",
+          "provider": "Inspect the password provider for a missing challenge.",
+          "writer": "Inspect the anonymous entry point before its flush."
+        },
+        "sample": "",
+        "language": "http",
+        "difficulty": "Advanced"
+      },
+      {
+        "id": "writer-commit-trace",
+        "objective": "diagnose-challenge",
+        "prompt": "Both requests reach the same entry point and call setHeader with the same nonempty challenge. Which observation explains why only the first direct response lacks that header?",
+        "sample": "No header: writer=apiEntry, status=401, challenge=absent\nWrong password: writer=apiEntry, status=401, challenge=Basic",
+        "language": "text",
+        "choices": {
+          "principal": "Only the second request supplied a username to the authentication provider.",
+          "cache": "The two requests create different authentication exceptions before entering the writer.",
+          "late": "The first writer flushes before setting the header.",
+          "length": "The first writer sets the body length before declaring the challenge.",
+          "context": "Only the second request passes through Basic password verification."
+        },
+        "type": "single",
+        "difficulty": "Advanced"
+      },
+      {
+        "id": "regression-matrix",
+        "objective": "compare-exchanges",
+        "prompt": "Which test plan would catch both a Basic failure entry point that still returns 401 but drops the challenge and an authorization rule accidentally opened to every authenticated user? Keep the same protected GET and use fresh requests.",
+        "sample": "",
+        "language": "http",
+        "choices": {
+          "matrix": "Exercise all four requests through Basic and verify challenge, body, status and handler reachability.",
+          "mock": "Inject anonymous, creator and reader principals. Check the challenge, denial body and successful payload.",
+          "pair": "Inspect the challenge and JSON for both credential failures and use a permitted reader as a control.",
+          "status": "Exercise all four through Basic and inspect status, protected payload and whether MVC was reached."
+        },
+        "type": "single",
+        "difficulty": "Advanced"
+      },
+      {
+        "id": "regression-plan",
+        "objective": "diagnose-challenge",
+        "type": "written",
+        "prompt": "A monitoring change preserves every status but drops the challenge from requests that have no credentials. Write a verification plan that identifies the responsible writer and distinguishes a repaired response from a weakened policy.",
+        "choices": {},
+        "sample": "Missing credentials → 401 without challenge\nRejected Basic credentials → 401 with challenge\nCreator → 403\nReader → 200",
+        "language": "text",
+        "difficulty": "Advanced"
+      }
+    ],
+    "title": "401 and 403",
+    "readingRelease": 6,
+    "context": "Follow fresh fictional requests through one configured Basic chain. Identify the actual response writer and verify the result at the commit boundary."
+  },
+  "keys": {
+    "reader-policy": {
+      "anchor": "study-insufficient-authority",
+      "correct": [
+        "refusal"
+      ],
+      "feedback": {
+        "challenge": "Password verification succeeded on this request. A second challenge would ask for proof the server already accepted.",
+        "summary": "Creating and reading are distinct operations in this policy.",
+        "refusal": "The creator authenticates and still lacks TASK_READ. The configured refusal handler owns this result.",
+        "retry": "The password reset and successful Basic verification do not add an authority."
+      },
+      "reason": "The creator authenticates and still lacks TASK_READ. The configured refusal handler owns this result.",
+      "rubric": [],
+      "topics": [
+        "study-insufficient-authority"
+      ]
+    },
+    "handler-selection": {
+      "anchor": "spring-failure-flow",
+      "correct": [
+        "split"
+      ],
+      "feedback": {
+        "both": "No header gives the Basic filter nothing to authenticate.",
+        "denied": "The denial handler serves authenticated refusals here. A failed password takes the earlier Basic failure path.",
+        "same": "Exception translation wraps downstream authorization. A failed Basic verification occurs earlier.",
+        "split": "The missing evidence reaches authorization and translation. Rejected Basic evidence is handled directly by that filter."
+      },
+      "reason": "The missing evidence reaches authorization and translation. Rejected Basic evidence is handled directly by that filter.",
+      "rubric": [],
+      "topics": [
+        "study-authentication-entry-point",
+        "study-missing-credentials",
+        "study-invalid-credentials"
+      ]
+    },
+    "missing-challenge": {
+      "anchor": "debug-the-challenge",
+      "correct": [
+        "writer"
+      ],
+      "feedback": {
+        "rule": "Relaxing the rule changes access policy and can conceal the broken writer.",
+        "controller": "The protected controller was skipped in both cases.",
+        "provider": "The failing request supplied no credentials. Header generation belongs to the selected response writer.",
+        "writer": "Find the writer handling the downstream anonymous denial and compare its header at the commit boundary. The password failure control already exercises the other invoker."
+      },
+      "reason": "Find the writer handling the downstream anonymous denial and compare its header at the commit boundary. The password failure control already exercises the other invoker.",
+      "rubric": [],
+      "topics": [
+        "study-missing-credentials",
+        "study-authentication-entry-point"
+      ]
+    },
+    "regression-plan": {
+      "anchor": "debug-the-challenge",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use fresh requests to the same endpoint and capture each branch separately. The missing header continues to authorization, whose anonymous denial is translated to its configured entry point. Rejected credentials invoke the Basic failure entry point directly. Trace each writer to response commitment. Check exact status, applicable WWW-Authenticate and generic error JSON, with no controller call on failures. Verify the creator’s identity still yields 403 without a Basic challenge and the authorized reader reaches the controller. Keep provider causes internal.",
+      "rubric": [
+        "Identify distinct invokers for the two 401s.",
+        "Verify status, applicable challenge and public JSON before commitment using fresh requests.",
+        "Use both authenticated controls to detect a weakened authority rule.",
+        "Avoid disclosure and distinguish client evidence from trusted server diagnostics."
+      ],
+      "topics": [
+        "study-missing-credentials",
+        "study-invalid-credentials",
+        "study-access-denied-handler"
+      ]
+    },
+    "interpret-refusal": {
+      "anchor": "study-http-403",
+      "correct": [
+        "refused"
+      ],
+      "feedback": {
+        "identified": "The status alone cannot establish whether authentication ran.",
+        "refused": "403 shows refusal. Without code or server-side evidence, it does not establish which subject or authorization rule was involved.",
+        "authority": "This service has no documented task policy. A public code does not identify the rule.",
+        "retry": "There is no Basic challenge here, and credentials need not resolve the refusal."
+      },
+      "reason": "403 shows refusal. Without code or server-side evidence, it does not establish which subject or authorization rule was involved.",
+      "rubric": [],
+      "topics": [
+        "study-http-403"
+      ]
+    },
+    "silent-controller": {
+      "anchor": "study-access-denied-handler",
+      "correct": [
+        "denial"
+      ],
+      "feedback": {
+        "controller": "The denial occurs before MVC dispatch.",
+        "denial": "For this verified caller and downstream access denial, the handler returns the 403.",
+        "anonymous": "A fully authenticated caller with missing authority follows the refusal path in this configuration.",
+        "basic": "The Basic filter has already accepted the credentials."
+      },
+      "reason": "For this verified caller and downstream access denial, the handler returns the 403.",
+      "rubric": [],
+      "topics": [
+        "study-access-denied-handler"
+      ]
+    },
+    "policy-change": {
+      "anchor": "study-insufficient-authority",
+      "correct": [
+        "reversed"
+      ],
+      "feedback": {
+        "both": "Successful authentication alone does not satisfy an authority matcher.",
+        "none": "The later catch-all does not override the matching GET rule.",
+        "reversed": "The specific matcher now requires the creator authority.",
+        "original": "That pair assumes the original TASK_READ rule."
+      },
+      "reason": "The specific matcher now requires the creator authority.",
+      "rubric": [],
+      "topics": [
+        "study-insufficient-authority"
+      ]
+    },
+    "committed-response": {
+      "anchor": "study-json-errors",
+      "correct": [
+        "before"
+      ],
+      "feedback": {
+        "before": "The serializer may flush. Set all required headers and status while the response is still mutable.",
+        "mvc": "This request is already terminated and its committed header set cannot be repaired by MVC.",
+        "body": "A JSON field cannot replace an HTTP authentication challenge.",
+        "second": "A second error dispatch cannot reliably amend an already committed response."
+      },
+      "reason": "The serializer may flush. Set all required headers and status while the response is still mutable.",
+      "rubric": [],
+      "topics": [
+        "study-json-errors",
+        "study-authentication-entry-point"
+      ]
+    },
+    "regression-matrix": {
+      "anchor": "request-evidence",
+      "correct": [
+        "matrix"
+      ],
+      "feedback": {
+        "matrix": "Missing and invalid evidence exercise distinct invokers. The creator catches opened authorization and the reader proves controller reachability.",
+        "mock": "Injected principals exercise authorization but skip Basic password verification.",
+        "pair": "This misses the verified but unauthorized caller and cannot detect an overly broad authority rule.",
+        "status": "The statuses could remain correct while the challenge disappears."
+      },
+      "reason": "Missing and invalid evidence exercise distinct invokers. The creator catches opened authorization and the reader proves controller reachability.",
+      "rubric": [],
+      "topics": [
+        "study-http-401",
+        "study-http-403",
+        "study-insufficient-authority"
+      ]
+    },
+    "interpret-challenge": {
+      "anchor": "http-semantics",
+      "correct": [
+        "offered"
+      ],
+      "feedback": {
+        "offered": "A scheme and realm are wire evidence of the challenge. They do not identify the exact entry-point invoker.",
+        "authorized": "The trace supplies no accepted principal or authorization decision.",
+        "rejected": "The response alone does not establish whether this request supplied a password.",
+        "anonymous": "The same public challenge can also follow Basic verification failure.",
+        "account": "A realm names a protection space shared by resources, not an individual account."
+      },
+      "reason": "A scheme and realm are wire evidence of the challenge. They do not identify the exact entry-point invoker.",
+      "rubric": [],
+      "topics": [
+        "study-http-401",
+        "study-missing-credentials",
+        "study-invalid-credentials"
+      ]
+    },
+    "public-error-schema": {
+      "anchor": "study-safe-error-details",
+      "correct": [
+        "stable"
+      ],
+      "feedback": {
+        "cause": "Exception classes can disclose the provider and distinguish failure causes.",
+        "stable": "This public JSON preserves the generic failure contract without leaking underlying provider diagnostics.",
+        "account": "Distinct public codes can expose account existence even when the text is identical.",
+        "message": "A localized message omits the stable code required by the clients.",
+        "provider": "A stable code does not prevent a separate field from exposing provider details."
+      },
+      "reason": "This public JSON preserves the generic failure contract without leaking underlying provider diagnostics.",
+      "rubric": [],
+      "topics": [
+        "study-json-errors",
+        "study-safe-error-details"
+      ]
+    },
+    "writer-commit-trace": {
+      "anchor": "debug-the-challenge",
+      "correct": [
+        "late"
+      ],
+      "feedback": {
+        "principal": "The request credentials explain the path to the writer, but not the fate of identical header writes.",
+        "cache": "Different exceptions could select different branches, but their types alone do not explain a lost header.",
+        "late": "The header change is too late after commitment. Identical calls can produce different wire evidence when their ordering differs.",
+        "length": "Setting a content length alone does not necessarily commit the response. The key observation is a flush or other commitment first.",
+        "context": "The authentication stage precedes both observed calls to the same writer."
+      },
+      "reason": "The header change is too late after commitment. Identical calls can produce different wire evidence when their ordering differs.",
+      "rubric": [],
+      "topics": [
+        "study-authentication-entry-point",
+        "study-invalid-credentials"
+      ]
+    }
+  }
+}

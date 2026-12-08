@@ -1,0 +1,28 @@
+.als.ud-assembly { background: linear-gradient(135deg,#15283e,#242748 80%); }
+.ud-object { display: grid; grid-template-columns: minmax(0,1fr) minmax(22px,64px) minmax(0,1fr); margin-block: 13px; }
+.ud-object h4,.ud-crossing h4 { color: #c6c2f7; margin: 0 0 7px; font-size: .84rem; }
+.ud-source,.ud-target { display: grid; gap: 4px; min-width: 0; }
+.ud-source button,.ud-target button { display: grid; align-content: center; min-width: 0; text-align: left; gap: 2px; font-size: .82rem; }
+.ud-source button code { color: #c4f1e5; }
+.ud-target button code { color: #d5c5f9; }
+.ud-target button code.ud-mapped { color: #e0f6f0; }
+.ud-target button[data-wire="true"] { border-inline-start: 3px solid #9383ce; }
+.ud-target button[data-focus="true"] { border-color: #9ff1db; background: #214253; }
+.ud-object svg { width: 100%; height: 100%; min-width: 0; }
+.ud-object path { fill: none; stroke: #ad9ee6; opacity: .72; vector-effect: non-scaling-stroke; stroke-width: 2; }
+.ud-object path[data-focus="true"] { stroke: #9ff1db; opacity: 1; }
+.als.ud-membrane { background: linear-gradient(142deg,#1c3145,#141b31 95%); }
+.ud-crossing { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: stretch; }
+.ud-crossing > div { display: grid; gap: 6px; align-content: start; padding: 8px; background: #1e3046; border-radius: 7px; }
+.ud-crossing > div:nth-of-type(2) { background: #222a45; }
+.ud-crossing code,.ud-crossing strong { color: #c6efe8; }
+.ud-boundary { display: grid; place-content: center; border-inline-start: 1px dashed #9d99ce; padding-inline: 5px; color: #d8c8ff; font-size: .75rem; }
+.ud-boundary svg { width: 18px; }
+@media (max-width:610px) {
+  .ud-object { grid-template-columns: minmax(0,1fr) 23px minmax(0,1fr); }
+  .ud-object button { padding-inline: 5px; font-size: .74rem; }
+  .rd-article .ud-object button code { font-size: clamp(.66rem, 2.5vw, .83rem); }
+  .ud-crossing { grid-template-columns: 1fr; }
+  .ud-boundary { display: flex; gap: 4px; align-items: center; border-inline-start: none; border-block: 1px dashed #9d99ce; padding: 3px; }
+  .ud-boundary svg { transform: rotate(90deg); }
+}

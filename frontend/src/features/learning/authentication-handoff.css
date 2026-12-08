@@ -1,0 +1,29 @@
+.als.ah-provider { background: radial-gradient(ellipse at 20% 0%,#2a385e,#151e35 75%); }
+.ah-trace { list-style: none; margin: 11px 0; padding: 0; counter-reset: none; }
+.ah-trace li { display: flex; align-items: center; gap: 9px; min-height: 57px; position: relative; padding: 8px; background: #14243d; border-block-end: 1px solid #3b4f70; }
+.ah-trace li[data-phase="active"] { background: #1f3b54; border-color: #84c8c3; }
+.ah-trace li[data-failure="true"] { background: #392e44; border-color: #c5a179; }
+.ah-trace li > span { flex-shrink: 0; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid #7c95ba; border-radius: 50%; color: #d3e8ff; }
+.ah-trace li[data-phase="pending"] > span { border-style: dashed; }
+.ah-trace li div { display: grid; gap: 2px; min-width: 0; }
+.ah-trace code { color: #c4d7ef; font-size: .82rem; }
+.als.ah-crossing { background: linear-gradient(134deg,#192d46,#18223d); }
+.ah-bridge { margin: 15px 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr); gap: 7px; }
+.ah-request { display: grid; align-content: start; gap: 5px; min-width: 0; background: #111e35; padding: 8px; border: 1px solid #657a9c; border-radius: 9px; }
+.ah-request > span,.ah-link span { color: #d3c4fa; font-size: .78rem; }
+.ah-request code { color: #c9ede8; }
+.ah-request strong,.ah-link strong { font-size: .82rem; }
+.ah-link { display: grid; grid-template-columns: 17px 1fr; gap: 4px; align-items: center; background: #15243b; padding: 3px; border-block: 2px dashed #8192b2; }
+.ah-link > div { display: grid; align-content: center; gap: 5px; }
+.ah-link button { display: flex; gap: 4px; align-items: center; font-size: .84rem; text-align: start; }
+.ah-link button svg { flex-shrink: 0; width: 16px; }
+.ah-link[data-connected="true"] { border-style: solid; }
+.ah-link[data-stored="true"] { background: #184552; border-color: #b2eadf; }
+.ah-arrow,.ah-down { color: #c1f0e3; width: 16px; }
+.ah-down { display: none; }
+@media (max-width:650px) {
+  .ah-bridge { grid-template-columns: 1fr; }
+  .ah-link { grid-template-columns: 1fr 17px; border-block: 0; border-inline-start: 2px dashed #8192b2; padding: 6px 8px; }
+  .ah-arrow { display: none; }
+  .ah-down { display: block; }
+}

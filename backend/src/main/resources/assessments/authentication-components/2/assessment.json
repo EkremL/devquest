@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "authentication-components",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Authentication Components",
+    "context": "Review typed provider delegation, the proof it evaluates, and the resulting authentication contract.",
+    "objectives": {
+      "route-authentication": "Trace token type, manager delegation and provider outcomes.",
+      "inspect-account-load": "Read the account snapshot and its policy inputs.",
+      "compare-password": "Distinguish account lookup from password verification.",
+      "trace-provider-outcomes": "Separate account eligibility, successful results and safe failure handling.",
+      "verify-provider-contract": "Build and validate a contract that preserves identity, proof and eligibility boundaries."
+    },
+    "questions": [
+      {
+        "id": "api-contract",
+        "objective": "route-authentication",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A custom Servlet integration receives a successful result from AuthenticationManager.authenticate. Which operation is still owned by the integration?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Reverse the password encoding for downstream code",
+          "beta": "Bind the returned result to the intended context.",
+          "delta": "Convert each authority into a user account",
+          "alpha": "Reload UserDetails in the filter before returning the Authentication."
+        }
+      },
+      {
+        "id": "ordered-providers",
+        "objective": "route-authentication",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two providers both support a token type. The first returns null from authenticate and the second verifies the fixture. No parent exists. What does ProviderManager return?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The second provider’s result.",
+          "alpha": "The input token unchanged",
+          "delta": "ProviderNotFoundException as soon as the first returns null",
+          "beta": "The first provider’s token with the second provider’s grants."
+        }
+      },
+      {
+        "id": "support-method",
+        "objective": "route-authentication",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A diagnostic records supports(token.getClass()) == true. The provider has not called authenticate. What has the diagnostic established?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The current account is enabled",
+          "delta": "The result should be placed in the context",
+          "beta": "The provider loaded and accepted the named account.",
+          "alpha": "The provider can consider the token class."
+        }
+      },
+      {
+        "id": "mechanism-fit",
+        "objective": "route-authentication",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A bearer-token integration creates a bearer request token, but the manager has only a DAO password provider and no parent. What should an engineer inspect first?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "The password row for the bearer subject",
+          "alpha": "The application’s report authority mapper",
+          "delta": "The manager’s configured provider types.",
+          "gamma": "The UserDetailsService query used by the DAO provider."
+        }
+      },
+      {
+        "id": "snapshot-read",
+        "objective": "inspect-account-load",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A username lookup returned a UserDetails with isEnabled() true and report:read. The password check has not run. What is justified?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Verification is pending.",
+          "gamma": "The projection grants route access whenever the authority matches.",
+          "alpha": "The incoming caller owns the account",
+          "delta": "The projection proves the record is current forever"
+        }
+      },
+      {
+        "id": "user-service",
+        "objective": "inspect-account-load",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A service implementation cannot find the user under the configured lookup rules. What should its loadUserByUsername contract do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Return a generic account with default grants",
+          "alpha": "Throw UsernameNotFoundException.",
+          "delta": "Write a response using a controller status code",
+          "beta": "Return a default UserDetails so the encoder can reject it."
+        }
+      },
+      {
+        "id": "granted-authority",
+        "objective": "inspect-account-load",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The database grants invoice:view. An incoming form includes a field named invoice:approve. Where should returned grants come from?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "All authorities owned by the same database team",
+          "alpha": "The incoming field if it matches an authority-like name",
+          "beta": "The form field if it matches a registered permission identifier.",
+          "gamma": "Trusted provider and account mapping."
+        }
+      },
+      {
+        "id": "salted-match",
+        "objective": "compare-password",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A developer compares encoder.encode(presented) to an existing BCrypt string and sees different values for a known matching fixture. What should the test do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Store a raw password copy for comparisons",
+          "alpha": "Decode the stored string into the original password",
+          "delta": "Call matches(presented, storedEncoding).",
+          "beta": "Encode again and compare only the final section of the resulting hash strings."
+        }
+      },
+      {
+        "id": "locked-stops",
+        "objective": "trace-provider-outcomes",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A provider throws LockedException. A later provider supports the same type. Under Spring Security 7.1.0 ProviderManager behavior, what happens?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Propagate LockedException immediately.",
+          "delta": "The later provider decides because the first did not return a token",
+          "gamma": "The manager returns null so MVC can retry in the controller",
+          "alpha": "Store the exception and try the next compatible provider."
+        }
+      },
+      {
+        "id": "success-proof",
+        "objective": "trace-provider-outcomes",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The DAO fixture returns a verified token whose credentials are null and whose authorities include report:read. What does the result show?",
+        "sample": "Authentication accepted = manager.authenticate(submitted);\nObject credentials = accepted.getCredentials();",
+        "language": "java",
+        "choices": {
+          "delta": "The manager already persisted the Servlet session",
+          "alpha": "Credentials can be erased while grants remain trusted.",
+          "gamma": "The principal was granted permission to every stored report",
+          "beta": "Null credentials show that only the user lookup ran and proof never matched."
+        }
+      },
+      {
+        "id": "failure-visibility",
+        "objective": "verify-provider-contract",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Unknown accounts and incorrect passwords should appear the same to an external client. A new handler prints underlying exception details. What change addresses the defect?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Report the account existence in a separate header",
+          "alpha": "Keep the status uniform but retain the exact exception string in the response.",
+          "gamma": "Keep public failures uniform and correlate sanitized diagnostics.",
+          "delta": "Log the submitted password so the internal dashboard can classify it"
+        }
+      },
+      {
+        "id": "deployment-review",
+        "objective": "verify-provider-contract",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A new sign-in bridge declares every credential type supported and sends detailed lookup errors to the client. Design a release check covering separate password and bearer integrations. Describe the types, decision inputs and client-visible outcome you would inspect.",
+        "sample": "Password integration → manager\nBearer integration → manager\nSeparate managers, no parent",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "api-contract": {
+      "anchor": "study-authentication-manager",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "gamma": "The password encoder implements one-way verification.",
+        "beta": "The manager returns trusted Authentication. The Servlet integration owns holder assignment and any configured persistence.",
+        "delta": "Authority and caller identity serve different purposes.",
+        "alpha": "A second lookup would not bind the accepted authentication."
+      },
+      "reason": "The manager returns trusted Authentication. The Servlet integration owns holder assignment and any configured persistence.",
+      "rubric": [],
+      "topics": [
+        "study-authentication-manager"
+      ]
+    },
+    "ordered-providers": {
+      "anchor": "study-provider-manager",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "The first provider declined with null. The second provider returns the first accepted result.",
+        "alpha": "The submitted token is not the verification result.",
+        "delta": "The manager still considers later candidates.",
+        "beta": "ProviderManager selects one result without merging objects."
+      },
+      "reason": "The first provider declined with null. The second provider returns the first accepted result.",
+      "rubric": [],
+      "topics": [
+        "study-provider-manager"
+      ]
+    },
+    "support-method": {
+      "anchor": "study-authentication-provider",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "gamma": "This call only receives a class.",
+        "delta": "No verified result exists yet.",
+        "beta": "Type checking has no account or proof result.",
+        "alpha": "supports checks compatibility. authenticate examines the actual evidence."
+      },
+      "reason": "supports checks compatibility. authenticate examines the actual evidence.",
+      "rubric": [],
+      "topics": [
+        "study-authentication-provider"
+      ]
+    },
+    "mechanism-fit": {
+      "anchor": "study-multiple-mechanisms",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "beta": "The configured DAO path expects a different token type.",
+        "alpha": "No provider has accepted the input type yet.",
+        "delta": "Check support for the bearer token type. A standard DAO provider handles a different mechanism.",
+        "gamma": "An account lookup would not make the DAO provider compatible with this input."
+      },
+      "reason": "Check support for the bearer token type. A standard DAO provider handles a different mechanism.",
+      "rubric": [],
+      "topics": [
+        "study-multiple-mechanisms"
+      ]
+    },
+    "snapshot-read": {
+      "anchor": "study-user-details",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "beta": "The account projection supplies inputs. The configured provider still evaluates proof and account eligibility.",
+        "gamma": "A projection is not an authenticated result for this request.",
+        "alpha": "Finding the account does not verify the caller.",
+        "delta": "The projection reflects a lookup at a particular boundary."
+      },
+      "reason": "The account projection supplies inputs. The configured provider still evaluates proof and account eligibility.",
+      "rubric": [],
+      "topics": [
+        "study-user-details"
+      ]
+    },
+    "user-service": {
+      "anchor": "study-user-details-service",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "gamma": "That could give the provider unrelated account data.",
+        "alpha": "Return an account projection for an existing user or signal the lookup failure. The provider can mask it externally.",
+        "delta": "The data lookup is separate from HTTP failure handling.",
+        "beta": "The missing projection has a specific failure contract."
+      },
+      "reason": "Return an account projection for an existing user or signal the lookup failure. The provider can mask it externally.",
+      "rubric": [],
+      "topics": [
+        "study-user-details-service"
+      ]
+    },
+    "granted-authority": {
+      "anchor": "study-granted-authority",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "delta": "Team membership is not equivalent to every capability.",
+        "alpha": "User-controlled fields do not grant permissions.",
+        "beta": "A recognized permission identifier still lacks trusted grant provenance.",
+        "gamma": "Grants come from configured security data. A request can ask to perform an operation without conferring the associated permission."
+      },
+      "reason": "Grants come from configured security data. A request can ask to perform an operation without conferring the associated permission.",
+      "rubric": [],
+      "topics": [
+        "study-granted-authority"
+      ]
+    },
+    "salted-match": {
+      "anchor": "study-password-encoder",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "gamma": "That defeats password storage protections.",
+        "alpha": "BCrypt has no password decryption operation.",
+        "delta": "The encoder uses the parameters associated with the stored value. Encoding again can pick a different salt.",
+        "beta": "Changing the salt changes the derived value. Comparing partial strings does not implement matches."
+      },
+      "reason": "The encoder uses the parameters associated with the stored value. Encoding again can pick a different salt.",
+      "rubric": [],
+      "topics": [
+        "study-password-encoder"
+      ]
+    },
+    "locked-stops": {
+      "anchor": "study-account-status",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "beta": "The account-status exception stops iteration. An ordinary authentication failure can be recorded while later providers are tried.",
+        "delta": "The first provider raised a terminating account failure.",
+        "gamma": "The terminal failure is thrown.",
+        "alpha": "That is not the configured manager’s path for account-status exceptions."
+      },
+      "reason": "The account-status exception stops iteration. An ordinary authentication failure can be recorded while later providers are tried.",
+      "rubric": [],
+      "topics": [
+        "study-account-status"
+      ]
+    },
+    "success-proof": {
+      "anchor": "study-success",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "delta": "Association and persistence are separate from authentication.",
+        "alpha": "The default manager erases credentials when the successful object implements CredentialsContainer.",
+        "gamma": "A grant does not replace resource policy.",
+        "beta": "Null can be the result of post-authentication credential erasure."
+      },
+      "reason": "The default manager erases credentials when the successful object implements CredentialsContainer.",
+      "rubric": [],
+      "topics": [
+        "study-success"
+      ]
+    },
+    "failure-visibility": {
+      "anchor": "study-failure",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "beta": "That also exposes the distinction.",
+        "alpha": "A distinct response body can still reveal the lookup outcome.",
+        "gamma": "Preserve safe internal stage evidence while avoiding a public distinction that reveals account existence.",
+        "delta": "Credential material should not enter logs."
+      },
+      "reason": "Preserve safe internal stage evidence while avoiding a public distinction that reveals account existence.",
+      "rubric": [],
+      "topics": [
+        "study-failure"
+      ]
+    },
+    "deployment-review": {
+      "anchor": "study-failure",
+      "correct": [],
+      "feedback": {},
+      "reason": "Assert each mechanism creates its expected request token. Providers should accept relevant types and validate their evidence. Exercise unsupported input, a rejected proof, a terminal account-status failure and both valid paths. The DAO provider loads trusted account state and uses matches. The bearer provider validates with its configured decoder and maps grants from accepted data. Verify the integration associates trusted results with its context. Confirm failures install no authenticated result and external details do not disclose an account lookup.",
+      "rubric": [
+        "Explain typed request objects and configured provider compatibility.",
+        "Separate account lookup, proof and grants in both paths.",
+        "Test unsupported, rejected, locked and accepted cases.",
+        "Verify holder assignment and sanitized failure evidence."
+      ],
+      "topics": [
+        "study-failure"
+      ]
+    }
+  }
+}

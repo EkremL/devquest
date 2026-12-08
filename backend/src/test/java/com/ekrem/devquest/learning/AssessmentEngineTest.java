@@ -28,13 +28,13 @@ class AssessmentEngineTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"http-401-and-403, 3", "identity-and-access-vocabulary, 2", "security-philosophy, 2",
+    @CsvSource({"http-401-and-403, 4", "identity-and-access-vocabulary, 2", "security-philosophy, 2",
             "http-authentication-basics, 2", "stateful-authentication, 2", "stateless-and-token-based-authentication, 2",
             "jwt-foundations, 2", "authentication-mechanism-comparison, 2", "common-authentication-threats, 2",
-            "what-spring-security-does, 1", "servlet-filter-architecture, 1", "security-context-and-authentication-model, 1",
-            "authentication-components, 1", "initial-secured-rest-api, 1",
-            "security-configuration-principles, 1", "identity-data-model, 1", "password-storage, 1", "registration-api, 1", "database-backed-user-loading, 1",
-            "username-and-password-authentication, 1", "exception-handling-and-validation, 1", "token-design, 1", "cryptographic-keys-and-algorithms, 1", "access-token-generation, 1", "access-token-validation, 1", "bearer-authentication-flow, 1", "custom-once-per-request-filter, 1", "spring-resource-server-approach, 1", "stateless-session-management, 1", "authorization-models, 1", "roles-and-authorities-in-spring-security, 1", "request-level-authorization, 1", "method-level-security, 1", "ownership-checks, 1", "team-and-manager-policies, 1", "authorization-architecture, 1", "why-refresh-tokens-exist, 1", "refresh-token-model, 1", "refresh-flow, 1", "token-rotation-and-reuse-detection, 1", "logout-and-revocation, 1", "device-session-management, 1", "cors, 1", "csrf, 1", "token-transport-and-browser-storage, 1", "https-and-security-headers, 1", "secret-and-key-management, 1", "brute-force-and-abuse-protection, 1", "safe-error-handling-and-validation, 1", "injection-and-browser-threat-context, 1", "logging-auditing-and-privacy, 1", "defense-in-depth, 1", "security-test-strategy, 1", "authentication-unit-tests, 1", "spring-security-test, 1", "mockmvc-endpoint-tests, 1", "jwt-security-tests, 1", "testcontainers-integration-tests, 1", "debugging-spring-security, 1", "common-configuration-mistakes, 1", "distributed-trust-model, 1", "token-issuance-and-validation, 1", "rsa-and-jwks, 1", "gateway-authentication, 1", "passing-user-identity-between-services, 1", "service-to-service-authentication, 1", "oauth-2-0-foundations, 1", "openid-connect, 1", "centralized-identity-providers, 1", "workplace-architecture-mapping, 1", "architecture-review, 1", "documentation, 1", "delivery, 1", "repository-and-learning-workflow, 2", "development-environment, 3", "project-baseline, 2"})
+            "what-spring-security-does, 2", "servlet-filter-architecture, 2", "security-context-and-authentication-model, 2",
+            "authentication-components, 2", "initial-secured-rest-api, 2", "security-configuration-principles, 2",
+            "identity-data-model, 2", "password-storage, 2", "registration-api, 2", "database-backed-user-loading, 2",
+            "username-and-password-authentication, 2", "exception-handling-and-validation, 2", "token-design, 1", "cryptographic-keys-and-algorithms, 1", "access-token-generation, 1", "access-token-validation, 1", "bearer-authentication-flow, 1", "custom-once-per-request-filter, 1", "spring-resource-server-approach, 1", "stateless-session-management, 1", "authorization-models, 1", "roles-and-authorities-in-spring-security, 1", "request-level-authorization, 1", "method-level-security, 1", "ownership-checks, 1", "team-and-manager-policies, 1", "authorization-architecture, 1", "why-refresh-tokens-exist, 1", "refresh-token-model, 1", "refresh-flow, 1", "token-rotation-and-reuse-detection, 1", "logout-and-revocation, 1", "device-session-management, 1", "cors, 1", "csrf, 1", "token-transport-and-browser-storage, 1", "https-and-security-headers, 1", "secret-and-key-management, 1", "brute-force-and-abuse-protection, 1", "safe-error-handling-and-validation, 1", "injection-and-browser-threat-context, 1", "logging-auditing-and-privacy, 1", "defense-in-depth, 1", "security-test-strategy, 1", "authentication-unit-tests, 1", "spring-security-test, 1", "mockmvc-endpoint-tests, 1", "jwt-security-tests, 1", "testcontainers-integration-tests, 1", "debugging-spring-security, 1", "common-configuration-mistakes, 1", "distributed-trust-model, 1", "token-issuance-and-validation, 1", "rsa-and-jwks, 1", "gateway-authentication, 1", "passing-user-identity-between-services, 1", "service-to-service-authentication, 1", "oauth-2-0-foundations, 1", "openid-connect, 1", "centralized-identity-providers, 1", "workplace-architecture-mapping, 1", "architecture-review, 1", "documentation, 1", "delivery, 1", "repository-and-learning-workflow, 2", "development-environment, 3", "project-baseline, 2"})
     void activePaperUsesTheSingleAnswerBlueprint(String key, int release) {
         var mapper = new ObjectMapper();
         var engine = new AssessmentEngine(mapper, new LessonPackage(mapper));
@@ -107,6 +107,58 @@ class AssessmentEngineTest {
 
     @Test void redesignedBaselineGradesAgainstReadingTwo() throws Exception {
         verifyGrading("project-baseline", 2, 2, 7);
+    }
+
+    @Test void executionBoundaryAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("what-spring-security-does", 2, 2, 7);
+    }
+
+    @Test void servletUnwindAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("servlet-filter-architecture", 2, 2, 10);
+    }
+
+    @Test void providerDispatchAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("authentication-components", 2, 2, 11);
+    }
+
+    @Test void routeContractAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("initial-secured-rest-api", 2, 2, 9);
+    }
+
+    @Test void responseWritersAssessmentGradesAgainstReadingSix() throws Exception {
+        verifyGrading("http-401-and-403", 4, 6, 9);
+    }
+
+    @Test void contextWatchAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("security-context-and-authentication-model", 2, 2, 11);
+    }
+
+    @Test void reviewedConfigurationAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("security-configuration-principles", 2, 2, 9);
+    }
+
+    @Test void accountDossierAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("identity-data-model", 2, 2, 11);
+    }
+
+    @Test void credentialBenchAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("password-storage", 2, 2, 12);
+    }
+
+    @Test void enrollmentJournalAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("registration-api", 2, 2, 13);
+    }
+
+    @Test void accountSnapshotAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("database-backed-user-loading", 2, 2, 7);
+    }
+
+    @Test void signInLedgerAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("username-and-password-authentication", 2, 2, 11);
+    }
+
+    @Test void incidentDocketAssessmentGradesAgainstReadingTwo() throws Exception {
+        verifyGrading("exception-handling-and-validation", 2, 2, 9);
     }
 
     private void verifyGrading(String key, int release, int readingRelease, int topicCount) throws Exception {

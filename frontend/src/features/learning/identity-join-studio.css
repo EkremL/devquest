@@ -1,0 +1,35 @@
+.als.jl-map { background: radial-gradient(ellipse at 52% 8%, #25415b 0%, #151f37 67%); }
+.jl-grid { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: 24px 1fr 1fr; align-items: center; min-height: 174px; margin: 12px 0; }
+.jl-grid > span { text-align: center; color: var(--als-muted); font-size: .73rem; }
+.jl-grid svg { position: absolute; inset: 24px 0 0; width: 100%; height: calc(100% - 24px); pointer-events: none; }
+.jl-grid path { fill: none; stroke: #9fb6e1; opacity: .42; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; stroke-width: 2; transition: stroke .2s, opacity .2s; }
+.jl-grid path[data-live="true"] { stroke: #87e4d1; stroke-dasharray: none; opacity: 1; }
+.jl-grid path.jl-role-path { stroke: #bfa5f8; }
+.jl-node { display: grid; justify-self: center; place-content: center; text-align: center; min-width: 55%; min-height: 47px; padding: 3px 5px; z-index: 1; border: 1px solid #587597; border-radius: 10px; background: #132541; font-size: .86rem; }
+.jl-node code { color: #b9efd9; }
+.jl-iris,.jl-support,.jl-read { grid-row: 2; }
+.jl-ren,.jl-observer,.jl-reply { grid-row: 3; }
+.jl-iris,.jl-ren { grid-column: 1; }
+.jl-support,.jl-observer { grid-column: 2; border-color: #8173ae; }
+.jl-read,.jl-reply { grid-column: 3; }
+.jl-links { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; margin-top: 10px; }
+.jl-links button { display: grid; row-gap: 2px; text-align: start; }
+.jl-links span { font-size: .8rem; }
+.jl-reach { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-block: 11px; }
+.jl-reach div { display: grid; padding: 8px; border-inline-start: 2px solid #9c86dc; background: #121c31; }
+.jl-reach code { color: #b9efd9; }
+.als.jl-prism { background: linear-gradient(124deg,#25223d,#131f35 85%); }
+.jl-transfer { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1.1fr); gap: 8px; align-items: center; }
+.jl-transfer h4 { margin: 0 0 7px; color: var(--als-code); }
+.jl-transfer button { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; width: 100%; margin-bottom: 5px; }
+.jl-transfer button:disabled { opacity: .85; }
+.jl-transfer svg { color: #9ff1db; }
+.jl-transfer pre { margin: 0 0 6px; min-height: 100px; white-space: pre-wrap; overflow-wrap: anywhere; background: #101a2b; border-inline-start: 2px solid #b4a0f1; padding: 9px; font-size: .83rem; color: #d9eafe; }
+@media(max-width:610px) {
+  .jl-grid { min-height: 147px; }
+  .jl-node { font-size: .75rem; min-width: 64%; }
+  .jl-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .jl-transfer { grid-template-columns: minmax(0,1fr) 12px minmax(0,1fr); gap: 5px; font-size: .81rem; }
+  .jl-transfer button { padding-inline: 5px; }
+  .jl-transfer svg { width: 13px; }
+}

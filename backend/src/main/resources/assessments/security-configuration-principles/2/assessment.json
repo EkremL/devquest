@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "security-configuration-principles",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Security Configuration Principles",
+    "context": "Review a configuration change using a route matrix, a second request, and direct evidence from independent browser gates.",
+    "objectives": {
+      "review-policy-order": "Read the lambda policy and identify the first applicable request rule.",
+      "check-unlisted-routes": "Prove public scope and fallback policy using representative routes.",
+      "compare-context-storage": "Explain whether a new request can restore the authenticated context.",
+      "separate-browser-gates": "Diagnose CORS and CSRF as independent controls.",
+      "approve-reviewed-policy": "Connect current APIs and sanitized diagnostic evidence to a release decision."
+    },
+    "questions": [
+      {
+        "id": "lambda-scope",
+        "objective": "review-policy-order",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which Java shape defines request authorization with the current Spring Security 7.1 Servlet DSL?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "A controller adds annotations to the response body",
+          "delta": "Register a Spring MVC interceptor and place the security matchers in its mapping rules.",
+          "beta": "Use a SecurityFilterChain bean with a request authorization customizer.",
+          "gamma": "A repository registers the HTTP methods it serves"
+        }
+      },
+      {
+        "id": "first-rule",
+        "objective": "review-policy-order",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The active chain contains an early rule for /reports/** and a later rule for /reports/summary. Which rule applies to a request matching both?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The earlier reports rule.",
+          "gamma": "Both rules are merged",
+          "delta": "Neither, because overlap invalidates the configuration",
+          "beta": "The summary rule because its path has fewer wildcards."
+        }
+      },
+      {
+        "id": "reviewed-fallback",
+        "objective": "check-unlisted-routes",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A team adds a controller mapping but has not added a policy decision for it. The active chain ends with denyAll. What should an in-process test expect from a verified caller?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "The startup sequence must reject the MVC mapping",
+          "alpha": "The verified caller can enter the new handler as long as its controller was discovered.",
+          "gamma": "The fallback denies before controller execution.",
+          "beta": "Automatic public access if the route is read-only"
+        }
+      },
+      {
+        "id": "precise-open",
+        "objective": "check-unlisted-routes",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A public rule is intended only for GET /status. Which audit best detects an accidental expansion?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Test two exact GETs with both an unauthenticated and a verified caller.",
+          "delta": "Prove the exact GET, a neighboring route and another method.",
+          "gamma": "Compare the controller’s response body before and after deployment",
+          "beta": "Check only anonymous GET /status with a browser session already present"
+        }
+      },
+      {
+        "id": "context-save",
+        "objective": "compare-context-storage",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two requests use the same session cookie. A stateless security policy is configured and the second request has no independent authentication evidence. What follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "The second request needs independent identity evidence.",
+          "alpha": "The session always restores the first request’s identity",
+          "gamma": "Identity is restored if the session still exists and the first request was verified.",
+          "delta": "No library can create an HTTP session in this app"
+        }
+      },
+      {
+        "id": "ambient-credentials",
+        "objective": "separate-browser-gates",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A JSON POST endpoint uses a browser cookie for authentication. The app does not use an HTTP session for its security context. What matters to the CSRF decision?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Whether the payload ends in .json",
+          "gamma": "Whether the route uses a long encoded identifier",
+          "delta": "Check whether the new authentication has been saved in an HTTP session by Spring.",
+          "alpha": "Check whether the browser attaches the credential automatically."
+        }
+      },
+      {
+        "id": "preflight-scope",
+        "objective": "separate-browser-gates",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A permitted cross-origin preflight contains no session cookie. Where should approval of the origin and requested method be handled?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Let the protected route check the identity first, then add origin headers at MVC.",
+          "beta": "Only inside the target POST controller",
+          "gamma": "Evaluate at the CORS boundary before route authorization.",
+          "delta": "By opening every OPTIONS and POST request to everyone"
+        }
+      },
+      {
+        "id": "trace-review",
+        "objective": "approve-reviewed-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A test case stops before MVC. What diagnostic collection keeps evidence useful and appropriately scoped?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "All authorization headers and session cookies",
+          "delta": "Trace the selected filters with safe, temporary correlation.",
+          "beta": "Enable broad request and response logging for the full release window to reproduce every input.",
+          "gamma": "Only MVC handler output"
+        }
+      },
+      {
+        "id": "tutorial-upgrade",
+        "objective": "approve-reviewed-policy",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A tutorial uses WebSecurityConfigurerAdapter and an old chaining style. How should an engineer adopt its ideas in the installed Spring Security 7.1 project?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Copy the older configuration style and stop once the IDE resolves the type names.",
+          "beta": "Downgrade just Spring Security until the snippet compiles",
+          "delta": "Move authorization entirely into the controller to avoid the configuration API",
+          "alpha": "Express the reviewed rule in the pinned lambda DSL and compile it."
+        }
+      },
+      {
+        "id": "inactive-chain",
+        "objective": "check-unlisted-routes",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A deny-all rule belongs to a chain whose securityMatcher selects only /api/**. A request to /internal/ready matches no other chain. What needs attention?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The deny-all rule also covers the internal request automatically",
+          "gamma": "The request will be denied because MVC always rejects paths outside /api",
+          "beta": "Verify coverage by a matching fallback chain.",
+          "delta": "Move the denyAll rule earlier within the existing /api chain."
+        }
+      },
+      {
+        "id": "code-boundary",
+        "objective": "review-policy-order",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Under this configured rule order, what does request authorization do for GET /catalog/export?",
+        "sample": "routes.requestMatchers(HttpMethod.GET, \"/catalog\").permitAll()\n      .requestMatchers(\"/catalog/**\").denyAll()\n      .anyRequest().denyAll();",
+        "language": "java",
+        "choices": {
+          "gamma": "The broad catalog deny wins.",
+          "alpha": "Permits it because all catalog paths are public",
+          "delta": "Applies both entries and lets the controller decide",
+          "beta": "The later export exception wins because it is narrower than the catalog scope."
+        }
+      },
+      {
+        "id": "policy-readiness",
+        "objective": "check-unlisted-routes",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a patch that adds one public status route, a protected profile and a cross-origin report POST. Describe probes that expose rule shadowing, identity loss between requests, a failed preflight and an unsafe POST.",
+        "sample": "GET /api/status → intended public\nGET /api/profile and POST /api/reports → protected\nBrowser origin is explicitly allowlisted",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "lambda-scope": {
+      "anchor": "study-lambda-config",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "That does not configure the filter chain.",
+        "delta": "An MVC interceptor would not configure this Spring Security chain.",
+        "beta": "The HttpSecurity lambda configures authorization for the selected chain.",
+        "gamma": "Repository methods are unrelated to request filtering."
+      },
+      "reason": "The HttpSecurity lambda configures authorization for the selected chain.",
+      "rubric": [],
+      "topics": [
+        "study-lambda-config"
+      ]
+    },
+    "first-rule": {
+      "anchor": "study-matcher-order",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "alpha": "A matcher that accepts the request first decides authorization inside this chain.",
+        "gamma": "The manager evaluates the first selected rule.",
+        "delta": "Overlap is permitted and requires deliberate ordering.",
+        "beta": "Configured order determines which matching rule is used."
+      },
+      "reason": "A matcher that accepts the request first decides authorization inside this chain.",
+      "rubric": [],
+      "topics": [
+        "study-matcher-order"
+      ]
+    },
+    "reviewed-fallback": {
+      "anchor": "study-deny-default",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "delta": "The configuration can start and deny the route at runtime.",
+        "alpha": "A valid MVC mapping does not bypass the fallback authorization rule.",
+        "gamma": "The test must isolate the authorization rule by using an applicable chain and a verified caller.",
+        "beta": "HTTP method safety does not grant endpoint permission."
+      },
+      "reason": "The test must isolate the authorization rule by using an applicable chain and a verified caller.",
+      "rubric": [],
+      "topics": [
+        "study-deny-default"
+      ]
+    },
+    "precise-open": {
+      "anchor": "study-public-endpoints",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "alpha": "That cannot catch a rule widened to a neighboring path or another method.",
+        "delta": "A useful audit covers the deliberate exception and near matches. To isolate authorization, arrange for earlier checks to pass.",
+        "gamma": "The body does not show which other requests are reachable.",
+        "beta": "Stored identity can hide a wrongly scoped rule."
+      },
+      "reason": "A useful audit covers the deliberate exception and near matches. To isolate authorization, arrange for earlier checks to pass.",
+      "rubric": [],
+      "topics": [
+        "study-public-endpoints"
+      ]
+    },
+    "context-save": {
+      "anchor": "study-stateless-session",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "beta": "This stateless security configuration does not restore identity via the HTTP session. The first request can still authenticate normally.",
+        "alpha": "Spring Security does not use the session to obtain context in this mode.",
+        "gamma": "The existence of a general HTTP session does not make it a context repository under this policy.",
+        "delta": "The policy is about Spring Security’s use of context."
+      },
+      "reason": "This stateless security configuration does not restore identity via the HTTP session. The first request can still authenticate normally.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-session"
+      ]
+    },
+    "ambient-credentials": {
+      "anchor": "study-csrf-defaults",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "The handler’s response representation does not settle credential delivery.",
+        "gamma": "Identifier length does not supply the control’s security guarantee.",
+        "delta": "The browser can send other credentials automatically without a session-backed security context.",
+        "alpha": "The potential exposure comes from ambient credentials, regardless of the chosen context storage."
+      },
+      "reason": "The potential exposure comes from ambient credentials, regardless of the chosen context storage.",
+      "rubric": [],
+      "topics": [
+        "study-csrf-defaults"
+      ]
+    },
+    "preflight-scope": {
+      "anchor": "study-cors-placement",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "alpha": "A legitimate preflight can have no authenticated context. Requiring one can reject it before CORS processing.",
+        "beta": "The preflight needs its own response before the POST.",
+        "gamma": "A browser preflight describes the intended method and origin. The actual request is checked separately.",
+        "delta": "That confuses protocol negotiation and application access."
+      },
+      "reason": "A browser preflight describes the intended method and origin. The actual request is checked separately.",
+      "rubric": [],
+      "topics": [
+        "study-cors-placement"
+      ]
+    },
+    "trace-review": {
+      "anchor": "study-debug-logging",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "alpha": "Those fields are sensitive and unnecessary for locating the boundary.",
+        "delta": "A bounded diagnostic explains invocation without putting request credentials or personal information in logs.",
+        "beta": "Broader logging can retain sensitive data that is unnecessary to identify a missing filter.",
+        "gamma": "The handler may never execute."
+      },
+      "reason": "A bounded diagnostic explains invocation without putting request credentials or personal information in logs.",
+      "rubric": [],
+      "topics": [
+        "study-debug-logging"
+      ]
+    },
+    "tutorial-upgrade": {
+      "anchor": "study-current-apis",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "gamma": "A compiling dependency shim does not establish compatibility with the installed framework or configuration semantics.",
+        "beta": "Mixing versions can create compatibility and maintenance problems.",
+        "delta": "A different layer changes where the policy is enforced.",
+        "alpha": "Translate the policy semantics using current API contracts, then verify behavior."
+      },
+      "reason": "Translate the policy semantics using current API contracts, then verify behavior.",
+      "rubric": [],
+      "topics": [
+        "study-current-apis"
+      ]
+    },
+    "inactive-chain": {
+      "anchor": "study-deny-default",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "The request is outside that chain’s applicability.",
+        "gamma": "MVC mappings are independent of security matchers.",
+        "beta": "The deny rule only runs after its own chain selected the request. A deliberate fallback needs an outer matcher that covers the route.",
+        "delta": "An inner rule change cannot extend the selection of its containing chain."
+      },
+      "reason": "The deny rule only runs after its own chain selected the request. A deliberate fallback needs an outer matcher that covers the route.",
+      "rubric": [],
+      "topics": [
+        "study-deny-default"
+      ]
+    },
+    "code-boundary": {
+      "anchor": "study-matcher-order",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "The first matching rule is evaluated before the later export exception.",
+        "alpha": "Only the exact /catalog match is public.",
+        "delta": "Authorization does not merge matching rules.",
+        "beta": "Narrowness does not override configured evaluation order."
+      },
+      "reason": "The first matching rule is evaluated before the later export exception.",
+      "rubric": [],
+      "topics": [
+        "study-matcher-order"
+      ]
+    },
+    "policy-readiness": {
+      "anchor": "study-public-endpoints",
+      "correct": [],
+      "feedback": {},
+      "reason": "Check first matching chain and rule for the exact anonymous public request, a sibling route, a different method and the fallback. Compare two requests with the same session fixture, one authenticated and another lacking fresh proof. Test allowed and refused preflights independently of the actual protected POST. On the POST verify authentication, then choose fixtures that isolate the CSRF requirement and authorization rather than conflating refusals. Use the installed lambda API and a temporary safe filter trace if necessary.",
+      "rubric": [
+        "Verify matcher order with exact, neighboring, method and fallback cases.",
+        "Compare holder state during the request with repository behavior afterward.",
+        "Distinguish preflight, actual request authorization and default unsafe-method CSRF.",
+        "Use current APIs and log only narrow, safe diagnostic evidence."
+      ],
+      "topics": [
+        "study-public-endpoints"
+      ]
+    }
+  }
+}

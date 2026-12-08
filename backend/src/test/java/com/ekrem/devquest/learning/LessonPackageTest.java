@@ -130,16 +130,25 @@ class LessonPackageTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {1, 2, 3, 4})
+    @ValueSource(ints = {1, 2, 3, 4, 5})
     void preservesPublishedBookmarks(int release) throws java.io.IOException {
         var packages = new LessonPackage(new ObjectMapper());
         var active = packages.pilot().orElseThrow();
         var archived = packages.releases(release).stream()
                 .filter(lesson -> lesson.getManifest().getKey().equals("http-401-and-403")).findFirst().orElseThrow();
-        assertThat(active.getManifest().getRelease()).isEqualTo(5);
+        assertThat(active.getManifest().getRelease()).isEqualTo(6);
         assertThat(active.getManifest().getTopics()).hasSize(9).isEqualTo(pilot.getManifest().getTopics());
         assertThat(active.getSections()).hasSize(7);
         assertThat(archived.getManifest().getRelease()).isEqualTo(release);
+        if (release == 5) {
+            var oldMissions = archived.getSections().stream().flatMap(section -> section.getBlocks().stream())
+                    .filter(block -> "mission".equals(block.getKind())).map(LessonPackage.Block::getText).toList();
+            var newMissions = active.getSections().stream().flatMap(section -> section.getBlocks().stream())
+                    .filter(block -> "mission".equals(block.getKind())).map(LessonPackage.Block::getText).toList();
+            assertThat(oldMissions).hasSize(7).contains("triage-security-request", "investigate-security-incident");
+            assertThat(newMissions).hasSize(7).contains("compare-security-response-writers", "verify-security-response-commit")
+                    .doesNotContain("triage-security-request", "investigate-security-incident");
+        }
         var current = active.getSections().stream().map(LessonPackage.ReadingSection::getAnchor).toList();
         try (var file = getClass().getResourceAsStream("/lessons/http-401-and-403/" + release + "/manifest.json")) {
             var previous = new ObjectMapper().readTree(file);

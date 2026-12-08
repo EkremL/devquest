@@ -1,0 +1,31 @@
+.als.pr-boundaries { background: linear-gradient(140deg,#1d3049,#18233c 65%); }
+.pr-route { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 5px; }
+.pr-route li { display: grid; grid-template-columns: minmax(0,1fr) 18px minmax(0,1.15fr); gap: 6px; align-items: center; background: #1a2b43; border-inline-start: 3px solid #798aab; padding: 5px 7px; }
+.pr-route li[data-path="writes"] { background: #273d54; border-inline-start-color: #a6e2d6; }
+.pr-route li[data-path="skipped"] { background: #172339; border-inline-start-style: dashed; }
+.pr-route li[data-path="passed"] { border-inline-start-color: #a5b6df; }
+.pr-route li > span { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.pr-route button { min-width: 0; overflow-wrap: anywhere; }
+.pr-route small { color: #c7d6ed; }
+.pr-route svg { width: 17px; color: #a6e2d6; }
+.pr-http { display: grid; gap: 4px; padding: 9px; background: #101a30; border-inline-start: 3px solid #b19acb; }
+.pr-http[data-formatted="true"] { border-inline-start-color: #9ff1db; }
+.pr-http code { color: #c7ebeb; font-size: .84rem; }
+.als.pr-join { background: linear-gradient(126deg,#252541,#151f36 70%); }
+.pr-evidence { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: 11px; }
+.pr-evidence > div { padding: 8px; background: #14223c; border-top: 2px solid #9f90d0; min-width: 0; }
+.pr-evidence h4 { margin: 0 0 6px; font-size: .86rem; color: #d6c8fa; }
+.pr-evidence button { min-width: 0; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px; margin-bottom: 4px; text-align: left; }
+.pr-evidence code { color: #c5efe6; }
+.pr-evidence small { color: #d2c7e9; }
+@media (max-width:610px) {
+  .pr-boundaries [aria-label="Incident origin"] { display: grid; grid-template-columns: 1fr 1fr; }
+  .pr-boundaries [aria-label="Incident origin"] button { font-size: .82rem; padding-inline: 4px; }
+  .pr-route { font-size: .79rem; }
+  .pr-route li { padding-inline: 5px; grid-template-columns: minmax(0,1fr) 12px minmax(0,1.2fr); }
+  .pr-route svg { width: 12px; }
+  .pr-route button { padding-inline: 5px; font-size: .7rem; text-align: left; }
+  .pr-evidence { gap: 5px; font-size: .78rem; }
+  .pr-evidence > div { padding: 5px; }
+  .pr-evidence button { padding-inline: 5px; }
+}

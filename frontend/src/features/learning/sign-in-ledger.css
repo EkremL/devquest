@@ -1,0 +1,25 @@
+.sign-in-ledger { container-type:inline-size;padding:clamp(14px,3.5cqw,26px);background:#172235;border:1px solid #4b5e73;border-radius:14px 14px 5px 5px; }
+.sign-in-ledger :is(h3,p,dl,dd) { margin:0; }
+.sign-in-ledger header { display:flex;gap:10px;align-items:start;margin-bottom:12px; }
+.sign-in-ledger header svg { flex:none;color:#accde2;margin-top:5px; }
+.sign-in-ledger header p:first-child,.si-forms span,.si-audit-chain span { color:#accde2;font:650 .74rem/1.45 Consolas,monospace;text-transform:uppercase;letter-spacing:.05em; }
+.sign-in-ledger h3 { font-size:clamp(1.4rem,4.4cqw,2.2rem);font-weight:650;line-height:1.13;margin:5px 0; }
+.sign-in-ledger header p:last-child,.si-forms p { color:var(--color-muted);font-size:.87rem;line-height:1.5; }
+.sign-in-ledger button { min-height:44px;border:1px solid #5b728c;border-radius:6px;padding:6px 9px;background:#233851;text-align:left;font-size:.83rem; }
+.sign-in-ledger button:not(:disabled):is(:hover,[aria-pressed=true]) { border-color:#b4e0f0;background:#2a4759; }
+.sign-in-ledger button:focus-visible { outline:2px solid var(--color-focus);outline-offset:2px; }
+.sign-in-ledger button:disabled { opacity:.65;cursor:not-allowed; }
+.si-choices { display:flex;flex-wrap:wrap;gap:5px;margin:7px 0; }
+.si-forms { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:8px; }
+.si-forms>div { min-width:0;display:grid;gap:6px;align-content:start;padding:8px;background:#111c2c;border-top:2px solid #748da6; }
+.si-forms>div:last-child { border-color:#9ad8be; }
+.si-forms code { color:var(--color-mint);overflow-wrap:anywhere; }
+.si-audit-chain { display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);grid-template-rows:auto auto;gap:5px;border-left:3px solid #82a9c6; }
+.si-audit-chain>div { min-width:0;display:grid;align-content:start;justify-items:start;gap:5px;padding:9px;background:#111c2c; }
+.si-audit-chain .si-audit-head { grid-row:span 2; }
+.si-audit-chain .si-storage { border-bottom:1px dashed #ab9a73; }
+.si-storage span { display:flex;align-items:center;gap:4px; }
+.si-audit-chain dl { width:100%;display:grid;gap:5px; }
+.si-audit-chain dt { color:var(--color-muted);font-size:.79rem; }
+.sign-in-ledger .si-status { margin-top:9px;border-top:1px solid #4b5e73;padding-top:7px;font-size:.86rem;line-height:1.55; }
+@container (max-width:470px) { .si-forms,.si-audit-chain { grid-template-columns:minmax(0,1fr); } .si-audit-chain .si-audit-head { grid-row:auto; } }

@@ -135,11 +135,17 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
         missions[0] === 'cross-spring-boundary' ? 'spring-boundary' : missions[0] === 'follow-servlet-call' ? 'servlet-filters' :
           missions[0] === 'open-auth-context' ? 'security-context' : missions[0] === 'route-auth-provider' ? 'auth-providers' :
             missions[0] === 'build-rest-chain' ? 'initial-rest' : missions[0] === 'audit-config-order' ? 'config-principles' : undefined
-  const missionIntro = missions[0] === 'inspect-identity-graph' ? 'Trace grants, test account conditions and verify the public profile' :
+  const missionIntro = missions[0] === 'rebuild-account-memberships' ? 'Trace shared grants and protect a public profile through a schema change' :
+    missions[0] === 'inspect-identity-graph' ? 'Trace grants, test account conditions and verify the public profile' :
+    missions[0] === 'compare-real-verifier-fixtures' ? 'Compare verified fixtures and rehearse a version-checked password format upgrade' :
     missions[0] === 'inspect-password-verifiers' ? 'Inspect password verifiers, budget work and test a safe format upgrade' :
+    missions[0] === 'inspect-enrollment-envelope' ? 'Review the request envelope and separate intake from committed enrollment' :
     missions[0] === 'bind-registration-request' ? 'Dispatch DTO fixtures, race duplicate requests and review the enrollment receipt' :
+    missions[0] === 'project-detached-userdetails' ? 'Build the provider snapshot and test its lifetime beyond the persistence context' :
     missions[0] === 'inspect-loaded-account' ? 'Inspect UserDetails, repair authority mapping and verify the detached account snapshot' :
+    missions[0] === 'issue-bounded-login-receipts' ? 'Separate password verification, the public sign-in receipt and later session identity' :
     missions[0] === 'construct-password-login' ? 'Trace password proof, test account decisions and restore identity across requests' :
+    missions[0] === 'route-account-incident-docket' ? 'Assign response ownership and join a safe public receipt to its restricted evidence' :
     missions[0] === 'shape-api-problems' ? 'Route failures, compare public responses and correlate internal evidence' :
     missions[0] === 'review-token-purpose' ? 'Design a JWT trust contract, test clock boundaries and inspect logout behavior' :
     missions[0] === 'compare-jwt-signing-roles' ? 'Trace signing authority, rehearse a key rollover and enforce verifier policy' :
@@ -217,14 +223,30 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
   },[missionMode])
 
   const studio = missions[0] === 'compare-client-paths'
-  const compactTools = missions[0] === 'stage-repository-artifacts' || missions[0] === 'assemble-boot-layer-bench'
+  const accountRecoveryIntro = missions[0] === 'inspect-verifier-cutaway'
+    ? 'Open a stored verifier and follow both comparison paths.'
+    : missions[0] === 'edit-account-role-paths' ? 'Change the relationships that give an account its grants.'
+    : missions[0] === 'feed-registration-stencil' ? 'Follow one address from request to durable account.'
+    : missions[0] === 'wire-user-details-snapshot' ? 'Assemble the identity data Spring can safely read.'
+    : missions[0] === 'trace-login-receipt-frames' ? 'Follow verified identity over two HTTP requests.'
+    : missions[0] === 'rewire-problem-responder' ? 'Trace a response to the component that wrote it.' : undefined
+  const accountRecovery = Boolean(accountRecoveryIntro)
+  const compactTools = accountRecovery || missions[0] === 'stage-repository-artifacts' || missions[0] === 'assemble-boot-layer-bench'
     || missions[0] === 'send-identity-evidence' || missions[0] === 'shape-export-perimeter'
     || missions[0] === 'capture-report-exchanges' || missions[0] === 'observe-session-cookie-and-record'
     || missions[0] === 'route-access-and-renewal'
     || missions[0] === 'inspect-protected-jwt-bytes'
     || missions[0] === 'fit-mechanisms-to-client-boundaries' || missions[0] === 'correlate-auth-incident-evidence'
+    || missions[0] === 'advance-export-boundary' || missions[0] === 'unwind-servlet-filter-stack'
+    || missions[0] === 'capture-authentication-snapshots'
+    || missions[0] === 'predict-provider-dispatch'
+    || missions[0] === 'compare-rest-route-exposure'
+    || missions[0] === 'compare-security-response-writers'
+    || missions[0] === 'review-first-matching-rule'
+    || missions[0] === 'rebuild-account-memberships' || missions[0] === 'route-account-incident-docket' || missions[0] === 'issue-bounded-login-receipts' || missions[0] === 'project-detached-userdetails' || missions[0] === 'inspect-enrollment-envelope' || missions[0] === 'compare-real-verifier-fixtures'
   return <div ref={reader} className={'reading-page' + (missionMode ? ' mx-reader' : '')}
     data-lab={studio ? 'onboarding-studio' : labStyle} data-west-quay={missions.includes('west-quay-connection-atlas') || undefined}
+    data-account-recovery={accountRecovery || undefined}
     data-compact-tools={compactTools || undefined}>
     <nav className="rd-crumbs" aria-label="Breadcrumb">
       <Link to="/roadmap">Roadmap</Link><ChevronRight size={13} />
@@ -234,8 +256,9 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
     <header className="rd-hero">
       <div><div className="rd-kicker"><BookOpen size={16} aria-hidden="true"/> {missionMode ? 'Interactive reading · ' + sessionNumber : 'Reading workspace'}</div>
         <h1 id="reading-title" tabIndex={-1}>{title ?? session.title}</h1>
-        <p>{studio ? 'DataGrip connects. The service stops before its first query. Follow the evidence from each client.' : missionMode ? `${missionIntro} across ${missions.length} hands-on missions.` :
-          <>{session.moduleTitle.split(' — ').at(-1)} <span> / </span> {sessionNumber}</>}</p>
+        <p>{accountRecoveryIntro ?? (
+          studio ? 'DataGrip connects. The service stops before its first query. Follow the evidence from each client.' : missionMode ? `${missionIntro} across ${missions.length} hands-on missions.` :
+          <>{session.moduleTitle.split(' — ').at(-1)} <span> / </span> {sessionNumber}</>)}</p>
       </div>
       {request && transport && <div className="rd-endpoint"><LockKeyhole size={19}/><div><small>{transport}</small><code>{request}</code></div></div>}
     </header>

@@ -65,6 +65,10 @@ const byMission = {
     'observe-session-cookie-and-record': 'SessionLedger',
     'rehearse-session-failover': 'SessionFailover',
   }),
+  ...workshop(() => import('./ResponseWriters'), {
+    'compare-security-response-writers': 'WriterComparison',
+    'verify-security-response-commit': 'ResponseCommitReview',
+  }),
   ...workshop(() => import('./SecurityResponseLab'), {
     'triage-security-request': 'RequestTriage',
     'trace-security-filters': 'FilterPathDebugger',
@@ -125,12 +129,24 @@ const byMission = {
     'audit-spring-policy': 'SpringDomain',
     'review-spring-boundary': 'SpringContract',
   }),
+  ...workshop(() => import('./ExecutionBoundary'), {
+    'advance-export-boundary': 'RequestBoundary',
+    'verify-shared-record-guard': 'ExportBoundaryRehearsal',
+  }),
   ...workshop(() => import('./ServletFlowLab'), {
     'follow-servlet-call': 'ServletCall',
     'inspect-servlet-delegates': 'ServletDelegates',
     'route-servlet-chain': 'ChainRouter',
     'order-servlet-observer': 'FilterOrder',
     'confirm-servlet-evidence': 'ObserveChain',
+  }),
+  ...workshop(() => import('./ServletUnwind'), {
+    'unwind-servlet-filter-stack': 'FilterUnwind',
+    'place-observer-in-selected-chain': 'ObserverPlacement',
+  }),
+  ...workshop(() => import('./ContextWatch'), {
+    'capture-authentication-snapshots': 'AuthenticationWatch',
+    'verify-scoped-worker-reuse': 'WorkerScopeRehearsal',
   }),
   ...workshop(() => import('./ContextLab'), {
     'open-auth-context': 'ContextCabinet',
@@ -139,12 +155,20 @@ const byMission = {
     'compare-context-threads': 'ContextThreads',
     'review-context-cleanup': 'ContextRelease',
   }),
+  ...workshop(() => import('./ProviderDispatch'), {
+    'predict-provider-dispatch': 'ProviderPatchBay',
+    'rehearse-provider-release': 'ProviderReleaseContract',
+  }),
   ...workshop(() => import('./ProviderLab'), {
     'route-auth-provider': 'ProviderRouter',
     'inspect-provider-account': 'AccountProjection',
     'compare-provider-proof': 'PasswordComparison',
     'trace-provider-result': 'ProviderOutcome',
     'review-provider-wiring': 'ProviderRelease',
+  }),
+  ...workshop(() => import('./RestContract'), {
+    'compare-rest-route-exposure': 'RouteExposureWorkbench',
+    'verify-rest-response-projection': 'ProjectionReview',
   }),
   ...workshop(() => import('./RestFixtureLab'), {
     'build-rest-chain': 'RestChain',
@@ -153,12 +177,20 @@ const byMission = {
     'trace-rest-chain': 'RestTrace',
     'review-rest-release': 'RestRelease',
   }),
+  ...workshop(() => import('./ConfigReview'), {
+    'review-first-matching-rule': 'ConfigRuleDiff',
+    'verify-config-context-continuity': 'ContextPolicyReview',
+  }),
   ...workshop(() => import('./ConfigReviewLab'), {
     'audit-config-order': 'RuleStack',
     'probe-config-inventory': 'RouteInventory',
     'compare-config-context': 'SessionContinuity',
     'compare-config-browser': 'BrowserGates',
     'review-config-release': 'ConfigRelease',
+  }),
+  ...workshop(() => import('./AccountDossier'), {
+    'rebuild-account-memberships': 'MembershipDossier',
+    'verify-account-projection-change': 'ProfileContractReview',
   }),
   ...workshop(() => import('./IdentityModelLab'), {
     'inspect-identity-graph': 'IdentityGraph',
@@ -167,12 +199,48 @@ const byMission = {
     'probe-identity-constraints': 'ConstraintProbe',
     'review-identity-contract': 'IdentityReview',
   }),
+  ...workshop(() => import('./CredentialBench'), {
+    'compare-real-verifier-fixtures': 'StoredVerifierBench',
+    'verify-conditional-verifier-rollout': 'VerifierRolloutBench',
+  }),
+  ...workshop(() => import('./VerifierMicroscope'), {
+    'inspect-verifier-cutaway': 'VerifierCutaway',
+    'fit-derivation-budget': 'DerivationBudget',
+    'rewire-encoder-registry': 'EncoderSwitchboard',
+    'repair-verifier-audit': 'VerifierEvidence',
+    'replay-verifier-write-race': 'VerifierRace',
+  }),
+  ...workshop(() => import('./IdentityJoinStudio'), {
+    'edit-account-role-paths': 'JoinPathWorkshop',
+    'seal-profile-projection': 'ProjectionPrism',
+  }),
+  ...workshop(() => import('./RegistrationPress'), {
+    'feed-registration-stencil': 'IntakeStencil',
+    'schedule-registration-commit': 'CommitSpool',
+    'compare-intake-projections': 'ReceiptLens',
+  }),
+  ...workshop(() => import('./UserDetailsComposer'), {
+    'wire-user-details-snapshot': 'SnapshotAssembly',
+    'move-authorities-across-context': 'PersistenceMembrane',
+  }),
+  ...workshop(() => import('./AuthenticationHandoff'), {
+    'trace-login-receipt-frames': 'ProviderPrism',
+    'connect-two-request-identity': 'SessionCrossing',
+  }),
+  ...workshop(() => import('./ProblemResponseWorkshop'), {
+    'rewire-problem-responder': 'ResponseBoundaryMap',
+    'assemble-correlated-response': 'ProblemEvidenceJoin',
+  }),
   ...workshop(() => import('./PasswordStorageLab'), {
     'inspect-password-verifiers': 'VerifierInspector',
     'budget-password-work': 'WorkBudget',
     'trace-password-upgrade': 'UpgradeTrace',
     'verify-password-evidence': 'VerificationBench',
     'review-password-rollout': 'PasswordRollout',
+  }),
+  ...workshop(() => import('./EnrollmentJournal'), {
+    'inspect-enrollment-envelope': 'IntakeEnvelope',
+    'review-enrollment-commit-ledger': 'RegistrationCommitJournal',
   }),
   ...workshop(() => import('./RegistrationLab'), {
     'bind-registration-request': 'RegistrationBinding',
@@ -181,6 +249,10 @@ const byMission = {
     'trace-registration-layers': 'RegistrationLayers',
     'review-registration-receipt': 'RegistrationReceipt',
   }),
+  ...workshop(() => import('./AccountSnapshot'), {
+    'project-detached-userdetails': 'UserDetailsProjection',
+    'verify-context-window-materialization': 'PersistenceWindow',
+  }),
   ...workshop(() => import('./UserLoadingLab'), {
     'inspect-loaded-account': 'LoadedAccount',
     'map-loaded-authorities': 'AuthorityProjection',
@@ -188,12 +260,20 @@ const byMission = {
     'audit-loaded-failures': 'LookupFailures',
     'detach-account-snapshot': 'DetachedProjection',
   }),
+  ...workshop(() => import('./SignInLedger'), {
+    'issue-bounded-login-receipts': 'LoginReceiptBuilder',
+    'reconcile-session-save-ledger': 'LoginContinuityLedger',
+  }),
   ...workshop(() => import('./PasswordLoginLab'), {
     'construct-password-login': 'LoginCommand',
     'trace-password-manager': 'ManagerTrace',
     'probe-password-account': 'AccountGate',
     'wire-password-context': 'ContextContinuity',
     'audit-password-login': 'LoginAudit',
+  }),
+  ...workshop(() => import('./IncidentDocket'), {
+    'route-account-incident-docket': 'IncidentRoutingDocket',
+    'reconcile-correlated-support-ticket': 'CorrelationDesk',
   }),
   ...workshop(() => import('./ApiErrorsLab'), {
     'shape-api-problems': 'ProblemResponse',

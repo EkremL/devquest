@@ -1,0 +1,24 @@
+.incident-docket { container-type:inline-size;padding:clamp(13px,3.7cqw,28px);background:#182031;border-top:3px solid #a99bc5;border-bottom:1px solid #4d5b72; }
+.incident-docket :is(h3,h4,p,pre,ul) { margin:0; }
+.incident-docket header { display:flex;gap:11px;align-items:start;margin-bottom:12px; }
+.incident-docket header svg { flex:none;margin-top:6px;color:#d2c2ea; }
+.incident-docket header p:first-child,.id-case>span,.id-views h4 { color:#d2c2ea;font:650 .76rem/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.06em; }
+.incident-docket h3 { margin:5px 0;font-size:clamp(1.4rem,4.35cqw,2.2rem);line-height:1.15;font-weight:650; }
+.incident-docket header p:last-child,.id-views p { color:var(--color-muted);font-size:.88rem;line-height:1.5; }
+.incident-docket button { min-height:44px;padding:6px 9px;border:1px solid #5c687e;border-radius:5px;background:#25324a;text-align:left;font-size:.83rem; }
+.incident-docket button:is(:hover,[aria-pressed=true]) { background:#394260;border-color:#c6b7e0; }
+.incident-docket button:focus-visible { outline:2px solid var(--color-focus);outline-offset:2px; }
+.id-files,.id-tickets,.id-routes { display:flex;flex-wrap:wrap;gap:5px;margin:8px 0; }
+.id-case { display:grid;gap:4px;background:#101828;border-left:3px solid #a394ba;padding:9px; }
+.id-stamp { display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#213743;color:var(--color-mint);padding:6px 8px; }
+.id-stamp code,.id-header,.id-views pre { white-space:pre-wrap;overflow-wrap:anywhere; }
+.id-tickets button { display:grid;gap:1px; }
+.id-tickets code { color:#d2c2ea; }
+.id-views { display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:7px;margin:8px 0; }
+.id-views>div { min-width:0;display:grid;justify-items:start;align-content:start;gap:6px;padding:8px;background:#101828; }
+.id-views>div+div { border-left:2px dashed #b2a386; }
+.id-views ul { list-style:none;width:100%;padding:0;display:grid;gap:5px; }
+.id-views li button { width:100%; }
+.id-views pre { font:.82rem/1.5 Consolas,monospace;color:var(--color-mint); }
+.incident-docket .id-receipt { margin-top:9px;padding:7px 8px;border-top:1px solid #5c687e;font-size:.86rem;line-height:1.55; }
+@container (max-width:450px) { .id-views { grid-template-columns:minmax(0,1fr); } .id-views>div+div { border-left:0;border-top:2px dashed #b2a386; } }

@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "security-context-and-authentication-model",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Security Context and Authentication Model",
+    "context": "Compare request-bound identity with an explicitly scoped worker. Use the provenance of each Authentication rather than its presence alone.",
+    "objectives": {
+      "open-context": "Inspect identity, credentials and granted authorities through the Spring Security object model.",
+      "compare-trust": "Distinguish absent, unauthenticated, anonymous and verified evidence.",
+      "trace-context-life": "Trace holder, context and repository responsibilities across a synchronous request.",
+      "compare-thread-context": "Compare thread-local isolation with explicit task-scoped propagation.",
+      "verify-context-cleanup": "Validate downstream trust, explicit propagation and cleanup on failure."
+    },
+    "questions": [
+      {
+        "id": "empty-container",
+        "objective": "open-context",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A context object is present at request entry, but getAuthentication() returns null. What can a downstream policy infer from this object?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The repository must have authenticated the caller for this dispatch.",
+          "delta": "A provider accepted the user and erased the token.",
+          "beta": "The holder supplies no current Authentication.",
+          "gamma": "The principal is necessarily anonymousUser"
+        }
+      },
+      {
+        "id": "active-holder",
+        "objective": "trace-context-life",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Code calls createEmptyContext() and sets a verified Authentication on the returned object. In the default strategy, unrelated code calling getContext() does not see it yet. What explains this?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The new context has not been bound.",
+          "alpha": "The framework is waiting for another authority grant.",
+          "delta": "The context is attached on every principal read",
+          "beta": "The holder still needs to copy the context from an HTTP session."
+        }
+      },
+      {
+        "id": "submitted-evidence",
+        "objective": "open-context",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An authentication filter constructs a token from form input and passes it to the manager. Which distinction matters before using the token for authorization?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "All Authentication implementations represent the same verified state",
+          "delta": "Use the submitted Authentication while its proof is still present.",
+          "gamma": "The URL determines whether the token is trusted",
+          "beta": "Use the trusted Authentication returned by the manager."
+        }
+      },
+      {
+        "id": "principal-contract",
+        "objective": "open-context",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two configured mechanisms reach the same controller. One returns a UserDetails principal and the other a Jwt. What is an appropriate way to identify the caller?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Read UserDetails on every route because UserDetailsService is configured.",
+          "gamma": "Use getName() or map the supported principal types.",
+          "delta": "Treat the first granted authority as the username",
+          "beta": "Read the credentials as the username"
+        }
+      },
+      {
+        "id": "erased-proof",
+        "objective": "open-context",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The manager returned an accepted token, and getCredentials() is null when an audit event is created. What should the event generator do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Flag the authentication as failed and omit its audit identity.",
+          "gamma": "Recover the submitted secret for the log",
+          "alpha": "Record the accepted identity and permitted audit metadata.",
+          "delta": "Use the password hash as the principal"
+        }
+      },
+      {
+        "id": "permission-scope",
+        "objective": "open-context",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verified token carries report:read. The endpoint receives a report ID from another team. What remains to be evaluated?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Treat report:read as permission for every matching report ID.",
+          "beta": "Whether a request field claims the right team",
+          "gamma": "Only whether the principal name is nonblank",
+          "delta": "Check access to the stored report."
+        }
+      },
+      {
+        "id": "true-placeholder",
+        "objective": "compare-trust",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A support trace shows an AnonymousAuthenticationToken with isAuthenticated() true. A route requires a verified account. Which check addresses the distinction?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Apply an anonymous-aware authentication requirement.",
+          "delta": "Treat any granted authority as a login result",
+          "gamma": "Require a display name",
+          "alpha": "Require both a non-null token and a true authentication flag."
+        }
+      },
+      {
+        "id": "trusted-construction",
+        "objective": "compare-trust",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A test compares an unauthenticated UsernamePasswordAuthenticationToken and a verified result returned by a configured provider. What does the boolean tell the test?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "A false boolean proves the caller does not exist",
+          "alpha": "In this mechanism they are the input and trusted result.",
+          "beta": "A true flag proves that a real user completed a credential challenge.",
+          "delta": "The first token should be used for access because it still has credentials"
+        }
+      },
+      {
+        "id": "save-boundary",
+        "objective": "trace-context-life",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A custom authentication component changes the holder during a request. On a later request the context is missing. The configured SecurityContextHolderFilter uses explicit save. Which hypothesis fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "A larger authority list would persist the context",
+          "beta": "A later MVC mapping erased the password hash",
+          "gamma": "The new context was never saved.",
+          "alpha": "The next dispatch used a different thread, so storing the context is impossible."
+        }
+      },
+      {
+        "id": "pool-context",
+        "objective": "compare-thread-context",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A normal pool worker executes a job submitted within a verified Servlet request. The default holder strategy is used. What should the developer assume?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The worker resolves the submitting identity from its own holder automatically.",
+          "delta": "Authority scope transfers, but the principal does not",
+          "gamma": "Every job should switch the application to a global strategy",
+          "beta": "The job needs explicitly supplied caller scope."
+        }
+      },
+      {
+        "id": "exception-restore",
+        "objective": "verify-context-cleanup",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A nested operation temporarily uses a supplied context on a worker that already has a legitimate outer context. Its delegate throws. What should the supported wrapper do?",
+        "sample": "new DelegatingSecurityContextRunnable(job, selectedContext).run();",
+        "language": "java",
+        "choices": {
+          "beta": "Keep the supplied context for the next task",
+          "alpha": "Restore the outer context and propagate the failure.",
+          "delta": "Return success after cleanup",
+          "gamma": "Clear the holder even if this removes the legitimate outer identity."
+        }
+      },
+      {
+        "id": "worker-review",
+        "objective": "verify-context-cleanup",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a report executor whose work may outlive the servlet request. Specify how to verify an immediate caller-scoped task, a failing nested task and a later system task on the same worker.",
+        "sample": "Request holder: fixture-reviewer\nPool: one worker, initially empty\nContract: the later system task starts without a user",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "empty-container": {
+      "anchor": "study-security-context",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "A repository can supply an empty context. Loading a container is independent of credential verification.",
+        "delta": "Credential erasure changes the credentials field of a token. It does not remove the Authentication.",
+        "beta": "An empty slot provides no caller. Another configured filter may populate it later.",
+        "gamma": "A placeholder has to be installed separately."
+      },
+      "reason": "An empty slot provides no caller. Another configured filter may populate it later.",
+      "rubric": [],
+      "topics": [
+        "study-security-context"
+      ]
+    },
+    "active-holder": {
+      "anchor": "study-holder",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "Creating a context and associating it with the current holder are separate operations.",
+        "alpha": "The number of grants does not control which context the holder exposes.",
+        "delta": "A principal read does not update holder state.",
+        "beta": "A custom mechanism can bind a request-local context directly. Session persistence is separate."
+      },
+      "reason": "Creating a context and associating it with the current holder are separate operations.",
+      "rubric": [],
+      "topics": [
+        "study-holder"
+      ]
+    },
+    "submitted-evidence": {
+      "anchor": "study-authentication",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "The interface has input and result roles.",
+        "delta": "Raw submission alone does not establish a verified identity. Credentials can be erased on success.",
+        "gamma": "A route cannot verify a token by itself.",
+        "beta": "A submitted username and proof are data to verify. The configured mechanism uses the accepted result."
+      },
+      "reason": "A submitted username and proof are data to verify. The configured mechanism uses the accepted result.",
+      "rubric": [],
+      "topics": [
+        "study-authentication"
+      ]
+    },
+    "principal-contract": {
+      "anchor": "study-principal",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "alpha": "A Jwt-based mechanism can expose a Jwt despite a UserDetailsService used elsewhere.",
+        "gamma": "The application can use the agreed name contract or explicitly adapt each configured mechanism.",
+        "delta": "A grant expresses policy input, not identity.",
+        "beta": "Credential material is proof, not an identity API."
+      },
+      "reason": "The application can use the agreed name contract or explicitly adapt each configured mechanism.",
+      "rubric": [],
+      "topics": [
+        "study-principal"
+      ]
+    },
+    "erased-proof": {
+      "anchor": "study-credentials",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "A verified token can carry no raw proof after successful authentication.",
+        "gamma": "Keeping secrets in audit records adds exposure without proving the event.",
+        "alpha": "Credential erasure is compatible with successful authentication. Keep proof out of logs.",
+        "delta": "A stored verifier is not the caller identity."
+      },
+      "reason": "Credential erasure is compatible with successful authentication. Keep proof out of logs.",
+      "rubric": [],
+      "topics": [
+        "study-credentials"
+      ]
+    },
+    "permission-scope": {
+      "anchor": "study-authorities",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "alpha": "The grant does not establish team membership for this particular record.",
+        "beta": "A submitted claim is not authoritative team scope.",
+        "gamma": "That check is not resource authorization.",
+        "delta": "A verified grant is one policy input. A rule for the stored report still needs the relevant domain relationship."
+      },
+      "reason": "A verified grant is one policy input. A rule for the stored report still needs the relevant domain relationship.",
+      "rubric": [],
+      "topics": [
+        "study-authorities"
+      ]
+    },
+    "true-placeholder": {
+      "anchor": "study-anonymous",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "beta": "This token represents the anonymous placeholder. Its true flag alone cannot establish a verified account.",
+        "delta": "Anonymous authentication can carry ROLE_ANONYMOUS.",
+        "gamma": "Anonymous authentication can have a principal name.",
+        "alpha": "The anonymous placeholder can satisfy both checks."
+      },
+      "reason": "This token represents the anonymous placeholder. Its true flag alone cannot establish a verified account.",
+      "rubric": [],
+      "topics": [
+        "study-anonymous"
+      ]
+    },
+    "trusted-construction": {
+      "anchor": "study-authenticated-state",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "gamma": "It can represent evidence that has not yet been verified.",
+        "alpha": "Interpret the Boolean in the context of token type and the component that created it.",
+        "beta": "The same flag can appear on an anonymous token or one created by trusted test code.",
+        "delta": "Readable proposed proof is not an authorization result."
+      },
+      "reason": "Interpret the Boolean in the context of token type and the component that created it.",
+      "rubric": [],
+      "topics": [
+        "study-authenticated-state"
+      ]
+    },
+    "save-boundary": {
+      "anchor": "study-context-lifecycle",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "delta": "Grants do not control repository writes.",
+        "beta": "The symptom concerns context storage, not the original proof.",
+        "gamma": "Under the stated explicit-save configuration, setting the holder affects this request. Continuity requires saving to the configured repository.",
+        "alpha": "An appropriate repository can make it available to later dispatches independently of the thread."
+      },
+      "reason": "Under the stated explicit-save configuration, setting the holder affects this request. Continuity requires saving to the configured repository.",
+      "rubric": [],
+      "topics": [
+        "study-context-lifecycle"
+      ]
+    },
+    "pool-context": {
+      "anchor": "study-thread-local",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "The default holder is thread-local. Submission alone does not transfer the value.",
+        "delta": "The context is thread-bound as a unit.",
+        "gamma": "Global state is inappropriate for this boundary.",
+        "beta": "A normal pooled thread under the default holder strategy does not automatically receive the request thread’s context."
+      },
+      "reason": "A normal pooled thread under the default holder strategy does not automatically receive the request thread’s context.",
+      "rubric": [],
+      "topics": [
+        "study-thread-local"
+      ]
+    },
+    "exception-restore": {
+      "anchor": "study-safe-clearing",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "That extends trust beyond its task.",
+        "alpha": "The wrapper scopes the replacement and restores legitimate prior state in its finally path.",
+        "delta": "Restoring context does not change the delegate’s failure.",
+        "gamma": "An existing context is restored. An empty baseline instead returns to an empty association."
+      },
+      "reason": "The wrapper scopes the replacement and restores legitimate prior state in its finally path.",
+      "rubric": [],
+      "topics": [
+        "study-safe-clearing"
+      ]
+    },
+    "worker-review": {
+      "anchor": "study-safe-clearing",
+      "correct": [],
+      "feedback": {},
+      "reason": "Establish trust at the configured authentication mechanism. Test a plain pool task against the initial empty baseline. Wrap the immediate task with the intended trusted SecurityContext and assert the delegate sees its principal and grants. Make a nested delegate throw and assert the legitimate outer context is restored while the failure is visible. After the outer task finishes, submit an independent job and assert it sees no caller. Use explicit durable business authorization for work that can outlive the request and avoid keeping a mutable request context indefinitely.",
+      "rubric": [
+        "Distinguish anonymous, unverified and trusted token provenance.",
+        "Contrast plain task isolation with explicit scoped propagation.",
+        "Assert prior-context restoration and failure visibility.",
+        "Probe worker reuse and explain the authorization boundary for deferred work."
+      ],
+      "topics": [
+        "study-safe-clearing"
+      ]
+    }
+  }
+}

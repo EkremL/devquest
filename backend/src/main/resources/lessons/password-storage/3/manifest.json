@@ -1,0 +1,176 @@
+{
+  "key": "password-storage",
+  "release": 3,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 3 — User Registration and Login",
+    "sessionTitle": "Session 3.2 — Password Storage"
+  },
+  "objectives": {
+    "inspect-stored-verifiers": "Explain one-way password storage and per-encoding salts.",
+    "compare-derivation-cost": "Compare cost controls and resource trade-offs across supported derivation families.",
+    "trace-password-upgrade": "Select a decoder from the stored ID and upgrade only verified credentials.",
+    "verify-password-evidence": "Explain correct comparison and keep secrets out of diagnostics.",
+    "review-password-policy": "Balance policy, verification capacity and safe rollout evidence."
+  },
+  "sections": [
+    {
+      "anchor": "inspect-stored-verifiers",
+      "title": "Inspect two stored verifiers",
+      "objectives": [
+        "inspect-stored-verifiers"
+      ]
+    },
+    {
+      "anchor": "compare-derivation-cost",
+      "title": "Budget verification capacity",
+      "objectives": [
+        "compare-derivation-cost"
+      ]
+    },
+    {
+      "anchor": "trace-password-upgrade",
+      "title": "Trace a rolling format upgrade",
+      "objectives": [
+        "trace-password-upgrade"
+      ]
+    },
+    {
+      "anchor": "verify-password-evidence",
+      "title": "Debug a verifier decision",
+      "objectives": [
+        "verify-password-evidence"
+      ]
+    },
+    {
+      "anchor": "review-password-policy",
+      "title": "Approve the password rollout",
+      "objectives": [
+        "review-password-policy"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 306,
+      "sourceLabel": "Password hashing",
+      "passages": [
+        "study-password-hashing"
+      ],
+      "objectives": [
+        "inspect-stored-verifiers"
+      ]
+    },
+    {
+      "sourceLine": 307,
+      "sourceLabel": "Why passwords are not encrypted for storage",
+      "passages": [
+        "study-password-encryption"
+      ],
+      "objectives": [
+        "inspect-stored-verifiers"
+      ]
+    },
+    {
+      "sourceLine": 308,
+      "sourceLabel": "Salts",
+      "passages": [
+        "study-password-salts"
+      ],
+      "objectives": [
+        "inspect-stored-verifiers"
+      ]
+    },
+    {
+      "sourceLine": 309,
+      "sourceLabel": "Work factors",
+      "passages": [
+        "study-work-factors"
+      ],
+      "objectives": [
+        "compare-derivation-cost"
+      ]
+    },
+    {
+      "sourceLine": 310,
+      "sourceLabel": "BCrypt",
+      "passages": [
+        "study-bcrypt"
+      ],
+      "objectives": [
+        "compare-derivation-cost"
+      ]
+    },
+    {
+      "sourceLine": 311,
+      "sourceLabel": "Argon2 overview",
+      "passages": [
+        "study-argon2"
+      ],
+      "objectives": [
+        "compare-derivation-cost"
+      ]
+    },
+    {
+      "sourceLine": 312,
+      "sourceLabel": "PBKDF2 overview",
+      "passages": [
+        "study-pbkdf2"
+      ],
+      "objectives": [
+        "compare-derivation-cost"
+      ]
+    },
+    {
+      "sourceLine": 313,
+      "sourceLabel": "`DelegatingPasswordEncoder`",
+      "passages": [
+        "study-delegating-encoder"
+      ],
+      "objectives": [
+        "trace-password-upgrade"
+      ]
+    },
+    {
+      "sourceLine": 314,
+      "sourceLabel": "Hash migration strategy",
+      "passages": [
+        "study-hash-migration"
+      ],
+      "objectives": [
+        "trace-password-upgrade"
+      ]
+    },
+    {
+      "sourceLine": 315,
+      "sourceLabel": "Password comparison",
+      "passages": [
+        "study-password-comparison"
+      ],
+      "objectives": [
+        "verify-password-evidence"
+      ]
+    },
+    {
+      "sourceLine": 316,
+      "sourceLabel": "Never logging raw passwords",
+      "passages": [
+        "study-password-logging"
+      ],
+      "objectives": [
+        "verify-password-evidence"
+      ]
+    },
+    {
+      "sourceLine": 317,
+      "sourceLabel": "Password policy trade-offs",
+      "passages": [
+        "study-password-policy"
+      ],
+      "objectives": [
+        "review-password-policy"
+      ]
+    }
+  ]
+}

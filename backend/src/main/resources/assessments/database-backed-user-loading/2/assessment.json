@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "database-backed-user-loading",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Database-Backed User Loading",
+    "context": "Inspect a stored row, choose where authority strings become independent of persistence and diagnose the provider’s separate outcome.",
+    "objectives": {
+      "project-stored-account": "Distinguish the stored row from UserDetails and Authentication.",
+      "project-authority-codes": "Map trusted stored grants into exact authority strings.",
+      "project-account-status": "Read positive UserDetails flags and distinguish lookup from eligibility.",
+      "review-lookup-failures": "Separate internal lookup outcomes from public response policy.",
+      "finish-account-snapshot": "Choose a fetch and projection plan that works after the transaction ends."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "project-stored-account",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which object should carry account fields out of a database-backed lookup for later password verification?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "c": "A public profile response",
+          "a": "A detached UserDetails snapshot.",
+          "d": "The submitted password copied into the account row",
+          "b": "The managed account entity with repository-backed association getters."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "project-stored-account",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Where should loadUserByUsername resolve the canonical email key?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "b": "Normalize as registration does, then query the repository.",
+          "a": "Pass the supplied username and password together as a lookup key.",
+          "d": "By comparing the raw password against all rows",
+          "c": "From the public display name after verification"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "project-authority-codes",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which stored-to-Spring mapping fits a default hasRole(\"SUPPORT\") check and ticket:read permission?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "SUPPORT and ROLE_ticket:read",
+          "d": "SUPPORT and ROLE_ticket:read.",
+          "b": "ROLE_SUPPORT and ROLE_ticket:read",
+          "c": "ROLE_SUPPORT and ticket:read."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "project-account-status",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An enabled account is locked. What UserDetails combination should the fixture return?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Enabled false, non-locked false.",
+          "c": "Enabled false and non-locked false",
+          "d": "Enabled true, non-locked false.",
+          "b": "Enabled true and non-locked true"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "review-lookup-failures",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What should a loader return for a missing canonical key?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An empty authenticated principal",
+          "b": "Throw UsernameNotFoundException.",
+          "d": "Return an anonymous account from storage",
+          "c": "Return a default principal with empty grants so the caller can continue."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "review-lookup-failures",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two credential failures share a response message but return different externally visible headers. What is the correct review result?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "b": "Match the response text and keep internal exception type in the public headers.",
+          "c": "Safe when the body lengths match",
+          "a": "Safe because the message matches",
+          "d": "Compare all public signals, including headers and side effects."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "finish-account-snapshot",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An association remains lazy when the persistence context closes. Which handoff keeps the mapped authorities usable?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "c": "Fetch and copy authority strings inside the transaction.",
+          "b": "Keep the relationship lazy and enable web-layer session access for provider calls.",
+          "d": "Mark the row readOnly and return it unchanged",
+          "a": "Return the entity and call getRoles in the provider"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "project-authority-codes",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two trusted roles grant the same action. What should the snapshot expose to an exact authority check?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "b": "One action string per source role with numeric suffixes",
+          "a": "One exact permission plus the mapped role authorities.",
+          "c": "One permission per role occurrence so the provider can reconstruct database ownership.",
+          "d": "A prefix identifying whichever role arrived first"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "finish-account-snapshot",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A mapper class keeps a getter that traverses entity permissions after the transactional method returns. Read-only is enabled and OSIV is disabled. What does the test need to prove?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "b": "The provider will open a new JPA session automatically",
+          "c": "A caller needs only to catch the lazy-loading error",
+          "d": "The loader creates a usable detached object before closing the context.",
+          "a": "A read-only transaction causes every lazy collection to be initialized."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "review-lookup-failures",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Should a database outage be translated into UsernameNotFoundException by the loader?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "d": "No, return a privileged fallback account until recovery",
+          "c": "Convert every repository exception to the normal missing-user exception.",
+          "a": "Yes, because missing rows and outages share internal diagnostics",
+          "b": "Preserve an internal operational failure."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "project-stored-account",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Given this implementation, which fix keeps the loaded account accurate without setting up Authentication?",
+        "sample": "public boolean isAccountNonLocked() { return locked; }",
+        "language": "java",
+        "choices": {
+          "c": "Return !locked and leave authentication to the provider.",
+          "a": "Return enabled as isAccountNonLocked because both values affect access.",
+          "d": "Mark the SecurityContext authenticated inside this getter",
+          "b": "Return enabled because disabled accounts cannot load"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "finish-account-snapshot",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A protected request intermittently fails after a repository method loads a row and returns. Describe a UserDetails implementation and tests that separate role mapping, lazy access, bad proof, locked account and an unavailable database.",
+        "sample": "Service transaction ends before the provider reads the result\nOpen EntityManager in View is off",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-custom-user-details",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "c": "The public response omits verifier data and status.",
+        "a": "The provider consumes a narrow security representation. Persistence entities and public response objects have different responsibilities.",
+        "d": "The raw password is transient input.",
+        "b": "Such a shape retains persistence behavior at a boundary where the provider may need stable data."
+      },
+      "reason": "The provider consumes a narrow security representation. Persistence entities and public response objects have different responsibilities.",
+      "rubric": [],
+      "topics": [
+        "study-custom-user-details"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-custom-user-service",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "b": "An independent normalization policy can look up the wrong key. A successful query supplies account information only.",
+        "a": "UserDetailsService loads identity data. Its lookup does not consume raw submitted password evidence.",
+        "d": "The user lookup is by key.",
+        "c": "Display names are not canonical login keys."
+      },
+      "reason": "An independent normalization policy can look up the wrong key. A successful query supplies account information only.",
+      "rubric": [],
+      "topics": [
+        "study-custom-user-service"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-mapped-authorities",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Both strings would miss the intended checks.",
+        "d": "This reverses the expected handling of a role and an atomic operation.",
+        "b": "The atomic permission should remain exact.",
+        "c": "The default role check consumes the role-prefixed authority. The permission check uses the exact action name."
+      },
+      "reason": "The default role check consumes the role-prefixed authority. The permission check uses the exact action name.",
+      "rubric": [],
+      "topics": [
+        "study-mapped-authorities"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-mapped-status",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The projection should preserve both independent stored facts. The provider decides whether the combination is eligible.",
+        "c": "This invents a disabled state.",
+        "d": "The stored account is enabled and currently locked. The inverse getter exposes false independently of enabled.",
+        "b": "This loses the lock signal."
+      },
+      "reason": "The stored account is enabled and currently locked. The inverse getter exposes false independently of enabled.",
+      "rubric": [],
+      "topics": [
+        "study-mapped-status"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-username-not-found",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "There is no account snapshot.",
+        "b": "That is the lookup contract for an absent record. A configured provider can mask it on its way to the public boundary.",
+        "d": "An anonymous security object does not stand in for a missing row.",
+        "c": "A fabricated principal misrepresents lookup and could be reused by other policy."
+      },
+      "reason": "That is the lookup contract for an absent record. A configured provider can mask it on its way to the public boundary.",
+      "rubric": [],
+      "topics": [
+        "study-username-not-found"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-enumeration-defense",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "b": "Headers count as public evidence and a varying exception type can disclose the distinction.",
+        "c": "Matching lengths alone is insufficient.",
+        "a": "Observers can read response metadata.",
+        "d": "Identical text can coexist with different status, timing, headers or follow-up actions. Check them under the applicable configuration."
+      },
+      "reason": "Identical text can coexist with different status, timing, headers or follow-up actions. Check them under the applicable configuration.",
+      "rubric": [],
+      "topics": [
+        "study-enumeration-defense"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-loading-transaction",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "c": "The detached projection can be safely inspected after the persistence context closes.",
+        "b": "That couples authentication to a wider persistence boundary and does not establish the needed service guarantee.",
+        "d": "Read-only alone does not initialize relations.",
+        "a": "Access may occur after the context closes."
+      },
+      "reason": "The detached projection can be safely inspected after the persistence context closes.",
+      "rubric": [],
+      "topics": [
+        "study-loading-transaction"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-mapped-authorities",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "b": "Suffixed names would miss exact checks.",
+        "a": "The effective set can deduplicate identical permission strings while preserving distinct role grants.",
+        "c": "The security view exposes effective authority. Duplicate strings are unnecessary for this contract.",
+        "d": "Authority meaning must not depend on query order."
+      },
+      "reason": "The effective set can deduplicate identical permission strings while preserving distinct role grants.",
+      "rubric": [],
+      "topics": [
+        "study-mapped-authorities"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-loading-transaction",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "b": "The authentication provider does not attach the entity for you.",
+        "c": "Catching the failure does not deliver trusted authorities.",
+        "d": "A successful lookup alone does not force lazy data to materialize. Verify the actual returned snapshot beyond the service boundary.",
+        "a": "Read-only changes transaction intent. It does not fetch associations by itself."
+      },
+      "reason": "A successful lookup alone does not force lazy data to materialize. Verify the actual returned snapshot beyond the service boundary.",
+      "rubric": [],
+      "topics": [
+        "study-loading-transaction"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-username-not-found",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "d": "A fallback identity grants unverified access.",
+        "c": "That hides the operational outage and conflates two distinct internal outcomes.",
+        "a": "That loses necessary operational distinction.",
+        "b": "An unavailable data source is a different condition. Map its public response at the owned boundary without disclosing infrastructure details."
+      },
+      "reason": "An unavailable data source is a different condition. Map its public response at the owned boundary without disclosing infrastructure details.",
+      "rubric": [],
+      "topics": [
+        "study-username-not-found"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-custom-user-details",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "c": "The mapper states the stored facts under the UserDetails contract. It cannot infer proof verification.",
+        "a": "Account enablement and locking can have different values and need separate mappings.",
+        "d": "A getter cannot establish proof.",
+        "b": "Enabled and non-locked describe different properties."
+      },
+      "reason": "The mapper states the stored facts under the UserDetails contract. It cannot infer proof verification.",
+      "rubric": [],
+      "topics": [
+        "study-custom-user-details"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-loading-transaction",
+      "correct": [],
+      "feedback": {},
+      "reason": "Fetch the required roles, permissions and status inside the service transaction and copy the values into a detached security object. Use registration-normalized lookup, deduplicated precise authorities and independent enabled and non-locked getters. Exercise the detached access first, then verify provider outcomes for matching and bad proof, lock and absence. Keep an unavailable database distinct in restricted operational diagnostics. Compare public credential failures for unintended differences.",
+      "rubric": [
+        "Identify the materialization boundary and its independent test.",
+        "Map identity, role, action and status precisely.",
+        "Keep lookup evidence separate from verification.",
+        "Verify useful internal diagnosis and public response parity."
+      ],
+      "topics": [
+        "study-loading-transaction"
+      ]
+    }
+  }
+}

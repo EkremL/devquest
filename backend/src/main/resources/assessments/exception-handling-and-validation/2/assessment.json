@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "exception-handling-and-validation",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Exception Handling and Validation",
+    "context": "Route errors from their real execution boundary and reconcile public responses with private, correlated evidence.",
+    "objectives": {
+      "shape-validation-errors": "Describe input errors and map known conflicts without exposing data.",
+      "compare-credential-errors": "Separate framework exception types from public responses.",
+      "route-exception-ownership": "Route MVC exceptions and security-filter decisions to the right responder.",
+      "trace-error-correlation": "Carry a trusted request identifier across public and internal views.",
+      "approve-error-contract": "Prevent operational internals from crossing the response boundary."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "shape-validation-errors",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "For a malformed request field, what should a documented 400 response expose?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "c": "The raw exception message",
+          "a": "An allowlisted field code.",
+          "d": "A request body dump for support",
+          "b": "The rejected request object with optional masking in the client."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "shape-validation-errors",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "In the authorized account-management API, what condition supports a duplicate-specific 409?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Any repository exception",
+          "c": "A missing default role",
+          "b": "The named canonical-identity constraint after rollback.",
+          "d": "Any unique or foreign-key exception at flush time."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "compare-credential-errors",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The Basic fixture receives invalid credentials. What must a custom 401 serializer preserve?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "c": "Keep the configured WWW-Authenticate challenge.",
+          "b": "Move the authentication scheme into a JSON field and omit the response header.",
+          "d": "An account-existence flag",
+          "a": "The raw Authorization header in the payload"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "compare-credential-errors",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which mapping fits this lesson's public locked-account policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "c": "Omit internal audit events",
+          "a": "Keep the public body generic and give locked accounts a distinct status.",
+          "b": "Return 403 because lock is a stored property",
+          "d": "Keep public results uniform and restrict the reason to diagnostics."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "compare-credential-errors",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A change exposes a disabled-account-specific response header while the body remains generic. What should a test expect?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "d": "A role-based denial must replace the authentication failure",
+          "b": "Assert that the exposed header is equivalent.",
+          "a": "Compare public JSON and leave header checks to the internal smoke test.",
+          "c": "Success because only the JSON body matters"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "route-exception-ownership",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A controller throws a recognized business exception during dispatch. Which component naturally owns its MVC mapping?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A database trigger",
+          "d": "Route all validation failures to the SecurityFilterChain’s entry point.",
+          "c": "Use an MVC exception handler or matching controller advice.",
+          "b": "An AuthenticationEntryPoint"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "route-exception-ownership",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A protected route is rejected upstream of DispatcherServlet for lack of authentication. Which contract should be checked?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use the configured security entry point and preserve its challenge.",
+          "c": "Use controller advice to append the challenge after it receives the exception.",
+          "b": "Only the controller advice map",
+          "d": "The method-validation response for the controller"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "trace-error-correlation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A team wants to echo correlation IDs. Which design supports diagnostic linking safely?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use the email address as the identifier",
+          "c": "Generate a different identifier for each layer",
+          "b": "Use the submitted email as the correlation value so support can identify accounts easily.",
+          "d": "Carry the same trusted opaque ID end to end."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "approve-error-contract",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A global handler returns exception.getMessage() in every problem detail. The incident involves a database driver error. What repair is appropriate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "d": "Publish the diagnostic exception class while removing its message and stack.",
+          "b": "Keep public detail constant and record scoped private evidence.",
+          "c": "Give clients the complete server stack for support",
+          "a": "Keep the message and hide only the class name"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "route-exception-ownership",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The response serializer is shared between MVC and the security filter layer. What regression matters for an authenticated caller denied by the filter policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "d": "Verify the framework exception is embedded in every response",
+          "a": "Apply the Basic entry point because both cases concern security.",
+          "c": "Check the configured AccessDeniedHandler and its 403.",
+          "b": "Verify every denial uses a new 401 challenge"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "shape-validation-errors",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The public registration endpoint queues both eligible new and existing addresses, but the worker reports a named duplicate constraint. What action preserves the established public contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use the internal duplicate response but omit the duplicate-specific body.",
+          "b": "Add a public duplicate header to the receipt",
+          "d": "Keep the intake receipt uniform and handle the duplicate in the worker.",
+          "c": "Return the constraint name from the controller"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "approve-error-contract",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A support team receives a public Basic 401 with no challenge and a body containing an exception class. Explain how to correlate the case, identify the writer and verify a minimally revealing repair.",
+        "sample": "Public requestId: fictional opaque reference\nInternal stream: locked, disabled and invalid-proof events\nConfigured successful login is the control",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-error-validation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "c": "Exception text can include rejected data.",
+        "a": "The field code supports input repair without repeating a rejected credential or containing a stack trace.",
+        "d": "Request data stays private.",
+        "b": "A client-side mask arrives too late to prevent disclosure on the wire or in intermediaries."
+      },
+      "reason": "The field code supports input repair without repeating a rejected credential or containing a stack trace.",
+      "rubric": [],
+      "topics": [
+        "study-error-validation"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-error-duplicate",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Unrelated failures have different meanings.",
+        "c": "A missing role is a configuration or persistence issue.",
+        "b": "The named integrity violation establishes the duplicate in this authorized internal API. Let rollback finish before mapping it.",
+        "d": "Other integrity errors can reveal a different defect. Match the constraint that actually enforces the canonical key."
+      },
+      "reason": "The named integrity violation establishes the duplicate in this authorized internal API. Let rollback finish before mapping it.",
+      "rubric": [],
+      "topics": [
+        "study-error-duplicate"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-error-invalid",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "c": "A public 401 response still needs its applicable challenge. JSON formatting does not take the place of the header.",
+        "b": "The applicable challenge belongs in the protocol header. A field in the body cannot substitute for it.",
+        "d": "The public response should not confirm account state.",
+        "a": "Credential headers are sensitive."
+      },
+      "reason": "A public 401 response still needs its applicable challenge. JSON formatting does not take the place of the header.",
+      "rubric": [],
+      "topics": [
+        "study-error-invalid"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-error-locked",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "c": "Safe internal events remain useful.",
+        "a": "Status itself can disclose the account distinction.",
+        "b": "Lock affects authentication here.",
+        "d": "A locked account can be diagnosed internally without advertising its status to an unauthenticated caller."
+      },
+      "reason": "A locked account can be diagnosed internally without advertising its status to an unauthenticated caller.",
+      "rubric": [],
+      "topics": [
+        "study-error-locked"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-error-disabled",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "d": "Authentication rejection and resource authorization differ.",
+        "b": "Body parity can conceal a divergence that is still visible to the client. Review every relevant signal under the declared policy.",
+        "a": "The difference is observable on the public path itself and needs a public boundary assertion.",
+        "c": "Headers are part of the response contract."
+      },
+      "reason": "Body parity can conceal a divergence that is still visible to the client. Review every relevant signal under the declared policy.",
+      "rubric": [],
+      "topics": [
+        "study-error-disabled"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-error-advice",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A database trigger cannot write the HTTP contract.",
+        "d": "A validated request body is a separate MVC contract. The security entry point is not an MVC validation handler.",
+        "c": "This error came from MVC dispatch and argument resolution, where an appropriately configured MVC handler can observe it.",
+        "b": "The entry point handles authentication initiation."
+      },
+      "reason": "This error came from MVC dispatch and argument resolution, where an appropriately configured MVC handler can observe it.",
+      "rubric": [],
+      "topics": [
+        "study-error-advice"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-error-security-boundary",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The authentication component stopped the request before the MVC controller and uses its configured responder.",
+        "c": "The MVC dispatcher did not handle the failure. Its advice cannot rewrite the filter response.",
+        "b": "MVC advice may never be entered.",
+        "d": "No controller invocation was needed."
+      },
+      "reason": "The authentication component stopped the request before the MVC controller and uses its configured responder.",
+      "rubric": [],
+      "topics": [
+        "study-error-security-boundary"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-error-correlation",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "An identifier should avoid personal meaning.",
+        "c": "Logs cannot be joined if the key changes.",
+        "b": "That puts user data into a cross-boundary diagnostic key. The system can use an opaque identifier.",
+        "d": "Link the public result and the restricted event without recording raw or unvalidated header bytes."
+      },
+      "reason": "Link the public result and the restricted event without recording raw or unvalidated header bytes.",
+      "rubric": [],
+      "topics": [
+        "study-error-correlation"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-error-no-stack",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "d": "The class can reveal an implementation or account-specific processing outcome.",
+        "b": "Stable, safe text still helps the client recover. Operational details can be retained with controlled access.",
+        "c": "That exposes infrastructure internals.",
+        "a": "Driver messages may contain data and SQL."
+      },
+      "reason": "Stable, safe text still helps the client recover. Operational details can be retained with controlled access.",
+      "rubric": [],
+      "topics": [
+        "study-error-no-stack"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-error-security-boundary",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "d": "Framework exception data stays in internal diagnostics.",
+        "a": "That would challenge a verified caller whose actual failure was authorization.",
+        "c": "A verified caller lacking permission follows the denial path in this fixture. A shared body writer should preserve the handler’s status.",
+        "b": "Verified callers can be denied without another challenge."
+      },
+      "reason": "A verified caller lacking permission follows the denial path in this fixture. A shared body writer should preserve the handler’s status.",
+      "rubric": [],
+      "topics": [
+        "study-error-security-boundary"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-error-duplicate",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A distinct response status is also public evidence. The public intake follows a different contract.",
+        "b": "Headers are public too.",
+        "d": "In this public flow acceptance into the queue and stored-account existence are separate. The client receives the approved intake contract.",
+        "c": "The database contract should stay internal."
+      },
+      "reason": "In this public flow acceptance into the queue and stored-account existence are separate. The client receives the approved intake contract.",
+      "rubric": [],
+      "topics": [
+        "study-error-duplicate"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-error-no-stack",
+      "correct": [],
+      "feedback": {},
+      "reason": "Join the trusted request ID to the restricted event, and confirm whether the Basic filter or a downstream security decision selected the writer. Preserve the configured status and WWW-Authenticate before response commitment. Allowlist the public problem fields and keep sensitive diagnostics private. Compare locked, disabled and invalid proofs for observable parity, and add MVC validation and authenticated denial checks for separate writers.",
+      "rubric": [
+        "Explain the trusted ID join and writer boundary.",
+        "Preserve the required challenge and configured status.",
+        "Verify response parity independently from internal cause.",
+        "Use separate MVC and authenticated denial controls."
+      ],
+      "topics": [
+        "study-error-no-stack"
+      ]
+    }
+  }
+}

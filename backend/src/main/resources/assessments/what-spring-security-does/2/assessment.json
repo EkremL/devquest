@@ -1,0 +1,396 @@
+{
+  "paper": {
+    "key": "what-spring-security-does",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "What Spring Security Does",
+    "context": "Compare framework reachability and stored-record authorization across a fictional export application.",
+    "objectives": {
+      "cross-servlet-boundary": "Identify where security runs relative to the controller.",
+      "inspect-evidence": "Distinguish verified authentication from authority and permission.",
+      "inspect-protection": "Explain how an enabled protection applies to a specific request.",
+      "separate-policy": "Keep request-level authority checks and record-level rules distinct.",
+      "review-deployment": "Explain how a framework applies a protocol and checks a deployment contract."
+    },
+    "questions": [
+      {
+        "id": "verified-caller",
+        "objective": "inspect-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A Servlet authentication filter receives a username and submitted evidence. What should establish the authenticated principal?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "The authority required by the selected route.",
+          "alpha": "The account record returned by a username lookup.",
+          "beta": "The configured verifier’s successful authentication result.",
+          "gamma": "The existence of an anonymous context"
+        }
+      },
+      {
+        "id": "authority-name",
+        "objective": "inspect-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The route requires hasAuthority(\"invoice:read\"). The verified caller has invoice:view. No authority hierarchy is configured. What follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The route authority check denies.",
+          "alpha": "The filter accepts the request because the caller is verified.",
+          "delta": "The response must come from the controller",
+          "beta": "The shared invoice prefix satisfies the required authority."
+        }
+      },
+      {
+        "id": "servlet-owner",
+        "objective": "cross-servlet-boundary",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A request enters a Servlet deployment. The controller marker is absent but the first registered security filter was reached. Who invokes that top-level filter?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "DispatcherServlet invokes the security chain after choosing a handler.",
+          "alpha": "The Servlet container invokes the registered filter chain.",
+          "gamma": "The application service invokes request filters when it loads a record.",
+          "delta": "The authentication provider selects and invokes a Servlet filter."
+        }
+      },
+      {
+        "id": "mvc-marker",
+        "objective": "cross-servlet-boundary",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A controller marker is absent after a configured request guard denies an update. Which interpretation follows from this evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "A controller exception explains why the request guard denied it.",
+          "beta": "The missing marker proves the controller route was not registered.",
+          "gamma": "The request must have skipped Spring Security",
+          "delta": "The request guard can terminate before MVC."
+        }
+      },
+      {
+        "id": "post-guard",
+        "objective": "inspect-protection",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verified browser session has the required route authority. POST has no valid CSRF evidence and default protection applies. Which outcome fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Since GET is a safe method, a subsequent POST inherits its CSRF decision.",
+          "beta": "CSRF can refuse the request before MVC.",
+          "delta": "Rerun the same request through the handler and verify CSRF there.",
+          "alpha": "The cookie satisfies both checks"
+        }
+      },
+      {
+        "id": "record-policy",
+        "objective": "separate-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A route allows verified invoice readers. Two invoices belong to different accounts. What is the next required input for a record-level decision?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Compare the requested route to the policy matcher a second time.",
+          "gamma": "Compare an account header with the account named in the request body.",
+          "alpha": "Compare stored ownership with the verified caller’s scope.",
+          "delta": "Whether the HTTP transport encrypted the path"
+        }
+      },
+      {
+        "id": "wire-contract",
+        "objective": "review-deployment",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A team migrates from a different HTTP framework to Spring Security. Which part should remain the responsibility of the protocol?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The meaning of the HTTP method and response remains a protocol concern.",
+          "delta": "Which Authentication subclass is created",
+          "alpha": "The precise order of application-specific filters should be dictated by HTTP.",
+          "beta": "Which database field means invoice owner"
+        }
+      },
+      {
+        "id": "anonymous-context",
+        "objective": "inspect-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A sanitized trace shows a non-null AnonymousAuthenticationToken. A reporting method requires a verified user. What should a reviewer conclude?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The user completed authentication because context storage is populated.",
+          "delta": "The marker does not establish a verified user.",
+          "beta": "The route permits access because the token exists",
+          "gamma": "The service can use caller attributes from the request to replace verification."
+        }
+      },
+      {
+        "id": "case-sensitive",
+        "objective": "inspect-evidence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "In the isolated example, what happens when the granted authority is REPORT:READ and the requirement is report:read?",
+        "sample": "AuthorityAuthorizationManager.<String>hasAuthority(\"report:read\")\n        .authorize(() -> identity, \"report route\");",
+        "language": "java",
+        "choices": {
+          "beta": "It grants after normalizing the authority to lowercase.",
+          "alpha": "It denies because the authority differs in case.",
+          "gamma": "The decision requires a second AuthenticationManager call",
+          "delta": "The decision uses the display name instead"
+        }
+      },
+      {
+        "id": "locate-regression",
+        "objective": "separate-policy",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A refactoring retains route policy but removes the check linking reports to the current workspace. Which test specifically detects this regression?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Check that an unauthenticated request still fails at the route.",
+          "gamma": "Use a verified reader on an in-scope record and assert 200.",
+          "delta": "Validate that the reporting route still appears in MVC mappings",
+          "beta": "Use a verified reader on a stored record outside its workspace."
+        }
+      },
+      {
+        "id": "correct-layer",
+        "objective": "cross-servlet-boundary",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Both a rejected CSRF request and a domain refusal give a denial in a test environment. Which trace differentiates the two under the stated design?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Capture all authentication fields and infer the result from their values.",
+          "alpha": "The response code alone",
+          "gamma": "Compare filter decision, MVC entry and the service’s policy marker.",
+          "beta": "The length of the URL"
+        }
+      },
+      {
+        "id": "release-plan",
+        "objective": "review-deployment",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write the release verification plan. Identify which boundary decides each case and the evidence needed for a safe release.",
+        "sample": "An authenticated browser needs export:read and valid CSRF evidence for POST. The stored record might belong to another workspace. A trusted internal worker also calls the export service using its verified identity.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "verified-caller": {
+      "anchor": "study-authentication-support",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "delta": "The authority string specifies an access rule. It is not proof of the caller.",
+        "alpha": "A directory match identifies a candidate account without verifying the caller’s evidence.",
+        "beta": "The mechanism gathers evidence. A successful authentication result gives policy a verified identity to use.",
+        "gamma": "An anonymous token represents an unverified caller."
+      },
+      "reason": "The mechanism gathers evidence. A successful authentication result gives policy a verified identity to use.",
+      "rubric": [],
+      "topics": [
+        "study-authentication-support"
+      ]
+    },
+    "authority-name": {
+      "anchor": "study-authorization-support",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "The trusted identity lacks the exact authority required under the stated configuration.",
+        "alpha": "Successful authentication alone does not satisfy the named authorization rule.",
+        "delta": "Request authorization can stop first.",
+        "beta": "hasAuthority checks the supplied authority string. No expansion or hierarchy is configured here."
+      },
+      "reason": "The trusted identity lacks the exact authority required under the stated configuration.",
+      "rubric": [],
+      "topics": [
+        "study-authorization-support"
+      ]
+    },
+    "servlet-owner": {
+      "anchor": "study-servlet-integration",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "The registered container security filter surrounds downstream servlet processing.",
+        "alpha": "The container manages Servlet filter invocation. A configured proxy can then delegate to Spring-managed security filters.",
+        "gamma": "A service can enforce its own domain policy. Container filter invocation is a separate boundary.",
+        "delta": "A provider may be called by a configured authentication mechanism. It does not drive the Servlet chain."
+      },
+      "reason": "The container manages Servlet filter invocation. A configured proxy can then delegate to Spring-managed security filters.",
+      "rubric": [],
+      "topics": [
+        "study-servlet-integration"
+      ]
+    },
+    "mvc-marker": {
+      "anchor": "study-before-controller",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "alpha": "The observed guard may refuse before any controller call.",
+        "beta": "A registered route can go entirely unreached after denial in the filter chain.",
+        "gamma": "The described guard ran.",
+        "delta": "A filter may stop forwarding the request. Confirm reached and skipped stages rather than assuming controller execution."
+      },
+      "reason": "A filter may stop forwarding the request. Confirm reached and skipped stages rather than assuming controller execution.",
+      "rubric": [],
+      "topics": [
+        "study-before-controller"
+      ]
+    },
+    "post-guard": {
+      "anchor": "study-common-protection",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "gamma": "The POST has its own protection decision. An earlier GET does not supply CSRF evidence.",
+        "beta": "The applicable protection checks separate evidence from the authenticated session and grant.",
+        "delta": "The configured Servlet filter checks CSRF before this handler receives the request.",
+        "alpha": "Session identity and CSRF validation are independent."
+      },
+      "reason": "The applicable protection checks separate evidence from the authenticated session and grant.",
+      "rubric": [],
+      "topics": [
+        "study-common-protection"
+      ]
+    },
+    "record-policy": {
+      "anchor": "study-business-rules",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "The route matcher can decide operation-level admission without knowing this object’s owner.",
+        "gamma": "Agreement between caller-supplied inputs does not establish stored ownership.",
+        "alpha": "Current trusted scope and stored object facts are the inputs to a record-level rule.",
+        "delta": "TLS does not establish application ownership."
+      },
+      "reason": "Current trusted scope and stored object facts are the inputs to a record-level rule.",
+      "rubric": [],
+      "topics": [
+        "study-business-rules"
+      ]
+    },
+    "wire-contract": {
+      "anchor": "study-framework-protocol",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "Spring Security implements security mechanisms over HTTP. Filter order and object classes are framework choices.",
+        "delta": "That choice depends on the configured mechanism.",
+        "alpha": "The protocol does not define the Spring filter implementation or order.",
+        "beta": "That is domain data and policy."
+      },
+      "reason": "Spring Security implements security mechanisms over HTTP. Filter order and object classes are framework choices.",
+      "rubric": [],
+      "topics": [
+        "study-framework-protocol"
+      ]
+    },
+    "anonymous-context": {
+      "anchor": "study-authentication-support",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "alpha": "The type identifies an anonymous marker. Presence and trust need separate checks.",
+        "delta": "Anonymous handling can supply an Authentication object without authenticating an end user.",
+        "beta": "Permission depends on policy and trustworthy identity.",
+        "gamma": "Request metadata must not establish identity without the configured validation."
+      },
+      "reason": "Anonymous handling can supply an Authentication object without authenticating an end user.",
+      "rubric": [],
+      "topics": [
+        "study-authentication-support"
+      ]
+    },
+    "case-sensitive": {
+      "anchor": "study-authorization-support",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "This fixture does not perform case normalization.",
+        "alpha": "This real authorization manager checks the exact name under the shown fixture.",
+        "gamma": "The decision uses the supplied Authentication.",
+        "delta": "Principal display text does not supply a missing authority."
+      },
+      "reason": "This real authorization manager checks the exact name under the shown fixture.",
+      "rubric": [],
+      "topics": [
+        "study-authorization-support"
+      ]
+    },
+    "locate-regression": {
+      "anchor": "study-business-rules",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "This can pass while the record-level rule is missing entirely.",
+        "gamma": "The positive case is useful but would still pass with the object check removed.",
+        "delta": "Mapping says nothing about record scope.",
+        "beta": "That preserves successful route authorization and targets the missing object check. Repeat at a second service entry where applicable."
+      },
+      "reason": "That preserves successful route authorization and targets the missing object check. Repeat at a second service entry where applicable.",
+      "rubric": [],
+      "topics": [
+        "study-business-rules"
+      ]
+    },
+    "correct-layer": {
+      "anchor": "study-before-controller",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "delta": "Bounded outcome and reachability metadata suffice. Secret-bearing fields are unnecessary.",
+        "alpha": "Different layers can use the same code.",
+        "gamma": "The browser sees a denial in both cases. Reached and skipped stages show which component acted.",
+        "beta": "It does not show execution."
+      },
+      "reason": "The browser sees a denial in both cases. Reached and skipped stages show which component acted.",
+      "rubric": [],
+      "topics": [
+        "study-before-controller"
+      ]
+    },
+    "release-plan": {
+      "anchor": "study-framework-protocol",
+      "correct": [],
+      "feedback": {},
+      "reason": "Verify missing proof and missing authority independently at request admission. Check rejected and accepted CSRF evidence on the browser POST under the stated configuration. Confirm whether the MVC marker was reached. Exercise the same stored-record scope control from both the controller and internal service entry with an in-scope success and an out-of-scope refusal. Check that refusal emits no export data and that the test captures only bounded outcomes.",
+      "rubric": [
+        "Separates identity, route authority, request protection and stored-record policy.",
+        "Names reached and skipped stages and uses a control case for each boundary.",
+        "Tests domain policy through both entries and keeps credentials out of evidence."
+      ],
+      "topics": [
+        "study-framework-protocol"
+      ]
+    }
+  }
+}

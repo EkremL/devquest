@@ -1,0 +1,29 @@
+.enrollment-journal { container-type:inline-size;padding:clamp(14px,3.5cqw,29px);background:#171d31;border:1px solid #45526c;border-radius:12px 12px 4px 4px; }
+.enrollment-journal :is(p,h3,h4,dl,dd,ol) { margin:0; }
+.enrollment-journal header { display:flex;gap:10px;align-items:start;margin-bottom:14px; }
+.enrollment-journal header svg { flex:none;color:#c8b7ee;margin-top:5px; }
+.enrollment-journal header p:first-child,.ej-envelope h4,.ej-store strong { font:650 .77rem/1.45 Consolas,monospace;color:#d0bbf4;letter-spacing:.06em;text-transform:uppercase; }
+.enrollment-journal h3 { margin:5px 0;font-size:clamp(1.4rem,4.4cqw,2.2rem);font-weight:650;line-height:1.15; }
+.enrollment-journal p { color:var(--color-muted);font-size:.86rem;line-height:1.5; }
+.enrollment-journal button { min-height:44px;padding:7px 9px;border-radius:6px;border:1px solid #606981;background:#252e49;font-size:.85rem;text-align:left; }
+.enrollment-journal button:is(:hover,[aria-pressed=true]):not(:disabled) { border-color:#d0bbf4;background:#343a5a; }
+.enrollment-journal button:focus-visible { outline:2px solid var(--color-focus);outline-offset:2px; }
+.enrollment-journal button:disabled { opacity:.72;cursor:not-allowed; }
+.ej-envelope,.ej-lanes { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:9px; }
+.enrollment-journal .ej-key { padding:6px 8px;margin-bottom:5px;background:#202842;color:var(--color-foreground); }
+.ej-key code { overflow-wrap:anywhere; }
+.ej-envelope>div,.ej-lanes>section { min-width:0;background:#10182a;padding:10px;border-top:2px solid #615879;display:grid;justify-items:start;align-content:start;gap:7px; }
+.ej-envelope dl,.ej-receipts dl { width:100%; }
+.ej-envelope dl div,.ej-receipts dl div { display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between;border-bottom:1px solid #38445e;padding:4px 0;font-size:.83rem; }
+.ej-envelope-result { display:grid;gap:2px;color:var(--color-muted); }
+.ej-envelope-result[data-accepted=true],.ej-lanes [data-phase=committed],.ej-store code { color:var(--color-mint); }
+.ej-lanes [data-phase=duplicate] { color:var(--color-warning); }
+.ej-lanes h4 small { display:block;color:#d0bbf4;font:.78rem/1.5 Consolas,monospace;overflow-wrap:anywhere; }
+.ej-lanes code,.ej-receipts code { overflow-wrap:anywhere; }
+.enrollment-journal .ej-log { list-style:none;padding:5px 0;background:#14192b;margin:8px 0; }
+.ej-log li { display:flex;gap:8px;align-items:center;padding:3px 8px;font-size:.82rem; }
+.ej-log span { display:inline-grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:#293552;color:#d9e3fb; }
+.ej-store,.ej-receipts { display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;background:#10182a;border-bottom:1px solid #45526c; }
+.ej-store p,.ej-receipts dl { flex-basis:100%; }
+.enrollment-journal .ej-note { margin-top:9px;padding:7px 9px;border-left:3px solid #a093d4; }
+@container (max-width:430px) { .ej-envelope { grid-template-columns:minmax(0,1fr); } .ej-lanes>section { padding:7px; } }

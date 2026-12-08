@@ -1,0 +1,398 @@
+{
+  "paper": {
+    "key": "registration-api",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Registration API",
+    "context": "Trace the registration handoff from strict binding to transactional results and privacy-safe public receipts.",
+    "objectives": {
+      "bind-registration": "Identify accepted fields, validation and class DTO boundaries.",
+      "normalize-registration": "Apply a documented identifier policy and reason about concurrent writes.",
+      "prepare-registration": "Keep raw credentials transient and choose the minimum server-owned role.",
+      "trace-registration": "Assign MVC, application policy and persistence responsibilities to their owners.",
+      "approve-registration": "Separate useful input failures from account and infrastructure diagnostics."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "bind-registration",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A new JSON field asks to create an administrator. Which design gives it no access to role assignment?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "c": "Use the submitted role if its code exists",
+          "b": "Bind the entity but discard role assignments after repository save.",
+          "a": "Bind client-owned fields and assign the role on the server.",
+          "d": "Bind both request and stored entity into a single object"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "bind-registration",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What belongs in the public response to the deferred registration in this fixture?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "b": "An explicit receipt for accepted intake.",
+          "c": "The new account including associations",
+          "d": "A token that represents the registrant",
+          "a": "An account ID and membership list returned as soon as the request is queued."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "bind-registration",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What is the most direct reason to avoid Lombok @Data on an inbound password DTO?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "b": "Generated accessors always make the DTO bypass Bean Validation.",
+          "a": "It disables @Valid",
+          "d": "It stores secrets in the application context",
+          "c": "The generated toString can include the password."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "bind-registration",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A deserialized request has a blank email. Under normal MVC validation with @Valid and @NotBlank, where is it rejected?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "d": "Before invoking the controller method body.",
+          "a": "By the encoder",
+          "c": "When the application transaction flushes the enrollment entity.",
+          "b": "At the database commit"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "normalize-registration",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The fixture trims and folds ASCII email case. What must the unique key contain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The original submitted value",
+          "b": "The stored canonical lookup key.",
+          "d": "A normalization performed only on the returned email field.",
+          "c": "Only the mail domain"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "normalize-registration",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two eligible requests both pass a duplicate pre-check. Which mechanism decides duplicate creation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "b": "A transaction annotation alone",
+          "d": "An asynchronous log event",
+          "c": "A unique constraint on the canonical key.",
+          "a": "Repeat the precheck in the controller before calling the transaction."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "prepare-registration",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What should the service pass to the account repository after accepting a password?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "d": "A reversible copy protected by the response key",
+          "c": "The encrypted request body so the login provider can read the original password.",
+          "a": "An encoded verifier from the configured writer.",
+          "b": "The raw password for repository-side processing"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "prepare-registration",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The fixture default role is missing. What outcome protects both invariants?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Commit the account and assign any available role in a separate follow-up operation.",
+          "d": "Roll back the whole enrollment write.",
+          "b": "Use the role sent by the client",
+          "c": "Publish the account first and fix the role later"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "prepare-registration",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Account insert succeeds but adding membership raises an unchecked exception. Both operations run in the same proxied Spring service transaction, and the exception escapes it. What should happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The account commits because it was saved first",
+          "c": "Only the role table rolls back",
+          "d": "Only the most recent membership write rolls back because its SQL causes the error.",
+          "b": "Both writes roll back at the service boundary."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "trace-registration",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A code review finds that the repository chooses HTTP 202 and the controller selects the default role. What is the best fix?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "d": "The service chooses roles. The controller maps the outcome.",
+          "c": "Move both choices into the validator",
+          "b": "The repository chooses a default role and returns a specific HTTP response when the row is absent.",
+          "a": "Keep the choices next to the code that first knows them"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "approve-registration",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The same eligible address gets 202 when new and 409 when previously accepted. Which change best implements this fixture's neutral intake contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "d": "Return 201 for both and promise immediate creation",
+          "a": "Keep the body generic but return a distinct duplicate status.",
+          "c": "Use a uniform intake receipt and check observable differences.",
+          "b": "Send database details to approved but anonymous clients"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "trace-registration",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Two valid requests normalize to the same email. Both prechecks see no account, and a third request cannot resolve its required role. Design a test that explains exactly which rows survive and what each client can observe.",
+        "sample": "Controller → enrollment queue\nWorker → transactional account and MEMBER write\nCanonical key → named UNIQUE constraint",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-registration-request",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "c": "A known role may still be privileged.",
+        "b": "Binding and saving the client-owned entity can already introduce untrusted account state.",
+        "a": "The controller accepts the allowlisted DTO. The default role is trusted service policy.",
+        "d": "One mixed model blurs who controls the fields."
+      },
+      "reason": "The controller accepts the allowlisted DTO. The default role is trusted service policy.",
+      "rubric": [],
+      "topics": [
+        "study-registration-request"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-registration-response",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "b": "A successful handoff confirms processing can begin. It makes no promise about a committed account.",
+        "c": "Entity fields and associations are not the API contract.",
+        "d": "Registration intake authenticates nobody.",
+        "a": "The endpoint has no committed account or membership result at intake."
+      },
+      "reason": "A successful handoff confirms processing can begin. It makes no promise about a committed account.",
+      "rubric": [],
+      "topics": [
+        "study-registration-response"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-class-dtos",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "b": "Binding and validation remain distinct. Generated accessors do not make @Valid skip the completed object.",
+        "a": "Validation runs separately.",
+        "d": "The annotation does not determine object scope.",
+        "c": "Use narrow accessor annotations and an explicitly safe representation. Keep credentials outside logging."
+      },
+      "reason": "Use narrow accessor annotations and an explicitly safe representation. Keep credentials outside logging.",
+      "rubric": [],
+      "topics": [
+        "study-class-dtos"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-bean-validation",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "d": "With an individually validated @Valid request body, MVC checks the bound command before dispatching the method.",
+        "a": "The encoder operates on passwords.",
+        "c": "The fixture checks the request DTO in Spring MVC. Persistent validation is independent.",
+        "b": "This constraint runs at the MVC boundary."
+      },
+      "reason": "With an individually validated @Valid request body, MVC checks the bound command before dispatching the method.",
+      "rubric": [],
+      "topics": [
+        "study-bean-validation"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-email-normalization",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Raw variants can differ.",
+        "b": "The same identity policy must select lookup values and the write key.",
+        "d": "Presentation normalization would leave lookup and uniqueness operating on inconsistent data.",
+        "c": "The local part still identifies individual accounts."
+      },
+      "reason": "The same identity policy must select lookup values and the write key.",
+      "rubric": [],
+      "topics": [
+        "study-email-normalization"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-duplicate-users",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "b": "Ordinary transactional writes alone provide no uniqueness guarantee.",
+        "d": "Logs observe behavior.",
+        "c": "The constraint arbitrates when the precheck observations race. Translate only its specific conflict.",
+        "a": "Additional reads do not reserve the absent key. Both workers can still proceed."
+      },
+      "reason": "The constraint arbitrates when the precheck observations race. Translate only its specific conflict.",
+      "rubric": [],
+      "topics": [
+        "study-duplicate-users"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-registration-hashing",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "d": "Password comparison does not require a reversible value.",
+        "c": "Login needs verification against submitted proof. It does not need a reversible request copy.",
+        "a": "The service hashes accepted proof once. The stored result can support a later matches operation.",
+        "b": "Raw credential handling belongs outside persistence."
+      },
+      "reason": "The service hashes accepted proof once. The stored result can support a later matches operation.",
+      "rubric": [],
+      "topics": [
+        "study-registration-hashing"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-default-role",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That changes server-owned policy and breaks the atomic enrollment contract.",
+        "d": "The required account and default membership share a transaction. The failing reference leaves no partial account.",
+        "b": "The client cannot supply authorities.",
+        "c": "This violates the fixture's atomic creation contract."
+      },
+      "reason": "The required account and default membership share a transaction. The failing reference leaves no partial account.",
+      "rubric": [],
+      "topics": [
+        "study-default-role"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-registration-transaction",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Save order is not a commit boundary.",
+        "c": "Both operations share one boundary.",
+        "d": "The service transaction owns both account and membership. Partial success would need a different commit boundary.",
+        "b": "An applicable rollback-causing failure in the transactional call means the earlier staged insert cannot survive on its own."
+      },
+      "reason": "An applicable rollback-causing failure in the transactional call means the earlier staged insert cannot survive on its own.",
+      "rubric": [],
+      "topics": [
+        "study-registration-transaction"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-registration-controller",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "d": "Persistence enforces integrity while the service owns application policy and transaction scope. The controller owns the public representation.",
+        "c": "Validation checks input, not outcomes and privileges.",
+        "b": "Role selection is application policy and HTTP adaptation belongs outside storage.",
+        "a": "The present split mixes trusted policy and transport."
+      },
+      "reason": "Persistence enforces integrity while the service owns application policy and transaction scope. The controller owns the public representation.",
+      "rubric": [],
+      "topics": [
+        "study-registration-controller",
+        "study-registration-service"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-registration-errors",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "d": "201 misrepresents deferred intake.",
+        "a": "A distinct status still exposes information about the existing address.",
+        "c": "Equivalent status, body, headers and follow-up behavior all matter. Verify timing separately.",
+        "b": "Storage details reveal internal state."
+      },
+      "reason": "Equivalent status, body, headers and follow-up behavior all matter. Verify timing separately.",
+      "rubric": [],
+      "topics": [
+        "study-registration-errors"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-registration-repository",
+      "correct": [],
+      "feedback": {},
+      "reason": "Start the two candidates before either commits and assert the named unique constraint admits only one pair. Induce a rollback-causing membership failure for the independent third address and check it has no account or membership. The public endpoint confirms equivalent accepted intake without exposing the constraint, identity existence or row IDs. Exercise validation, queue unavailability and client-observable timing and side effects independently.",
+      "rubric": [
+        "Interleave reads and verify exact committed account and membership counts.",
+        "Map the named duplicate conflict at the correct boundary.",
+        "Prove atomic rollback for the separate missing-role case.",
+        "Verify a minimal, privacy-aware public receipt and distinguish intake from commit."
+      ],
+      "topics": [
+        "study-registration-repository"
+      ]
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "key": "registration-api",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 3 — User Registration and Login",
+    "sessionTitle": "Session 3.3 — Registration API"
+  },
+  "objectives": {
+    "bind-registration": "Identify accepted fields, validation and class DTO boundaries.",
+    "normalize-registration": "Apply a documented identifier policy and reason about concurrent writes.",
+    "prepare-registration": "Keep raw credentials transient and choose the minimum server-owned role.",
+    "trace-registration": "Assign MVC, application policy and persistence responsibilities to their owners.",
+    "approve-registration": "Separate useful input failures from account and infrastructure diagnostics."
+  },
+  "sections": [
+    {
+      "anchor": "bind-registration",
+      "title": "Inspect the incoming request",
+      "objectives": [
+        "bind-registration"
+      ]
+    },
+    {
+      "anchor": "normalize-registration",
+      "title": "Resolve a duplicate at commit",
+      "objectives": [
+        "normalize-registration"
+      ]
+    },
+    {
+      "anchor": "prepare-registration",
+      "title": "Prepare a trusted account write",
+      "objectives": [
+        "prepare-registration"
+      ]
+    },
+    {
+      "anchor": "trace-registration",
+      "title": "Trace the registration layers",
+      "objectives": [
+        "trace-registration"
+      ]
+    },
+    {
+      "anchor": "approve-registration",
+      "title": "Review the public receipt",
+      "objectives": [
+        "approve-registration"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 321,
+      "sourceLabel": "Registration request DTO",
+      "passages": [
+        "study-registration-request"
+      ],
+      "objectives": [
+        "bind-registration"
+      ]
+    },
+    {
+      "sourceLine": 322,
+      "sourceLabel": "Registration response DTO",
+      "passages": [
+        "study-registration-response"
+      ],
+      "objectives": [
+        "bind-registration"
+      ]
+    },
+    {
+      "sourceLine": 323,
+      "sourceLabel": "Lombok-based class DTOs",
+      "passages": [
+        "study-class-dtos"
+      ],
+      "objectives": [
+        "bind-registration"
+      ]
+    },
+    {
+      "sourceLine": 324,
+      "sourceLabel": "Bean Validation",
+      "passages": [
+        "study-bean-validation"
+      ],
+      "objectives": [
+        "bind-registration"
+      ]
+    },
+    {
+      "sourceLine": 325,
+      "sourceLabel": "Email normalization",
+      "passages": [
+        "study-email-normalization"
+      ],
+      "objectives": [
+        "normalize-registration"
+      ]
+    },
+    {
+      "sourceLine": 326,
+      "sourceLabel": "Duplicate-user checks",
+      "passages": [
+        "study-duplicate-users"
+      ],
+      "objectives": [
+        "normalize-registration"
+      ]
+    },
+    {
+      "sourceLine": 327,
+      "sourceLabel": "Password hashing",
+      "passages": [
+        "study-registration-hashing"
+      ],
+      "objectives": [
+        "prepare-registration"
+      ]
+    },
+    {
+      "sourceLine": 328,
+      "sourceLabel": "Default role assignment",
+      "passages": [
+        "study-default-role"
+      ],
+      "objectives": [
+        "prepare-registration"
+      ]
+    },
+    {
+      "sourceLine": 329,
+      "sourceLabel": "Transaction boundary",
+      "passages": [
+        "study-registration-transaction"
+      ],
+      "objectives": [
+        "prepare-registration"
+      ]
+    },
+    {
+      "sourceLine": 330,
+      "sourceLabel": "Controller responsibility",
+      "passages": [
+        "study-registration-controller"
+      ],
+      "objectives": [
+        "trace-registration"
+      ]
+    },
+    {
+      "sourceLine": 331,
+      "sourceLabel": "Service responsibility",
+      "passages": [
+        "study-registration-service"
+      ],
+      "objectives": [
+        "trace-registration"
+      ]
+    },
+    {
+      "sourceLine": 332,
+      "sourceLabel": "Repository responsibility",
+      "passages": [
+        "study-registration-repository"
+      ],
+      "objectives": [
+        "trace-registration"
+      ]
+    },
+    {
+      "sourceLine": 333,
+      "sourceLabel": "Safe registration errors",
+      "passages": [
+        "study-registration-errors"
+      ],
+      "objectives": [
+        "approve-registration"
+      ]
+    }
+  ]
+}

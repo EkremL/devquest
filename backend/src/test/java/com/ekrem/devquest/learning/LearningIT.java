@@ -34,7 +34,8 @@ class LearningIT {
         var before = progressSnapshot();
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
-        assertThat(paper.body()).contains("handler-selection", "\"release\":3", "interpret-challenge").doesNotContain("\"correct\"", "\"rubric\"", "\"reason\"", "\"feedback\"");
+        assertThat(paper.body()).contains("handler-selection", "\"release\":4", "\"readingRelease\":6", "interpret-challenge")
+                .doesNotContain("\"correct\"", "\"rubric\"", "\"reason\"", "\"feedback\"");
         assertThat(get("/sessions/" + UUID.randomUUID() + "/assessment").statusCode()).isEqualTo(404);
         String body = """
                 {"key":"http-401-and-403","release":2,"answers":[
@@ -80,7 +81,8 @@ class LearningIT {
         assertThat(mapper.readTree(get(path).body()).get("draft").isNull()).isTrue();
         var first = mapper.readTree(post(session,"draft","{}").body());
         String id = first.get("id").asString();
-        assertThat(first.get("paper").get("release").asInt()).isEqualTo(3);
+        assertThat(first.get("paper").get("release").asInt()).isEqualTo(4);
+        assertThat(first.get("paper").get("readingRelease").asInt()).isEqualTo(6);
         assertThat(mapper.readTree(post(session,"draft","{}").body()).get("id").asString()).isEqualTo(id);
         String edit = """
             {"id":"%s","version":0,"position":"regression-plan","answers":[
@@ -146,6 +148,74 @@ class LearningIT {
         assertThat(fresh.get("guided").size()).isZero();
         assertThat(post(session,"draft/submit",rated).body()).isEqualTo(receipt.body());
         assertThat(post(session,"draft/discard",revision.replace(id,fresh.get("id").asString()).replace(":2",":0")).statusCode()).isEqualTo(200);
+        assertThat(progressSnapshot()).isEqualTo(before);
+    }
+
+    @Test void preservesAccountModelReleaseOneDraftAndFeedbackAfterUpgrade() throws Exception {
+        var session = session("Session 3.1 — Identity Data Model");
+        var id = UUID.randomUUID();
+        var before = progressSnapshot();
+        var mapper = new tools.jackson.databind.ObjectMapper();
+        assertThat(jdbc.update("""
+                INSERT INTO devquest.assessment_draft(id,session_id,source_node_id,assessment_key,release,position,answers)
+                SELECT ?,n.stable_id,n.id,'identity-data-model',1,'question-1',
+                       '[{"question":"question-1","choices":["c"]}]'::jsonb
+                FROM devquest.curriculum_node n
+                JOIN devquest.curriculum c ON c.current_revision_id=n.revision_id
+                WHERE n.stable_id=? AND n.kind='SESSION'
+                """, id, session)).isOne();
+        var resumed = post(session, "draft", "{}");
+        assertThat(resumed.statusCode()).isEqualTo(200);
+        var draft = mapper.readTree(resumed.body());
+        assertThat(draft.get("id").asString()).isEqualTo(id.toString());
+        assertThat(draft.get("paper").get("release").asInt()).isEqualTo(1);
+        assertThat(draft.get("paper").get("readingRelease").asInt()).isEqualTo(1);
+        assertThat(draft.get("answers").get(0).get("choices").get(0).asString()).isEqualTo("c");
+        var submitted = post(session, "draft/submit", "{\"id\":\"" + id + "\",\"version\":0}");
+        assertThat(submitted.statusCode()).isEqualTo(200);
+        var saved = get("/sessions/" + session + "/assessment/attempts/" + id);
+        assertThat(saved.statusCode()).isEqualTo(200);
+        var result = mapper.readTree(saved.body());
+        assertThat(result.get("snapshot").get("paper")).isEqualTo(draft.get("paper"));
+        assertThat(result.get("summary").get("correct").asInt()).isOne();
+        assertThat(result.get("snapshot").get("results").get(0).get("guide").get("anchor").asString())
+                .isEqualTo("study-user-entity");
+        assertThat(get("/sessions/" + session + "/lesson?release=1").body()).contains("study-user-entity", "inspect-identity-graph")
+                .doesNotContain("rebuild-account-memberships");
+        assertThat(get("/sessions/" + session + "/assessment").body()).contains("\"release\":2", "\"readingRelease\":2");
+        assertThat(progressSnapshot()).isEqualTo(before);
+    }
+
+    @Test void preservesPilotReleaseThreeDraftAndResultAfterUpgrade() throws Exception {
+        var session = pilotSession();
+        var id = UUID.randomUUID();
+        var before = progressSnapshot();
+        var mapper = new tools.jackson.databind.ObjectMapper();
+        assertThat(jdbc.update("""
+                INSERT INTO devquest.assessment_draft(id,session_id,source_node_id,assessment_key,release,position,answers)
+                SELECT ?,n.stable_id,n.id,'http-401-and-403',3,'reader-policy',
+                       '[{"question":"reader-policy","choices":["refusal"]}]'::jsonb
+                FROM devquest.curriculum_node n
+                JOIN devquest.curriculum c ON c.current_revision_id=n.revision_id
+                WHERE n.stable_id=? AND n.kind='SESSION'
+                """, id, session)).isOne();
+        var started = post(session, "draft", "{}");
+        assertThat(started.statusCode()).isEqualTo(200);
+        var draft = mapper.readTree(started.body());
+        assertThat(draft.get("id").asString()).isEqualTo(id.toString());
+        assertThat(draft.get("paper").get("release").asInt()).isEqualTo(3);
+        assertThat(draft.get("answers").get(0).get("choices").get(0).asString()).isEqualTo("refusal");
+        var response = post(session, "draft/submit", "{\"id\":\"" + id + "\",\"version\":0}");
+        assertThat(response.statusCode()).isEqualTo(200);
+        var historical = get("/sessions/" + session + "/assessment/attempts/" + id);
+        assertThat(historical.statusCode()).isEqualTo(200);
+        var result = mapper.readTree(historical.body());
+        assertThat(result.get("snapshot").get("paper")).isEqualTo(draft.get("paper"));
+        assertThat(result.get("summary").get("correct").asInt()).isOne();
+        assertThat(result.get("snapshot").get("results").get(0).get("guide").get("anchor").asString())
+                .isEqualTo("study-insufficient-authority");
+        assertThat(get("/sessions/" + session + "/lesson?release=4").body()).contains("study-insufficient-authority");
+        assertThat(get("/sessions/" + session + "/assessment").body()).contains("\"release\":4", "\"readingRelease\":6");
         assertThat(progressSnapshot()).isEqualTo(before);
     }
 
@@ -294,7 +364,12 @@ class LearningIT {
         var lesson = get("/sessions/" + id + "/lesson");
         assertThat(lesson.statusCode()).isEqualTo(200);
         assertThat(lesson.body()).contains("http-401-and-403", "predict-the-response",
-                "\"release\":5", "trace-security-filters", "repair-security-response", "study-http-401");
+                "\"release\":6", "compare-security-response-writers", "verify-security-response-commit",
+                "trace-security-filters", "repair-security-response", "study-http-401");
+        var prior = get("/sessions/" + id + "/lesson?release=5");
+        assertThat(prior.statusCode()).isEqualTo(200);
+        assertThat(prior.body()).contains("\"release\":5", "triage-security-request", "investigate-security-incident")
+                .doesNotContain("compare-security-response-writers");
         var archive = get("/sessions/" + id + "/lesson?release=4");
         assertThat(archive.statusCode()).isEqualTo(200);
         assertThat(archive.body()).contains("\"release\":4", "request-flow", "BasicAuthenticationFilter", "Key takeaway");
@@ -549,38 +624,36 @@ class LearningIT {
 
     @ParameterizedTest
     @CsvSource({
-            "Session 2.1 — What Spring Security Does, what-spring-security-does, 1, Session 1.8 — Common Authentication Threats, "
-                    + "verified-caller, beta, authentication-support;authorization-support;common-protection;servlet-integration;before-controller;business-rules;framework-protocol",
-            "Session 2.2 — Servlet Filter Architecture, servlet-filter-architecture, 1, Session 2.1 — What Spring Security Does, "
+            "Session 2.2 — Servlet Filter Architecture, servlet-filter-architecture, 2, Session 2.1 — What Spring Security Does, "
                     + "return-order, beta, servlet-filters;mvc-processing;pre-dispatch;delegating-filter;chain-proxy;security-filter-chain;"
                     + "multiple-chains;request-matching;filter-ordering;observe-chain",
-            "Session 2.3 — Security Context and Authentication Model, security-context-and-authentication-model, 1, Session 2.2 — Servlet Filter Architecture, "
+            "Session 2.3 — Security Context and Authentication Model, security-context-and-authentication-model, 2, Session 2.2 — Servlet Filter Architecture, "
                     + "empty-container, beta, security-context;holder;authentication;principal;credentials;authorities;anonymous;authenticated-state;"
                     + "context-lifecycle;thread-local;safe-clearing",
-            "Session 2.4 — Authentication Components, authentication-components, 1, Session 2.3 — Security Context and Authentication Model, "
+            "Session 2.4 — Authentication Components, authentication-components, 2, Session 2.3 — Security Context and Authentication Model, "
                     + "api-contract, beta, authentication-manager;provider-manager;authentication-provider;multiple-mechanisms;user-details;user-details-service;"
                     + "granted-authority;password-encoder;account-status;success;failure",
-            "Session 2.5 — Initial Secured REST API, initial-secured-rest-api, 1, Session 2.4 — Authentication Components, "
+            "Session 2.5 — Initial Secured REST API, initial-secured-rest-api, 2, Session 2.4 — Authentication Components, "
                     + "configured-chain, beta, add-chain;public-routes;authenticated-routes;basic-learning;call-public;call-protected-empty;"
                     + "call-protected-valid;inspect-principal;complete-flow",
-            "Session 2.7 — Security Configuration Principles, security-configuration-principles, 1, Session 2.5 — Initial Secured REST API, "
+            "Session 2.7 — Security Configuration Principles, security-configuration-principles, 2, Session 2.5 — Initial Secured REST API, "
                     + "lambda-scope, beta, lambda-config;matcher-order;deny-default;public-endpoints;stateless-session;csrf-defaults;"
                     + "cors-placement;debug-logging;current-apis",
-            "Session 3.1 — Identity Data Model, identity-data-model, 1, Session 2.6 — 401 and 403, "
+            "Session 3.1 — Identity Data Model, identity-data-model, 3, Session 2.6 — 401 and 403, "
                     + "question-1, c, user-entity;role-entity;permission-entity;user-role;role-permission;unique-identifier;"
                     + "enabled-state;locked-state;audit-timestamps;database-constraints;safe-projection",
-            "Session 3.2 — Password Storage, password-storage, 1, Session 3.1 — Identity Data Model, "
+            "Session 3.2 — Password Storage, password-storage, 3, Session 3.1 — Identity Data Model, "
                     + "question-1, c, password-hashing;password-encryption;password-salts;work-factors;bcrypt;argon2;pbkdf2;"
                     + "delegating-encoder;hash-migration;password-comparison;password-logging;password-policy",
-            "Session 3.3 — Registration API, registration-api, 1, Session 3.2 — Password Storage, "
+            "Session 3.3 — Registration API, registration-api, 3, Session 3.2 — Password Storage, "
                     + "question-1, a, registration-request;registration-response;class-dtos;bean-validation;email-normalization;duplicate-users;"
                     + "registration-hashing;default-role;registration-transaction;registration-controller;registration-service;registration-repository;registration-errors",
-            "Session 3.4 — Database-Backed User Loading, database-backed-user-loading, 1, Session 3.3 — Registration API, "
+            "Session 3.4 — Database-Backed User Loading, database-backed-user-loading, 3, Session 3.3 — Registration API, "
                     + "question-1, a, custom-user-details;custom-user-service;mapped-authorities;mapped-status;username-not-found;enumeration-defense;loading-transaction",
-            "Session 3.5 — Username and Password Authentication, username-and-password-authentication, 1, Session 3.4 — Database-Backed User Loading, "
+            "Session 3.5 — Username and Password Authentication, username-and-password-authentication, 3, Session 3.4 — Database-Backed User Loading, "
                     + "question-1, a, login-request;login-response;login-token;login-manager;login-provider;login-password-check;login-account-check;"
                     + "login-success;login-failure;login-public-errors;login-audit",
-            "Session 3.6 — Exception Handling and Validation, exception-handling-and-validation, 1, Session 3.5 — Username and Password Authentication, "
+            "Session 3.6 — Exception Handling and Validation, exception-handling-and-validation, 3, Session 3.5 — Username and Password Authentication, "
                     + "question-1, a, error-validation;error-duplicate;error-invalid;error-locked;error-disabled;error-advice;error-security-boundary;error-correlation;error-no-stack",
             "Session 4.1 — Token Design, token-design, 1, Session 3.6 — Exception Handling and Validation, "
                     + "question-1, a, token-purpose;token-issuer;token-audience;token-subject;token-lifetime;required-token-claims;private-token-claims;token-clock-skew;token-keys;token-revocation;document-token-boundary",
@@ -710,9 +783,15 @@ class LearningIT {
                 Arrays.stream(anchors.split(";")).map(anchor -> "study-" + anchor).toArray(String[]::new));
         var paper = get("/sessions/" + id + "/assessment");
         assertThat(paper.statusCode()).isEqualTo(200);
-        assertThat(paper.body()).contains("\"readingRelease\":" + (Set.of("development-environment", "repository-and-learning-workflow", "project-baseline",
+        int pinnedReading = Set.of("identity-data-model", "password-storage", "registration-api",
+                "database-backed-user-loading", "username-and-password-authentication", "exception-handling-and-validation").contains(key) ? 2
+                : (Set.of("development-environment", "repository-and-learning-workflow", "project-baseline",
                 "http-authentication-basics", "stateful-authentication", "stateless-and-token-based-authentication",
-                "jwt-foundations", "authentication-mechanism-comparison", "common-authentication-threats").contains(key) ? readingRelease : 1))
+                "jwt-foundations", "authentication-mechanism-comparison", "common-authentication-threats",
+                "what-spring-security-does", "servlet-filter-architecture", "security-context-and-authentication-model",
+                "authentication-components", "initial-secured-rest-api", "security-configuration-principles")
+                .contains(key) ? readingRelease : 1);
+        assertThat(paper.body()).contains("\"readingRelease\":" + pinnedReading)
                 .doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"", "\"feedback\"");
 
         var mapper = new tools.jackson.databind.ObjectMapper();
@@ -792,6 +871,13 @@ class LearningIT {
                 "Session 1.7 — Authentication Mechanism Comparison", "exposure-triage", "beta",
                 "credential-theft;password-reuse;brute-force;stuffing;token-leakage;replay;fixation;hijacking;"
                         + "enumeration;logging;expiration;missing-revocation;broken-flow");
+    }
+
+    @Test void servesExecutionBoundaryLinksAndIsolatesItsAssessmentHistory() throws Exception {
+        servesBatchTopicsAndKeepsDraftsAndAttemptsSessionScoped(
+                "Session 2.1 — What Spring Security Does", "what-spring-security-does", 2, "Session 1.8 — Common Authentication Threats",
+                "verified-caller", "beta", "authentication-support;authorization-support;common-protection;servlet-integration;"
+                        + "before-controller;business-rules;framework-protocol");
     }
 
     @Test void servesPhilosophyLinksAndIsolatesItsAssessmentHistory() throws Exception {

@@ -1,0 +1,146 @@
+{
+  "key": "exception-handling-and-validation",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 3 — User Registration and Login",
+    "sessionTitle": "Session 3.6 — Exception Handling and Validation"
+  },
+  "objectives": {
+    "shape-validation-errors": "Describe input errors and map known conflicts without exposing data.",
+    "compare-credential-errors": "Separate framework exception types from public responses.",
+    "route-exception-ownership": "Route MVC exceptions and security-filter decisions to the right responder.",
+    "trace-error-correlation": "Carry a trusted request identifier across public and internal views.",
+    "approve-error-contract": "Prevent operational internals from crossing the response boundary."
+  },
+  "sections": [
+    {
+      "anchor": "shape-validation-errors",
+      "title": "Repair the public problem response",
+      "objectives": [
+        "shape-validation-errors"
+      ]
+    },
+    {
+      "anchor": "compare-credential-errors",
+      "title": "Unify credential rejections",
+      "objectives": [
+        "compare-credential-errors"
+      ]
+    },
+    {
+      "anchor": "route-exception-ownership",
+      "title": "Follow the exception boundary",
+      "objectives": [
+        "route-exception-ownership"
+      ]
+    },
+    {
+      "anchor": "trace-error-correlation",
+      "title": "Trace the request without replaying its data",
+      "objectives": [
+        "trace-error-correlation"
+      ]
+    },
+    {
+      "anchor": "approve-error-contract",
+      "title": "Verify the public error envelope",
+      "objectives": [
+        "approve-error-contract"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 361,
+      "sourceLabel": "Validation error response",
+      "passages": [
+        "study-error-validation"
+      ],
+      "objectives": [
+        "shape-validation-errors"
+      ]
+    },
+    {
+      "sourceLine": 362,
+      "sourceLabel": "Duplicate-user response",
+      "passages": [
+        "study-error-duplicate"
+      ],
+      "objectives": [
+        "shape-validation-errors"
+      ]
+    },
+    {
+      "sourceLine": 363,
+      "sourceLabel": "Invalid-credential response",
+      "passages": [
+        "study-error-invalid"
+      ],
+      "objectives": [
+        "compare-credential-errors"
+      ]
+    },
+    {
+      "sourceLine": 364,
+      "sourceLabel": "Locked-account response",
+      "passages": [
+        "study-error-locked"
+      ],
+      "objectives": [
+        "compare-credential-errors"
+      ]
+    },
+    {
+      "sourceLine": 365,
+      "sourceLabel": "Disabled-account response",
+      "passages": [
+        "study-error-disabled"
+      ],
+      "objectives": [
+        "compare-credential-errors"
+      ]
+    },
+    {
+      "sourceLine": 366,
+      "sourceLabel": "Global exception handling",
+      "passages": [
+        "study-error-advice"
+      ],
+      "objectives": [
+        "route-exception-ownership"
+      ]
+    },
+    {
+      "sourceLine": 367,
+      "sourceLabel": "Security exception boundaries",
+      "passages": [
+        "study-error-security-boundary"
+      ],
+      "objectives": [
+        "route-exception-ownership"
+      ]
+    },
+    {
+      "sourceLine": 368,
+      "sourceLabel": "Correlation identifiers",
+      "passages": [
+        "study-error-correlation"
+      ],
+      "objectives": [
+        "trace-error-correlation"
+      ]
+    },
+    {
+      "sourceLine": 369,
+      "sourceLabel": "Avoiding stack traces in API responses",
+      "passages": [
+        "study-error-no-stack"
+      ],
+      "objectives": [
+        "approve-error-contract"
+      ]
+    }
+  ]
+}

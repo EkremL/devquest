@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "initial-secured-rest-api",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Initial Secured REST API",
+    "context": "Prove the public and protected request contracts independently of the fields returned by the controller.",
+    "objectives": {
+      "build-rest-chain": "Define explicit public and protected routes in a Spring Security filter chain.",
+      "send-rest-requests": "Compare the public path, Basic challenge and authenticated success.",
+      "inspect-rest-principal": "Read caller fields only after trusted request authentication.",
+      "trace-rest-request": "Explain the order of the filter, manager, route rule and controller.",
+      "approve-rest-release": "Verify the deployed route and response contract before allowing release."
+    },
+    "questions": [
+      {
+        "id": "configured-chain",
+        "objective": "build-rest-chain",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A Servlet application already has MVC controllers. Where should a reviewed Java request policy become part of Spring Security?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Add the request rules to the MVC path matcher registry.",
+          "gamma": "In a repository’s lookup method",
+          "beta": "Return a SecurityFilterChain built from HttpSecurity.",
+          "delta": "In the username’s authority name"
+        }
+      },
+      {
+        "id": "public-meaning",
+        "objective": "build-rest-chain",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An exact GET status route is configured with permitAll inside the active chain. What follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Route authorization permits the exact GET.",
+          "delta": "Every route under the status prefix is public",
+          "alpha": "The route bypasses every filter configured for the chain.",
+          "beta": "All methods on the status path are public"
+        }
+      },
+      {
+        "id": "minimum-auth",
+        "objective": "build-rest-chain",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A profile endpoint has an authenticated() rule. What remains if profiles belong to different users?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "A second password in the response",
+          "alpha": "Check access to the particular stored profile.",
+          "beta": "Expose the saved profile if the caller is authenticated with the same mechanism as its owner.",
+          "delta": "A broader public route rule"
+        }
+      },
+      {
+        "id": "wire-protection",
+        "objective": "send-rest-requests",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A team wants to keep Basic for a limited lab. Which condition addresses its wire exposure?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Only send the header on approved paths over plaintext",
+          "alpha": "Use Base64 twice on the same header",
+          "beta": "Use a longer Base64 string and omit the Authorization field from the public response.",
+          "delta": "Use TLS and redact Basic credentials."
+        }
+      },
+      {
+        "id": "public-probe",
+        "objective": "send-rest-requests",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A public readiness endpoint unexpectedly returns a Basic challenge. Which test first isolates the intended public contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Probe the exact GET with a fresh anonymous exchange.",
+          "delta": "Only inspect the controller annotation",
+          "alpha": "Probe the endpoint with valid Basic evidence and assert that the status is 200.",
+          "gamma": "Send an OPTIONS request with service management credentials"
+        }
+      },
+      {
+        "id": "challenge-probe",
+        "objective": "send-rest-requests",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "With the example chain and an ordinary client, an anonymous GET to the protected route returns 401. Which additional assertion demonstrates the expected mechanism?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Assert the account repository rejected a password",
+          "gamma": "Assert absence of all response headers",
+          "alpha": "Assert the Basic challenge and skipped controller.",
+          "beta": "Assert the protected controller returned a generic error payload with status 401."
+        }
+      },
+      {
+        "id": "accepted-probe",
+        "objective": "trace-rest-request",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An in-process test submits valid fictional Basic evidence to a route requiring authentication. Which observation best confirms the success path?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The header matches a Basic-looking format",
+          "beta": "Check a successful response that echoes the submitted username header.",
+          "delta": "The response echoes the encoded header",
+          "gamma": "Check success with the expected framework-derived identity."
+        }
+      },
+      {
+        "id": "caller-projection",
+        "objective": "inspect-rest-principal",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A protected profile returns 200 but the body includes an internal account reference. The public contract needs only a display name. What should change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "Build a DTO from the accepted Authentication.",
+          "alpha": "A username supplied in a query parameter",
+          "gamma": "The first entry in the granted-authority list",
+          "beta": "Serialize the entire Authentication because the request is already authorized."
+        }
+      },
+      {
+        "id": "fallback-test",
+        "objective": "approve-rest-release",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A verified fixture requests an unlisted GET. Under the example’s denyAll fallback, what establishes the expected behavior?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "The controller ran and then removed the anonymous principal",
+          "gamma": "Assert denial before the unlisted controller.",
+          "delta": "The request reaches MVC because no explicit rule matched",
+          "alpha": "Assert that MVC returns a missing-handler response after dispatch."
+        }
+      },
+      {
+        "id": "code-match",
+        "objective": "build-rest-chain",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The policy below permits GET on the public status route. Does it also permit POST /status under request authorization?",
+        "sample": "routes.requestMatchers(HttpMethod.GET, \"/status\").permitAll()\n      .anyRequest().denyAll();",
+        "language": "java",
+        "choices": {
+          "gamma": "Yes, if the client is already authenticated",
+          "beta": "Yes. A path match ignores the method when permitAll is used",
+          "alpha": "POST falls through to denyAll if it reaches authorization.",
+          "delta": "POST uses the same public rule because that route already matched by path."
+        }
+      },
+      {
+        "id": "authentication-order",
+        "objective": "approve-rest-release",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A protected GET with a missing Authorization header never reaches the profile controller. Which trace is consistent with this chain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The Basic filter called the manager with the empty header, then MVC handled the failure.",
+          "gamma": "The provider accepted missing evidence and the handler rejected it",
+          "delta": "The public rule applies if a request has no header",
+          "beta": "Basic continued. Authorization then required identity."
+        }
+      },
+      {
+        "id": "release-plan",
+        "objective": "approve-rest-release",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A release candidate opens a health route and protects a profile route. Both happy-path tests pass. Design additional probes that would catch a widened matcher, a broken challenge and a valid profile that exposes an internal field.",
+        "sample": "GET /api/status → public\nGET /api/profile → authenticated\nFallback denies any other request",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "configured-chain": {
+      "anchor": "study-add-chain",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "Handler registration does not configure Spring Security’s filter chain.",
+        "gamma": "Repository code has no role in filter registration.",
+        "beta": "This bean declares the filter chain and the request authorization rules for the configured Servlet application.",
+        "delta": "An authority is input to policy, not chain wiring."
+      },
+      "reason": "This bean declares the filter chain and the request authorization rules for the configured Servlet application.",
+      "rubric": [],
+      "topics": [
+        "study-add-chain"
+      ]
+    },
+    "public-meaning": {
+      "anchor": "study-public-routes",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "An anonymous caller can pass this rule. Other filters still participate because the request remains in the chain.",
+        "delta": "An exact allow rule does not describe other paths.",
+        "alpha": "permitAll is evaluated during authorization inside the selected chain.",
+        "beta": "The rule is method-specific."
+      },
+      "reason": "An anonymous caller can pass this rule. Other filters still participate because the request remains in the chain.",
+      "rubric": [],
+      "topics": [
+        "study-public-routes"
+      ]
+    },
+    "minimum-auth": {
+      "anchor": "study-authenticated-routes",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "gamma": "Authentication evidence should not be returned to the client.",
+        "alpha": "Authentication identifies the caller. The relevant application policy still determines which profile is in scope.",
+        "beta": "Using a common authentication mechanism does not establish the required resource relationship.",
+        "delta": "That would not protect resource access."
+      },
+      "reason": "Authentication identifies the caller. The relevant application policy still determines which profile is in scope.",
+      "rubric": [],
+      "topics": [
+        "study-authenticated-routes"
+      ]
+    },
+    "wire-protection": {
+      "anchor": "study-basic-learning",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "gamma": "An approved path does not provide transport confidentiality.",
+        "alpha": "Additional reversible encoding is not encryption.",
+        "beta": "Base64 length does not protect request credentials in transit or logs.",
+        "delta": "Basic evidence is reversibly encoded. Transport protection and log treatment address different exposure surfaces."
+      },
+      "reason": "Basic evidence is reversibly encoded. Transport protection and log treatment address different exposure surfaces.",
+      "rubric": [],
+      "topics": [
+        "study-basic-learning"
+      ]
+    },
+    "public-probe": {
+      "anchor": "study-call-public",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "beta": "Removing stored context and credentials isolates the public authorization contract for this request.",
+        "delta": "Servlet policy may stop before MVC.",
+        "alpha": "That would show an authenticated success, which can still occur when anonymous access is broken.",
+        "gamma": "That differs from the declared route and state."
+      },
+      "reason": "Removing stored context and credentials isolates the public authorization contract for this request.",
+      "rubric": [],
+      "topics": [
+        "study-call-public"
+      ]
+    },
+    "challenge-probe": {
+      "anchor": "study-call-protected-empty",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "delta": "No password evidence was supplied.",
+        "gamma": "The Basic challenge belongs in a response header.",
+        "alpha": "The configured entry point challenges the client without invoking the protected handler.",
+        "beta": "In this flow the security layer responds before the controller."
+      },
+      "reason": "The configured entry point challenges the client without invoking the protected handler.",
+      "rubric": [],
+      "topics": [
+        "study-call-protected-empty"
+      ]
+    },
+    "accepted-probe": {
+      "anchor": "study-call-protected-valid",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "alpha": "The representation may still carry invalid evidence.",
+        "beta": "An echoed input does not demonstrate successful framework verification.",
+        "delta": "Echoing submitted proof would expose sensitive material.",
+        "gamma": "The protected handler must be reached and its caller must come from the accepted authentication result."
+      },
+      "reason": "The protected handler must be reached and its caller must come from the accepted authentication result.",
+      "rubric": [],
+      "topics": [
+        "study-call-protected-valid"
+      ]
+    },
+    "caller-projection": {
+      "anchor": "study-inspect-principal",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "delta": "Use the framework-provided current identity and map only the fields needed by the response.",
+        "alpha": "The parameter is not established identity.",
+        "gamma": "An authority is not an identity contract.",
+        "beta": "Request authorization does not establish that every property is appropriate for the API contract."
+      },
+      "reason": "Use the framework-provided current identity and map only the fields needed by the response.",
+      "rubric": [],
+      "topics": [
+        "study-inspect-principal"
+      ]
+    },
+    "fallback-test": {
+      "anchor": "study-complete-flow",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "beta": "The fallback is a request policy decision before MVC.",
+        "gamma": "For this verified exchange, the fallback denies dispatch before the handler.",
+        "delta": "The fallback applies to unmatched requests.",
+        "alpha": "The security fallback applies before handler selection."
+      },
+      "reason": "For this verified exchange, the fallback denies dispatch before the handler.",
+      "rubric": [],
+      "topics": [
+        "study-complete-flow"
+      ]
+    },
+    "code-match": {
+      "anchor": "study-public-routes",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "gamma": "This fallback denies every unmatched request.",
+        "beta": "The matcher explicitly includes GET.",
+        "alpha": "The matcher restricts both method and path. Other configured protections can refuse the POST earlier.",
+        "delta": "The matcher includes the HTTP method as part of the predicate."
+      },
+      "reason": "The matcher restricts both method and path. Other configured protections can refuse the POST earlier.",
+      "rubric": [],
+      "topics": [
+        "study-public-routes"
+      ]
+    },
+    "authentication-order": {
+      "anchor": "study-complete-flow",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "With no header, there is no Basic credential to verify and this protected controller does not run.",
+        "gamma": "No provider verification happens merely because evidence is absent.",
+        "delta": "The route rules use the configured method and path.",
+        "beta": "Without a Basic header the filter does not invoke credential verification for this exchange. The protected rule subsequently rejects the anonymous request."
+      },
+      "reason": "Without a Basic header the filter does not invoke credential verification for this exchange. The protected rule subsequently rejects the anonymous request.",
+      "rubric": [],
+      "topics": [
+        "study-complete-flow"
+      ]
+    },
+    "release-plan": {
+      "anchor": "study-complete-flow",
+      "correct": [],
+      "feedback": {},
+      "reason": "Probe the exact public GET without identity and assert its minimal payload. Probe the protected GET without credentials and check 401, its configured Basic challenge and no handler invocation. With fictional verified credentials, check the framework-derived identity and exact permitted fields. Probe an unlisted route with a verified caller to isolate the fallback. To test method scope consider both CSRF and authorization so a CSRF denial does not stand in for matcher coverage.",
+      "rubric": [
+        "Cover anonymous public and protected probes with the intended observations.",
+        "Verify provenance and the exact response projection for a successful request.",
+        "Exercise the fallback with verified identity.",
+        "Separate HTTP method matching from earlier security checks."
+      ],
+      "topics": [
+        "study-complete-flow"
+      ]
+    }
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "paper": {
+    "key": "servlet-filter-architecture",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Servlet Filter Architecture",
+    "context": "Follow a Servlet dispatch across the container and Spring boundaries. Explain which chain and filters actually run.",
+    "objectives": {
+      "follow-filter-call": "Trace how a Servlet filter wraps and delegates downstream execution.",
+      "locate-mvc": "Distinguish the container bridge, security proxy and MVC front controller.",
+      "select-servlet-chain": "Predict the first matching chain and distinguish it from an authorization rule.",
+      "order-servlet-filters": "Place a diagnostic filter after the stage that produces its input.",
+      "observe-servlet-chain": "Correlate startup configuration, request-time invocations and MVC reachability."
+    },
+    "questions": [
+      {
+        "id": "return-order",
+        "objective": "follow-filter-call",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An outer timing filter starts its clock, calls chain.doFilter and records finish when the call returns normally. What interval did it measure?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "Only the filter’s own initial logic",
+          "delta": "All remaining asynchronous work, even after the filter returns.",
+          "beta": "Synchronous downstream execution.",
+          "alpha": "Only time before handler lookup"
+        }
+      },
+      {
+        "id": "mvc-handler",
+        "objective": "locate-mvc",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A mapped Servlet request reaches DispatcherServlet. Which step uses MVC handler mappings?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The TLS endpoint chooses a client certificate",
+          "gamma": "DispatcherServlet resolves the application handler.",
+          "beta": "FilterChainProxy chooses a security list for the same request.",
+          "delta": "The container registers the filter bean"
+        }
+      },
+      {
+        "id": "early-stop",
+        "objective": "locate-mvc",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A configured request guard handles a request without delegating. What can the test assert for this normal REQUEST dispatch?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "The MVC handler marker is absent.",
+          "gamma": "The service check selected the security guard",
+          "delta": "The authorization matcher changed the servlet mapping",
+          "beta": "An MVC handler finishes before the filters return."
+        }
+      },
+      {
+        "id": "bridge-bean",
+        "objective": "locate-mvc",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A custom Servlet registration uses DelegatingFilterProxy to look up a Spring filter. Which relationship should a startup diagnostic verify?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "The proxy must retrieve a controller by route",
+          "alpha": "The Spring filter must discover the MVC controller itself",
+          "gamma": "The container receives the individual security filters as top-level registrations.",
+          "delta": "The proxy resolves the intended Spring Filter bean."
+        }
+      },
+      {
+        "id": "selected-framework",
+        "objective": "locate-mvc",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A request enters the usual springSecurityFilterChain delegate. Which component applies the configured firewall and chooses the security chain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "DispatcherServlet",
+          "beta": "FilterChainProxy performs firewall handling and selection.",
+          "alpha": "The container proxy chooses the list before delegating.",
+          "delta": "The first controller method"
+        }
+      },
+      {
+        "id": "chain-shape",
+        "objective": "select-servlet-chain",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What should a diagnostic show for each configured SecurityFilterChain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "delta": "A mapping between response status and controllers",
+          "gamma": "The ordered list of MVC controllers",
+          "alpha": "One request matcher with an ordered filter list.",
+          "beta": "A merged list showing every filter enabled for any matching chain."
+        }
+      },
+      {
+        "id": "overlap",
+        "objective": "select-servlet-chain",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two ordered security chains match a report request. The first contains a trace observer and the second contains a different observer. Which can run on the selected path?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The first observer, if its position is reached.",
+          "alpha": "Both because both match",
+          "beta": "The observer in the most specific matcher, regardless of configured order.",
+          "delta": "Neither because Spring rejects every overlapping matcher"
+        }
+      },
+      {
+        "id": "different-matchers",
+        "objective": "select-servlet-chain",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A chain’s securityMatcher excludes a path. A rule inside authorizeHttpRequests in that chain names that path. What follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "gamma": "The route is evaluated by all other matching chain rules",
+          "alpha": "The named inner rule adds a second way to select the chain.",
+          "beta": "MVC prioritizes the inner rule over the chain matcher",
+          "delta": "The inner rule stays outside the selected execution path."
+        }
+      },
+      {
+        "id": "trace-after",
+        "objective": "order-servlet-filters",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A diagnostic filter sees no request marker. The active chain includes a filter that writes the marker before delegating, but the observer runs first. Which change addresses this evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "beta": "Place the observer in another chain that also matches the URL.",
+          "alpha": "Place the observer after the producer in the active chain.",
+          "gamma": "Move the MVC handler before container filters",
+          "delta": "Register the same filter with the container as well."
+        }
+      },
+      {
+        "id": "runtime-evidence",
+        "objective": "observe-servlet-chain",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Startup logging lists an export observer. A single export request has no observer event. What is the strongest next diagnostic step?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "alpha": "Assume the observer ran because it is listed",
+          "delta": "Reorder the two chain beans and the observer in the same experiment.",
+          "beta": "Correlate the selected list and reached filter markers.",
+          "gamma": "Enable full credential payload logging"
+        }
+      },
+      {
+        "id": "code-order",
+        "objective": "select-servlet-chain",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Both fixture chains are configured with different trace markers. The order shown selects a single list. Which marker is selected for /exports/march?",
+        "sample": "new FilterChainProxy(List.of(fallback, exports)).getFilters(\"/exports/march\");",
+        "language": "java",
+        "choices": {
+          "delta": "Neither marker because the patterns overlap",
+          "beta": "Both markers",
+          "alpha": "Only the export marker because the path is more specific.",
+          "gamma": "The fallback marker alone."
+        }
+      },
+      {
+        "id": "diagnostic-plan",
+        "objective": "observe-servlet-chain",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Write a diagnostic plan for the missing observer. Distinguish the container bridge, selected security list and filter positions, and state the evidence that would prove a repair.",
+        "sample": "An export request reaches MVC but emits no controlled observer marker. Startup lists an any-request chain before an exports chain. The exports list contains an observer followed by its marker producer.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "return-order": {
+      "anchor": "study-servlet-filters",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "gamma": "The second marker is after the delegation.",
+        "delta": "The timing interval ends when the synchronous delegated call returns. Later work might require separate instrumentation.",
+        "beta": "The time between these markers includes the delegated filter and servlet work that returns before finish. Work scheduled beyond the return is distinct.",
+        "alpha": "The downstream call can include the handler and response work."
+      },
+      "reason": "The time between these markers includes the delegated filter and servlet work that returns before finish. Work scheduled beyond the return is distinct.",
+      "rubric": [],
+      "topics": [
+        "study-servlet-filters"
+      ]
+    },
+    "mvc-handler": {
+      "anchor": "study-mvc-processing",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "alpha": "That occurs outside MVC.",
+        "gamma": "MVC handler mappings run inside dispatcher processing. They do not choose a security filter list.",
+        "beta": "That component has its own matcher-driven selection, independent of MVC handler mappings.",
+        "delta": "Registration precedes dispatch."
+      },
+      "reason": "MVC handler mappings run inside dispatcher processing. They do not choose a security filter list.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-processing"
+      ]
+    },
+    "early-stop": {
+      "anchor": "study-pre-dispatch",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "alpha": "This guard handles the response without calling downstream, so MVC does not run for this dispatch.",
+        "gamma": "The service lies downstream.",
+        "delta": "A filter can stop without changing mapping.",
+        "beta": "That return order applies only if the filter continued into the servlet."
+      },
+      "reason": "This guard handles the response without calling downstream, so MVC does not run for this dispatch.",
+      "rubric": [],
+      "topics": [
+        "study-pre-dispatch"
+      ]
+    },
+    "bridge-bean": {
+      "anchor": "study-delegating-filter",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "beta": "It delegates to a Filter bean.",
+        "alpha": "MVC is downstream.",
+        "gamma": "A single registered proxy can delegate to Spring-managed security infrastructure without separate container registrations for each filter.",
+        "delta": "The container registration delegates to a Spring-managed Filter. The resolved delegate is the configured bridge target."
+      },
+      "reason": "The container registration delegates to a Spring-managed Filter. The resolved delegate is the configured bridge target.",
+      "rubric": [],
+      "topics": [
+        "study-delegating-filter"
+      ]
+    },
+    "selected-framework": {
+      "anchor": "study-chain-proxy",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "gamma": "It uses MVC handler mappings farther downstream.",
+        "beta": "DelegatingFilterProxy is the container-to-Spring bridge. Its usual delegate performs these Spring Security decisions.",
+        "alpha": "Its responsibility is lookup and delegation to the Spring Filter bean.",
+        "delta": "Controller code cannot choose which filters have already run."
+      },
+      "reason": "DelegatingFilterProxy is the container-to-Spring bridge. Its usual delegate performs these Spring Security decisions.",
+      "rubric": [],
+      "topics": [
+        "study-chain-proxy"
+      ]
+    },
+    "chain-shape": {
+      "anchor": "study-security-filter-chain",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "delta": "It describes requests and filters, not response selection.",
+        "gamma": "These are not the security filters.",
+        "alpha": "A SecurityFilterChain couples applicability with the list executed for that selection.",
+        "beta": "Selection uses one first matching chain. A merged list misrepresents runtime execution."
+      },
+      "reason": "A SecurityFilterChain couples applicability with the list executed for that selection.",
+      "rubric": [],
+      "topics": [
+        "study-security-filter-chain"
+      ]
+    },
+    "overlap": {
+      "anchor": "study-multiple-chains",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "gamma": "The configured first matching chain wins. Its own earlier filters can still stop progression before the observer.",
+        "alpha": "Spring does not merge the two lists.",
+        "beta": "Matcher specificity is not used to override first-match chain selection.",
+        "delta": "Overlap is supported, so ordering matters."
+      },
+      "reason": "The configured first matching chain wins. Its own earlier filters can still stop progression before the observer.",
+      "rubric": [],
+      "topics": [
+        "study-multiple-chains"
+      ]
+    },
+    "different-matchers": {
+      "anchor": "study-request-matching",
+      "correct": [
+        "delta"
+      ],
+      "feedback": {
+        "gamma": "Only the first matching chain supplies its rule set.",
+        "alpha": "An inner request rule cannot expand the outer securityMatcher.",
+        "beta": "MVC handler resolution does not apply those rules.",
+        "delta": "A request rejected by the outer chain matcher never enters the chain’s authorization rules."
+      },
+      "reason": "A request rejected by the outer chain matcher never enters the chain’s authorization rules.",
+      "rubric": [],
+      "topics": [
+        "study-request-matching"
+      ]
+    },
+    "trace-after": {
+      "anchor": "study-filter-ordering",
+      "correct": [
+        "alpha"
+      ],
+      "feedback": {
+        "beta": "The later matching chain still does not run when the first one wins.",
+        "alpha": "That preserves chain selection and makes the producer run before the observer on the incoming call.",
+        "gamma": "Servlet dispatch cannot be corrected through controller order.",
+        "delta": "Double registration changes the execution boundary and risks duplicate or premature observation."
+      },
+      "reason": "That preserves chain selection and makes the producer run before the observer on the incoming call.",
+      "rubric": [],
+      "topics": [
+        "study-filter-ordering"
+      ]
+    },
+    "runtime-evidence": {
+      "anchor": "study-observe-chain",
+      "correct": [
+        "beta"
+      ],
+      "feedback": {
+        "alpha": "Startup inventory does not prove execution.",
+        "delta": "Two changes obscure whether chain selection or filter position caused the missing marker.",
+        "beta": "Startup inventory shows configuration. A runtime trace shows selection, short-circuiting and actual observer reachability.",
+        "gamma": "Secrets are unnecessary for correlation."
+      },
+      "reason": "Startup inventory shows configuration. A runtime trace shows selection, short-circuiting and actual observer reachability.",
+      "rubric": [],
+      "topics": [
+        "study-observe-chain"
+      ]
+    },
+    "code-order": {
+      "anchor": "study-multiple-chains",
+      "correct": [
+        "gamma"
+      ],
+      "feedback": {
+        "delta": "Overlap does not prevent matching.",
+        "beta": "Matching lists are never merged.",
+        "alpha": "Specificity does not reorder the configured chains.",
+        "gamma": "The broad chain is ordered first and covers this route. Selection ends at that match, even though the later chain is narrower."
+      },
+      "reason": "The broad chain is ordered first and covers this route. Selection ends at that match, even though the later chain is narrower.",
+      "rubric": [],
+      "topics": [
+        "study-multiple-chains"
+      ]
+    },
+    "diagnostic-plan": {
+      "anchor": "study-observe-chain",
+      "correct": [],
+      "feedback": {},
+      "reason": "Record the actual chain selected for the request. Put the specific chain before the broader one and confirm the observer is now reached. Move the observer after its producer inside Exports and verify the marker while keeping the first-match contract. Test a control route that selects the broader chain and one fixture with no matching security chain. Record nested entry and normal return evidence with correlation IDs and no secrets.",
+      "rubric": [
+        "Separates container registration, outer chain choice and ordering within that list.",
+        "Tests both changes independently and checks matched and unmatched cases.",
+        "Uses bounded runtime evidence and correctly accounts for return or short-circuit."
+      ],
+      "topics": [
+        "study-observe-chain"
+      ]
+    }
+  }
+}
