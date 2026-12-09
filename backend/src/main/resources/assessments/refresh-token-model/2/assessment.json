@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "refresh-token-model",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Refresh-Token Model",
+    "context": "Review a custom issuer with opaque high-entropy handles, server-owned state and exclusive expiry. No credential or personal data appears in the fixtures.",
+    "objectives": {
+      "inspect-refresh-secret": "Relate opaque value semantics to the source and amount of randomness.",
+      "compare-refresh-storage": "Choose a one-way verifier for a high-entropy handle and understand its limits.",
+      "inspect-refresh-entity": "Find the trusted account and device associations without exposing credentials.",
+      "read-refresh-state": "Explain issuance, expiry, revocation and replacement as separate recorded facts.",
+      "review-refresh-model": "Select the database access paths and retention checks that meet the issuer’s requirements."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "inspect-refresh-secret",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A client receives an opaque refresh handle. Where does the issuer obtain its expiry and account binding?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A claim that must be decoded from every handle",
+          "b": "The request payload's account ID and expiry",
+          "c": "The linked trusted issuer record",
+          "d": "The access token's expiry"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "inspect-refresh-secret",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two opaque values have the same length and format. One comes from an approved secure generator. Which evidence supports the generation claim?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The verified generation path.",
+          "b": "The number of characters after encoding.",
+          "c": "The absence of readable identity claims.",
+          "d": "The fact that a database stores a digest."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "inspect-refresh-entity",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which data belongs on the issuer-side session record in this design?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only a browser display label",
+          "b": "A copy of the user’s password",
+          "c": "A resource server's validation cache",
+          "d": "The verifier and policy metadata"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "compare-refresh-storage",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "In a design using a digest of a high-entropy handle, why is a separate decryption step unnecessary?",
+        "sample": "boolean matches = MessageDigest.isEqual(storedDigest, candidateDigest);",
+        "language": "java",
+        "choices": {
+          "a": "A digest can be reversed with the user ID",
+          "b": "Derive the presented verifier and compare",
+          "c": "The digest itself is accepted by the API as refresh evidence",
+          "d": "A digest establishes the account is still active"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "inspect-refresh-entity",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A refresh record points to an existing account. The account is now disabled. What does the foreign key prove?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The account exists; check current eligibility",
+          "b": "The account is eligible until the record expires",
+          "c": "The client owns every device record under that account",
+          "d": "The account can be selected by a request parameter instead"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "inspect-refresh-entity",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two rows share a display label of Work laptop. How should the issuer distinguish them for session management?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use the label as a uniqueness constraint for every user",
+          "b": "Infer identity from device type alone",
+          "c": "Accept a claimed label as cryptographic possession",
+          "d": "Use stable issuer-controlled grant references"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "read-refresh-state",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An audit record has createdAt, expiresAt and revokedAt. Which field answers when the issuer first issued that row?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "expiresAt",
+          "b": "revokedAt",
+          "c": "Issuer-clock createdAt",
+          "d": "The client's last local time"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "read-refresh-state",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A refresh record was revoked at 08:30 and expires at 09:00. A renewal is evaluated at 08:40. What should happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Allow until expiresAt",
+          "b": "The revoked row is ineligible",
+          "c": "Allow if its user account still exists",
+          "d": "Block all existing access tokens by implication"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "read-refresh-state",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A row is still present because incident retention lasts for a day, but its expiresAt equals the issuer’s current time. The cutoff is exclusive. What applies?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Renewal remains eligible until retention ends.",
+          "b": "The row must be removed before the clock matters.",
+          "c": "Retention extends both access and refresh credentials.",
+          "d": "Renewal is refused; the row can remain."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "read-refresh-state",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The issuer needs to retain evidence of which record replaced a prior one. Which requirement belongs beside a successor reference?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An explicit predecessor retirement rule",
+          "b": "Deletion of the prior row immediately after every replacement",
+          "c": "A client-supplied successor ID trusted without validation",
+          "d": "A general access token can renew if it points to the same row"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "review-refresh-model",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The issuer locates a row through an indexed non-secret identifier. The verifier and lifecycle have not been checked. What does the result establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The requester supplied valid renewal proof.",
+          "b": "The client remains authorized for the stored grant.",
+          "c": "A candidate record was located.",
+          "d": "The associated account is currently eligible."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "review-refresh-model",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design a refresh-session storage record for two devices. One expired record is unlinked and outside retention, while a retired record still links to a successor. Explain credential custody, lookup and a cleanup rule that preserves needed evidence.",
+        "sample": "Use an issuer-controlled account reference, device-grant reference, exclusive expiry and separate withdrawal time.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-model-opaque",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Opaque handles need not include serialized claims.",
+        "b": "Client input cannot establish those issuer-owned facts.",
+        "c": "The opaque value is a selector for the issuer's state.",
+        "d": "Access and renewal credentials have independent lifecycles."
+      },
+      "reason": "The opaque value is a selector for the issuer's state.",
+      "rubric": [],
+      "topics": [
+        "study-model-opaque"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-model-entropy",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Generation provenance, rather than format, supports the claim.",
+        "b": "Encoding cannot add entropy.",
+        "c": "Opacity does not identify the generator.",
+        "d": "Digest storage happens after generation."
+      },
+      "reason": "Generation provenance, rather than format, supports the claim.",
+      "rubric": [],
+      "topics": [
+        "study-model-entropy"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-model-entity",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A label does not support validation or expiry.",
+        "b": "Renewal should not require retaining the original password.",
+        "c": "The renewal session belongs to the authorization server.",
+        "d": "The record supports lookup and eligibility checks without retaining the raw handle."
+      },
+      "reason": "The record supports lookup and eligibility checks without retaining the raw handle.",
+      "rubric": [],
+      "topics": [
+        "study-model-entity"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-model-hash",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A digest does not expose such a recovery operation.",
+        "b": "The server can verify the handle without recovering the original.",
+        "c": "That would turn the stored verifier into the bearer value.",
+        "d": "The authoritative account policy is a separate check."
+      },
+      "reason": "The server can verify the handle without recovering the original.",
+      "rubric": [],
+      "topics": [
+        "study-model-hash"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-model-user",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Referential integrity and renewal policy answer different questions.",
+        "b": "Expiry alone cannot override current account policy.",
+        "c": "The foreign key does not establish possession.",
+        "d": "The trusted record supplies the association."
+      },
+      "reason": "Referential integrity and renewal policy answer different questions.",
+      "rubric": [],
+      "topics": [
+        "study-model-user"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-model-device",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A human label can legitimately be reused.",
+        "b": "Many installations share the same type.",
+        "c": "Text labels carry no such evidence.",
+        "d": "Presentation labels can repeat and do not prove device binding."
+      },
+      "reason": "Presentation labels can repeat and do not prove device binding.",
+      "rubric": [],
+      "topics": [
+        "study-model-device"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-model-created",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Expiry is the eligibility cutoff.",
+        "b": "Revocation records withdrawal, when present.",
+        "c": "Creation establishes the start of this record's age.",
+        "d": "The server owns the lifecycle facts."
+      },
+      "reason": "Creation establishes the start of this record's age.",
+      "rubric": [],
+      "topics": [
+        "study-model-created"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-model-revoked",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That would ignore a recorded revocation.",
+        "b": "Revocation can withdraw renewal before expiry.",
+        "c": "Account eligibility cannot remove session revocation.",
+        "d": "Access validation has a separate policy."
+      },
+      "reason": "Revocation can withdraw renewal before expiry.",
+      "rubric": [],
+      "topics": [
+        "study-model-revoked"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-model-expiry",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Retention is a separate operational obligation.",
+        "b": "The issuer can evaluate expiry on a retained row.",
+        "c": "Retaining evidence grants no continuation rights.",
+        "d": "Eligibility ends at the cutoff independently of data retention."
+      },
+      "reason": "Eligibility ends at the cutoff independently of data retention.",
+      "rubric": [],
+      "topics": [
+        "study-model-expiry"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-model-replacement",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A reference alone records structure and authorizes no state change.",
+        "b": "That discards the history the scenario requires.",
+        "c": "The issuer owns the lineage.",
+        "d": "An access grant has a different purpose."
+      },
+      "reason": "A reference alone records structure and authorizes no state change.",
+      "rubric": [],
+      "topics": [
+        "study-model-replacement"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-model-indexes",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Proof comparison follows lookup.",
+        "b": "The grant’s status must be checked independently.",
+        "c": "The index only located a record under the split design.",
+        "d": "Account eligibility is a separate condition."
+      },
+      "reason": "The index only located a record under the split design.",
+      "rubric": [],
+      "topics": [
+        "study-model-indexes"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-model-cleanup",
+      "correct": [],
+      "feedback": {},
+      "reason": "Protect a high-entropy opaque handle at the client and keep a suitable verifier at the issuer. Index the appropriate deterministic candidate field while requiring proof and current eligibility. Store account, per-device association, creation, expiry, withdrawal and replacement lineage. Clean up only expired or withdrawn records whose retention and linkage obligations are satisfied. Test active, linked, expired in-window and safely removable cases.",
+      "rubric": [
+        "Separate the bearer value, verifier and lookup evidence.",
+        "Include current lifecycle and trusted account/device associations.",
+        "Describe the replacement-linkage and retention decisions.",
+        "Test a valid lookup and both retained and removable expired cases."
+      ],
+      "topics": [
+        "study-model-cleanup"
+      ]
+    }
+  }
+}

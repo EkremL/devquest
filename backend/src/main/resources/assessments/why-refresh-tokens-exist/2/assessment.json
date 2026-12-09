@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "why-refresh-tokens-exist",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Why Refresh Tokens Exist",
+    "context": "Review fictional OAuth-style lifecycles. Assume exact expiry without skew and independent resource-server validation unless a question states otherwise.",
+    "objectives": {
+      "measure-access-lifetime": "Use a time boundary to compare access lifetimes and remaining exposure.",
+      "compare-login-continuity": "Compare interactive sign-in, long-lived access and silent renewal.",
+      "route-renewal-credentials": "Distinguish API use from issuer-only renewal and explain the value of a live refresh grant.",
+      "compare-renewal-clients": "Explain why browser, native and confidential clients have different storage and authentication properties.",
+      "validate-renewal-plan": "Choose a policy that meets usability and access-window goals, and test renewal termination."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "measure-access-lifetime",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A resource verifies a token whose expiry is 12:04. Its clock is exactly 12:04 under an exclusive no-skew policy. The issuer’s grant lasts longer. What should the resource decide?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "This credential is valid until issuer logout.",
+          "b": "This access credential has expired.",
+          "c": "The API can extend the issuer’s grant itself.",
+          "d": "The resource should treat the renewal deadline as the new expiry."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "compare-login-continuity",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An app renews short access credentials while an independently authorized grant is valid. What can remain long-lived?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The expiry of every access credential",
+          "b": "The authorization presented to every resource server",
+          "c": "The requirement to accept renewal forever",
+          "d": "The continuity of the user's login experience"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "route-renewal-credentials",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which component normally receives an OAuth refresh token?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The authorization server's token endpoint",
+          "b": "Any protected API endpoint from the original audience",
+          "c": "The API log collector so it can audit use",
+          "d": "The browser's authorization redirect query"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "measure-access-lifetime",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two validated bearer access credentials expire 5 and 60 minutes after issue. Each is disclosed one minute after issuance. Assuming no skew or early revocation, what is the shorter credential’s remaining window?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Five minutes after disclosure",
+          "b": "The same as the longer token when issuer is identical",
+          "c": "Four minutes",
+          "d": "Zero because the token lifetime is short"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "route-renewal-credentials",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A four-minute access credential and a ten-hour renewal grant are both used by an approved backend. Which privilege requires separate custody and lifecycle protection?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The API’s use of an audience claim.",
+          "b": "Renewal privilege at the issuer.",
+          "c": "The value of the original access expiry.",
+          "d": "The browser’s display of its signed-in state."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "compare-renewal-clients",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A downloadable native app embeds the same client secret in every copy. How should its OAuth client capability be classified?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A public client without a confidential secret",
+          "b": "As confidential because the string appears in source code",
+          "c": "As confidential as long as API calls are encrypted",
+          "d": "As a resource server because it calls protected endpoints"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "validate-renewal-plan",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A scheduled service obtains an access token for its own machine identity with an authorized client-credentials grant. What renewal design normally fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Issue a refresh token for every machine login",
+          "b": "Use a human login each time the token expires",
+          "c": "Use its own client credentials",
+          "d": "Keep one access token valid indefinitely"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "route-renewal-credentials",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Renewal is denied at the issuer after grant revocation. The API validates outstanding access tokens independently. What should the client do on a later rejected protected request?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Send the refresh credential to the API",
+          "b": "Assume revoked renewal proves all outstanding access was instantly denied",
+          "c": "Continue extending the old access token locally",
+          "d": "Use the configured interactive recovery path"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "measure-access-lifetime",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An implementation accepts expiry with !now.isAfter(expiry). The contract requires expiry to be exclusive. What boundary test should fail with that condition?",
+        "sample": "return !clock.instant().isAfter(expiresAt);",
+        "language": "java",
+        "choices": {
+          "a": "A token at exactly expiry should be rejected",
+          "b": "A token one second before expiry should be rejected",
+          "c": "A token after expiry should be accepted",
+          "d": "A test that checks only token format"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "route-renewal-credentials",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The issuer can revoke renewal before the access token expires. The resource server validates access locally with no revocation check. Which statement matches that split?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Every protected request must now query the issuer",
+          "b": "Revocation is ineffective because one access token could remain live",
+          "c": "Renewal stops; existing access follows its expiry",
+          "d": "The client can replace refresh with the accepted access token"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "compare-renewal-clients",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A background service can authenticate as itself at the issuer. It does not act for a signed-in person. What should its design prove first?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "How it can retain a human refresh grant for each run.",
+          "b": "How it can acquire fresh scoped access using its own identity.",
+          "c": "How its resource API can emit a new user session cookie.",
+          "d": "How to mint a single access credential for the entire deployment."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "validate-renewal-plan",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A continuous support dashboard can renew through a trusted backend until a hard issuer deadline. A short staffed kiosk can reauthenticate on demand. Explain separate access and renewal lifetimes and how you would verify the appropriate policy for both clients.",
+        "sample": "Dashboard: four-minute access window; renewal cutoff at ten minutes. Kiosk: no requirement for silent renewal.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-refresh-short-access",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Issuer logout is a different event.",
+        "b": "The access credential has its own exclusive cutoff.",
+        "c": "The resource validates access and does not own renewal.",
+        "d": "The longer issuer grant does not extend this token."
+      },
+      "reason": "The access credential has its own exclusive cutoff.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-short-access"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-refresh-login-session",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Each access credential keeps its own lifetime.",
+        "b": "Each credential has an applicable audience and scope.",
+        "c": "The issuer can expire or revoke renewal.",
+        "d": "The client can replace an expired access credential without prompting on every expiry."
+      },
+      "reason": "The client can replace an expired access credential without prompting on every expiry.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-login-session"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-refresh-privilege",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Renewal is a client request to the issuer, separate from resource access.",
+        "b": "The resource server expects a suitable access token.",
+        "c": "A secret must not be written into logs.",
+        "d": "Refresh is a token endpoint exchange rather than a user redirect parameter."
+      },
+      "reason": "Renewal is a client request to the issuer, separate from resource access.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-privilege"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-refresh-compromise-window",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Expiry is measured from issuance here.",
+        "b": "Issuer identity does not make their expiries equal.",
+        "c": "The exposure window is the remaining lifetime at the time of disclosure.",
+        "d": "A short expiry limits later acceptance, without preventing prior or current use."
+      },
+      "reason": "The exposure window is the remaining lifetime at the time of disclosure.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-compromise-window"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-refresh-high-value",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Audience constrains one audience-specific access path.",
+        "b": "Renewal can produce further short-lived credentials while its separate policy permits.",
+        "c": "The original expiry does not grant another credential.",
+        "d": "A display state does not authorize issuance."
+      },
+      "reason": "Renewal can produce further short-lived credentials while its separate policy permits.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-high-value"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-refresh-client-types",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Deployment and credential protection determine the classification.",
+        "b": "Embedding a secret in distributed code does not protect it.",
+        "c": "Transport protection does not make a distributed shared secret private.",
+        "d": "The native app is the client in this exchange."
+      },
+      "reason": "Deployment and credential protection determine the classification.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-client-types"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-refresh-unnecessary",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That does not follow the standard guidance for the client-credentials grant.",
+        "b": "The workload uses an authorized service principal.",
+        "c": "RFC 6749 says a refresh token should ordinarily be omitted for this grant.",
+        "d": "That removes the scoped lifetime limit."
+      },
+      "reason": "RFC 6749 says a refresh token should ordinarily be omitted for this grant.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-unnecessary"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-refresh-privilege",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The resource endpoint must not accept issuer-only renewal evidence.",
+        "b": "Independent resource validation may still accept unexpired access.",
+        "c": "The client cannot change the issuer's signed expiry.",
+        "d": "A failed renewal cannot mint replacement access and the expired credential stays unusable."
+      },
+      "reason": "A failed renewal cannot mint replacement access and the expired credential stays unusable.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-privilege"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-refresh-short-access",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The code currently also accepts equality.",
+        "b": "Before expiry it is eligible on the time condition.",
+        "c": "After expiry it is ineligible under both comparisons.",
+        "d": "Format testing does not execute the time comparison."
+      },
+      "reason": "The code currently also accepts equality.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-short-access"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-refresh-high-value",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The scenario specified independent local validation.",
+        "b": "Blocking additional access issuance is meaningful on its own.",
+        "c": "Issuer policy and local resource validation act at separate boundaries.",
+        "d": "Being accepted for API use does not establish renewal privilege."
+      },
+      "reason": "Issuer policy and local resource validation act at separate boundaries.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-high-value"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-refresh-client-types",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The service has no human grant to extend.",
+        "b": "A machine identity with the stated credentials can obtain access independently of user continuity.",
+        "c": "Resource access and issuer credential acquisition are separate responsibilities.",
+        "d": "An unbounded credential creates unnecessary long-lived exposure."
+      },
+      "reason": "A machine identity with the stated credentials can obtain access independently of user continuity.",
+      "rubric": [],
+      "topics": [
+        "study-refresh-client-types"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-refresh-unnecessary",
+      "correct": [],
+      "feedback": {},
+      "reason": "Treat the individual access lifetime and the issuer’s renewal grant as separate. The backend can request fresh scoped access before the issuer cutoff, while the resource rejects expired access. Do not retain a renewal privilege for the kiosk without a requirement. Test the exact access boundary with renewal still available, the exact issuer deadline, and a legitimate fresh sign-in.",
+      "rubric": [
+        "Describe which component enforces each deadline and what a successful renewal changes.",
+        "Distinguish access presentation from renewal custody.",
+        "Choose a bounded continuity strategy for each client.",
+        "Design positive and exact-boundary negative controls."
+      ],
+      "topics": [
+        "study-refresh-unnecessary"
+      ]
+    }
+  }
+}

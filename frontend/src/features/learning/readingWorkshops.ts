@@ -451,6 +451,31 @@ const byMission = {
     'align-authorization-entrypoints': 'ArchitectureConsistency',
     'release-authorization-architecture': 'ArchitectureRelease',
   }),
+  ...workshop(() => import('./RenewalTransactionTheater'), {
+    'observe-sealed-renewal-transaction': 'RenewalTransactionTheater',
+    'inspect-issuer-refusal-gates': 'RenewalEligibilityConveyor',
+    'reconstruct-renewal-delivery': 'DeliveryReconstruction',
+  }),
+  ...workshop(() => import('./SessionContinuityInstrument'), {
+    'measure-independent-session-clocks': 'SessionContinuityInstrument',
+    'review-client-renewal-custody': 'SessionCustodyReview',
+  }),
+  ...workshop(() => import('./RefreshRecordCutaway'), {
+    'inspect-opaque-renewal-custody': 'RefreshRecordCutaway',
+    'verify-renewal-record-retention': 'RefreshRetentionTray',
+  }),
+  ...workshop(() => import('./RotationScheduleLab'), {
+    'schedule-conditional-renewal-workers': 'RotationScheduleLab',
+    'verify-scoped-lineage-containment': 'RotationLineageReview',
+  }),
+  ...workshop(() => import('./LogoutDisassembly'), {
+    'disassemble-logout-state': 'LogoutDisassembly',
+    'compare-live-access-refusal': 'ResourceRevocationDecision',
+  }),
+  ...workshop(() => import('./DeviceSessionArena'), {
+    'compare-tab-and-device-grants': 'DeviceSessionArena',
+    'verify-device-admission-slots': 'DeviceAdmissionBoard',
+  }),
   ...workshop(() => import('./RefreshFoundationsLab'), {
     'measure-refresh-access-window': 'AccessWindow',
     'compare-refresh-continuity': 'ContinuityCompare',

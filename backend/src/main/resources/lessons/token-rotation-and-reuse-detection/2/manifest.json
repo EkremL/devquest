@@ -1,0 +1,156 @@
+{
+  "key": "token-rotation-and-reuse-detection",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 6 — Refresh Tokens and Logout",
+    "sessionTitle": "Session 6.4 — Token Rotation and Reuse Detection"
+  },
+  "objectives": {
+    "apply-one-time-rotation": "Verify that successful rotation retires the predecessor and activates exactly one successor.",
+    "inspect-rotation-lineage": "Use successor evidence and record state to explain membership of a token family.",
+    "triage-rotation-reuse": "Distinguish failed proof from confirmed reuse and apply family-scoped containment.",
+    "serialize-rotation-claim": "Protect the write-time eligibility condition when two requests observed the same state.",
+    "review-rotation-policy": "Verify one-successor consistency and assess containment consequences for ambiguous reuse."
+  },
+  "sections": [
+    {
+      "anchor": "apply-one-time-rotation",
+      "title": "Move the active renewal record",
+      "objectives": [
+        "apply-one-time-rotation"
+      ]
+    },
+    {
+      "anchor": "inspect-rotation-lineage",
+      "title": "Inspect the stored lineage",
+      "objectives": [
+        "inspect-rotation-lineage"
+      ]
+    },
+    {
+      "anchor": "triage-rotation-reuse",
+      "title": "Classify evidence before containment",
+      "objectives": [
+        "triage-rotation-reuse"
+      ]
+    },
+    {
+      "anchor": "serialize-rotation-claim",
+      "title": "Resolve competing renewal claims",
+      "objectives": [
+        "serialize-rotation-claim"
+      ]
+    },
+    {
+      "anchor": "review-rotation-policy",
+      "title": "Review the incident response",
+      "objectives": [
+        "review-rotation-policy"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 648,
+      "sourceLabel": "One-time refresh-token use",
+      "passages": [
+        "study-rotation-once"
+      ],
+      "objectives": [
+        "apply-one-time-rotation"
+      ]
+    },
+    {
+      "sourceLine": 649,
+      "sourceLabel": "Rotation",
+      "passages": [
+        "study-rotation-change"
+      ],
+      "objectives": [
+        "apply-one-time-rotation"
+      ]
+    },
+    {
+      "sourceLine": 650,
+      "sourceLabel": "Token family",
+      "passages": [
+        "study-rotation-family"
+      ],
+      "objectives": [
+        "inspect-rotation-lineage"
+      ]
+    },
+    {
+      "sourceLine": 651,
+      "sourceLabel": "Replaced token",
+      "passages": [
+        "study-rotation-retired"
+      ],
+      "objectives": [
+        "inspect-rotation-lineage"
+      ]
+    },
+    {
+      "sourceLine": 652,
+      "sourceLabel": "Reuse detection",
+      "passages": [
+        "study-rotation-reuse"
+      ],
+      "objectives": [
+        "triage-rotation-reuse"
+      ]
+    },
+    {
+      "sourceLine": 653,
+      "sourceLabel": "Possible token theft",
+      "passages": [
+        "study-rotation-theft"
+      ],
+      "objectives": [
+        "triage-rotation-reuse"
+      ]
+    },
+    {
+      "sourceLine": 654,
+      "sourceLabel": "Revoking the token family",
+      "passages": [
+        "study-rotation-family-stop"
+      ],
+      "objectives": [
+        "triage-rotation-reuse"
+      ]
+    },
+    {
+      "sourceLine": 655,
+      "sourceLabel": "Race conditions",
+      "passages": [
+        "study-rotation-races"
+      ],
+      "objectives": [
+        "serialize-rotation-claim"
+      ]
+    },
+    {
+      "sourceLine": 656,
+      "sourceLabel": "Concurrent refresh requests",
+      "passages": [
+        "study-rotation-concurrent"
+      ],
+      "objectives": [
+        "serialize-rotation-claim"
+      ]
+    },
+    {
+      "sourceLine": 657,
+      "sourceLabel": "False-positive trade-offs",
+      "passages": [
+        "study-rotation-false-positive"
+      ],
+      "objectives": [
+        "review-rotation-policy"
+      ]
+    }
+  ]
+}

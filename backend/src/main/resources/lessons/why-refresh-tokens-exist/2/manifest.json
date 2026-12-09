@@ -1,0 +1,126 @@
+{
+  "key": "why-refresh-tokens-exist",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 6 — Refresh Tokens and Logout",
+    "sessionTitle": "Session 6.1 — Why Refresh Tokens Exist"
+  },
+  "objectives": {
+    "measure-access-lifetime": "Use a time boundary to compare access lifetimes and remaining exposure.",
+    "compare-login-continuity": "Compare interactive sign-in, long-lived access and silent renewal.",
+    "route-renewal-credentials": "Distinguish API use from issuer-only renewal and explain the value of a live refresh grant.",
+    "compare-renewal-clients": "Explain why browser, native and confidential clients have different storage and authentication properties.",
+    "validate-renewal-plan": "Choose a policy that meets usability and access-window goals, and test renewal termination."
+  },
+  "sections": [
+    {
+      "anchor": "measure-access-lifetime",
+      "title": "Measure the access window",
+      "objectives": [
+        "measure-access-lifetime"
+      ]
+    },
+    {
+      "anchor": "compare-login-continuity",
+      "title": "Compare session continuity",
+      "objectives": [
+        "compare-login-continuity"
+      ]
+    },
+    {
+      "anchor": "route-renewal-credentials",
+      "title": "Route credentials to their boundary",
+      "objectives": [
+        "route-renewal-credentials"
+      ]
+    },
+    {
+      "anchor": "compare-renewal-clients",
+      "title": "Review renewal by client type",
+      "objectives": [
+        "compare-renewal-clients"
+      ]
+    },
+    {
+      "anchor": "validate-renewal-plan",
+      "title": "Choose a session strategy",
+      "objectives": [
+        "validate-renewal-plan"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 609,
+      "sourceLabel": "Short-lived access tokens",
+      "passages": [
+        "study-refresh-short-access"
+      ],
+      "objectives": [
+        "measure-access-lifetime"
+      ]
+    },
+    {
+      "sourceLine": 610,
+      "sourceLabel": "Long-lived login sessions",
+      "passages": [
+        "study-refresh-login-session"
+      ],
+      "objectives": [
+        "compare-login-continuity"
+      ]
+    },
+    {
+      "sourceLine": 611,
+      "sourceLabel": "Access-token compromise window",
+      "passages": [
+        "study-refresh-compromise-window"
+      ],
+      "objectives": [
+        "measure-access-lifetime"
+      ]
+    },
+    {
+      "sourceLine": 612,
+      "sourceLabel": "Refresh-token privilege",
+      "passages": [
+        "study-refresh-privilege"
+      ],
+      "objectives": [
+        "route-renewal-credentials"
+      ]
+    },
+    {
+      "sourceLine": 613,
+      "sourceLabel": "Why refresh tokens are high-value credentials",
+      "passages": [
+        "study-refresh-high-value"
+      ],
+      "objectives": [
+        "route-renewal-credentials"
+      ]
+    },
+    {
+      "sourceLine": 614,
+      "sourceLabel": "Client-type differences",
+      "passages": [
+        "study-refresh-client-types"
+      ],
+      "objectives": [
+        "compare-renewal-clients"
+      ]
+    },
+    {
+      "sourceLine": 615,
+      "sourceLabel": "When refresh tokens are unnecessary",
+      "passages": [
+        "study-refresh-unnecessary"
+      ],
+      "objectives": [
+        "validate-renewal-plan"
+      ]
+    }
+  ]
+}

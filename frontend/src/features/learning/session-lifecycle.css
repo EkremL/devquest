@@ -1,0 +1,28 @@
+.reading-page[data-session-lifecycle] .rd-hero {
+  padding:.37rem 1rem .56rem; border:0; border-inline-start:3px solid #82c9c9; border-radius:0;
+  background:linear-gradient(102deg,#173a46,transparent 82%);
+}
+.reading-page[data-session-lifecycle] .rd-hero h1 { font-size:clamp(1.5rem,3.6vw,2.92rem); letter-spacing:-.055em; }
+.reading-page[data-session-lifecycle] .rd-hero p { margin-block:.35rem 0; }
+.reading-page[data-session-lifecycle] .rd-chapter > p { max-width:67ch; }
+.sl {
+ --sl-main:#f2f7ff; --sl-dim:#c2d4e9; --sl-route:#a3cafa; --sl-valid:#a3edd0;
+ --sl-warning:#ffd29e; --sl-staged:#d8c5ff; --sl-edge:#48688a;
+ background:#14253b; color:var(--sl-main); border:1px solid var(--sl-edge); border-radius:16px;
+ padding:clamp(14px,2.7vw,29px); min-width:0; container-type:inline-size;
+}
+.sl header { display:flex; gap:10px; align-items:start; }
+.sl header > svg { width:29px; height:29px; flex:none; color:var(--sl-route); padding:5px; border:1px solid #5c83a9; border-radius:7px; }
+.rd-article .sl header h3,.sl header h3 { font-size:clamp(1.2rem,3.05vw,2.05rem); margin:0; color:inherit; line-height:1.13; letter-spacing:-.04em; }
+.sl p,.reading-page .rd-article .sl > p { font-size:.91rem; line-height:1.48; color:var(--sl-dim); margin:.42rem 0; }
+.sl code { font-size:.8rem; overflow-wrap:anywhere; color:#d8eaff; }
+.sl small { color:var(--sl-dim); }
+.sl button { min-height:44px; text-align:start; background:#1b3550; color:inherit; border:1px solid #5b789a; border-radius:7px; padding:6px 10px; line-height:1.22; cursor:pointer; }
+.sl button:hover { border-color:#a4cdea; }
+.sl button[aria-pressed=true] { border-color:#92c5d9; background:#264b60; }
+.sl button:disabled { opacity:.55; cursor:default; }
+.sl :is(button,input):focus-visible { outline:2px solid #b4ebff; outline-offset:3px; scroll-margin-block-start:6rem; }
+.sl-controls { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-block:10px; }
+.sl-controls > span { color:var(--sl-dim); font-size:.8rem; }
+.sl > [role=status] { border-inline-start:2px solid var(--sl-route); padding-inline-start:9px; }
+@media (prefers-reduced-motion:reduce){ .sl *,.sl *::before,.sl *::after { animation:none!important; transition:none!important; } }

@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "token-rotation-and-reuse-detection",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Token Rotation and Reuse Detection",
+    "context": "Review a fictional issuer that retires each predecessor at commit and uses strict grant-family containment after verified reuse. Assume independent resource-side access validation.",
+    "objectives": {
+      "apply-one-time-rotation": "Verify that successful rotation retires the predecessor and activates exactly one successor.",
+      "inspect-rotation-lineage": "Use successor evidence and record state to explain membership of a token family.",
+      "triage-rotation-reuse": "Distinguish failed proof from confirmed reuse and apply family-scoped containment.",
+      "serialize-rotation-claim": "Protect the write-time eligibility condition when two requests observed the same state.",
+      "review-rotation-policy": "Verify one-successor consistency and assess containment consequences for ambiguous reuse."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "apply-one-time-rotation",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two trusted workers independently observe the same eligible grant before writing. When does one-time use become authoritative?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "When the first worker reads eligibility.",
+          "b": "When both workers observe the same version.",
+          "c": "When the client first displays success.",
+          "d": "When retirement and one successor commit."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "inspect-rotation-lineage",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which relationship helps a defense locate the active successor after a verified old-record event?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A display label shared by all installations",
+          "b": "A stable family with replacement lineage",
+          "c": "The expiry of any access token",
+          "d": "The global signing-key identifier only"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "inspect-rotation-lineage",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "When an issuer retains a replaced row, what may it use that row for?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Historical evidence and reuse classification",
+          "b": "A second successful renewal until the row is deleted",
+          "c": "Returning the successor to any caller that knows the row ID",
+          "d": "Moving all account grants to the same family"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "apply-one-time-rotation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A failure occurs after a successor was prepared but before replacement commits. What should durable state show?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A retired predecessor with no successor",
+          "b": "Two eligible records",
+          "c": "The original remains; no successor committed",
+          "d": "No original record because it was read by the transaction"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "triage-rotation-reuse",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A selector finds a replaced row, but the presented proof fails. What evidence does the issuer have?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Confirmed reuse for that family",
+          "b": "Invalid renewal without verified reuse",
+          "c": "Definitive evidence of token theft",
+          "d": "A legitimate duplicate from the signed-in client"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "triage-rotation-reuse",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A renewal committed, the response was lost, and the old proof was later seen again. What can the second verified observation establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verified reuse; attribution unresolved",
+          "b": "The same authorized client certainly retried",
+          "c": "The first commit was undone",
+          "d": "Every account credential was copied"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "triage-rotation-reuse",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A strict policy confirms reuse for one grant family. A second device uses an independent family. Which containment follows the stated scope?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Revoke every user account and signing key automatically",
+          "b": "Allow the affected active successor until cleanup",
+          "c": "Mark only the already-replaced row denied",
+          "d": "Withdraw only the affected family"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "serialize-rotation-claim",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "North and South both observed v1. South’s conditional update commits first and records a successor. What must North’s later write establish before it can do anything durable?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The client acknowledged South’s response.",
+          "b": "Its computation started before South’s.",
+          "c": "Its expected eligible version still exists.",
+          "d": "Its observed timestamps match the same minute."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "serialize-rotation-claim",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "What makes a row-lock design correct when two operations try to rotate the same record?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Recheck eligibility while holding the lock",
+          "b": "Rely only on both transactions starting before expiry",
+          "c": "Hold a lock only while formatting the response",
+          "d": "Ignore the family's revocation state while deciding"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "review-rotation-policy",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A retired record is confidently identified. The first response has no verified delivery receipt, and there is no attribution evidence. Which conclusion is justified?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The client definitely received the successor.",
+          "b": "The initial transaction must have rolled back.",
+          "c": "The sender has been identified as an attacker.",
+          "d": "Recorded retirement; unknown intent."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "triage-rotation-reuse",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A strict issuer blocks a family after verified reuse, but a resource API validates access locally until expiry. What should an operator expect?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Every access token is instantly rejected by default",
+          "b": "Renewal stops; resource policy governs access",
+          "c": "The lost response restores family eligibility",
+          "d": "The revoked family can renew from an older row"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "review-rotation-policy",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Both workers saw the original eligible record, and only one conditional write committed. A later incident record matches the retired lineage, but the delivery trace is incomplete. Explain what the issuer can prove and how to verify policy scope.",
+        "sample": "One successor committed for family A. Family B belongs to the same account but has a separate grant.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-rotation-once",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A read is an observation, not a mutation.",
+        "b": "Concurrent reads can see the same state.",
+        "c": "Delivery occurs after the durable decision.",
+        "d": "The committed state establishes the one-use transition."
+      },
+      "reason": "The committed state establishes the one-use transition.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-once"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-rotation-family",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Labels can repeat without showing grant membership.",
+        "b": "The relationship associates the relevant refresh records.",
+        "c": "An access expiry does not identify the grant lineage.",
+        "d": "Many independent grants can share a signing key."
+      },
+      "reason": "The relationship associates the relevant refresh records.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-family"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-rotation-retired",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Retention allows classification without preserving eligibility.",
+        "b": "Replacement already ended eligibility.",
+        "c": "A selector is no authority to retrieve credentials.",
+        "d": "Retention does not change family boundaries."
+      },
+      "reason": "Retention allows classification without preserving eligibility.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-retired"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-rotation-change",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That would leave partial replacement state.",
+        "b": "The staged successor should not become visible.",
+        "c": "Both sides of the transition belong to the same commit.",
+        "d": "Reading does not retire the record."
+      },
+      "reason": "Both sides of the transition belong to the same commit.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-change"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-rotation-reuse",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "No matching credential was demonstrated.",
+        "b": "The selector is insufficient without the matching verifier.",
+        "c": "The proof failed and an actor cannot be attributed.",
+        "d": "The request did not authenticate the credential."
+      },
+      "reason": "The selector is insufficient without the matching verifier.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-reuse"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-rotation-theft",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A lost response is compatible with benign retry or an unrelated presentation.",
+        "b": "The event alone cannot establish which party acted.",
+        "c": "Network loss does not roll back a committed transaction.",
+        "d": "The observation is specific to a known grant."
+      },
+      "reason": "A lost response is compatible with benign retry or an unrelated presentation.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-theft"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-rotation-family-stop",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That exceeds the stated grant-level policy.",
+        "b": "The containment should stop its renewal immediately.",
+        "c": "That leaves the affected successor eligible.",
+        "d": "The verified relationship identifies the scope to contain."
+      },
+      "reason": "The verified relationship identifies the scope to contain.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-family-stop"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-rotation-concurrent",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Delivery does not restore eligibility.",
+        "b": "The order of attempts alone does not authorize another write.",
+        "c": "The stated predicate requires an eligible v1, which has now retired.",
+        "d": "Equal timestamps cannot substitute for the authoritative row check."
+      },
+      "reason": "The stated predicate requires an eligible v1, which has now retired.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-concurrent"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-rotation-races",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "An earlier snapshot may be outdated by the time the lock is granted.",
+        "b": "That does not establish a unique winner.",
+        "c": "The protected decision is earlier, at persistence.",
+        "d": "That can conflict with a concurrent containment decision."
+      },
+      "reason": "An earlier snapshot may be outdated by the time the lock is granted.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-races"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-rotation-false-positive",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "No receipt establishes no such conclusion.",
+        "b": "Persisted retirement is inconsistent with a rolled-back retirement transaction.",
+        "c": "Neither lineage nor missing delivery attributes the sender.",
+        "d": "Authoritative lineage can establish retirement independently of knowledge about delivery or intent."
+      },
+      "reason": "Authoritative lineage can establish retirement independently of knowledge about delivery or intent.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-false-positive"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-rotation-family-stop",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Local validation needs its own current-state mechanism to enforce immediate revocation.",
+        "b": "Issuer containment and resource validation are separate.",
+        "c": "Delivery does not reverse a commit or revocation.",
+        "d": "The family marker applies to its renewal records."
+      },
+      "reason": "Issuer containment and resource validation are separate.",
+      "rubric": [],
+      "topics": [
+        "study-rotation-family-stop"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-rotation-false-positive",
+      "correct": [],
+      "feedback": {},
+      "reason": "Check conditional retirement and successor insertion in one transaction. Observe one durable successor in both worker schedules. Confirm the retired proof and lineage before applying the declared policy. Contain family A and show family B remains active. Separate recorded retirement from the missing client receipt and from actor attribution.",
+      "rubric": [
+        "Explain the same-observation schedules and one-successor invariant.",
+        "Identify the authoritative proof and lineage the issuer needs.",
+        "Define the containment boundary and its positive control.",
+        "Keep commit, delivery and attribution as independent facts."
+      ],
+      "topics": [
+        "study-rotation-false-positive"
+      ]
+    }
+  }
+}

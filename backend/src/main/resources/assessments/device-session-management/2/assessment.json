@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "device-session-management",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Multiple Devices and Session Management",
+    "context": "Review a fictional issuer with independent per-client grants, strict expiry, and an explicit active-session cap.",
+    "objectives": {
+      "directory": "Identify an independent renewal grant and interpret a device label without trusting it as identity.",
+      "session-controls": "List only owned session records and revoke one grant without changing independent grants.",
+      "capacity": "Explain how serialized admission keeps a per-account active-session cap under competing requests.",
+      "triage": "Assess suspicious-session evidence and choose privacy-aware collection and triage.",
+      "device-release": "Preserve an owner-scoped audit trail while enforcing independent revocation and concurrent capacity."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "directory",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two tabs in the same configured profile share one browser-side renewal association. A separate phone has its own grant. Which unit should a device-grant withdrawal target?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The display name of the active tab.",
+          "b": "All processes with the same client version.",
+          "c": "The owner-scoped issuer grant.",
+          "d": "Any account currently using a phone label."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "directory",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A user renames two records to the same visible label. Which value must a management action retain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The owner-scoped grant reference",
+          "b": "The old label and timestamp",
+          "c": "The label and browser user-agent",
+          "d": "The newest matching label"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "session-controls",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A grant expires at 12:00 and the issuer uses expiresAt > now. At 12:00, which list behavior is consistent?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Include it until 12:01",
+          "b": "Include it if the agent string matches",
+          "c": "Delete every historical association immediately",
+          "d": "Exclude it from active results; restrict history"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "session-controls",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An authenticated owner sends the same withdrawal twice after a response is lost. Which API contract contains the retry safely?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Rotate the grant on the second request",
+          "b": "Check owner and grant; respond idempotently",
+          "c": "Retry by resolving any grant with the same device label",
+          "d": "Withdraw every grant under the owner on retry"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "capacity",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An account already holds two active grants and its cap is two. An authorized new device requests admission. The policy is reject-at-capacity. What result verifies that promise?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The third is refused and the two remain active.",
+          "b": "The oldest grant disappears without a policy record.",
+          "c": "The request succeeds and the cap is repaired later.",
+          "d": "A browser label is changed to reuse an existing slot."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "triage",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A known grant starts using a different carrier network during a commute. No other evidence is available. What can the review conclude?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The grant passed a fresh identity challenge",
+          "b": "The identity of the new actor is known",
+          "c": "The grant is definitively benign",
+          "d": "A weak contextual signal"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "triage",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The account owner wants to distinguish active sessions, and the product has no precise location requirement. Which projection is proportionate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Exact GPS, full IP history and user-agent at every renewal",
+          "b": "Label, coarse activity and scoped grant status",
+          "c": "Credential verifier and network fingerprint",
+          "d": "Display label shared across all accounts"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "device-release",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A revoked session should generate one committed event, and the API can retry. Which arrangement fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Publish a success event before the transaction starts",
+          "b": "Store the refresh token as the event’s correlation ID",
+          "c": "Commit the event with a stable deduplication key",
+          "d": "Emit a fresh success event on every call regardless of unchanged state"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "capacity",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Two separately authorized device requests arrive while one remaining slot is available for the account. Which review shows the maximum remains correct?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Check that both requests displayed the current slot count.",
+          "b": "Verify one durable admission across the competing requests.",
+          "c": "Check the more recent browser tab appears first in the list.",
+          "d": "Require both clients to produce the same label."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "session-controls",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A laptop and phone have independent grants. The phone’s refresh grant is withdrawn. Its access token remains unexpired and the verifier checks only local signature and lifetime. What is expected?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Both grants fail renewal automatically",
+          "b": "The phone access token necessarily fails immediately",
+          "c": "The phone can renew until the access token expires",
+          "d": "Phone renewal stops; access can last until expiry"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "session-controls",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A list query already filters by owner. A review finds that the mutation below does not. Which repair addresses the invariant at the write boundary?",
+        "sample": "directory.withdrawByReference(command.grant());",
+        "language": "java",
+        "choices": {
+          "a": "Constrain the mutation by verified owner and grant",
+          "b": "Hide references from the screen",
+          "c": "Check ownership against the label before calling the mutation",
+          "d": "Accept an owner from the submitted JSON"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "device-release",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A learner uses two same-origin tabs on a laptop and a separate phone. The account may keep two grants. Explain how to list and revoke them, retain useful audit evidence, and prove safe admission without exposing credential data.",
+        "sample": "The configured profile shares one association across tabs. The phone’s association is independent.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-device-grant",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Tab presentation does not identify a grant.",
+        "b": "Client version does not determine scope.",
+        "c": "The authoritative grant determines the actual effect.",
+        "d": "A device label does not establish ownership."
+      },
+      "reason": "The authoritative grant determines the actual effect.",
+      "rubric": [],
+      "topics": [
+        "study-device-grant"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-device-label",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Rename changes the label while the issuer reference and owner stay stable.",
+        "b": "Labels are presentation and the timestamp need not identify a grant.",
+        "c": "Neither is a reliable trusted identity.",
+        "d": "This can withdraw a different session."
+      },
+      "reason": "Rename changes the label while the issuer reference and owner stay stable.",
+      "rubric": [],
+      "topics": [
+        "study-device-label"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-device-list",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Minute display does not extend eligibility.",
+        "b": "Display metadata does not influence expiry.",
+        "c": "Active eligibility and retention are separate.",
+        "d": "Equality falls outside the active interval."
+      },
+      "reason": "Equality falls outside the active interval.",
+      "rubric": [],
+      "topics": [
+        "study-device-list"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-device-revoke",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Withdrawal should never issue a replacement implicitly.",
+        "b": "The second request leaves the already withdrawn grant unchanged.",
+        "c": "A label is not the requested identity.",
+        "d": "That expands scope after transient loss."
+      },
+      "reason": "The second request leaves the already withdrawn grant unchanged.",
+      "rubric": [],
+      "topics": [
+        "study-device-revoke"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-device-cap",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Admission must preserve the declared maximum and avoid extra withdrawal.",
+        "b": "Automatic replacement contradicts the stated policy.",
+        "c": "A temporarily excessive state violates the invariant.",
+        "d": "A display label does not represent record lifecycle."
+      },
+      "reason": "Admission must preserve the declared maximum and avoid extra withdrawal.",
+      "rubric": [],
+      "topics": [
+        "study-device-cap"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-device-signals",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A network change does not authenticate the user.",
+        "b": "The network does not identify a person.",
+        "c": "Weak evidence does not rule out misuse.",
+        "d": "Legitimate network movement can explain the observation."
+      },
+      "reason": "Legitimate network movement can explain the observation.",
+      "rubric": [],
+      "topics": [
+        "study-device-signals"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-device-privacy",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The data exceeds the stated purpose.",
+        "b": "These fields support session recognition and management without collecting precise location.",
+        "c": "The verifier must remain server-side and a raw fingerprint is unnecessary.",
+        "d": "It loses ownership isolation and does not support scoped management."
+      },
+      "reason": "These fields support session recognition and management without collecting precise location.",
+      "rubric": [],
+      "topics": [
+        "study-device-privacy"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-device-audit",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Rollback could leave a false success event.",
+        "b": "A credential is unsafe log material.",
+        "c": "This couples the event to the state transition and makes retries safe.",
+        "d": "Retries would invent new state changes."
+      },
+      "reason": "This couples the event to the state transition and makes retries safe.",
+      "rubric": [],
+      "topics": [
+        "study-device-audit"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-device-cap",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Two prechecks can see the same available slot.",
+        "b": "Verify the active-count invariant at the transaction or equivalent boundary.",
+        "c": "Ordering presentation gives no concurrency guarantee.",
+        "d": "Presentation labels cannot serialize admission."
+      },
+      "reason": "Verify the active-count invariant at the transaction or equivalent boundary.",
+      "rubric": [],
+      "topics": [
+        "study-device-cap"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-device-revoke",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The withdrawal targets only the phone lineage.",
+        "b": "The local verifier has no shared revocation check.",
+        "c": "The issuer has already withdrawn the grant.",
+        "d": "The local verifier has no fresh issuer revocation input. The laptop grant remains independent."
+      },
+      "reason": "The local verifier has no fresh issuer revocation input. The laptop grant remains independent.",
+      "rubric": [],
+      "topics": [
+        "study-device-revoke"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-device-list",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The write must enforce ownership even when callers did not use the list.",
+        "b": "UI filtering cannot establish server authorization.",
+        "c": "Display text does not authorize the stable grant ID.",
+        "d": "The caller supplies that value and it is not the verified principal."
+      },
+      "reason": "The write must enforce ownership even when callers did not use the list.",
+      "rubric": [],
+      "topics": [
+        "study-device-list"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-device-audit",
+      "correct": [],
+      "feedback": {},
+      "reason": "List the verified account’s owner-scoped grants with minimal labels and timestamps. Revoke one authoritative grant rather than a tab or display name. Confirm both same-profile requests now see that decision and the phone remains eligible. Enforce capacity atomically and test concurrent admissions. Record a bounded actor reference, operation, grant reference, outcome and reason without raw or derived credential material.",
+      "rubric": [
+        "Distinguish tabs, profile scope and issuer grants.",
+        "Define owner-scoped listing and deliberate revocation.",
+        "Verify the capacity invariant with an unaffected positive control.",
+        "Name bounded audit fields and which sensitive values are omitted."
+      ],
+      "topics": [
+        "study-device-audit"
+      ]
+    }
+  }
+}

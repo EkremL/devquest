@@ -1,0 +1,12 @@
+.lo-table { background:radial-gradient(ellipse at 45% -40%,#33586d,transparent 76%),#142438; }
+.lo-parts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-block:13px; }
+.lo-parts > div { display:grid; align-content:start; gap:7px; background:#182e46; position:relative; min-width:0; padding:8px; border-block-start:3px solid #7aa4c3; }
+.lo-parts > div:nth-child(3) { border-color:#baa8df; }
+.lo-parts > div[data-present=false] { background:#342f41; border-color:#cfa785; color:var(--sl-warning); }
+.lo-parts svg { width:19px; height:19px; color:#9acceb; }
+.lo-parts strong { font-size:.89rem; }
+.lo-parts button { padding-inline:6px; }
+.lo-selector { background:linear-gradient(139deg,#282d4a,#142b3e 72%); }
+.lo-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-block:12px; }
+.lo-comparison > div { display:grid; gap:6px; align-content:start; border-block:1px solid #567a9b; background:#172b42; padding:7px; }
+@container(max-width:570px){ .lo-parts {grid-template-columns:repeat(2,minmax(0,1fr));} }

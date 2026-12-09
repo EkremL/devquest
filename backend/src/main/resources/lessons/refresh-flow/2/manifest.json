@@ -1,0 +1,166 @@
+{
+  "key": "refresh-flow",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 6 — Refresh Tokens and Logout",
+    "sessionTitle": "Session 6.3 — Refresh Flow"
+  },
+  "objectives": {
+    "route-refresh-request": "Distinguish issuer input from resource access and validate the request boundary.",
+    "verify-refresh-verifier": "Separate selecting the row from proving the presented handle.",
+    "trace-refresh-eligibility": "Observe expiry, withdrawal and authoritative account state at distinct steps.",
+    "stage-refresh-credentials": "Distinguish a resource access result from the issuer's replacement credential.",
+    "commit-refresh-transaction": "Verify atomic state changes, rollback and public response behavior."
+  },
+  "sections": [
+    {
+      "anchor": "route-refresh-request",
+      "title": "Route the renewal request",
+      "objectives": [
+        "route-refresh-request"
+      ]
+    },
+    {
+      "anchor": "verify-refresh-verifier",
+      "title": "Inspect record lookup and proof",
+      "objectives": [
+        "verify-refresh-verifier"
+      ]
+    },
+    {
+      "anchor": "trace-refresh-eligibility",
+      "title": "Trace the first denial",
+      "objectives": [
+        "trace-refresh-eligibility"
+      ]
+    },
+    {
+      "anchor": "stage-refresh-credentials",
+      "title": "Stage both issuance results",
+      "objectives": [
+        "stage-refresh-credentials"
+      ]
+    },
+    {
+      "anchor": "commit-refresh-transaction",
+      "title": "Commit before returning success",
+      "objectives": [
+        "commit-refresh-transaction"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 634,
+      "sourceLabel": "Refresh request",
+      "passages": [
+        "study-flow-request"
+      ],
+      "objectives": [
+        "route-refresh-request"
+      ]
+    },
+    {
+      "sourceLine": 635,
+      "sourceLabel": "Token lookup",
+      "passages": [
+        "study-flow-lookup"
+      ],
+      "objectives": [
+        "verify-refresh-verifier"
+      ]
+    },
+    {
+      "sourceLine": 636,
+      "sourceLabel": "Hash comparison",
+      "passages": [
+        "study-flow-compare"
+      ],
+      "objectives": [
+        "verify-refresh-verifier"
+      ]
+    },
+    {
+      "sourceLine": 637,
+      "sourceLabel": "Expiration check",
+      "passages": [
+        "study-flow-expiry"
+      ],
+      "objectives": [
+        "trace-refresh-eligibility"
+      ]
+    },
+    {
+      "sourceLine": 638,
+      "sourceLabel": "Revocation check",
+      "passages": [
+        "study-flow-revocation"
+      ],
+      "objectives": [
+        "trace-refresh-eligibility"
+      ]
+    },
+    {
+      "sourceLine": 639,
+      "sourceLabel": "User-state check",
+      "passages": [
+        "study-flow-user"
+      ],
+      "objectives": [
+        "trace-refresh-eligibility"
+      ]
+    },
+    {
+      "sourceLine": 640,
+      "sourceLabel": "New access-token issuance",
+      "passages": [
+        "study-flow-access"
+      ],
+      "objectives": [
+        "stage-refresh-credentials"
+      ]
+    },
+    {
+      "sourceLine": 641,
+      "sourceLabel": "New refresh-token issuance",
+      "passages": [
+        "study-flow-refresh"
+      ],
+      "objectives": [
+        "stage-refresh-credentials"
+      ]
+    },
+    {
+      "sourceLine": 642,
+      "sourceLabel": "Atomic update",
+      "passages": [
+        "study-flow-atomic"
+      ],
+      "objectives": [
+        "commit-refresh-transaction"
+      ]
+    },
+    {
+      "sourceLine": 643,
+      "sourceLabel": "Safe response",
+      "passages": [
+        "study-flow-response"
+      ],
+      "objectives": [
+        "commit-refresh-transaction"
+      ]
+    },
+    {
+      "sourceLine": 644,
+      "sourceLabel": "Transaction boundary",
+      "passages": [
+        "study-flow-transaction"
+      ],
+      "objectives": [
+        "commit-refresh-transaction"
+      ]
+    }
+  ]
+}

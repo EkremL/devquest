@@ -1,0 +1,156 @@
+{
+  "key": "logout-and-revocation",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 6 — Refresh Tokens and Logout",
+    "sessionTitle": "Session 6.5 — Logout and Revocation"
+  },
+  "objectives": {
+    "compare-logout-boundaries": "Contrast server-session invalidation and clearing local token state.",
+    "observe-logout-window": "Compare issuer renewal denial with access expiry at the resource server.",
+    "test-logout-denial-store": "Compare local acceptance with configured revocation and dependency failures.",
+    "scope-device-logout": "Distinguish device-local renewal invalidation from account-wide scope.",
+    "review-logout-account-policy": "Model which operations a security event stops and choose verified controls."
+  },
+  "sections": [
+    {
+      "anchor": "compare-logout-boundaries",
+      "title": "Locate the logout boundary",
+      "objectives": [
+        "compare-logout-boundaries"
+      ]
+    },
+    {
+      "anchor": "observe-logout-window",
+      "title": "Measure what remains after logout",
+      "objectives": [
+        "observe-logout-window"
+      ]
+    },
+    {
+      "anchor": "test-logout-denial-store",
+      "title": "Inspect current access revocation",
+      "objectives": [
+        "test-logout-denial-store"
+      ]
+    },
+    {
+      "anchor": "scope-device-logout",
+      "title": "Choose the logout scope",
+      "objectives": [
+        "scope-device-logout"
+      ]
+    },
+    {
+      "anchor": "review-logout-account-policy",
+      "title": "Review account events and recovery",
+      "objectives": [
+        "review-logout-account-policy"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 661,
+      "sourceLabel": "Logout in a session-based system",
+      "passages": [
+        "study-logout-session"
+      ],
+      "objectives": [
+        "compare-logout-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 662,
+      "sourceLabel": "Logout in a stateless access-token system",
+      "passages": [
+        "study-logout-stateless"
+      ],
+      "objectives": [
+        "compare-logout-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 663,
+      "sourceLabel": "Revoking refresh sessions",
+      "passages": [
+        "study-logout-refresh"
+      ],
+      "objectives": [
+        "observe-logout-window"
+      ]
+    },
+    {
+      "sourceLine": 664,
+      "sourceLabel": "Existing access-token lifetime",
+      "passages": [
+        "study-logout-lifetime"
+      ],
+      "objectives": [
+        "observe-logout-window"
+      ]
+    },
+    {
+      "sourceLine": 665,
+      "sourceLabel": "Access-token deny lists",
+      "passages": [
+        "study-logout-denylist"
+      ],
+      "objectives": [
+        "test-logout-denial-store"
+      ]
+    },
+    {
+      "sourceLine": 666,
+      "sourceLabel": "Trade-offs of deny lists",
+      "passages": [
+        "study-logout-tradeoffs"
+      ],
+      "objectives": [
+        "test-logout-denial-store"
+      ]
+    },
+    {
+      "sourceLine": 667,
+      "sourceLabel": "Logout from one device",
+      "passages": [
+        "study-logout-one-device"
+      ],
+      "objectives": [
+        "scope-device-logout"
+      ]
+    },
+    {
+      "sourceLine": 668,
+      "sourceLabel": "Logout from all devices",
+      "passages": [
+        "study-logout-all-devices"
+      ],
+      "objectives": [
+        "scope-device-logout"
+      ]
+    },
+    {
+      "sourceLine": 669,
+      "sourceLabel": "Account disablement",
+      "passages": [
+        "study-logout-disable"
+      ],
+      "objectives": [
+        "review-logout-account-policy"
+      ]
+    },
+    {
+      "sourceLine": 670,
+      "sourceLabel": "Password-change effects",
+      "passages": [
+        "study-logout-password"
+      ],
+      "objectives": [
+        "review-logout-account-policy"
+      ]
+    }
+  ]
+}

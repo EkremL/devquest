@@ -168,7 +168,13 @@ class LearningIT {
             "Session 5.4 — Method-Level Security, method-level-security, a, study-method-enable, activate-method-guard",
             "Session 5.5 — Ownership Checks, ownership-checks, a, study-owner-principal, trace-ownership-evidence",
             "Session 5.6 — Team and Manager Policies, team-and-manager-policies, a, study-team-membership, trace-team-roster",
-            "Session 5.7 — Authorization Architecture, authorization-architecture, a, study-arch-ui, place-authorization-controls"
+            "Session 5.7 — Authorization Architecture, authorization-architecture, a, study-arch-ui, place-authorization-controls",
+            "Session 6.1 — Why Refresh Tokens Exist, why-refresh-tokens-exist, a, study-refresh-short-access, measure-refresh-access-window",
+            "Session 6.2 — Refresh-Token Model, refresh-token-model, a, study-model-opaque, inspect-refresh-secret-shape",
+            "Session 6.3 — Refresh Flow, refresh-flow, a, study-flow-request, route-refresh-flow-request",
+            "Session 6.4 — Token Rotation and Reuse Detection, token-rotation-and-reuse-detection, a, study-rotation-once, run-rotation-transition",
+            "Session 6.5 — Logout and Revocation, logout-and-revocation, a, study-logout-session, inspect-logout-boundaries",
+            "Session 6.6 — Multiple Devices and Session Management, device-session-management, a, study-device-grant, inspect-device-directory"
     })
     void preservesReleaseOneDraftAndFeedbackAfterUpgrade(String title, String key, String choice,
                                                          String feedbackAnchor, String firstMission) throws Exception {
@@ -714,18 +720,18 @@ class LearningIT {
                     + "question-1, c, team-membership;team-manager;team-manager-read;team-owner-read;team-admin-read;team-membership-change;team-stale;team-central-policy;team-combinations",
             "Session 5.7 — Authorization Architecture, authorization-architecture, 2, Session 5.6 — Team and Manager Policies, "
                     + "question-1, b, arch-policy;arch-manager;arch-evaluator;arch-domain;arch-duplication;arch-ui;arch-gateway;arch-audit",
-            "Session 6.1 — Why Refresh Tokens Exist, why-refresh-tokens-exist, 1, Session 5.7 — Authorization Architecture, "
-                    + "question-1, a, refresh-short-access;refresh-login-session;refresh-compromise-window;refresh-privilege;refresh-high-value;refresh-client-types;refresh-unnecessary",
-            "Session 6.2 — Refresh-Token Model, refresh-token-model, 1, Session 6.1 — Why Refresh Tokens Exist, "
-                    + "question-1, a, model-opaque;model-entropy;model-hash;model-entity;model-user;model-device;model-created;model-expiry;model-revoked;model-replacement;model-indexes;model-cleanup",
-            "Session 6.3 — Refresh Flow, refresh-flow, 1, Session 6.2 — Refresh-Token Model, "
-                    + "question-1, a, flow-request;flow-lookup;flow-compare;flow-expiry;flow-revocation;flow-user;flow-access;flow-refresh;flow-atomic;flow-response;flow-transaction",
-            "Session 6.4 — Token Rotation and Reuse Detection, token-rotation-and-reuse-detection, 1, Session 6.3 — Refresh Flow, "
-                    + "question-1, a, rotation-once;rotation-change;rotation-family;rotation-retired;rotation-reuse;rotation-theft;rotation-family-stop;rotation-races;rotation-concurrent;rotation-false-positive",
-            "Session 6.5 — Logout and Revocation, logout-and-revocation, 1, Session 6.4 — Token Rotation and Reuse Detection, "
+            "Session 6.1 — Why Refresh Tokens Exist, why-refresh-tokens-exist, 2, Session 5.7 — Authorization Architecture, "
+                    + "question-1, b, refresh-short-access;refresh-login-session;refresh-compromise-window;refresh-privilege;refresh-high-value;refresh-client-types;refresh-unnecessary",
+            "Session 6.2 — Refresh-Token Model, refresh-token-model, 2, Session 6.1 — Why Refresh Tokens Exist, "
+                    + "question-1, c, model-opaque;model-entropy;model-hash;model-entity;model-user;model-device;model-created;model-expiry;model-revoked;model-replacement;model-indexes;model-cleanup",
+            "Session 6.3 — Refresh Flow, refresh-flow, 2, Session 6.2 — Refresh-Token Model, "
+                    + "question-1, c, flow-request;flow-lookup;flow-compare;flow-expiry;flow-revocation;flow-user;flow-access;flow-refresh;flow-atomic;flow-response;flow-transaction",
+            "Session 6.4 — Token Rotation and Reuse Detection, token-rotation-and-reuse-detection, 2, Session 6.3 — Refresh Flow, "
+                    + "question-1, d, rotation-once;rotation-change;rotation-family;rotation-retired;rotation-reuse;rotation-theft;rotation-family-stop;rotation-races;rotation-concurrent;rotation-false-positive",
+            "Session 6.5 — Logout and Revocation, logout-and-revocation, 2, Session 6.4 — Token Rotation and Reuse Detection, "
                     + "question-1, a, logout-session;logout-stateless;logout-refresh;logout-lifetime;logout-denylist;logout-tradeoffs;logout-one-device;logout-all-devices;logout-disable;logout-password",
-            "Session 6.6 — Multiple Devices and Session Management, device-session-management, 1, Session 6.5 — Logout and Revocation, "
-                    + "question-1, a, device-grant;device-label;device-list;device-revoke;device-cap;device-signals;device-privacy;device-audit",
+            "Session 6.6 — Multiple Devices and Session Management, device-session-management, 2, Session 6.5 — Logout and Revocation, "
+                    + "question-1, c, device-grant;device-label;device-list;device-revoke;device-cap;device-signals;device-privacy;device-audit",
             "Session 7.1 — CORS, cors, 1, Session 6.6 — Multiple Devices and Session Management, "
                     + "question-1, a, cors-origin;cors-sharing;cors-boundaries;cors-simple;cors-preflight;cors-origins;cors-methods;cors-headers;cors-credentials;cors-wildcards;cors-environments;cors-order",
             "Session 7.2 — CSRF, csrf, 1, Session 7.1 — CORS, "
@@ -819,7 +825,7 @@ class LearningIT {
                 "jwt-foundations", "authentication-mechanism-comparison", "common-authentication-threats",
                 "what-spring-security-does", "servlet-filter-architecture", "security-context-and-authentication-model",
                 "authentication-components", "initial-secured-rest-api", "security-configuration-principles", "request-level-authorization", "authorization-models",
-                "roles-and-authorities-in-spring-security", "method-level-security", "ownership-checks", "team-and-manager-policies", "authorization-architecture", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
+                "roles-and-authorities-in-spring-security", "method-level-security", "ownership-checks", "team-and-manager-policies", "authorization-architecture", "refresh-flow", "why-refresh-tokens-exist", "refresh-token-model", "token-rotation-and-reuse-detection", "logout-and-revocation", "device-session-management", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
                 .contains(key) ? readingRelease : 1);
         assertThat(paper.body()).contains("\"readingRelease\":" + pinnedReading)
                 .doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"", "\"feedback\"");

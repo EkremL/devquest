@@ -1,0 +1,136 @@
+{
+  "key": "device-session-management",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 6 — Refresh Tokens and Logout",
+    "sessionTitle": "Session 6.6 — Multiple Devices and Session Management"
+  },
+  "objectives": {
+    "directory": "Identify an independent renewal grant and interpret a device label without trusting it as identity.",
+    "session-controls": "List only owned session records and revoke one grant without changing independent grants.",
+    "capacity": "Explain how serialized admission keeps a per-account active-session cap under competing requests.",
+    "triage": "Assess suspicious-session evidence and choose privacy-aware collection and triage.",
+    "device-release": "Preserve an owner-scoped audit trail while enforcing independent revocation and concurrent capacity."
+  },
+  "sections": [
+    {
+      "anchor": "directory",
+      "title": "Separate a label from its grant",
+      "objectives": [
+        "directory"
+      ]
+    },
+    {
+      "anchor": "session-controls",
+      "title": "Operate on an owner-scoped directory",
+      "objectives": [
+        "session-controls"
+      ]
+    },
+    {
+      "anchor": "capacity",
+      "title": "Make capacity a transaction invariant",
+      "objectives": [
+        "capacity"
+      ]
+    },
+    {
+      "anchor": "triage",
+      "title": "Investigate signals without identifying a person",
+      "objectives": [
+        "triage"
+      ]
+    },
+    {
+      "anchor": "device-release",
+      "title": "Review an integrated device-session policy",
+      "objectives": [
+        "device-release"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 674,
+      "sourceLabel": "Per-device refresh sessions",
+      "passages": [
+        "study-device-grant"
+      ],
+      "objectives": [
+        "directory"
+      ]
+    },
+    {
+      "sourceLine": 675,
+      "sourceLabel": "Device naming",
+      "passages": [
+        "study-device-label"
+      ],
+      "objectives": [
+        "directory"
+      ]
+    },
+    {
+      "sourceLine": 676,
+      "sourceLabel": "Session listing",
+      "passages": [
+        "study-device-list"
+      ],
+      "objectives": [
+        "session-controls"
+      ]
+    },
+    {
+      "sourceLine": 677,
+      "sourceLabel": "Session revocation",
+      "passages": [
+        "study-device-revoke"
+      ],
+      "objectives": [
+        "session-controls"
+      ]
+    },
+    {
+      "sourceLine": 678,
+      "sourceLabel": "Maximum active sessions",
+      "passages": [
+        "study-device-cap"
+      ],
+      "objectives": [
+        "capacity"
+      ]
+    },
+    {
+      "sourceLine": 679,
+      "sourceLabel": "Suspicious-session detection",
+      "passages": [
+        "study-device-signals"
+      ],
+      "objectives": [
+        "triage"
+      ]
+    },
+    {
+      "sourceLine": 680,
+      "sourceLabel": "Privacy considerations",
+      "passages": [
+        "study-device-privacy"
+      ],
+      "objectives": [
+        "triage"
+      ]
+    },
+    {
+      "sourceLine": 681,
+      "sourceLabel": "Audit events",
+      "passages": [
+        "study-device-audit"
+      ],
+      "objectives": [
+        "device-release"
+      ]
+    }
+  ]
+}
