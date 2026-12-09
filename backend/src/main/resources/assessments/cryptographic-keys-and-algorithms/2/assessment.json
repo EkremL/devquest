@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "cryptographic-keys-and-algorithms",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Cryptographic Keys and Algorithms",
+    "context": "Review a fictional JWT signing and verifier deployment. Treat all header values as untrusted and all keys as symbolic fixtures.",
+    "objectives": {
+      "compare-key-ownership": "Trace the key holder and the resulting trust boundary.",
+      "review-artifact-key-policy": "Apply approved algorithms and algorithm-specific key sizes.",
+      "prepare-managed-keys": "Compare generation, provisioning and storage decisions.",
+      "rotate-verification-material": "Coordinate key publication and selection through a constrained identifier.",
+      "verify-signature-boundaries": "Separate integrity from confidentiality and enforce configured verification policy."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "compare-key-ownership",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Three services independently receive the same HS256 secret for checks. Which change in capability belongs in the risk review?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only the service with the longest key can produce a MAC.",
+          "b": "All can also produce a MAC.",
+          "c": "Each can verify only the tokens it received first.",
+          "d": "They can decrypt previously issued tokens."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "compare-key-ownership",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which RSA key should separately deployed verifiers receive?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The issuer's private key",
+          "b": "An unrelated key pair",
+          "c": "The raw password of the signer",
+          "d": "The trusted issuer public key"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "compare-key-ownership",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What does an HS256 check establish about the bytes when it passes?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Integrity under the shared secret",
+          "b": "Only that they parse as JSON",
+          "c": "That they are hidden from the holder",
+          "d": "That a public key created the tag"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "compare-key-ownership",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "How should a JCA test verify an RS256-style signature over fixture bytes?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Create a Mac with the private exponent",
+          "b": "Apply raw RSA encryption",
+          "c": "SHA256withRSA using the public key",
+          "d": "Select an unrelated key"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "review-artifact-key-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two services verify RS256 from a configured issuer. New tokens occasionally arrive with an unexpected alg. Which policy should govern?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Keep the local RS256 and issuer policy.",
+          "b": "Use the algorithm named by the token when recognized.",
+          "c": "Use public keys from all configured environments.",
+          "d": "Select an algorithm from the endpoint path."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "review-artifact-key-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which pair reaches the stated JOSE minimums for HS256 and RS256?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "128-bit secret and 1024-bit modulus",
+          "b": "256-bit secret and 1024-bit modulus",
+          "c": "256-bit secret and 2048-bit modulus",
+          "d": "128-bit secret and 2048-bit modulus"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "prepare-managed-keys",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which method fits a new signing secret?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Repeat the project name until long enough",
+          "b": "Copy the fixture key from documentation",
+          "c": "Use arbitrary caller input for key bytes",
+          "d": "An approved cryptographic key generator"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "prepare-managed-keys",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Where should an RSA private signing key be provisioned?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Frontend build configuration",
+          "b": "In the signer’s key store",
+          "c": "The public JWKS",
+          "d": "A deployment log"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "rotate-verification-material",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A five-minute credential signed by A is still eligible when the issuer prepares B. What release sequence preserves valid access?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Sign with B, then update whichever verifiers report errors.",
+          "b": "Withdraw A and retry with fresh credentials if required.",
+          "c": "Publish B, confirm it, sign with B, then retire A.",
+          "d": "Publish B and stop accepting A at the same instant."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "rotate-verification-material",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A kid misses the issuer-scoped cache. Which behavior fits the trust model?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Treat the header as authorization to choose any source",
+          "b": "Select a similarly named key from any issuer",
+          "c": "Disable verification until the next scheduled refresh",
+          "d": "Bound refresh to the configured source or reject"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "verify-signature-boundaries",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A signed-only JWT exposes private payload fields. What addresses the exposure?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Minimize claims and encrypt if required",
+          "b": "Rotate the signing key on every request",
+          "c": "Use a longer signature",
+          "d": "Change kid and keep the payload"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "verify-signature-boundaries",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Two verifiers share an issuer with public RSA verification. Some are one refresh cycle behind the registry. Design a planned A-to-B rotation, describe emergency withdrawal separately, and prove that a valid token is not evaluated with an unrelated public key.",
+        "sample": "At t0 issue with A. At t3 publish B. A’s last token reaches its final eligible bound at t6.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-secret-keys",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "There is one shared secret in the stated design.",
+        "b": "HMAC uses the same secret for generation and validation.",
+        "c": "There is no receiving-order property in a MAC.",
+        "d": "A MAC does not encrypt payloads."
+      },
+      "reason": "HMAC uses the same secret for generation and validation.",
+      "rubric": [],
+      "topics": [
+        "study-secret-keys"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-public-private-keys",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Private material stays with the issuer.",
+        "b": "An unrelated key cannot verify the signature.",
+        "c": "Passwords are unrelated.",
+        "d": "The corresponding public key verifies signatures."
+      },
+      "reason": "The corresponding public key verifies signatures.",
+      "rubric": [],
+      "topics": [
+        "study-public-private-keys"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-hmac-overview",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The secret binds the integrity check to authorized key holders.",
+        "b": "Decoding supplies no proof.",
+        "c": "HMAC does not encrypt.",
+        "d": "No public key participates."
+      },
+      "reason": "The secret binds the integrity check to authorized key holders.",
+      "rubric": [],
+      "topics": [
+        "study-hmac-overview"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-rsa-overview",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "MAC uses a shared secret.",
+        "b": "Signature schemes are distinct from encryption.",
+        "c": "This initializes the correct verification algorithm.",
+        "d": "Verification requires the corresponding key."
+      },
+      "reason": "This initializes the correct verification algorithm.",
+      "rubric": [],
+      "topics": [
+        "study-rsa-overview"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-signature-algorithm",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Received metadata can only be checked against configured trust.",
+        "b": "Recognition is weaker than local approval.",
+        "c": "Public availability does not make keys interchangeable.",
+        "d": "A path alone does not define the algorithm and trusted key."
+      },
+      "reason": "Received metadata can only be checked against configured trust.",
+      "rubric": [],
+      "topics": [
+        "study-signature-algorithm"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-signature-key-length",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Both are too small.",
+        "b": "The RSA modulus is too small.",
+        "c": "Both meet their respective requirements.",
+        "d": "The secret is too short."
+      },
+      "reason": "Both meet their respective requirements.",
+      "rubric": [],
+      "topics": [
+        "study-signature-key-length"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-key-generation",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Length alone cannot establish entropy.",
+        "b": "Fixture keys are unsuitable for deployment.",
+        "c": "Caller data cannot establish trusted key material.",
+        "d": "Use a trusted randomness source and explicit policy."
+      },
+      "reason": "Use a trusted randomness source and explicit policy.",
+      "rubric": [],
+      "topics": [
+        "study-key-generation"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-key-storage",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Frontend artifacts are distributed.",
+        "b": "Restrict access and audit signing operations.",
+        "c": "Public sets must omit private fields.",
+        "d": "Logs expose signing material."
+      },
+      "reason": "Restrict access and audit signing operations.",
+      "rubric": [],
+      "topics": [
+        "study-key-storage"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-key-rotation",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Publishing later creates a period with unknown B.",
+        "b": "A withdrawal would refuse still-valid A tokens.",
+        "c": "Old and new public material need a deliberate overlap.",
+        "d": "A cache and outstanding A tokens need more than simultaneous replacement."
+      },
+      "reason": "Old and new public material need a deliberate overlap.",
+      "rubric": [],
+      "topics": [
+        "study-key-rotation"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-key-id",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The header cannot expand trust.",
+        "b": "IDs are scoped by issuer.",
+        "c": "No trusted candidate means verification cannot complete.",
+        "d": "A bounded refresh preserves configured trust."
+      },
+      "reason": "A bounded refresh preserves configured trust.",
+      "rubric": [],
+      "topics": [
+        "study-key-id"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-signing-encryption",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This addresses the data boundary directly.",
+        "b": "Rotation does not hide claims.",
+        "c": "Signature length does not hide the payload.",
+        "d": "A label cannot protect confidentiality."
+      },
+      "reason": "This addresses the data boundary directly.",
+      "rubric": [],
+      "topics": [
+        "study-signing-encryption"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-trusted-algorithm",
+      "correct": [],
+      "feedback": {},
+      "reason": "Keep both public keys trusted under the intended issuer while new material propagates. Switch only after verifying B is available. Retire A after the last possible use plus configured tolerance. Scope kid lookup and restrict algorithm and compatible key type. Independent verification probes should pass the correct key and reject the unrelated key. Emergency revocation may reject still-eligible credentials.",
+      "rubric": [
+        "Separate issuer signing, verifier key distribution and algorithm policy.",
+        "Plan publication, propagation, overlap and retirement.",
+        "Validate same-byte positive and unrelated-key negative controls.",
+        "Identify the confidentiality boundary and the different emergency trade-off."
+      ],
+      "topics": [
+        "study-trusted-algorithm"
+      ]
+    }
+  }
+}

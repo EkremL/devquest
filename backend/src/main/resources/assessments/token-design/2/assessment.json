@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "token-design",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Token Design",
+    "context": "Review a fictional signed bearer access token for the support API. The verifier uses a pinned issuer, a local access-token profile and an explicit clock policy.",
+    "objectives": {
+      "contract-token-purpose": "Distinguish purpose, issuer and intended recipient before accepting claims.",
+      "shape-token-claims": "Select stable identifiers, required claims and the smallest useful payload.",
+      "test-token-time": "Check lifetime and precise expiry and not-before boundaries.",
+      "trace-token-trust": "Design key ownership and verification trust independently of a decoded payload.",
+      "review-token-contract": "Trace the trust decisions from issuance to resource authorization."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "contract-token-purpose",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An engineer proposes sharing a single token among account sign-in, ticket reads and renewal. What should the review establish before selecting claims?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The token serialization used by every client.",
+          "b": "A uniform key ID for the three paths.",
+          "c": "Each token’s purpose and intended receiver.",
+          "d": "The maximum scope vocabulary across services."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "contract-token-purpose",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What establishes the issuer trust relationship?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Configured issuer and trusted keys",
+          "b": "A display label in the payload",
+          "c": "Whichever URL the received token mentions",
+          "d": "A matching subject in a different system"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "contract-token-purpose",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The issuer and signature verify but aud identifies billing only. What should the support API do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept once scope looks correct",
+          "b": "Accept if subject exists locally",
+          "c": "Replace aud with support after verification",
+          "d": "Reject under the required audience policy"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "shape-token-claims",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two issuers both assign subject 42. Which identity key avoids accidental merging?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "42 alone",
+          "b": "The (iss, sub) pair",
+          "c": "Display name",
+          "d": "Audience and email"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "shape-token-claims",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A JWT omits exp but the support profile requires it. What should the verifier do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept because the signature passed",
+          "b": "Reject for a missing claim",
+          "c": "Add current time to the payload",
+          "d": "Take the expiry from HTTP Date"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "shape-token-claims",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A response mapper adds account recovery metadata to a signed token used by Support. Which revision narrows disclosure?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Move recovery data into a header extension.",
+          "b": "Sign a second copy with another key.",
+          "c": "Use a shorter token lifetime with the same fields.",
+          "d": "Keep recovery data at the issuer."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "test-token-time",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "With zero leeway, a request arrives exactly at exp. What happens under this fixture?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reject because expiration is exclusive",
+          "b": "Accept once more within the same second",
+          "c": "Accept until the JVM clock reads milliseconds",
+          "d": "Accept if token age is under the nominal lifetime"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "test-token-time",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The team raises leeway from five to sixty seconds. What should the rollout analysis include?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Cryptographic key length automatically increases",
+          "b": "Replay becomes impossible",
+          "c": "A wider token acceptance window",
+          "d": "The audience switches to a new endpoint"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "trace-token-trust",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Verifier services only need to validate access tokens. Which deployment best narrows signing authority?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Share a MAC secret with each verifier",
+          "b": "Ship the issuer's private key in every service image",
+          "c": "Let the payload choose a new key directory",
+          "d": "Issuer signs; recipients verify by public key"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "trace-token-trust",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "At 10:05 the user signs out and refresh is revoked. A separately held access token passes a local check until 10:10. What should the service contract promise?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Access stops when the issuer logs out.",
+          "b": "Existing access is reissued with a shorter lifetime.",
+          "c": "Renewal stops; locally eligible access may continue.",
+          "d": "Logout changes the access token’s audience."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "review-token-contract",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A service uses successful JSON decoding as proof of identity. Which review item prevents that false boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Require verification, profile and access checks",
+          "b": "Log the token to correlate it with the request",
+          "c": "Check the issuer string then trust supplied keys",
+          "d": "Inspect scope without checking the intended purpose"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "review-token-contract",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Support and Audit receive tokens from one internal issuer. The same learner must reach both independently. A support request arrived with an authentic audit credential. Design the trust contract and the logout guarantee.",
+        "sample": "Verified issuer: identity service · received audience: audit-api · attempted route: support-api",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-token-purpose",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Serialization does not define how a token can be used.",
+        "b": "A key label does not define token purpose.",
+        "c": "The verification contract starts from the intended recipient and operation.",
+        "d": "Scopes follow the already selected token contract."
+      },
+      "reason": "The verification contract starts from the intended recipient and operation.",
+      "rubric": [],
+      "topics": [
+        "study-token-purpose"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-token-issuer",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Trust comes from configuration plus successful verification.",
+        "b": "Labels are unverified input.",
+        "c": "The token cannot establish its own trust source.",
+        "d": "Subject namespaces are issuer-specific."
+      },
+      "reason": "Trust comes from configuration plus successful verification.",
+      "rubric": [],
+      "topics": [
+        "study-token-issuer"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-token-audience",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Scope cannot repair the audience.",
+        "b": "A local account does not make the token intended here.",
+        "c": "Claim rewriting does not change the signed intent.",
+        "d": "The resource is outside the named recipients."
+      },
+      "reason": "The resource is outside the named recipients.",
+      "rubric": [],
+      "topics": [
+        "study-token-audience"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-token-subject",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The identifier is scoped by issuer.",
+        "b": "The pair identifies a subject within its issuer.",
+        "c": "Labels can collide.",
+        "d": "Audience names a recipient, not the identity namespace."
+      },
+      "reason": "The pair identifies a subject within its issuer.",
+      "rubric": [],
+      "topics": [
+        "study-token-subject"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-required-token-claims",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Signature and profile checks are separate.",
+        "b": "This deployment contract requires an explicit expiry.",
+        "c": "Fabricating a value bypasses the issuer contract.",
+        "d": "HTTP Date cannot supply signed lifecycle policy."
+      },
+      "reason": "This deployment contract requires an explicit expiry.",
+      "rubric": [],
+      "topics": [
+        "study-required-token-claims"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-private-token-claims",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A compact JWS header is readable too.",
+        "b": "A second signature adds no confidentiality.",
+        "c": "Expiry does not remove data already disclosed.",
+        "d": "A signed payload stays readable to holders. Send only the approved fields."
+      },
+      "reason": "A signed payload stays readable to holders. Send only the approved fields.",
+      "rubric": [],
+      "topics": [
+        "study-private-token-claims"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-token-lifetime",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The policy requires now to be earlier than exp.",
+        "b": "Equality is outside the interval.",
+        "c": "NumericDate uses seconds independently of JVM representation.",
+        "d": "The absolute expiry governs this check."
+      },
+      "reason": "The policy requires now to be earlier than exp.",
+      "rubric": [],
+      "topics": [
+        "study-token-lifetime"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-token-clock-skew",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Skew is a time policy.",
+        "b": "Allowance does not prevent replay.",
+        "c": "Extra allowance changes the valid time range.",
+        "d": "Audience is independent."
+      },
+      "reason": "Extra allowance changes the valid time range.",
+      "rubric": [],
+      "topics": [
+        "study-token-clock-skew"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-token-keys",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Every secret holder can create MACs.",
+        "b": "The private key must remain under issuer control.",
+        "c": "The key source cannot depend on unverified input.",
+        "d": "Verification can be separated from signing."
+      },
+      "reason": "Verification can be separated from signing.",
+      "rubric": [],
+      "topics": [
+        "study-token-keys"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-token-revocation",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The local verifier does not query session state in this design.",
+        "b": "A previously delivered credential is immutable.",
+        "c": "A purely local verifier has no visibility of the logout event.",
+        "d": "Logout does not modify a signed claim."
+      },
+      "reason": "A purely local verifier has no visibility of the logout event.",
+      "rubric": [],
+      "topics": [
+        "study-token-revocation"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-document-token-boundary",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "All three checks have different obligations.",
+        "b": "Logging introduces credential exposure.",
+        "c": "The token cannot supply its own trust root.",
+        "d": "Scope does not identify the accepted artifact."
+      },
+      "reason": "All three checks have different obligations.",
+      "rubric": [],
+      "topics": [
+        "study-document-token-boundary"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-document-token-boundary",
+      "correct": [],
+      "feedback": {},
+      "reason": "Describe separate recipient profiles and authenticate only with the configured trust material, exact issuer, applicable time and required claim types. Use a stable subject scoped by issuer. Avoid exposing private fields. Verify both positive/negative audience outcomes and boundaries. Explain refresh revocation separately from residual self-contained access.",
+      "rubric": [
+        "Define purpose, issuer, audience and subject for both consumers.",
+        "Specify exact validation and safe field selection.",
+        "Include independent fixed-time acceptance and denial tests.",
+        "Describe residual access after logout and any state needed for immediate revocation."
+      ],
+      "topics": [
+        "study-document-token-boundary"
+      ]
+    }
+  }
+}

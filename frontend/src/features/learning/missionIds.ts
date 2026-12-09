@@ -112,6 +112,14 @@ export const missionIds = [
   'wire-user-details-snapshot', 'move-authorities-across-context',
   'trace-login-receipt-frames', 'connect-two-request-identity',
   'rewire-problem-responder', 'assemble-correlated-response',
+  'scan-validation-spectrum', 'pin-token-time-boundaries', 'restore-validator-relay',
+  'trace-request-scope-timeline', 'compare-continuity-clocks',
+  'close-resource-server-sockets', 'align-resource-claim-gears',
+  'chart-dispatch-marker', 'repair-filter-ownership-rail',
+  'scan-bearer-envelope', 'rehearse-bearer-holder-exit',
+  'press-compact-signing-input', 'check-issued-claim-lineage',
+  'compare-delivered-key-capability', 'measure-rotation-overlap',
+  'route-token-envelope', 'guard-token-disclosure',
 ] as const
 
 export type MissionId = typeof missionIds[number]

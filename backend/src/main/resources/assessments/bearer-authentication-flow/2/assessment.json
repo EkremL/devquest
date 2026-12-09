@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "bearer-authentication-flow",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Bearer Authentication Flow",
+    "context": "Review a fictional Bearer-only resource server with a stateless request contract and an exact read authority.",
+    "objectives": {
+      "read-bearer-header": "Extract only the supported carrier and classify invalid intake.",
+      "verify-bearer-evidence": "Locate the exact transition from claim to authenticated principal.",
+      "map-bearer-authority": "Map approved scopes and compare a verified caller with and without the required grant.",
+      "join-bearer-context": "Observe context population and controller access as separate events.",
+      "audit-bearer-cleanup": "Prove that errors and a reused thread cannot inherit a prior identity."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "read-bearer-header",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An HTTP trace shows a Bearer value and the configured validation probe never ran. What does the trace establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A credential was presented.",
+          "b": "The issuer authenticated the caller.",
+          "c": "The recipient and scope were checked.",
+          "d": "The request has a trusted principal."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "read-bearer-header",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A service needs the normal Authorization bearer carrier. What is the sound extraction policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Read every possible header and choose the first token-like value",
+          "b": "Read the request body regardless of method",
+          "c": "Use a configured resolver with a documented credential source",
+          "d": "Accept any prefix that resembles an authentication scheme"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "read-bearer-header",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A protected route sees no bearer header and has no other authentication. What should the request represent?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An invalid JWT signature",
+          "b": "An unauthenticated request to challenge",
+          "c": "An authenticated guest with the read scope",
+          "d": "A request that must enter the protected handler"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "read-bearer-header",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The API enables only Bearer authentication and receives a Basic header. What fits the stated model?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Send its contents to the JWT decoder",
+          "b": "Treat the username as the resource subject",
+          "c": "Run audience validation on the header",
+          "d": "Do not treat it as bearer evidence"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "read-bearer-header",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A Bearer scheme arrives without a credential value. Which boundary owns this failure?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Audience validation",
+          "b": "Controller authorization",
+          "c": "The bearer resolver",
+          "d": "User role mapping"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "verify-bearer-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Bearer extraction works, the decoder reads the claims, then integrity fails. Which handoff fits the protected route?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Send the authentication failure response.",
+          "b": "Pass a principal with empty authorities.",
+          "c": "Use the subject from the decoded payload.",
+          "d": "Record the request as a permitted anonymous read."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "verify-bearer-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "After a JWT provider returns an accepted result, what supplies the authenticated identity by default?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An arbitrary request header identifying an account",
+          "b": "The Authorization scheme label",
+          "c": "The verified JWT, usually named by sub",
+          "d": "A newly loaded password verifier"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "map-bearer-authority",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A request has trusted scope ticket:read under the default scope mapping. Which configured authority is the direct match?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "ROLE_ticket:read",
+          "b": "SCOPE_ticket:read",
+          "c": "Bearer_ticket:read",
+          "d": "ticket:read regardless of converter"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "join-bearer-context",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A custom handoff verifies evidence but never places the result in the current context. What regression can this produce?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Every subsequent request gains a session",
+          "b": "Header parsing repeats with a larger scope",
+          "c": "The current context automatically becomes the result by type",
+          "d": "Downstream security cannot see the authenticated result"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "join-bearer-context",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A valid token produces a principal without the required read authority. What should the protected fixture do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Run the controller and then verify the signature",
+          "b": "Stop with authorization denial before the controller",
+          "c": "Send the credential back for refresh",
+          "d": "Replace the authority set with the route's requirements"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "audit-bearer-cleanup",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "One worker observes a previous principal only after a downstream error. An isolated component owns the holder. What corrects the lifetime defect?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Clear the holder in the finally boundary.",
+          "b": "Clear only after receiving the next token.",
+          "c": "Reset the current principal just before the controller.",
+          "d": "Cache the previous decision with the worker."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "audit-bearer-cleanup",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A protected ticket route sometimes sees a stale identity after a downstream exception. The resolver reported no candidate for the next request. Explain how to isolate the cause and prove the repair.",
+        "sample": "Request 1: accepted principal, then handler throws. Worker reused. Request 2: no credential.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-bearer-header",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The carrier precedes verification and identity construction.",
+        "b": "There is no verifier evidence.",
+        "c": "These are independent policy checks.",
+        "d": "No authenticated result has been created."
+      },
+      "reason": "The carrier precedes verification and identity construction.",
+      "rubric": [],
+      "topics": [
+        "study-bearer-header"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-extract-bearer-header",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Ambiguity should not be settled silently.",
+        "b": "The fixture does not support bearer credentials in the body.",
+        "c": "The resolver owns the carrier and error policy.",
+        "d": "A known scheme and valid extraction matter."
+      },
+      "reason": "The resolver owns the carrier and error policy.",
+      "rubric": [],
+      "topics": [
+        "study-extract-bearer-header"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-missing-bearer-header",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "No signature was received.",
+        "b": "Policy can require evidence before handler access.",
+        "c": "Absence grants no scope.",
+        "d": "The protected route requires authentication."
+      },
+      "reason": "Policy can require evidence before handler access.",
+      "rubric": [],
+      "topics": [
+        "study-missing-bearer-header"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-wrong-bearer-scheme",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The credential belongs to a different mechanism.",
+        "b": "The evidence has not been accepted.",
+        "c": "JWT claims are not a header scheme argument.",
+        "d": "A Bearer-only mechanism cannot authenticate Basic evidence."
+      },
+      "reason": "A Bearer-only mechanism cannot authenticate Basic evidence.",
+      "rubric": [],
+      "topics": [
+        "study-wrong-bearer-scheme"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-empty-bearer-value",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "No claims exist to evaluate.",
+        "b": "The request is stopped before the protected controller.",
+        "c": "An empty value cannot become valid verification input.",
+        "d": "Mapping comes after verification."
+      },
+      "reason": "An empty value cannot become valid verification input.",
+      "rubric": [],
+      "topics": [
+        "study-empty-bearer-value"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-validate-bearer-evidence",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Unverified evidence is refused before caller construction.",
+        "b": "An empty grant list does not make an invalid identity trusted.",
+        "c": "The subject is still untrusted.",
+        "d": "The route in this scenario requires authentication."
+      },
+      "reason": "Unverified evidence is refused before caller construction.",
+      "rubric": [],
+      "topics": [
+        "study-validate-bearer-evidence"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-create-bearer-identity",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Unverified headers cannot determine identity.",
+        "b": "The scheme is only the transport.",
+        "c": "The JWT result supplies the default principal and name.",
+        "d": "JWT authentication does not necessarily load passwords."
+      },
+      "reason": "The JWT result supplies the default principal and name.",
+      "rubric": [],
+      "topics": [
+        "study-create-bearer-identity"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-bearer-authority-mapping",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Role and scope prefixes differ.",
+        "b": "The usual JWT converter adds SCOPE_.",
+        "c": "There is no default Bearer prefix.",
+        "d": "The converter changes the authority name."
+      },
+      "reason": "The usual JWT converter adds SCOPE_.",
+      "rubric": [],
+      "topics": [
+        "study-bearer-authority-mapping"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-bearer-context",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Verification alone does not create a session.",
+        "b": "Scope is unrelated to header parsing.",
+        "c": "Handing off a return value is not context population.",
+        "d": "Downstream reads require a populated security context."
+      },
+      "reason": "Downstream reads require a populated security context.",
+      "rubric": [],
+      "topics": [
+        "study-bearer-context"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-bearer-controller",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Verification occurs earlier.",
+        "b": "The request policy denies the verified caller before dispatch.",
+        "c": "The current decision concerns authorization.",
+        "d": "The route requirement does not grant authority."
+      },
+      "reason": "The request policy denies the verified caller before dispatch.",
+      "rubric": [],
+      "topics": [
+        "study-bearer-controller"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-bearer-cleanup",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "All exits must release the request-scoped association.",
+        "b": "A fresh request must not inherit prior state before extraction.",
+        "c": "That would remove the valid current caller before downstream use.",
+        "d": "Workers are reused across unrelated requests."
+      },
+      "reason": "All exits must release the request-scoped association.",
+      "rubric": [],
+      "topics": [
+        "study-bearer-cleanup"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-bearer-cleanup",
+      "correct": [],
+      "feedback": {},
+      "reason": "Trace extraction, integrity and claims checks, conversion, context installation and authorization. Inspect the verified result in request 1, then inspect the worker at request 2 entry. Check normal and exceptional paths against an explicit cleanup owner. Compare no-header, rejected and verified-underprivileged outcomes. Keep raw bearer evidence out of logs.",
+      "rubric": [
+        "Distinguish carrier, verifier, converter and authorization.",
+        "Find the context cleanup owner and trigger normal and exceptional exits.",
+        "Use a second request with no evidence as a negative control.",
+        "Distinguish verification refusal from authorization denial."
+      ],
+      "topics": [
+        "study-bearer-cleanup"
+      ]
+    }
+  }
+}

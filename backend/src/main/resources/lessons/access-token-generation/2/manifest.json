@@ -1,0 +1,176 @@
+{
+  "key": "access-token-generation",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 4 — JWT Authentication",
+    "sessionTitle": "Session 4.3 — Access-Token Generation"
+  },
+  "objectives": {
+    "assemble-access-header": "Inspect the protected header, the trusted signer and the returned artifact.",
+    "build-access-claims": "Derive identity and grant claims from trusted application state.",
+    "bind-access-token-purpose": "Check issuer, audience and authority semantics together.",
+    "project-access-token-response": "Project a narrow DTO and avoid private claims and logging.",
+    "verify-access-issuance": "Design deterministic unit tests and separate cryptographic checks."
+  },
+  "sections": [
+    {
+      "anchor": "assemble-access-header",
+      "title": "Assemble the signing inputs",
+      "objectives": [
+        "assemble-access-header"
+      ]
+    },
+    {
+      "anchor": "build-access-claims",
+      "title": "Build a minimal claims set",
+      "objectives": [
+        "build-access-claims"
+      ]
+    },
+    {
+      "anchor": "bind-access-token-purpose",
+      "title": "Bind the token to its intended service",
+      "objectives": [
+        "bind-access-token-purpose"
+      ]
+    },
+    {
+      "anchor": "project-access-token-response",
+      "title": "Protect the response boundary",
+      "objectives": [
+        "project-access-token-response"
+      ]
+    },
+    {
+      "anchor": "verify-access-issuance",
+      "title": "Verify an issuer release",
+      "objectives": [
+        "verify-access-issuance"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 415,
+      "sourceLabel": "JWT encoder",
+      "passages": [
+        "study-jwt-encoder"
+      ],
+      "objectives": [
+        "assemble-access-header"
+      ]
+    },
+    {
+      "sourceLine": 416,
+      "sourceLabel": "Header construction",
+      "passages": [
+        "study-access-header"
+      ],
+      "objectives": [
+        "assemble-access-header"
+      ]
+    },
+    {
+      "sourceLine": 417,
+      "sourceLabel": "Claim construction",
+      "passages": [
+        "study-access-claims"
+      ],
+      "objectives": [
+        "build-access-claims"
+      ]
+    },
+    {
+      "sourceLine": 418,
+      "sourceLabel": "Subject",
+      "passages": [
+        "study-access-subject"
+      ],
+      "objectives": [
+        "build-access-claims"
+      ]
+    },
+    {
+      "sourceLine": 419,
+      "sourceLabel": "Issued-at time",
+      "passages": [
+        "study-access-issued-at"
+      ],
+      "objectives": [
+        "build-access-claims"
+      ]
+    },
+    {
+      "sourceLine": 420,
+      "sourceLabel": "Expiration time",
+      "passages": [
+        "study-access-expiry"
+      ],
+      "objectives": [
+        "build-access-claims"
+      ]
+    },
+    {
+      "sourceLine": 421,
+      "sourceLabel": "Issuer",
+      "passages": [
+        "study-access-issuer"
+      ],
+      "objectives": [
+        "bind-access-token-purpose"
+      ]
+    },
+    {
+      "sourceLine": 422,
+      "sourceLabel": "Audience",
+      "passages": [
+        "study-access-audience"
+      ],
+      "objectives": [
+        "bind-access-token-purpose"
+      ]
+    },
+    {
+      "sourceLine": 423,
+      "sourceLabel": "Authority claims",
+      "passages": [
+        "study-access-authorities"
+      ],
+      "objectives": [
+        "bind-access-token-purpose"
+      ]
+    },
+    {
+      "sourceLine": 424,
+      "sourceLabel": "Token response DTO",
+      "passages": [
+        "study-access-response"
+      ],
+      "objectives": [
+        "project-access-token-response"
+      ]
+    },
+    {
+      "sourceLine": 425,
+      "sourceLabel": "Avoiding excessive claims",
+      "passages": [
+        "study-access-minimal"
+      ],
+      "objectives": [
+        "project-access-token-response"
+      ]
+    },
+    {
+      "sourceLine": 426,
+      "sourceLabel": "Unit testing token generation",
+      "passages": [
+        "study-access-tests"
+      ],
+      "objectives": [
+        "verify-access-issuance"
+      ]
+    }
+  ]
+}

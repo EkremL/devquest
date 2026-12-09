@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "spring-resource-server-approach",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Spring Resource Server Approach",
+    "context": "Review a fictional Spring Boot 4.1 Servlet resource server with one trusted issuer and an exact support scope.",
+    "objectives": {
+      "wire-resource-chain": "Connect the starter, decoder and built-in bearer chain.",
+      "convert-resource-authorities": "Relate a JWT authentication converter to exact authority checks.",
+      "audit-resource-rejections": "Contrast authentication failure and verified denial while preserving validators.",
+      "compare-resource-ownership": "Review the maintenance and test burden of custom filter ownership.",
+      "ship-resource-defaults": "Select defensible defaults and remove redundant security behavior."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "wire-resource-chain",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A team adds the JWT resource-server starter to a service that only receives tokens. Which capability belongs to that dependency?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Registering clients and minting access tokens.",
+          "b": "Receiving and validating bearer credentials.",
+          "c": "Persisting refresh-family records.",
+          "d": "Replacing all endpoint authorization rules."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "wire-resource-chain",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which component verifies a JWT using trusted keys and checks its profile?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The configured JwtDecoder",
+          "b": "The authority converter",
+          "c": "The route matcher",
+          "d": "The response DTO"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "wire-resource-chain",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The protected API receives a request with no bearer credentials. Where should its minimum decision happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A controller that reparses the header",
+          "b": "The encoder",
+          "c": "A database schema constraint",
+          "d": "The selected chain’s route policy"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "convert-resource-authorities",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "When should a JwtAuthenticationConverter map a caller's authorities?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "While parsing the raw Authorization header",
+          "b": "Before any signature test",
+          "c": "After the decoder accepted the JWT",
+          "d": "After matching the requested route, regardless of evidence"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "convert-resource-authorities",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verified token supplies ticket:read in scope. The converter is switched to permissions with prefix PERM_, using the same grant value. Which new exact rule matches?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "PERM_ticket:read",
+          "b": "SCOPE_ticket:read",
+          "c": "ROLE_ticket:read",
+          "d": "ticket:read"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "audit-resource-rejections",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verified JWT caller lacks a route grant. Which case belongs in the expected wire contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "401 solely because any permission is missing",
+          "b": "200 while recording a denied event",
+          "c": "403 from the access-denied boundary",
+          "d": "500 to avoid showing scope details"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "audit-resource-rejections",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A service replaces its validator with an audience predicate. How should it preserve issuer and time behavior?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use a longer expiry to compensate",
+          "b": "Disable issuer verification on internal routes",
+          "c": "Move all JWT checks into the controller",
+          "d": "Add audience to issuer and time checks"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "compare-resource-ownership",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The normal JWT mechanism supports the desired carrier and policy. Which choice limits new production ownership?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add a custom filter in addition to the bearer filter",
+          "b": "Configure the built-in mechanism",
+          "c": "Rewrite failure handling in every controller",
+          "d": "Decode the claims manually before opening the filter chain"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "ship-resource-defaults",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Which test set gives the strongest evidence before enabling rotation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only successful requests with one fixture key",
+          "b": "A test that only constructs an Authority object",
+          "c": "Current and overlapping keys, unknown key failure and issuer outage behavior",
+          "d": "A test that logs tokens for later comparison"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "ship-resource-defaults",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A second filter parses the same JWT to compute one custom grant. What should a reviewer prefer?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Convert the trusted, decoded claim",
+          "b": "Allow both to authenticate if the headers match",
+          "c": "Tell controllers to choose the first result",
+          "d": "Use the raw payload when the converter fails"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "wire-resource-chain",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A valid token never reaches the decoder. An earlier chain matches the route and lacks bearer authentication. Where should the review start?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The issuer clock’s epoch units.",
+          "b": "The decoded scope-to-authority mapping.",
+          "c": "The expired-key cache entry for the later chain.",
+          "d": "The first matching security-chain selection."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "ship-resource-defaults",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A custom bearer filter and a built-in resource-server chain both exist in a migration candidate. The first matching chain never calls the decoder. A converter change also breaks an exact authority rule. Plan the migration and explain how to prove each repair independently.",
+        "sample": "Observed: selected chain omitted bearer · expected claim permissions · old match SCOPE_ticket:read",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-resource-starter",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Issuance belongs to a separately configured authority.",
+        "b": "The receiver support integrates bearer authentication.",
+        "c": "Refresh lifecycle storage is an independent system.",
+        "d": "The application still configures resource rules."
+      },
+      "reason": "The receiver support integrates bearer authentication.",
+      "rubric": [],
+      "topics": [
+        "study-resource-starter"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-resource-decoder",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The decoder owns cryptographic and claim checks.",
+        "b": "It consumes a verified JWT.",
+        "c": "Routing does not prove identity.",
+        "d": "Responses do not verify evidence."
+      },
+      "reason": "The decoder owns cryptographic and claim checks.",
+      "rubric": [],
+      "topics": [
+        "study-resource-decoder"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-resource-bearer-chain",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The controller need not be reached.",
+        "b": "The encoder issues artifacts.",
+        "c": "Storage invariants do not authenticate.",
+        "d": "The route policy can require evidence in the chain."
+      },
+      "reason": "The route policy can require evidence in the chain.",
+      "rubric": [],
+      "topics": [
+        "study-resource-bearer-chain"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-resource-converter",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The input is still untrusted.",
+        "b": "Mapping needs verified claims.",
+        "c": "The converter receives a verified JWT.",
+        "d": "Routing is not authentication."
+      },
+      "reason": "The converter receives a verified JWT.",
+      "rubric": [],
+      "topics": [
+        "study-resource-converter"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-resource-authority",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The configured prefix defines the emitted authority.",
+        "b": "That is the previous vocabulary.",
+        "c": "Role prefix selection is not shown here.",
+        "d": "This converter still adds a prefix."
+      },
+      "reason": "The configured prefix defines the emitted authority.",
+      "rubric": [],
+      "topics": [
+        "study-resource-authority"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-resource-errors",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The identity has already been accepted.",
+        "b": "The route must stay protected.",
+        "c": "A verified caller failed authorization.",
+        "d": "A denied request is an expected outcome."
+      },
+      "reason": "A verified caller failed authorization.",
+      "rubric": [],
+      "topics": [
+        "study-resource-errors"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-resource-validators",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A different expiry does not restore lost checks.",
+        "b": "Internal routing does not establish issuer trust.",
+        "c": "Keep verification in the security boundary.",
+        "d": "All required conditions still apply."
+      },
+      "reason": "All required conditions still apply.",
+      "rubric": [],
+      "topics": [
+        "study-resource-validators"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-resource-comparison",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Two auth owners can conflict.",
+        "b": "Extend the relevant configured boundary.",
+        "c": "Controller logic cannot cover the whole chain.",
+        "d": "Unverified claims remain untrusted."
+      },
+      "reason": "Extend the relevant configured boundary.",
+      "rubric": [],
+      "topics": [
+        "study-resource-comparison"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-resource-defaults",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "It misses rotation and negative cases.",
+        "b": "Mapping is distinct from key lifecycle.",
+        "c": "It verifies continuity and trusted boundaries.",
+        "d": "Bearer logging introduces exposure."
+      },
+      "reason": "It verifies continuity and trusted boundaries.",
+      "rubric": [],
+      "topics": [
+        "study-resource-defaults"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-resource-reuse",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "One authenticated result produces trusted mapped grants.",
+        "b": "Parallel owners multiply failure paths.",
+        "c": "Ownership must be clear in configuration.",
+        "d": "Unverified payload is not trustworthy."
+      },
+      "reason": "One authenticated result produces trusted mapped grants.",
+      "rubric": [],
+      "topics": [
+        "study-resource-reuse"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-resource-bearer-chain",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The decoder has not reached timestamp checks.",
+        "b": "Conversion comes after authentication.",
+        "c": "The later chain did not process the request.",
+        "d": "Only the selected chain supplies the request’s mechanism."
+      },
+      "reason": "Only the selected chain supplies the request’s mechanism.",
+      "rubric": [],
+      "topics": [
+        "study-resource-bearer-chain"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-resource-reuse",
+      "correct": [],
+      "feedback": {},
+      "reason": "Verify the first matching chain and select one mechanism. Configure trusted decoder material, issuer, time and application validators. Map accepted claims with a converter whose output matches the authorization rule. Test missing evidence, invalid credentials, a verified caller without the exact authority and an authorized control. Verify safe response headers and no duplicate authentication.",
+      "rubric": [
+        "Explain first-chain selection and establish one bearer owner.",
+        "Protect configured decoder trust and existing validators.",
+        "Connect the verified claim to an exact route authority.",
+        "Separate authentication refusal from authorized and denied controls."
+      ],
+      "topics": [
+        "study-resource-reuse"
+      ]
+    }
+  }
+}

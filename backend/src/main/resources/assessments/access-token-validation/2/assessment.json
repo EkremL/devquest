@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "access-token-validation",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Access-Token Validation",
+    "context": "Review a fictional protected support API that verifies signed JWTs under configured issuer trust and explicit recipient and claims policy.",
+    "objectives": {
+      "trace-access-decoder": "Separate compact parsing, trusted key verification and claims policy.",
+      "evaluate-access-time": "Make the expiry and not-before rules observable at precise boundaries.",
+      "evaluate-access-profile": "Validate issuer, audience membership and required claim schema.",
+      "triage-access-validation": "Classify failures internally while preserving a safe public bearer contract.",
+      "compose-access-validation": "Keep the default checks and add required application rules."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "trace-access-decoder",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A teammate exports the decoded JSON from an incident capture. The verifier was never called. Which conclusion is supported?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The issuer key authenticated the content.",
+          "b": "The token matches the protected service.",
+          "c": "The payload was readable.",
+          "d": "The scopes can be mapped to this caller."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "trace-access-decoder",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Support accepts one issuer. Two trusted issuers can use the same visible key label. Where should verification key selection start?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The configured issuer trust.",
+          "b": "The receiving endpoint’s route name.",
+          "c": "The unverified issuer from the payload.",
+          "d": "The matching key label across all tenants."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "evaluate-access-time",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Billing and Support verify signatures under the same issuer. A billing-only specimen carries a good signature. What must Support do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Admit it with empty authorities.",
+          "b": "Admit it if its subject exists locally.",
+          "c": "Use Billing’s recipient policy for this request.",
+          "d": "Refuse it under its audience policy."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "evaluate-access-time",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A profile declares zero tolerance and exclusive expiry. The verifier reads 160 s and the token expires at 160 s. What happens?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The token is accepted for that second.",
+          "b": "The time policy rejects it.",
+          "c": "The decoder uses issue time for precedence.",
+          "d": "Whether it passes depends on subject presence."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "evaluate-access-profile",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The signature validates under a key associated with the configured issuer, but the payload has a different iss. What does policy require?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Rewrite iss before mapping the user",
+          "b": "Reject the issuer mismatch",
+          "c": "Use the token's iss as the new provider origin",
+          "d": "Accept whenever the expected audience is present"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "evaluate-access-profile",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A normalized aud contains support-api and audit-api. The support profile requires membership of support-api and allows additional audiences. What follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reject because audience is not a string",
+          "b": "Require the subject to equal support-api",
+          "c": "Treat both values as authorities",
+          "d": "Audience passes; other checks still run"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "evaluate-access-profile",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A claim projection requires a nonblank subject. The confirmed carrier omits that field. Which change preserves the receiving contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reject before claim-to-authority mapping.",
+          "b": "Map an anonymous subject and keep its scopes.",
+          "c": "Use issuer as a substitute subject.",
+          "d": "Use the first audience item as the identity."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "triage-access-validation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Compact parsing cannot produce a token. What diagnostic is appropriate for operators?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Store the original bearer string in the event",
+          "b": "Keep the full request body for retries",
+          "c": "Log the parse category and correlation ID",
+          "d": "Expose parser text in the HTTP response"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "triage-access-validation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The parser succeeds and the configured integrity check fails. Which evidence should reach the authorization decision?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The scopes if the parser recognized them.",
+          "b": "Only the unverified subject and expiry.",
+          "c": "A restricted grant set based on header type.",
+          "d": "No authenticated claims from this token."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "triage-access-validation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An access token expired, but its key was found. What is the correct recovery boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The resource API silently moves exp forward",
+          "b": "The verifier removes skew checks",
+          "c": "Obtain fresh access through the authorized flow",
+          "d": "The API issues a fresh token using its public verification key"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "triage-access-validation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "After adding an audience rule, an expired Support token passes an internal smoke test. Which fix should the release review require?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Compose the defaults, issuer and extra rules.",
+          "b": "Validate audience after authority conversion.",
+          "c": "Leave the audience rule and reset server time.",
+          "d": "Select the default validator only during testing."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "compose-access-validation",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A fixed support control passes before deployment. After a validator change, expired and wrong-issuer fixtures pass, a billing-only fixture is rejected, and the API exposes a parser exception. Describe and test the repair.",
+        "sample": "Observed: Support control accepted · Expired Support accepted · Other issuer accepted · Billing rejected",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-jwt-decoder",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Key verification still needs its own evidence.",
+        "b": "The audience policy has not run.",
+        "c": "Decoding only translates the received representation.",
+        "d": "Mapping requires a validated identity."
+      },
+      "reason": "Decoding only translates the received representation.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-decoder"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-access-signature",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Scope key selection to a locally configured trust relationship.",
+        "b": "A route may choose a policy but its name does not identify trusted key material.",
+        "c": "Received claims do not configure their own trust.",
+        "d": "Key labels are scoped identifiers and can collide."
+      },
+      "reason": "Scope key selection to a locally configured trust relationship.",
+      "rubric": [],
+      "topics": [
+        "study-access-signature"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-validate-expiry",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Empty authorities do not turn a wrong-recipient token into valid authentication.",
+        "b": "A local account does not extend token audience.",
+        "c": "The verifier enforces its own service identity.",
+        "d": "Integrity cannot satisfy a separate audience rule."
+      },
+      "reason": "Integrity cannot satisfy a separate audience rule.",
+      "rubric": [],
+      "topics": [
+        "study-validate-expiry"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-validate-not-before",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "This exercise chooses an exclusive upper bound.",
+        "b": "The explicit window uses now < exp.",
+        "c": "Issue time does not move the expiry boundary.",
+        "d": "Expiry applies independently of subject shape."
+      },
+      "reason": "The explicit window uses now < exp.",
+      "rubric": [],
+      "topics": [
+        "study-validate-not-before"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-validate-issuer",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Verification does not authorize rewriting claims.",
+        "b": "The configured identity remains a separate check.",
+        "c": "Token data cannot expand configured trust.",
+        "d": "Audience cannot repair a different issuer."
+      },
+      "reason": "The configured identity remains a separate check.",
+      "rubric": [],
+      "topics": [
+        "study-validate-issuer"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-validate-audience",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "An array is a valid representation under this profile.",
+        "b": "Subject describes identity.",
+        "c": "Audience names recipients.",
+        "d": "The intended resource is included."
+      },
+      "reason": "The intended resource is included.",
+      "rubric": [],
+      "topics": [
+        "study-validate-audience"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-validate-required",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A required principal field needs validation before downstream projection.",
+        "b": "The scopes have no accepted subject in this profile.",
+        "c": "Issuer and subject serve different roles.",
+        "d": "Audience identifies recipients rather than the principal."
+      },
+      "reason": "A required principal field needs validation before downstream projection.",
+      "rubric": [],
+      "topics": [
+        "study-validate-required"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-reject-malformed",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Bearer strings are credentials.",
+        "b": "Collecting raw requests expands exposure.",
+        "c": "Useful diagnosis can be correlated without raw input.",
+        "d": "Parser details stay internal."
+      },
+      "reason": "Useful diagnosis can be correlated without raw input.",
+      "rubric": [],
+      "topics": [
+        "study-reject-malformed"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-reject-signature",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Parsing the shape supplies no trusted grants.",
+        "b": "These are still assertions from the received token.",
+        "c": "A token type cannot establish verified authority.",
+        "d": "Integrity failure ends the trust path."
+      },
+      "reason": "Integrity failure ends the trust path.",
+      "rubric": [],
+      "topics": [
+        "study-reject-signature"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-reject-expired",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Claim validation still applies.",
+        "b": "Weakening clock checks is not credential renewal.",
+        "c": "Only authorized issuance can supply fresh credentials.",
+        "d": "The resource verifier does not own signing authority."
+      },
+      "reason": "Only authorized issuance can supply fresh credentials.",
+      "rubric": [],
+      "topics": [
+        "study-reject-expired"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-safe-access-errors",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Keep timestamp and issuer rules when installing application validators.",
+        "b": "Conversion still depends on a validated token.",
+        "c": "Changing the clock does not restore missing policy.",
+        "d": "Tests should exercise the configuration that runs."
+      },
+      "reason": "Keep timestamp and issuer rules when installing application validators.",
+      "rubric": [],
+      "topics": [
+        "study-safe-access-errors"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-validator-composition",
+      "correct": [],
+      "feedback": {},
+      "reason": "Retain configured integrity checks. Restore the composed defaults and issuer policy, then require the intended audience and usable subject. Reproduce exact expiry and nbf bounds with the declared clock. Run the valid control, malformed compact input, integrity failure, wrong issuer, wrong audience, missing subject and expired cases. Map invalid provided bearer evidence to the configured bounded challenge; keep limited internal categories separately.",
+      "rubric": [
+        "Infer which policy disappeared and identify its owner.",
+        "Separate cryptographic evidence from validation and mapping.",
+        "Test one permitted control and independent negative cases under a fixed clock.",
+        "Preserve the public challenge and restricted diagnostic trail."
+      ],
+      "topics": [
+        "study-validator-composition"
+      ]
+    }
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "stateless-session-management",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Stateless Session Management",
+    "context": "Review fictional stateless resource endpoints and an issuer that stores refresh grant state.",
+    "objectives": {
+      "measure-stateless-requests": "Distinguish session policy from request-scoped authentication.",
+      "separate-storage-from-session": "Identify independent sources of user and business state.",
+      "compare-logout-and-refresh": "Compare independent access-token and refresh-token outcomes.",
+      "choose-revocation-policy": "Balance early denial, dependency failure and operational guarantees.",
+      "test-state-freshness": "Reconcile cached eligibility and revocation with the stated freshness contract."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "measure-stateless-requests",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A Console API sets STATELESS. Product asks whether ticket rows may still be read from PostgreSQL. What does this configuration constrain?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Loading the security context from HttpSession.",
+          "b": "Loading a tenant relationship from PostgreSQL.",
+          "c": "Keeping refresh-grant state at the issuer.",
+          "d": "Request-local authentication identity."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "measure-stateless-requests",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The first stateless request succeeded. The next protected request carries no evidence. What should the next request assume?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The earlier caller remains authenticated",
+          "b": "The controller can reconstruct the old subject from its URL",
+          "c": "Require this request’s own evidence",
+          "d": "The last token is automatically cached in the session"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "measure-stateless-requests",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A verified caller is visible to authorization during a stateless call. Is this a contradiction?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Yes, stateless requests cannot have context",
+          "b": "No. The verified result is request-scoped.",
+          "c": "Yes, any Authentication requires a session",
+          "d": "No, it proves the context is globally shared"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "separate-storage-from-session",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Can an authenticated stateless endpoint read the current account eligibility from the database?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only if it first stores the identity in a session",
+          "b": "Only after controller access is already granted",
+          "c": "Never, because reading creates a security session",
+          "d": "Yes. Account lookup is independent."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "compare-logout-and-refresh",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The issuer cancels a renewal grant at 10:00. The recipient checks a self-contained credential locally until 10:03. What does the cancellation prove?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Every recipient withdrew its existing access credential at 10:00.",
+          "b": "The local JWT expiration claim changed at 10:00.",
+          "c": "This issuer grant no longer allows renewal.",
+          "d": "The existing access credential is newly invalid in transport."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "compare-logout-and-refresh",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A browser logs out and the issuer revokes refresh. A different holder has an access token still accepted by purely local checks. What should the contract say?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Local checks can accept it until expiry",
+          "b": "The locally verified access credential is immediately revoked",
+          "c": "Key discovery always detects logout",
+          "d": "The token automatically becomes a refresh credential"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "choose-revocation-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The service promises immediate denial after revocation. Which design can enforce that promise in the stated model?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Shorten token life and describe the result as instantaneous",
+          "b": "Require a live revocation decision",
+          "c": "Trust a remembered positive result without invalidation",
+          "d": "Keep the old key indefinitely and rely on local decoding"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "test-state-freshness",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An account is disabled after a cache hit. What does a ten-minute TTL alone guarantee?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Instant status propagation",
+          "b": "That every replica has current status",
+          "c": "A bound on reuse of that cached entry",
+          "d": "That existing tokens are revoked"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "measure-stateless-requests",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "What distinction matters when comparing NEVER and STATELESS?",
+        "sample": "http.sessionManagement(session -> session.sessionCreationPolicy(policy));",
+        "language": "java",
+        "choices": {
+          "a": "Only NEVER may reuse a session context",
+          "b": "Both force all stores to be transient",
+          "c": "STATELESS always creates an empty session",
+          "d": "NEVER disables request-scoped Authentication"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "test-state-freshness",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An authorization-only outcome is permitted to remain stale for two minutes. Which engineering check gives the strongest evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only assert that a cached lookup is fast",
+          "b": "Review the Auth header syntax",
+          "c": "Set a longer TTL in every service",
+          "d": "Measure disable and stale-source outcomes"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "choose-revocation-policy",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A cancellation arrives at the issuer at t=1. The resource uses a cached eligibility result until t=4. The token expires at t=8; all other checks pass. The resource refreshes a stale cache from the live source and withholds operations if it is unavailable. What happens on a probe exactly at t=4 when the live source is down?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The resource permits access until t=8 regardless of eligibility.",
+          "b": "The operation is withheld because fresh evidence is required.",
+          "c": "The expired cache proves that the issuer permitted the current request.",
+          "d": "The issuer cancellation automatically edits the access token expiry to t=4."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "test-state-freshness",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "An API has a strict two-minute user-disable guarantee on sensitive operations. Access tokens last ten minutes; the development team proposes a five-minute eligibility cache and a default allow on dependency outage. Recommend an independent access, renewal and authorization policy with verifiable boundary cases.",
+        "sample": "Eligibility cache: 5 min · access validity: 10 min · sensitive decision: disable effective within 2 min",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-stateless-policy",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Spring Security does not create or use an HTTP session to obtain the context under this policy.",
+        "b": "Business or authorization records can still be queried.",
+        "c": "Issuer state belongs to a separate responsibility.",
+        "d": "Successful authentication can establish a request-local context."
+      },
+      "reason": "Spring Security does not create or use an HTTP session to obtain the context under this policy.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-policy"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-stateless-request-auth",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "No security session restores the caller in this model.",
+        "b": "A path does not prove identity.",
+        "c": "Each request independently establishes proof.",
+        "d": "No token is implicitly restored."
+      },
+      "reason": "Each request independently establishes proof.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-request-auth"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-stateless-context",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Authentication can be request-scoped.",
+        "b": "The current request can carry a trusted identity.",
+        "c": "Sessions are not required for the current call.",
+        "d": "Sharing across requests is unsafe."
+      },
+      "reason": "The current request can carry a trusted identity.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-context"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-stateless-database",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "No session is required for a lookup.",
+        "b": "Eligibility may be needed before access.",
+        "c": "Persistence and authentication continuity are separate.",
+        "d": "The database can enforce fresh application policy."
+      },
+      "reason": "The database can enforce fresh application policy.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-database"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-stateless-refresh",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That requires a resource-side policy with enough current evidence.",
+        "b": "The signed credential remains unchanged.",
+        "c": "Cancellation changes the independent renewal lifecycle.",
+        "d": "The transport is independent of grant cancellation."
+      },
+      "reason": "Cancellation changes the independent renewal lifecycle.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-refresh"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-stateless-logout",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Existing access may survive refresh revocation.",
+        "b": "No revocation event reaches a purely local check.",
+        "c": "Key discovery is separate from individual logout.",
+        "d": "Credential purposes are distinct."
+      },
+      "reason": "Existing access may survive refresh revocation.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-logout"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-stateless-revocation",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A shorter lifetime still has a window.",
+        "b": "Denial requires a current available check or a fail-closed policy.",
+        "c": "A remembered result can be stale.",
+        "d": "Local integrity cannot identify individual revocation."
+      },
+      "reason": "Denial requires a current available check or a fail-closed policy.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-revocation"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-stateless-cache",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "TTL is not immediate invalidation.",
+        "b": "Replicas have separate freshness behavior.",
+        "c": "A cached value can remain until its time to live expires.",
+        "d": "A cache record does not revoke a signed token."
+      },
+      "reason": "A cached value can remain until its time to live expires.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-cache"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-stateless-policy",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The policies differ in whether an existing session can be used.",
+        "b": "The setting concerns security sessions.",
+        "c": "A stateless security context is not restored from a session.",
+        "d": "Current-request identity may still be available."
+      },
+      "reason": "The policies differ in whether an existing session can be used.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-policy"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-stateless-cache",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Speed does not establish freshness.",
+        "b": "Syntax is unrelated to propagation.",
+        "c": "Longer TTLs increase the stale window.",
+        "d": "Test both the deadline and source freshness."
+      },
+      "reason": "Test both the deadline and source freshness.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-cache"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-stateless-revocation",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "This policy requires eligibility in addition to token validity.",
+        "b": "The configured freshness boundary requires a lookup, and the stated outage policy withholds the operation.",
+        "c": "The entry is no longer acceptable evidence at this boundary.",
+        "d": "The independent signed expiration claim is unchanged."
+      },
+      "reason": "The configured freshness boundary requires a lookup, and the stated outage policy withholds the operation.",
+      "rubric": [],
+      "topics": [
+        "study-stateless-revocation"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-stateless-cache",
+      "correct": [],
+      "feedback": {},
+      "reason": "Separate request authentication, issuer renewal, and resource-side eligibility. The proposed cache can exceed the disable guarantee and default allow can violate it during outages. Limit freshness including propagation delays, and withhold sensitive operations if fresh evidence cannot be obtained. Test already-issued access after disable, the exact cache and expiration boundaries, outage handling, renewal cancellation and request-context cleanup.",
+      "rubric": [
+        "Identify the three different lifetimes and their authoritative owners.",
+        "Account for cache age, propagation and the two-minute guarantee.",
+        "Specify what a sensitive operation does during dependency failure.",
+        "Propose exact-boundary, already-issued access and renewal control tests."
+      ],
+      "topics": [
+        "study-stateless-cache"
+      ]
+    }
+  }
+}

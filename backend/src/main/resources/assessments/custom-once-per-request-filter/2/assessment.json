@@ -1,0 +1,398 @@
+{
+  "paper": {
+    "key": "custom-once-per-request-filter",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Custom `OncePerRequestFilter`",
+    "context": "Review a fictional servlet security chain with one explicit bearer authentication owner and no live credentials.",
+    "objectives": {
+      "inspect-filter-dispatch": "Reason about once-per-dispatch behavior and exact public routing.",
+      "prepare-filter-evidence": "Trace extraction, validation and optional account projection.",
+      "handoff-filter-context": "Build Authentication and preserve request-level ownership.",
+      "place-filter-and-failure": "Keep the authentication transition before authorization and use safe failure handling.",
+      "review-custom-filter": "Compare the extension burden with established resource-server support."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "inspect-filter-dispatch",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A filter body is already running when the same registered instance is re-entered on the same request. What determines whether its body repeats in the covered dispatch?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The lifecycle of the authentication token.",
+          "b": "The number of servlet threads allocated.",
+          "c": "The per-request already-filtered marker.",
+          "d": "Whether the current URL has a public authorization rule."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "inspect-filter-dispatch",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The filter opts in to ASYNC, but the container mapping excludes ASYNC. Which observation fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The async hook causes the servlet mapping to expand.",
+          "b": "It enters because REQUEST already ran.",
+          "c": "The earlier request marker triggers it again.",
+          "d": "The continuation never reaches the filter."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "inspect-filter-dispatch",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A public route uses permitAll. What still needs review if it should skip the custom authentication filter?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The filter’s matcher and selected chain",
+          "b": "Only the final controller status code",
+          "c": "Whether the filter returned a signature",
+          "d": "Whether token expiry is set to zero"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "prepare-filter-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What should the custom filter rely on to read a standard bearer credential?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Every header containing the text Bearer",
+          "b": "The configured bearer resolver",
+          "c": "An unvalidated client's account field",
+          "d": "The configured audience value"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "prepare-filter-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The resolver supplies a candidate. When may the filter use its subject as verified identity?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Once the header parses",
+          "b": "After the controller accepts the route",
+          "c": "After the subject matches a public display name",
+          "d": "After verification and claim validation"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "prepare-filter-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The API requires current account status in addition to token checks. When should lookup run?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Before inspecting the carrier",
+          "b": "On a raw subject copied from the decoded input",
+          "c": "After verification, using the proven identity",
+          "d": "Only after committing a 200 response"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "handoff-filter-context",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which input should form an authenticated result?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The verified result and approved grants",
+          "b": "Every caller-declared authority",
+          "c": "A matching URL and a plausible username",
+          "d": "A decoded claim set alone"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "handoff-filter-context",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Where should a request-scoped verified Authentication be available?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "In a static global map",
+          "b": "In the context before authorization",
+          "c": "Only in a raw request log",
+          "d": "Automatically in every HTTP session"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "handoff-filter-context",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A rejection handler has written an authentication failure response. What should the filter do next?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Continue to the protected controller once",
+          "b": "Call the same failure handler a second time",
+          "c": "Start the filter chain again to clear state",
+          "d": "Return without continuing the chain"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "handoff-filter-context",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The trace shows one independently marked container filter and another security-chain filter authenticating the same request. Which change matches the intended deployment?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Remove the unintended registration.",
+          "b": "Rely on once guarantees to deduplicate independent markers.",
+          "c": "Mark the route permitAll to stop both filters.",
+          "d": "Store a durable flag on the user account."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "place-filter-and-failure",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Your custom filter rejects before ExceptionTranslationFilter has entered. Which failure owner needs explicit wiring?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A random controller advice",
+          "b": "The denied controller",
+          "c": "The custom filter's configured failure handler or entry point",
+          "d": "Only an asynchronous log sink"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "review-custom-filter",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A bespoke bearer component runs after authorization and appears in both servlet and security wiring. An ERROR dispatch is also part of this deployment. Describe how to repair ownership and test the boundaries.",
+        "sample": "Observed: two independent markers · authorization ran before verifier · invalid evidence wrote a response",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-once-filter-purpose",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Authentication is a separate concern.",
+        "b": "Thread count does not replace the request attribute.",
+        "c": "The marker prevents repeated body execution in that re-entry case.",
+        "d": "Authorization policy does not establish the marker."
+      },
+      "reason": "The marker prevents repeated body execution in that re-entry case.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-purpose"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-once-filter-guarantees",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A Spring hook does not rewrite servlet registration.",
+        "b": "Different dispatches have separate routing.",
+        "c": "The marker prevents duplicated body execution during its lifetime.",
+        "d": "Both container delivery and hook eligibility must hold."
+      },
+      "reason": "Both container delivery and hook eligibility must hold.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-guarantees"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-once-filter-skip",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Authorization and filter selection are distinct.",
+        "b": "A successful status does not show whether the filter ran.",
+        "c": "A filter does not return a signature.",
+        "d": "Expiry does not configure public routing."
+      },
+      "reason": "Authorization and filter selection are distinct.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-skip"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-once-filter-extract",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Substring searches create ambiguity.",
+        "b": "Delegation gives documented extraction semantics.",
+        "c": "Account identity is not a credential carrier.",
+        "d": "Audience belongs to claims policy."
+      },
+      "reason": "Delegation gives documented extraction semantics.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-extract"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-once-filter-validate",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Parsing does not establish proof.",
+        "b": "The protected route should see an existing decision.",
+        "c": "Display text is untrusted.",
+        "d": "Trust follows verification and policy."
+      },
+      "reason": "Trust follows verification and policy.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-validate"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-once-filter-user",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "No evidence has been extracted yet.",
+        "b": "The raw subject is not verified.",
+        "c": "This ensures the lookup key comes from accepted evidence.",
+        "d": "Eligibility must be known before success."
+      },
+      "reason": "This ensures the lookup key comes from accepted evidence.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-user"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-once-filter-authentication",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Trusted verification and mapping supply the result.",
+        "b": "The client does not own authorities.",
+        "c": "A route and name are not proof.",
+        "d": "Decoding is not validation."
+      },
+      "reason": "Trusted verification and mapping supply the result.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-authentication"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-once-filter-context",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Global state can cross requests.",
+        "b": "The context is the downstream handoff.",
+        "c": "Logs cannot establish identity.",
+        "d": "Persistence is an explicit policy."
+      },
+      "reason": "The context is the downstream handoff.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-context"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-once-filter-chain",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A failed request must not reach the target handler.",
+        "b": "One owner handles the failure.",
+        "c": "Lifecycle cleanup is not another dispatch.",
+        "d": "The rejection completes this path."
+      },
+      "reason": "The rejection completes this path.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-chain"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-once-filter-double",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Use one deliberate mechanism with one lifecycle owner.",
+        "b": "Separate registrations can maintain separate markers.",
+        "c": "permitAll is an authorization decision.",
+        "d": "A database flag does not resolve per-request registration."
+      },
+      "reason": "Use one deliberate mechanism with one lifecycle owner.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-double"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-once-filter-failure",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "MVC may never execute.",
+        "b": "Authorization may not be reached.",
+        "c": "The filter explicitly delegates the early failure.",
+        "d": "Logs do not produce the challenge."
+      },
+      "reason": "The filter explicitly delegates the early failure.",
+      "rubric": [],
+      "topics": [
+        "study-once-filter-failure"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-once-filter-risk",
+      "correct": [],
+      "feedback": {},
+      "reason": "Choose one intended registration and place it after context setup before authorization. Declare container dispatcher mapping and hook participation. Use controlled extraction and trusted verification; only accepted evidence enters the holder. A rejection handler is terminal. Test exact public skips, a near miss, nested re-entry, declared async/error behavior and both handler exits.",
+      "rubric": [
+        "State one registration and the relevant ordering boundary.",
+        "Separate dispatcher mapping, filter hook and request marker.",
+        "Identify who owns failure and continuation.",
+        "Use positive and negative controls for holder lifetime and route behavior."
+      ],
+      "topics": [
+        "study-once-filter-risk",
+        "study-once-filter-order"
+      ]
+    }
+  }
+}

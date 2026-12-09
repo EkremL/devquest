@@ -1,0 +1,156 @@
+{
+  "key": "spring-resource-server-approach",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 4 — JWT Authentication",
+    "sessionTitle": "Session 4.7 — Spring Resource Server Approach"
+  },
+  "objectives": {
+    "wire-resource-chain": "Connect the starter, decoder and built-in bearer chain.",
+    "convert-resource-authorities": "Relate a JWT authentication converter to exact authority checks.",
+    "audit-resource-rejections": "Contrast authentication failure and verified denial while preserving validators.",
+    "compare-resource-ownership": "Review the maintenance and test burden of custom filter ownership.",
+    "ship-resource-defaults": "Select defensible defaults and remove redundant security behavior."
+  },
+  "sections": [
+    {
+      "anchor": "wire-resource-chain",
+      "title": "Wire a JWT resource server",
+      "objectives": [
+        "wire-resource-chain"
+      ]
+    },
+    {
+      "anchor": "convert-resource-authorities",
+      "title": "Translate verified grants",
+      "objectives": [
+        "convert-resource-authorities"
+      ]
+    },
+    {
+      "anchor": "audit-resource-rejections",
+      "title": "Test the wire contract",
+      "objectives": [
+        "audit-resource-rejections"
+      ]
+    },
+    {
+      "anchor": "compare-resource-ownership",
+      "title": "Compare who owns every transition",
+      "objectives": [
+        "compare-resource-ownership"
+      ]
+    },
+    {
+      "anchor": "ship-resource-defaults",
+      "title": "Approve this resource server",
+      "objectives": [
+        "ship-resource-defaults"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 475,
+      "sourceLabel": "OAuth2 Resource Server starter",
+      "passages": [
+        "study-resource-starter"
+      ],
+      "objectives": [
+        "wire-resource-chain"
+      ]
+    },
+    {
+      "sourceLine": 476,
+      "sourceLabel": "`JwtDecoder`",
+      "passages": [
+        "study-resource-decoder"
+      ],
+      "objectives": [
+        "wire-resource-chain"
+      ]
+    },
+    {
+      "sourceLine": 477,
+      "sourceLabel": "Built-in bearer-token processing",
+      "passages": [
+        "study-resource-bearer-chain"
+      ],
+      "objectives": [
+        "wire-resource-chain"
+      ]
+    },
+    {
+      "sourceLine": 478,
+      "sourceLabel": "JWT authentication converter",
+      "passages": [
+        "study-resource-converter"
+      ],
+      "objectives": [
+        "convert-resource-authorities"
+      ]
+    },
+    {
+      "sourceLine": 479,
+      "sourceLabel": "Authority mapping",
+      "passages": [
+        "study-resource-authority"
+      ],
+      "objectives": [
+        "convert-resource-authorities"
+      ]
+    },
+    {
+      "sourceLine": 480,
+      "sourceLabel": "Standard error behavior",
+      "passages": [
+        "study-resource-errors"
+      ],
+      "objectives": [
+        "audit-resource-rejections"
+      ]
+    },
+    {
+      "sourceLine": 481,
+      "sourceLabel": "Custom validators",
+      "passages": [
+        "study-resource-validators"
+      ],
+      "objectives": [
+        "audit-resource-rejections"
+      ]
+    },
+    {
+      "sourceLine": 482,
+      "sourceLabel": "Comparing built-in support with a custom filter",
+      "passages": [
+        "study-resource-comparison"
+      ],
+      "objectives": [
+        "compare-resource-ownership"
+      ]
+    },
+    {
+      "sourceLine": 483,
+      "sourceLabel": "Choosing production-oriented defaults",
+      "passages": [
+        "study-resource-defaults"
+      ],
+      "objectives": [
+        "ship-resource-defaults"
+      ]
+    },
+    {
+      "sourceLine": 484,
+      "sourceLabel": "Avoiding unnecessary custom security code",
+      "passages": [
+        "study-resource-reuse"
+      ],
+      "objectives": [
+        "ship-resource-defaults"
+      ]
+    }
+  ]
+}

@@ -151,26 +151,39 @@ class LearningIT {
         assertThat(progressSnapshot()).isEqualTo(before);
     }
 
-    @Test void preservesAccountModelReleaseOneDraftAndFeedbackAfterUpgrade() throws Exception {
-        var session = session("Session 3.1 — Identity Data Model");
+    @ParameterizedTest
+    @CsvSource({
+            "Session 3.1 — Identity Data Model, identity-data-model, c, study-user-entity, inspect-identity-graph",
+            "Session 4.1 — Token Design, token-design, a, study-token-purpose, review-token-purpose",
+            "Session 4.2 — Cryptographic Keys and Algorithms, cryptographic-keys-and-algorithms, a, study-secret-keys, compare-jwt-signing-roles",
+            "Session 4.3 — Access-Token Generation, access-token-generation, a, study-jwt-encoder, assemble-access-token",
+            "Session 4.4 — Access-Token Validation, access-token-validation, a, study-jwt-decoder, trace-access-validation",
+            "Session 4.5 — Bearer Authentication Flow, bearer-authentication-flow, a, study-bearer-header, inspect-bearer-carrier",
+            "Session 4.6 — Custom `OncePerRequestFilter`, custom-once-per-request-filter, a, study-once-filter-purpose, inspect-once-dispatch",
+            "Session 4.7 — Spring Resource Server Approach, spring-resource-server-approach, a, study-resource-starter, wire-resource-server",
+            "Session 4.8 — Stateless Session Management, stateless-session-management, a, study-stateless-policy, trace-stateless-requests"
+    })
+    void preservesReleaseOneDraftAndFeedbackAfterUpgrade(String title, String key, String choice,
+                                                         String feedbackAnchor, String firstMission) throws Exception {
+        var session = session(title);
         var id = UUID.randomUUID();
         var before = progressSnapshot();
         var mapper = new tools.jackson.databind.ObjectMapper();
         assertThat(jdbc.update("""
                 INSERT INTO devquest.assessment_draft(id,session_id,source_node_id,assessment_key,release,position,answers)
-                SELECT ?,n.stable_id,n.id,'identity-data-model',1,'question-1',
-                       '[{"question":"question-1","choices":["c"]}]'::jsonb
+                SELECT ?,n.stable_id,n.id,?,1,'question-1',
+                       jsonb_build_array(jsonb_build_object('question','question-1','choices',jsonb_build_array(CAST(? AS text))))
                 FROM devquest.curriculum_node n
                 JOIN devquest.curriculum c ON c.current_revision_id=n.revision_id
                 WHERE n.stable_id=? AND n.kind='SESSION'
-                """, id, session)).isOne();
+                """, id, key, choice, session)).isOne();
         var resumed = post(session, "draft", "{}");
         assertThat(resumed.statusCode()).isEqualTo(200);
         var draft = mapper.readTree(resumed.body());
         assertThat(draft.get("id").asString()).isEqualTo(id.toString());
         assertThat(draft.get("paper").get("release").asInt()).isEqualTo(1);
         assertThat(draft.get("paper").get("readingRelease").asInt()).isEqualTo(1);
-        assertThat(draft.get("answers").get(0).get("choices").get(0).asString()).isEqualTo("c");
+        assertThat(draft.get("answers").get(0).get("choices").get(0).asString()).isEqualTo(choice);
         var submitted = post(session, "draft/submit", "{\"id\":\"" + id + "\",\"version\":0}");
         assertThat(submitted.statusCode()).isEqualTo(200);
         var saved = get("/sessions/" + session + "/assessment/attempts/" + id);
@@ -179,9 +192,9 @@ class LearningIT {
         assertThat(result.get("snapshot").get("paper")).isEqualTo(draft.get("paper"));
         assertThat(result.get("summary").get("correct").asInt()).isOne();
         assertThat(result.get("snapshot").get("results").get(0).get("guide").get("anchor").asString())
-                .isEqualTo("study-user-entity");
-        assertThat(get("/sessions/" + session + "/lesson?release=1").body()).contains("study-user-entity", "inspect-identity-graph")
-                .doesNotContain("rebuild-account-memberships");
+                .isEqualTo(feedbackAnchor);
+        assertThat(get("/sessions/" + session + "/lesson?release=1").body()).contains(feedbackAnchor, firstMission);
+        assertThat(get("/sessions/" + session + "/lesson?release=2").body()).doesNotContain(firstMission);
         assertThat(get("/sessions/" + session + "/assessment").body()).contains("\"release\":2", "\"readingRelease\":2");
         assertThat(progressSnapshot()).isEqualTo(before);
     }
@@ -655,21 +668,21 @@ class LearningIT {
                     + "login-success;login-failure;login-public-errors;login-audit",
             "Session 3.6 — Exception Handling and Validation, exception-handling-and-validation, 3, Session 3.5 — Username and Password Authentication, "
                     + "question-1, a, error-validation;error-duplicate;error-invalid;error-locked;error-disabled;error-advice;error-security-boundary;error-correlation;error-no-stack",
-            "Session 4.1 — Token Design, token-design, 1, Session 3.6 — Exception Handling and Validation, "
-                    + "question-1, a, token-purpose;token-issuer;token-audience;token-subject;token-lifetime;required-token-claims;private-token-claims;token-clock-skew;token-keys;token-revocation;document-token-boundary",
-            "Session 4.2 — Cryptographic Keys and Algorithms, cryptographic-keys-and-algorithms, 1, Session 4.1 — Token Design, "
-                    + "question-1, a, secret-keys;public-private-keys;hmac-overview;rsa-overview;signature-algorithm;signature-key-length;key-generation;key-storage;key-rotation;key-id;signing-encryption;trusted-algorithm",
-            "Session 4.3 — Access-Token Generation, access-token-generation, 1, Session 4.2 — Cryptographic Keys and Algorithms, "
-                    + "question-1, a, jwt-encoder;access-header;access-claims;access-subject;access-issued-at;access-expiry;access-issuer;access-audience;access-authorities;access-response;access-minimal;access-tests",
-            "Session 4.4 — Access-Token Validation, access-token-validation, 1, Session 4.3 — Access-Token Generation, "
-                    + "question-1, a, jwt-decoder;access-signature;validate-expiry;validate-not-before;validate-issuer;validate-audience;validate-required;reject-malformed;reject-signature;reject-expired;safe-access-errors;validator-composition",
-            "Session 4.5 — Bearer Authentication Flow, bearer-authentication-flow, 1, Session 4.4 — Access-Token Validation, "
+            "Session 4.1 — Token Design, token-design, 2, Session 3.6 — Exception Handling and Validation, "
+                    + "question-1, c, token-purpose;token-issuer;token-audience;token-subject;token-lifetime;required-token-claims;private-token-claims;token-clock-skew;token-keys;token-revocation;document-token-boundary",
+            "Session 4.2 — Cryptographic Keys and Algorithms, cryptographic-keys-and-algorithms, 2, Session 4.1 — Token Design, "
+                    + "question-1, b, secret-keys;public-private-keys;hmac-overview;rsa-overview;signature-algorithm;signature-key-length;key-generation;key-storage;key-rotation;key-id;signing-encryption;trusted-algorithm",
+            "Session 4.3 — Access-Token Generation, access-token-generation, 2, Session 4.2 — Cryptographic Keys and Algorithms, "
+                    + "question-1, d, jwt-encoder;access-header;access-claims;access-subject;access-issued-at;access-expiry;access-issuer;access-audience;access-authorities;access-response;access-minimal;access-tests",
+            "Session 4.4 — Access-Token Validation, access-token-validation, 2, Session 4.3 — Access-Token Generation, "
+                    + "question-1, c, jwt-decoder;access-signature;validate-expiry;validate-not-before;validate-issuer;validate-audience;validate-required;reject-malformed;reject-signature;reject-expired;safe-access-errors;validator-composition",
+            "Session 4.5 — Bearer Authentication Flow, bearer-authentication-flow, 2, Session 4.4 — Access-Token Validation, "
                     + "question-1, a, bearer-header;extract-bearer-header;missing-bearer-header;wrong-bearer-scheme;empty-bearer-value;validate-bearer-evidence;create-bearer-identity;bearer-authority-mapping;bearer-context;bearer-controller;bearer-cleanup",
-            "Session 4.6 — Custom `OncePerRequestFilter`, custom-once-per-request-filter, 1, Session 4.5 — Bearer Authentication Flow, "
-                    + "question-1, a, once-filter-purpose;once-filter-guarantees;once-filter-skip;once-filter-extract;once-filter-validate;once-filter-user;once-filter-authentication;once-filter-context;once-filter-chain;once-filter-double;once-filter-failure;once-filter-order;once-filter-risk",
-            "Session 4.7 — Spring Resource Server Approach, spring-resource-server-approach, 1, Session 4.6 — Custom `OncePerRequestFilter`, "
-                    + "question-1, a, resource-starter;resource-decoder;resource-bearer-chain;resource-converter;resource-authority;resource-errors;resource-validators;resource-comparison;resource-defaults;resource-reuse",
-            "Session 4.8 — Stateless Session Management, stateless-session-management, 1, Session 4.7 — Spring Resource Server Approach, "
+            "Session 4.6 — Custom `OncePerRequestFilter`, custom-once-per-request-filter, 2, Session 4.5 — Bearer Authentication Flow, "
+                    + "question-1, c, once-filter-purpose;once-filter-guarantees;once-filter-skip;once-filter-extract;once-filter-validate;once-filter-user;once-filter-authentication;once-filter-context;once-filter-chain;once-filter-double;once-filter-failure;once-filter-order;once-filter-risk",
+            "Session 4.7 — Spring Resource Server Approach, spring-resource-server-approach, 2, Session 4.6 — Custom `OncePerRequestFilter`, "
+                    + "question-1, b, resource-starter;resource-decoder;resource-bearer-chain;resource-converter;resource-authority;resource-errors;resource-validators;resource-comparison;resource-defaults;resource-reuse",
+            "Session 4.8 — Stateless Session Management, stateless-session-management, 2, Session 4.7 — Spring Resource Server Approach, "
                     + "question-1, a, stateless-policy;stateless-request-auth;stateless-context;stateless-database;stateless-refresh;stateless-logout;stateless-revocation;stateless-cache",
             "Session 5.1 — Authorization Models, authorization-models, 1, Session 4.8 — Stateless Session Management, "
                     + "question-1, a, authz-rbac;authz-permission;authz-owner;authz-team;authz-abac;authz-decision;authz-enforcement;authz-least;authz-default;authz-explosion;authz-naming",
@@ -789,7 +802,7 @@ class LearningIT {
                 "http-authentication-basics", "stateful-authentication", "stateless-and-token-based-authentication",
                 "jwt-foundations", "authentication-mechanism-comparison", "common-authentication-threats",
                 "what-spring-security-does", "servlet-filter-architecture", "security-context-and-authentication-model",
-                "authentication-components", "initial-secured-rest-api", "security-configuration-principles")
+                "authentication-components", "initial-secured-rest-api", "security-configuration-principles", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
                 .contains(key) ? readingRelease : 1);
         assertThat(paper.body()).contains("\"readingRelease\":" + pinnedReading)
                 .doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"", "\"feedback\"");

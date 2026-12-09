@@ -1,0 +1,51 @@
+.ss-timeline {
+  background: linear-gradient(147deg,#193948,#111f36 65%);
+}
+.ss-trace {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  list-style: none;
+  gap: 22px;
+  padding: 0;
+  margin: 1rem 0;
+}
+.ss-trace li {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 12px 10px;
+  border-block: 1px solid #456181;
+  background: #102333;
+  min-height: 100px;
+}
+.ss-trace li[data-live=true] { background: #183841; border-color: #66b4ab; }
+.ss-trace li > svg { position: absolute; left: -22px; top: calc(50% - 8px); width: 22px; height: 16px; color: #9bd6d8; }
+.ss-trace li > span,.ss-chart li > span { color: #b6d6f2; font-size: .78rem; }
+.ss-trace li > strong { line-height: 1.2; color: #d5f6e9; }
+.ss-trace li > small { line-height: 1.35; }
+.ss-clock { background: linear-gradient(155deg,#202843,#122132 67%); }
+.ss-chart { padding: 12px; background: #101f32; border-block: 1px solid #52687e; margin-block: 14px; }
+.ss-chart ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ss-chart li { display: grid; grid-template-columns: minmax(104px,1fr) minmax(42px,1.5fr) minmax(88px,1fr); align-items: center; gap: 6px; }
+.ss-chart li > small { line-height: 1.25; }
+.ss-track { position: relative; background: #28465f; border-radius: 4px; }
+.ss-track b { display: block; height: 7px; border-radius: inherit; background: #92ead3; }
+.ss-chart li:nth-child(2) b { background: #cab5ff; }
+.ss-chart li:nth-child(3) b { background: #8cc7fe; }
+.ss-track i {
+  position: absolute;
+  inset-block: -4px;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background: #f1f9ff;
+  box-shadow: 0 0 4px #0b1020;
+}
+.ss-chart label { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; margin-top: 12px; font-size: .84rem; }
+.ss-chart label > span { text-align: end; }
+.ss-chart input { grid-column: 1 / -1; min-width: 0; width: 100%; height: 34px; accent-color: #a7eedc; }
+@container (max-width:450px) {
+  .ss-trace { grid-template-columns: 1fr; gap: 17px; }
+  .ss-trace li { min-height: 0; padding: 9px; }
+  .ss-trace li > svg { top: -17px; left: 27px; transform: rotate(90deg); }
+}

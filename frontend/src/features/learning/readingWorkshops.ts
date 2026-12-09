@@ -310,6 +310,39 @@ const byMission = {
     'triage-access-rejection': 'ValidationTriage',
     'compose-access-validators': 'ValidationRelease',
   }),
+  ...workshop(() => import('./TokenValidationInstrument'), {
+    'scan-validation-spectrum': 'VerificationSpectrum',
+    'pin-token-time-boundaries': 'ValidityOscilloscope',
+    'restore-validator-relay': 'ValidatorRelay',
+  }),
+  ...workshop(() => import('./TokenDesignStudio'), {
+    'route-token-envelope': 'TokenDestinationAtlas',
+    'guard-token-disclosure': 'TokenDisclosureBoundary',
+  }),
+  ...workshop(() => import('./TokenKeyInstrument'), {
+    'compare-delivered-key-capability': 'KeyCapabilityInstrument',
+    'measure-rotation-overlap': 'KeyOverlapScale',
+  }),
+  ...workshop(() => import('./TokenIssuancePress'), {
+    'press-compact-signing-input': 'CompactInputPress',
+    'check-issued-claim-lineage': 'IssuanceProvenance',
+  }),
+  ...workshop(() => import('./BearerSignalBench'), {
+    'scan-bearer-envelope': 'HeaderSignalScope',
+    'rehearse-bearer-holder-exit': 'RequestContextRehearsal',
+  }),
+  ...workshop(() => import('./FilterDispatchScope'), {
+    'chart-dispatch-marker': 'DispatchContactSheet',
+    'repair-filter-ownership-rail': 'FilterOwnershipRail',
+  }),
+  ...workshop(() => import('./ResourceServerBench'), {
+    'close-resource-server-sockets': 'ResourceWireBoard',
+    'align-resource-claim-gears': 'ClaimsConverterGears',
+  }),
+  ...workshop(() => import('./StatelessContinuityBoard'), {
+    'trace-request-scope-timeline': 'RequestScopeTimeline',
+    'compare-continuity-clocks': 'ContinuityClockBench',
+  }),
   ...workshop(() => import('./BearerFlowLab'), {
     'inspect-bearer-carrier': 'BearerCarrier',
     'trace-bearer-verification': 'BearerProof',

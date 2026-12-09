@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "access-token-generation",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Access-Token Generation",
+    "context": "Review a fictional support issuer using a configured signer, an injected clock and a minimal bearer response.",
+    "objectives": {
+      "assemble-access-header": "Inspect the protected header, the trusted signer and the returned artifact.",
+      "build-access-claims": "Derive identity and grant claims from trusted application state.",
+      "bind-access-token-purpose": "Check issuer, audience and authority semantics together.",
+      "project-access-token-response": "Project a narrow DTO and avoid private claims and logging.",
+      "verify-access-issuance": "Design deterministic unit tests and separate cryptographic checks."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "assemble-access-header",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A successful sign-in provides a verified account and an issuance request. What enters the configured JwtEncoder after policy runs?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The original request plus the user entity.",
+          "b": "Only an account ID and the incoming header.",
+          "c": "A raw bearer string and the response DTO.",
+          "d": "Approved JOSE header and bounded claim set."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "assemble-access-header",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which component should choose kid for a newly issued token?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The client",
+          "b": "The issuer's trusted signing configuration",
+          "c": "The eventual resource object's owner field",
+          "d": "The raw Authorization header"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "build-access-claims",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What is the best source for the token subject?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Caller-selected profile ID",
+          "b": "Display name from the request",
+          "c": "The verified principal’s account ID",
+          "d": "The intended resource server's name"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "build-access-claims",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A test proves iat and exp differed by 59 seconds even though the configured lifetime is 60. The issuer read a ticking clock twice. Which revision makes the lifetime deterministic?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use one captured instant.",
+          "b": "Round iat to the previous minute.",
+          "c": "Add receiver tolerance to the issued expiry.",
+          "d": "Compare clock strings in the unit test."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "build-access-claims",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The configured lifetime is zero. What should the issuing policy do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Issue without exp",
+          "b": "Replace it with caller-selected seconds",
+          "c": "Refuse to sign with that lifetime",
+          "d": "Issue a token that never expires"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "bind-access-token-purpose",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which exact issuer should be included?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The configured issuer identifier",
+          "b": "The Host header from any request",
+          "c": "The resource URI provided by the client",
+          "d": "The subject of the account"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "bind-access-token-purpose",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An authenticated support user requests a billing token but this issuer route approves support only. What should happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Issue for both resources",
+          "b": "Reject the unapproved audience",
+          "c": "Rename the account subject to billing",
+          "d": "Use an empty audience"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "bind-access-token-purpose",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which claim design best constrains a support token to read work?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Copy all account authorities",
+          "b": "Believe a scope string from the caller",
+          "c": "Grant billing permissions if the user is active",
+          "d": "Select the allowed scope from trusted grants"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "project-access-token-response",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Why keep the actual bearer token out of response logging?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Possession can grant access",
+          "b": "Logs always lose duplicate JSON fields",
+          "c": "Access tokens are only a UI detail",
+          "d": "Only readers of the JWT header receive access"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "project-access-token-response",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The encoder receives a claim set assembled by copying the entire account entity. What should a review require?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add more claims so consumers can ignore the extras",
+          "b": "Move the entity into the JWT header",
+          "c": "Project only fields the intended resource needs",
+          "d": "Encrypt request logs but leave excessive claims in place"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "verify-access-issuance",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A fixed-clock unit test with a mock encoder passes, yet support rejects the produced signature. Which check closes the gap?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add one more claim assertion to the mock.",
+          "b": "Verify the issued token with its public key.",
+          "c": "Decode the produced payload with Base64URL.",
+          "d": "Compare issue time against system wall time."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "build-access-claims",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "The same account requests a Support bearer token twice. A change forwards body.requestedScopes, reads the clock twice and pretty-prints decoded JSON in a verification helper. Define a safe issuer contract and a verification plan.",
+        "sample": "Principal acct-42 · approved Support read · server time 120 s · profile lifetime 60 s",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-jwt-encoder",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Request fields and account internals exceed the contract.",
+        "b": "The incoming header does not choose signer metadata.",
+        "c": "Encoding comes before building the token response.",
+        "d": "The issuer constructs both inputs from trusted policy and evidence."
+      },
+      "reason": "The issuer constructs both inputs from trusted policy and evidence.",
+      "rubric": [],
+      "topics": [
+        "study-jwt-encoder"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-access-header",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Client preferences cannot choose signing keys.",
+        "b": "Select the configured active key within issuer policy.",
+        "c": "Resource ownership is evaluated separately.",
+        "d": "Presented credentials do not own signing policy."
+      },
+      "reason": "Select the configured active key within issuer policy.",
+      "rubric": [],
+      "topics": [
+        "study-access-header"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-access-subject",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The caller cannot declare verified identity.",
+        "b": "Display names can change or collide.",
+        "c": "Use the identity established by authentication.",
+        "d": "That belongs to audience."
+      },
+      "reason": "Use the identity established by authentication.",
+      "rubric": [],
+      "topics": [
+        "study-access-subject"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-access-issued-at",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Both time claims should share the same authoritative reference.",
+        "b": "Rounding changes the interval without addressing the source.",
+        "c": "Verifier allowance is independent of issuance.",
+        "d": "Formatting alone does not synchronize separate reads."
+      },
+      "reason": "Both time claims should share the same authoritative reference.",
+      "rubric": [],
+      "topics": [
+        "study-access-issued-at"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-access-expiry",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The profile requires exp.",
+        "b": "The caller cannot choose the bound.",
+        "c": "The issuer requires a positive bounded lifetime.",
+        "d": "That exceeds the intended authority window."
+      },
+      "reason": "The issuer requires a positive bounded lifetime.",
+      "rubric": [],
+      "topics": [
+        "study-access-expiry"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-access-issuer",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Use a deployed identity the verifier can pin.",
+        "b": "Caller input cannot establish issuer identity.",
+        "c": "That is a resource identifier.",
+        "d": "Subject and issuer are distinct."
+      },
+      "reason": "Use a deployed identity the verifier can pin.",
+      "rubric": [],
+      "topics": [
+        "study-access-issuer"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-access-audience",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A broader audience expands token use.",
+        "b": "Honor only the approved audience.",
+        "c": "Identity is independent of recipients.",
+        "d": "The profile requires an explicit audience."
+      },
+      "reason": "Honor only the approved audience.",
+      "rubric": [],
+      "topics": [
+        "study-access-audience"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-access-authorities",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The token exposes unintended authorities.",
+        "b": "Requested scope still needs policy.",
+        "c": "Enablement is not a cross-service grant.",
+        "d": "Constrain the output to the contract."
+      },
+      "reason": "Constrain the output to the contract.",
+      "rubric": [],
+      "topics": [
+        "study-access-authorities"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-access-response",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The artifact is a credential even with a minimal payload.",
+        "b": "That is unrelated.",
+        "c": "The token conveys credentials to the resource server.",
+        "d": "Authorization depends on the full artifact."
+      },
+      "reason": "The artifact is a credential even with a minimal payload.",
+      "rubric": [],
+      "topics": [
+        "study-access-response"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-access-minimal",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Unused fields add exposure.",
+        "b": "Headers also travel with signed JWTs.",
+        "c": "Minimize what the artifact discloses.",
+        "d": "Log protections do not bound token contents."
+      },
+      "reason": "Minimize what the artifact discloses.",
+      "rubric": [],
+      "topics": [
+        "study-access-minimal"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-access-tests",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A mock only proves its inputs.",
+        "b": "An independent verifier checks actual signed bytes and key compatibility.",
+        "c": "Readability supplies no signature evidence.",
+        "d": "Time cannot prove the signing key."
+      },
+      "reason": "An independent verifier checks actual signed bytes and key compatibility.",
+      "rubric": [],
+      "topics": [
+        "study-access-tests"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-access-claims",
+      "correct": [],
+      "feedback": {},
+      "reason": "Select subject and grants from trusted sources, enforce recipient policy and project only required claims. Derive iat and exp from one instant and choose signer metadata locally. Protect the original compact header and payload rather than reserializing JSON. Assert the DTO and telemetry allowlist, and verify the produced token under an independently configured receiver.",
+      "rubric": [
+        "Identify the source for each security-relevant claim.",
+        "Connect one captured clock instant to both claims.",
+        "Explain exact signing-input preservation.",
+        "Verify real signature and bounded publication separately."
+      ],
+      "topics": [
+        "study-access-claims"
+      ]
+    }
+  }
+}

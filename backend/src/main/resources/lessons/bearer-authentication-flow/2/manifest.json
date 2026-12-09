@@ -1,0 +1,166 @@
+{
+  "key": "bearer-authentication-flow",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 4 — JWT Authentication",
+    "sessionTitle": "Session 4.5 — Bearer Authentication Flow"
+  },
+  "objectives": {
+    "read-bearer-header": "Extract only the supported carrier and classify invalid intake.",
+    "verify-bearer-evidence": "Locate the exact transition from claim to authenticated principal.",
+    "map-bearer-authority": "Map approved scopes and compare a verified caller with and without the required grant.",
+    "join-bearer-context": "Observe context population and controller access as separate events.",
+    "audit-bearer-cleanup": "Prove that errors and a reused thread cannot inherit a prior identity."
+  },
+  "sections": [
+    {
+      "anchor": "read-bearer-header",
+      "title": "Inspect the credential carrier",
+      "objectives": [
+        "read-bearer-header"
+      ]
+    },
+    {
+      "anchor": "verify-bearer-evidence",
+      "title": "Trace verified identity creation",
+      "objectives": [
+        "verify-bearer-evidence"
+      ]
+    },
+    {
+      "anchor": "map-bearer-authority",
+      "title": "Test authority at the resource",
+      "objectives": [
+        "map-bearer-authority"
+      ]
+    },
+    {
+      "anchor": "join-bearer-context",
+      "title": "Deliver the verified request",
+      "objectives": [
+        "join-bearer-context"
+      ]
+    },
+    {
+      "anchor": "audit-bearer-cleanup",
+      "title": "Close the request boundary",
+      "objectives": [
+        "audit-bearer-cleanup"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 445,
+      "sourceLabel": "`Authorization: Bearer`",
+      "passages": [
+        "study-bearer-header"
+      ],
+      "objectives": [
+        "read-bearer-header"
+      ]
+    },
+    {
+      "sourceLine": 446,
+      "sourceLabel": "Header extraction",
+      "passages": [
+        "study-extract-bearer-header"
+      ],
+      "objectives": [
+        "read-bearer-header"
+      ]
+    },
+    {
+      "sourceLine": 447,
+      "sourceLabel": "Missing header",
+      "passages": [
+        "study-missing-bearer-header"
+      ],
+      "objectives": [
+        "read-bearer-header"
+      ]
+    },
+    {
+      "sourceLine": 448,
+      "sourceLabel": "Incorrect scheme",
+      "passages": [
+        "study-wrong-bearer-scheme"
+      ],
+      "objectives": [
+        "read-bearer-header"
+      ]
+    },
+    {
+      "sourceLine": 449,
+      "sourceLabel": "Empty token",
+      "passages": [
+        "study-empty-bearer-value"
+      ],
+      "objectives": [
+        "read-bearer-header"
+      ]
+    },
+    {
+      "sourceLine": 450,
+      "sourceLabel": "Credential validation",
+      "passages": [
+        "study-validate-bearer-evidence"
+      ],
+      "objectives": [
+        "verify-bearer-evidence"
+      ]
+    },
+    {
+      "sourceLine": 451,
+      "sourceLabel": "Authenticated identity creation",
+      "passages": [
+        "study-create-bearer-identity"
+      ],
+      "objectives": [
+        "verify-bearer-evidence"
+      ]
+    },
+    {
+      "sourceLine": 452,
+      "sourceLabel": "Authority mapping",
+      "passages": [
+        "study-bearer-authority-mapping"
+      ],
+      "objectives": [
+        "map-bearer-authority"
+      ]
+    },
+    {
+      "sourceLine": 453,
+      "sourceLabel": "Security context population",
+      "passages": [
+        "study-bearer-context"
+      ],
+      "objectives": [
+        "join-bearer-context"
+      ]
+    },
+    {
+      "sourceLine": 454,
+      "sourceLabel": "Controller access",
+      "passages": [
+        "study-bearer-controller"
+      ],
+      "objectives": [
+        "join-bearer-context"
+      ]
+    },
+    {
+      "sourceLine": 455,
+      "sourceLabel": "Security context cleanup",
+      "passages": [
+        "study-bearer-cleanup"
+      ],
+      "objectives": [
+        "audit-bearer-cleanup"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+.reading-page[data-token-lab] .rd-hero {
+  padding: .35rem 1rem .55rem;
+  border: 0;
+  border-inline-start: 3px solid #75cabc;
+  border-radius: 0;
+  background: linear-gradient(95deg,#143644,transparent 82%);
+}
+.reading-page[data-token-lab] .rd-hero h1 { font-size: clamp(1.55rem,3.7vw,2.95rem); letter-spacing: -.055em; }
+.reading-page[data-token-lab] .rd-hero p { margin-block: .32rem 0; }
+.reading-page[data-token-lab] .rd-chapter > p { max-width: 67ch; }
+.ti {
+  --ti-text: #ecf5ff;
+  --ti-muted: #bccde4;
+  --ti-live: #9ff0d9;
+  --ti-violet: #d4c4ff;
+  --ti-alert: #ffcf9d;
+  --ti-edge: #486583;
+  min-width: 0;
+  padding: clamp(14px,2.8vw,30px);
+  border: 1px solid var(--ti-edge);
+  border-radius: 15px;
+  background: #132238;
+  color: var(--ti-text);
+  container-type: inline-size;
+}
+.rd-article .ti > h3,.ti header h3 { margin: 0; color: inherit; font-size: clamp(1.22rem,3vw,2rem); line-height: 1.15; letter-spacing: -.04em; font-weight: 720; }
+.ti header { display: flex; align-items: start; gap: 10px; }
+.ti header > svg { color: var(--ti-live); width: 26px; height: 26px; flex-shrink: 0; padding: 4px; border: 1px solid #5b8994; border-radius: 4px; background: #142b3d; }
+.ti p,.reading-page .rd-article .ti > p { font-size: .91rem; line-height: 1.52; color: var(--ti-muted); margin: .4rem 0; }
+.ti small { color: var(--ti-muted); }
+.ti :is(button,input):focus-visible { scroll-margin-block-start: 6rem; }
+.ti code { font-family: var(--rd-mono,monospace); color: #c7eee6; overflow-wrap: anywhere; }
+.ti button {
+  min-height: 44px;
+  border: 1px solid var(--ti-edge);
+  border-radius: 7px;
+  padding: 6px 10px;
+  color: var(--ti-text);
+  background: #1b3049;
+  font: inherit;
+  font-size: .89rem;
+  cursor: pointer;
+  text-align: start;
+}
+.ti button:not(:disabled):hover { background: #294565; border-color: #86a7c0; }
+.ti button[aria-pressed="true"] { background: #1d4851; border-color: #70b8b0; color: #d0fff0; }
+.ti button:disabled { opacity: .54; cursor: default; }
+.ti :is(button,input):focus-visible { outline: 2px solid var(--ti-live); outline-offset: 3px; }
+.ti button svg { display: inline-block; width: 16px; height: 16px; vertical-align: -.16em; }
+.ti-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-block: 8px; }
+.ti-controls > span { color: var(--ti-muted); font-size: .84rem; }
+.ti > [role="status"] { border-left: 2px solid var(--ti-live); padding-inline-start: 8px; }
+@media (prefers-reduced-motion:reduce) { .ti *, .ti *::before,.ti *::after { transition: none !important; animation: none !important; } }
