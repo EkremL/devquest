@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "team-and-manager-policies",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Team and Manager Policies",
+    "context": "Review one fictional application boundary. Every read requires an exact task:read grant. The owner or explicit global read entitlement can qualify independently. The manager branch needs the current scoped relationship.",
+    "objectives": {
+      "inspect-team-directory": "Separate verified authorities, active membership and the stored task team.",
+      "exercise-team-scope": "Compare the owner, team manager and global read branches on the same records.",
+      "observe-team-change": "Trace how role changes affect a later decision and distinguish cached evidence from current authority.",
+      "compare-team-policy-callers": "Choose one authoritative policy for each supported entry point.",
+      "verify-team-release": "Verify owner access, manager scope, global privilege and withdrawal across entry points."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "inspect-team-directory",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "North manages tasks by their owner’s current team. A record owner moved to South but the task ID is unchanged. Which input establishes current manager scope?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The namespace encoded in the task identifier.",
+          "b": "The actor’s managerial job title.",
+          "c": "The owner’s current authoritative membership.",
+          "d": "The workspace last rendered in the browser."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "inspect-team-directory",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A route admits verified managers. What further relationship must be established before a team-scoped read of a teammate’s task under this contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A manager assignment for the task team",
+          "b": "Any active membership in a different team",
+          "c": "The task owner’s manager role",
+          "d": "A display title containing manager"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "exercise-team-scope",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A verified user has task:read and owns a task in a team they have left. This product’s own-task rule does not require current membership. What happens?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The read is always denied after departure",
+          "b": "The user may now read every task in that team",
+          "c": "The role is promoted to former manager",
+          "d": "The own-task branch allows the read"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "exercise-team-scope",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Morgan is a verified manager, an ordinary member of East, and manages only West. A teammate owns an East task. Morgan has task:read. Which decision fits this contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Allow because both a role and some membership exist",
+          "b": "Deny because ordinary membership adds no manager scope",
+          "c": "Allow if the request filter specifies West",
+          "d": "Challenge Morgan’s credentials"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "exercise-team-scope",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verified operator has task:read:all but lacks task:read. The common exact read gate is evaluated first. What happens?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Deny before evaluating global scope",
+          "b": "Allow through the global branch",
+          "c": "Allow if the target is owned by the operator",
+          "d": "Add task:read automatically because the names share a prefix"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "observe-team-change",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A manager moves from East to West. The policy reads the latest committed roster on every decision. What can change on the next request?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Nothing until the access token expires even though the policy looks up the roster",
+          "b": "All former East tasks become owned by the manager",
+          "c": "The caller’s verification must always fail",
+          "d": "East manager scope can disappear and West manager scope can become available"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "observe-team-change",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The product requires that a team move becomes effective for sensitive reads in under one minute. A worker retains membership for ten minutes. What change makes the guarantee testable?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Keep the cache and add the current role to the response.",
+          "b": "Bound or invalidate worker membership within the window.",
+          "c": "Encrypt the cached snapshot and retain it for ten minutes.",
+          "d": "Show the updated roster on the web before any worker tests."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "compare-team-policy-callers",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An export and a detail view enforce the same team contract. Which change gives them a single rule owner?",
+        "sample": "return teamPolicy.canRead(verifiedCaller, storedTask, currentRoster);",
+        "language": "java",
+        "choices": {
+          "a": "Copy the decision into each controller",
+          "b": "Apply scoping only in the UI",
+          "c": "Share policy semantics with query scoping",
+          "d": "Trust the most recent controller response"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "verify-team-release",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A test uses a global administrator as its only fixture and reads a teammate’s task. What targeted pair can verify manager scope independently?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Repeat with another globally privileged caller",
+          "b": "Test the same manager and task across the move",
+          "c": "Verify the role name is capitalized",
+          "d": "Compare unrelated requests with different actor, role, task and team together"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "exercise-team-scope",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The roster dependency is unavailable. By design, the own-task branch uses the stored owner and the manager branch requires current membership. A verified reader owns the task. Which decision follows?",
+        "sample": "if (!hasReadGrant) return false;\nif (isOwner || hasGlobalRead) return true;\nreturn hasManagerRole && currentRosterConfirmsScope;",
+        "language": "java",
+        "choices": {
+          "a": "Always deny every read without the roster",
+          "b": "Allow all team reads to avoid a partial outage",
+          "c": "Evaluate the manager branch before comparing ownership",
+          "d": "Permit via ownership with the exact read grant"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "inspect-team-directory",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A North manager loses visibility of the moved record. Its owner independently remains eligible through the own-record branch. What does this demonstrate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The manager scope changed while ownership stayed stable.",
+          "b": "The manager acquired the owner’s permission after the move.",
+          "c": "The owner still belongs to North until the record ID changes.",
+          "d": "The administrator path ought to be removed for everyone."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "verify-team-release",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A newly moved engineer’s tasks should stop appearing to the old manager within thirty seconds. The engineer should retain access to owned tasks, and an administrator explicitly has read-all scope. Design a shared policy and a regression sequence for both synchronous and background callers.",
+        "sample": "Current source is an authoritative roster. The background caller currently accepts a cached version.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-team-membership",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Identifier format does not reflect the current relationship.",
+        "b": "Eligibility needs a scoped relationship as well.",
+        "c": "The policy explicitly derives record scope from the current roster relationship.",
+        "d": "Previously rendered state is not an authoritative input."
+      },
+      "reason": "The policy explicitly derives record scope from the current roster relationship.",
+      "rubric": [],
+      "topics": [
+        "study-team-membership"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-team-manager",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The generic role opens the manager branch and the assignment defines its scope.",
+        "b": "That relation does not cover the stored team.",
+        "c": "The policy checks the caller and their scope.",
+        "d": "Display titles are not authoritative role evidence."
+      },
+      "reason": "The generic role opens the manager branch and the assignment defines its scope.",
+      "rubric": [],
+      "topics": [
+        "study-team-manager"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-team-owner-read",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That would require an additional guard.",
+        "b": "Ownership relates to only the owned task.",
+        "c": "A read decision changes no privileges.",
+        "d": "The explicit ownership policy remains applicable under the stated contract."
+      },
+      "reason": "The explicit ownership policy remains applicable under the stated contract.",
+      "rubric": [],
+      "topics": [
+        "study-team-owner-read"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-team-manager-read",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The manager assignment must belong to the same team.",
+        "b": "The manager relationship must cover the resource’s actual team.",
+        "c": "A caller filter cannot change the stored task’s team.",
+        "d": "The caller has already been authenticated."
+      },
+      "reason": "The manager relationship must cover the resource’s actual team.",
+      "rubric": [],
+      "topics": [
+        "study-team-manager-read"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-team-admin-read",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The global entitlement expands scope only after the common gate passes.",
+        "b": "That would skip the prerequisite action grant.",
+        "c": "The common gate also applies to the owner branch.",
+        "d": "An authority prefix does not imply grant inheritance."
+      },
+      "reason": "The global entitlement expands scope only after the common gate passes.",
+      "rubric": [],
+      "topics": [
+        "study-team-admin-read"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-team-membership-change",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The current lookup is part of the later decision.",
+        "b": "A membership change does not rewrite stored owners.",
+        "c": "Identity validity and scope can change independently.",
+        "d": "The same verified identity and general role are evaluated against a different authoritative relationship."
+      },
+      "reason": "The same verified identity and general role are evaluated against a different authoritative relationship.",
+      "rubric": [],
+      "topics": [
+        "study-team-membership-change"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-team-stale",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A role label cannot repair stale relationship data.",
+        "b": "The sensitive decision must be based on sufficiently fresh evidence, including propagation.",
+        "c": "Encryption does not change freshness.",
+        "d": "Presentation cannot prove the worker’s decision."
+      },
+      "reason": "The sensitive decision must be based on sufficiently fresh evidence, including propagation.",
+      "rubric": [],
+      "topics": [
+        "study-team-stale"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-team-central-policy",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Independent copies can drift.",
+        "b": "The server already holds the data that needs protection.",
+        "c": "Both entry points rely on the same relationship and precedence contract.",
+        "d": "Prior outcomes do not establish the current decision inputs."
+      },
+      "reason": "Both entry points rely on the same relationship and precedence contract.",
+      "rubric": [],
+      "topics": [
+        "study-team-central-policy"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-team-combinations",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The global branch can allow either way.",
+        "b": "One changed relationship isolates the manager rule and its freshness requirement.",
+        "c": "That tests spelling but not the relationship.",
+        "d": "Multiple changes obscure which predicate caused the result."
+      },
+      "reason": "One changed relationship isolates the manager rule and its freshness requirement.",
+      "rubric": [],
+      "topics": [
+        "study-team-combinations"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-team-owner-read",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That would change the stated independent ownership policy.",
+        "b": "The outside-owner manager branch still requires current evidence.",
+        "c": "This would make an independent owner rule unnecessarily depend on the roster.",
+        "d": "That branch has all its trusted inputs and needs no roster result."
+      },
+      "reason": "That branch has all its trusted inputs and needs no roster result.",
+      "rubric": [],
+      "topics": [
+        "study-team-owner-read"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-team-manager",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The two permit branches use different authoritative facts.",
+        "b": "A team move does not transfer identity or authority.",
+        "c": "The premise gives a current roster move independent of the ID.",
+        "d": "A different branch’s result follows its own policy."
+      },
+      "reason": "The two permit branches use different authoritative facts.",
+      "rubric": [],
+      "topics": [
+        "study-team-manager"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-team-combinations",
+      "correct": [],
+      "feedback": {},
+      "reason": "Keep ownership, scoped manager eligibility and explicit admin access independent. Use one policy behind both callers and require authoritative or bounded-fresh data for the sensitive branch. Model publication and cache invalidation delays within the stated budget. Check the manager before and after the move, a former-member cached case, both callers, an owner control and an administrator control.",
+      "rubric": [
+        "Express independent actor, ownership and scoped manager branches.",
+        "Specify freshness and denial behavior when current evidence is unavailable.",
+        "Use the same policy and authoritative inputs across callers.",
+        "Design before-after and independent positive and negative controls."
+      ],
+      "topics": [
+        "study-team-combinations"
+      ]
+    }
+  }
+}

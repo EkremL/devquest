@@ -1,0 +1,32 @@
+.reading-page[data-access-command] .rd-hero {
+  padding: .4rem 1rem .55rem;
+  border: 0;
+  border-inline-start: 3px solid #82a7ef;
+  border-radius: 0;
+  background: linear-gradient(105deg,#233558 0%,transparent 82%);
+}
+.reading-page[data-access-command] .rd-hero h1 { font-size:clamp(1.5rem,3.6vw,2.9rem); letter-spacing:-.053em; }
+.reading-page[data-access-command] .rd-hero p { margin-block:.34rem 0; }
+.reading-page[data-access-command] .rd-chapter > p { max-width:66ch; }
+.ac {
+  --ac-text:#f1f6ff; --ac-muted:#c0d1ea; --ac-ink:#a3c9ff;
+  --ac-allowed:#a1edcd; --ac-refused:#ffd099; --ac-policy:#d7c9ff; --ac-border:#4a6389;
+  color:var(--ac-text); background:#14223b; border:1px solid var(--ac-border);
+  border-radius:16px; min-width:0; padding:clamp(14px,2.65vw,28px); container-type:inline-size;
+}
+.ac header { display:flex; align-items:flex-start; gap:11px; }
+.ac header > svg { width:29px; height:29px; padding:5px; border:1px solid #6787af; border-radius:6px; color:var(--ac-ink); flex:none; }
+.rd-article .ac header h3,.ac header h3 { font-size:clamp(1.22rem,2.95vw,2.1rem); letter-spacing:-.046em; line-height:1.13; color:inherit; margin:0; }
+.ac p,.reading-page .rd-article .ac > p { font-size:.92rem; line-height:1.48; color:var(--ac-muted); margin:.42rem 0; }
+.ac :is(small,span) { overflow-wrap:anywhere; }
+.ac small { color:var(--ac-muted); }
+.ac code { font-size:.78rem; overflow-wrap:anywhere; color:#d9e8ff; }
+.ac :is(button,input):focus-visible { outline:2px solid #b0eeff; outline-offset:3px; scroll-margin-block-start:6rem; }
+.ac button { min-height:44px; padding:6px 10px; color:inherit; border:1px solid #526a90; border-radius:7px; background:#1b3051; cursor:pointer; text-align:start; line-height:1.25; }
+.ac button:hover { border-color:#9bbaf0; }
+.ac button[aria-pressed=true] { border-color:#81b6d9; background:#254668; }
+.ac button svg { width:15px; height:15px; vertical-align:middle; }
+.ac-controls { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-block:10px; }
+.ac-controls span { color:var(--ac-muted); font-size:.78rem; }
+.ac > [role=status] { border-inline-start:2px solid var(--ac-ink); padding-inline-start:10px; }
+@media (prefers-reduced-motion:reduce) { .ac *,.ac *::before,.ac *::after { animation:none !important; transition:none !important; } }

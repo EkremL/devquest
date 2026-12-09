@@ -161,7 +161,14 @@ class LearningIT {
             "Session 4.5 — Bearer Authentication Flow, bearer-authentication-flow, a, study-bearer-header, inspect-bearer-carrier",
             "Session 4.6 — Custom `OncePerRequestFilter`, custom-once-per-request-filter, a, study-once-filter-purpose, inspect-once-dispatch",
             "Session 4.7 — Spring Resource Server Approach, spring-resource-server-approach, a, study-resource-starter, wire-resource-server",
-            "Session 4.8 — Stateless Session Management, stateless-session-management, a, study-stateless-policy, trace-stateless-requests"
+            "Session 4.8 — Stateless Session Management, stateless-session-management, a, study-stateless-policy, trace-stateless-requests",
+            "Session 5.1 — Authorization Models, authorization-models, a, study-authz-rbac, inspect-model-matrix",
+            "Session 5.2 — Roles and Authorities in Spring Security, roles-and-authorities-in-spring-security, a, study-spring-granted-authority, inspect-authority-snapshot",
+            "Session 5.3 — Request-Level Authorization, request-level-authorization, a, study-request-matchers, inspect-request-gates",
+            "Session 5.4 — Method-Level Security, method-level-security, a, study-method-enable, activate-method-guard",
+            "Session 5.5 — Ownership Checks, ownership-checks, a, study-owner-principal, trace-ownership-evidence",
+            "Session 5.6 — Team and Manager Policies, team-and-manager-policies, a, study-team-membership, trace-team-roster",
+            "Session 5.7 — Authorization Architecture, authorization-architecture, a, study-arch-ui, place-authorization-controls"
     })
     void preservesReleaseOneDraftAndFeedbackAfterUpgrade(String title, String key, String choice,
                                                          String feedbackAnchor, String firstMission) throws Exception {
@@ -193,8 +200,17 @@ class LearningIT {
         assertThat(result.get("summary").get("correct").asInt()).isOne();
         assertThat(result.get("snapshot").get("results").get(0).get("guide").get("anchor").asString())
                 .isEqualTo(feedbackAnchor);
-        assertThat(get("/sessions/" + session + "/lesson?release=1").body()).contains(feedbackAnchor, firstMission);
-        assertThat(get("/sessions/" + session + "/lesson?release=2").body()).doesNotContain(firstMission);
+        var archivedReading = get("/sessions/" + session + "/lesson?release=1");
+        var currentReading = get("/sessions/" + session + "/lesson?release=2");
+        assertThat(archivedReading.statusCode()).isEqualTo(200);
+        assertThat(currentReading.statusCode()).isEqualTo(200);
+        assertThat(archivedReading.body()).contains(feedbackAnchor);
+        var archivedOpening = mapper.readTree(archivedReading.body()).at("/sections/0/blocks/0");
+        var currentOpening = mapper.readTree(currentReading.body()).at("/sections/0/blocks/0");
+        assertThat(archivedOpening.get("kind").asString()).isEqualTo("mission");
+        assertThat(archivedOpening.get("text").asString()).isEqualTo(firstMission);
+        assertThat(currentOpening.get("kind").asString()).isEqualTo("mission");
+        assertThat(currentOpening.get("text").asString()).isNotEqualTo(firstMission);
         assertThat(get("/sessions/" + session + "/assessment").body()).contains("\"release\":2", "\"readingRelease\":2");
         assertThat(progressSnapshot()).isEqualTo(before);
     }
@@ -684,20 +700,20 @@ class LearningIT {
                     + "question-1, b, resource-starter;resource-decoder;resource-bearer-chain;resource-converter;resource-authority;resource-errors;resource-validators;resource-comparison;resource-defaults;resource-reuse",
             "Session 4.8 — Stateless Session Management, stateless-session-management, 2, Session 4.7 — Spring Resource Server Approach, "
                     + "question-1, a, stateless-policy;stateless-request-auth;stateless-context;stateless-database;stateless-refresh;stateless-logout;stateless-revocation;stateless-cache",
-            "Session 5.1 — Authorization Models, authorization-models, 1, Session 4.8 — Stateless Session Management, "
-                    + "question-1, a, authz-rbac;authz-permission;authz-owner;authz-team;authz-abac;authz-decision;authz-enforcement;authz-least;authz-default;authz-explosion;authz-naming",
-            "Session 5.2 — Roles and Authorities in Spring Security, roles-and-authorities-in-spring-security, 1, Session 5.1 — Authorization Models, "
-                    + "question-1, a, spring-granted-authority;spring-role-prefix;spring-has-role;spring-has-authority;spring-role-permissions;spring-jwt-grants;spring-db-grants;spring-authority-names",
-            "Session 5.3 — Request-Level Authorization, request-level-authorization, 1, Session 5.2 — Roles and Authorities in Spring Security, "
-                    + "question-1, a, request-matchers;request-method;request-public;request-authenticated;request-manager;request-admin;request-order;request-fallback;request-testing",
-            "Session 5.4 — Method-Level Security, method-level-security, 1, Session 5.3 — Request-Level Authorization, "
-                    + "question-1, a, method-enable;method-pre;method-post;method-parameters;method-return;method-service;method-controller;method-scattering",
-            "Session 5.5 — Ownership Checks, ownership-checks, 1, Session 5.4 — Method-Level Security, "
+            "Session 5.1 — Authorization Models, authorization-models, 2, Session 4.8 — Stateless Session Management, "
+                    + "question-1, b, authz-rbac;authz-permission;authz-owner;authz-team;authz-abac;authz-decision;authz-enforcement;authz-least;authz-default;authz-explosion;authz-naming",
+            "Session 5.2 — Roles and Authorities in Spring Security, roles-and-authorities-in-spring-security, 2, Session 5.1 — Authorization Models, "
+                    + "question-1, b, spring-granted-authority;spring-role-prefix;spring-has-role;spring-has-authority;spring-role-permissions;spring-jwt-grants;spring-db-grants;spring-authority-names",
+            "Session 5.3 — Request-Level Authorization, request-level-authorization, 2, Session 5.2 — Roles and Authorities in Spring Security, "
+                    + "question-1, c, request-matchers;request-method;request-public;request-authenticated;request-manager;request-admin;request-order;request-fallback;request-testing",
+            "Session 5.4 — Method-Level Security, method-level-security, 2, Session 5.3 — Request-Level Authorization, "
+                    + "question-1, d, method-enable;method-pre;method-post;method-parameters;method-return;method-service;method-controller;method-scattering",
+            "Session 5.5 — Ownership Checks, ownership-checks, 2, Session 5.4 — Method-Level Security, "
                     + "question-1, a, owner-principal;owner-record;owner-policy;owner-idor;owner-read;owner-update;owner-delete;owner-admin;owner-client;owner-enforcement;owner-response",
-            "Session 5.6 — Team and Manager Policies, team-and-manager-policies, 1, Session 5.5 — Ownership Checks, "
-                    + "question-1, a, team-membership;team-manager;team-manager-read;team-owner-read;team-admin-read;team-membership-change;team-stale;team-central-policy;team-combinations",
-            "Session 5.7 — Authorization Architecture, authorization-architecture, 1, Session 5.6 — Team and Manager Policies, "
-                    + "question-1, a, arch-policy;arch-manager;arch-evaluator;arch-domain;arch-duplication;arch-ui;arch-gateway;arch-audit",
+            "Session 5.6 — Team and Manager Policies, team-and-manager-policies, 2, Session 5.5 — Ownership Checks, "
+                    + "question-1, c, team-membership;team-manager;team-manager-read;team-owner-read;team-admin-read;team-membership-change;team-stale;team-central-policy;team-combinations",
+            "Session 5.7 — Authorization Architecture, authorization-architecture, 2, Session 5.6 — Team and Manager Policies, "
+                    + "question-1, b, arch-policy;arch-manager;arch-evaluator;arch-domain;arch-duplication;arch-ui;arch-gateway;arch-audit",
             "Session 6.1 — Why Refresh Tokens Exist, why-refresh-tokens-exist, 1, Session 5.7 — Authorization Architecture, "
                     + "question-1, a, refresh-short-access;refresh-login-session;refresh-compromise-window;refresh-privilege;refresh-high-value;refresh-client-types;refresh-unnecessary",
             "Session 6.2 — Refresh-Token Model, refresh-token-model, 1, Session 6.1 — Why Refresh Tokens Exist, "
@@ -802,7 +818,8 @@ class LearningIT {
                 "http-authentication-basics", "stateful-authentication", "stateless-and-token-based-authentication",
                 "jwt-foundations", "authentication-mechanism-comparison", "common-authentication-threats",
                 "what-spring-security-does", "servlet-filter-architecture", "security-context-and-authentication-model",
-                "authentication-components", "initial-secured-rest-api", "security-configuration-principles", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
+                "authentication-components", "initial-secured-rest-api", "security-configuration-principles", "request-level-authorization", "authorization-models",
+                "roles-and-authorities-in-spring-security", "method-level-security", "ownership-checks", "team-and-manager-policies", "authorization-architecture", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
                 .contains(key) ? readingRelease : 1);
         assertThat(paper.body()).contains("\"readingRelease\":" + pinnedReading)
                 .doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"", "\"feedback\"");

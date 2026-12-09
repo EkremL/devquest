@@ -1,0 +1,136 @@
+{
+  "key": "authorization-architecture",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 5 — Authorization",
+    "sessionTitle": "Session 5.7 — Authorization Architecture"
+  },
+  "objectives": {
+    "place-architecture-controls": "Assign presentation, route and operation controls to the right boundaries.",
+    "trace-architecture-entry": "Interpret the HTTP adapter decision independently of the domain decision.",
+    "compare-policy-adapters": "Keep domain rules independent of framework entry points.",
+    "align-authorization-services": "Diagnose policy drift and keep scoped reads consistent across callers.",
+    "audit-authorization-release": "Audit and test the decision contract without disclosing protected inputs."
+  },
+  "sections": [
+    {
+      "anchor": "place-architecture-controls",
+      "title": "Place the enforcement boundaries",
+      "objectives": [
+        "place-architecture-controls"
+      ]
+    },
+    {
+      "anchor": "trace-architecture-entry",
+      "title": "Trace a request to its first decision",
+      "objectives": [
+        "trace-architecture-entry"
+      ]
+    },
+    {
+      "anchor": "compare-policy-adapters",
+      "title": "Compare reusable policy adapters",
+      "objectives": [
+        "compare-policy-adapters"
+      ]
+    },
+    {
+      "anchor": "align-authorization-services",
+      "title": "Unify the service’s decisions",
+      "objectives": [
+        "align-authorization-services"
+      ]
+    },
+    {
+      "anchor": "audit-authorization-release",
+      "title": "Review the authorization contract",
+      "objectives": [
+        "audit-authorization-release"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 586,
+      "sourceLabel": "Reusable policy service",
+      "passages": [
+        "study-arch-policy"
+      ],
+      "objectives": [
+        "compare-policy-adapters"
+      ]
+    },
+    {
+      "sourceLine": 587,
+      "sourceLabel": "Custom authorization manager overview",
+      "passages": [
+        "study-arch-manager"
+      ],
+      "objectives": [
+        "trace-architecture-entry"
+      ]
+    },
+    {
+      "sourceLine": 588,
+      "sourceLabel": "Permission evaluator overview",
+      "passages": [
+        "study-arch-evaluator"
+      ],
+      "objectives": [
+        "compare-policy-adapters"
+      ]
+    },
+    {
+      "sourceLine": 589,
+      "sourceLabel": "Domain-policy methods",
+      "passages": [
+        "study-arch-domain"
+      ],
+      "objectives": [
+        "trace-architecture-entry"
+      ]
+    },
+    {
+      "sourceLine": 590,
+      "sourceLabel": "Avoiding hard-coded checks everywhere",
+      "passages": [
+        "study-arch-duplication"
+      ],
+      "objectives": [
+        "align-authorization-services"
+      ]
+    },
+    {
+      "sourceLine": 591,
+      "sourceLabel": "Avoiding authorization only in the UI",
+      "passages": [
+        "study-arch-ui"
+      ],
+      "objectives": [
+        "place-architecture-controls"
+      ]
+    },
+    {
+      "sourceLine": 592,
+      "sourceLabel": "Avoiding authorization only at the gateway",
+      "passages": [
+        "study-arch-gateway"
+      ],
+      "objectives": [
+        "place-architecture-controls"
+      ]
+    },
+    {
+      "sourceLine": 593,
+      "sourceLabel": "Auditing sensitive decisions",
+      "passages": [
+        "study-arch-audit"
+      ],
+      "objectives": [
+        "audit-authorization-release"
+      ]
+    }
+  ]
+}

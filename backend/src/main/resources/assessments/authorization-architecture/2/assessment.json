@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "authorization-architecture",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Authorization Architecture",
+    "context": "Review a fictional task service with a protected HTTP route and an independently authenticated internal worker. Assume no implicit entitlement inheritance.",
+    "objectives": {
+      "place-architecture-controls": "Assign presentation, route and operation controls to the right boundaries.",
+      "trace-architecture-entry": "Interpret the HTTP adapter decision independently of the domain decision.",
+      "compare-policy-adapters": "Keep domain rules independent of framework entry points.",
+      "align-authorization-services": "Diagnose policy drift and keep scoped reads consistent across callers.",
+      "audit-authorization-release": "Audit and test the decision contract without disclosing protected inputs."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "place-architecture-controls",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An application hides the review control for callers who lack review:write. Where should the authoritative decision still occur?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "In the client’s rendered navigation.",
+          "b": "At the protected operation.",
+          "c": "In the UI router’s metadata table.",
+          "d": "In the access token’s display name."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "place-architecture-controls",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A worker reads tasks through the same service as an HTTP route. Which location can enforce the object policy for both?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The HTTP gateway alone",
+          "b": "The HTTP controller alone",
+          "c": "The browser’s task cache",
+          "d": "The shared task service"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "trace-architecture-entry",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What does a request AuthorizationManager contribute after the request rule is selected?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A decision on identity and protected context",
+          "b": "The authentication provider for every request",
+          "c": "A database transaction around the handler",
+          "d": "A replacement for request matching"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "compare-policy-adapters",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An application expression uses hasPermission with a record ID and type. Where should the ownership data come from?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A role string embedded in the record ID",
+          "b": "The request’s asserted owner value",
+          "c": "A trusted lookup by the configured policy",
+          "d": "The expression handler’s default assumption of ownership"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "trace-architecture-entry",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A read grant is required, and only an owner or a current manager can read the row. Which policy signature is easiest to reason about?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "canReadTask(screenName)",
+          "b": "canReadTask(taskId) with a hidden mutable caller",
+          "c": "canReadTask(isManager)",
+          "d": "canRead(caller, storedTask, assignment)"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "compare-policy-adapters",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "One policy serves REST detail and a background worker. What verification complements a pure policy unit test?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Testing only the allowed controller response",
+          "b": "Test both callers through the service guard",
+          "c": "Replicating the predicate in both controllers",
+          "d": "Checking that the policy bean exists"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "align-authorization-services",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A list query returns rows under a different team rule than detail reads. What should the engineering team establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Compare query results against one domain policy",
+          "b": "Two hard-coded policies owned by separate endpoint teams",
+          "c": "A UI-only filter over the broader response",
+          "d": "A global role that always resolves the disagreement"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "audit-authorization-release",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A sensitive read fails at a current-team scope check. Which audit event is suitable?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The raw authorization header and full task body",
+          "b": "Only the request timestamp for every denial",
+          "c": "Actor reference, action, reason and correlation",
+          "d": "An unrestricted stack trace returned to the caller"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "trace-architecture-entry",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Web and queue adapters invoke the same protected operation. Which design keeps the decision reusable while respecting the Spring request boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Move the shared policy into the HTTP request DTO.",
+          "b": "Adapt each entry to a shared domain-policy decision.",
+          "c": "Use two independent checks and compare only their names.",
+          "d": "Depend on the web chain to handle the queue envelope."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "align-authorization-services",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A policy update changes the valid review state. Two service callers have their own copies of the previous Boolean expression. What regression should be required in addition to consolidating the logic?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Equivalent facts yield equivalent decisions on both channels.",
+          "b": "Both controllers export the same navigation title.",
+          "c": "Only the portal’s eligible case returns success.",
+          "d": "Each runtime emits a different denial label for this situation."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "compare-policy-adapters",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An internal job invokes a service via an independently authenticated caller. Which regression proves both route and service responsibilities are respected?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use one administrator fixture for both operations",
+          "b": "Verify only that the controller returns an error once",
+          "c": "Compare the UI buttons for both callers",
+          "d": "Test HTTP entry denial and service-level job denial"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "audit-authorization-release",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A gateway filters web review requests, while an internal worker reaches the same service with stale embedded rules. Design shared enforcement and a restricted audit receipt. Explain how to verify that the worker and web requests see the same policy without leaking private details.",
+        "sample": "Operation brief:review · two entry points · trusted actor and workspace from the owning service",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-arch-ui",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Navigation is a presentation choice.",
+        "b": "The protected operation must enforce trusted authorization evidence.",
+        "c": "Client state cannot constrain the service itself.",
+        "d": "An identity label does not represent permission to mutate a resource."
+      },
+      "reason": "The protected operation must enforce trusted authorization evidence.",
+      "rubric": [],
+      "topics": [
+        "study-arch-ui"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-arch-gateway",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The worker does not enter that gateway.",
+        "b": "That controller covers one entry point.",
+        "c": "A local cache cannot decide a server-side read.",
+        "d": "Both callers invoke the service with an independently established identity."
+      },
+      "reason": "Both callers invoke the service with an independently established identity.",
+      "rubric": [],
+      "topics": [
+        "study-arch-gateway"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-arch-manager",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The authorization adapter evaluates whether this operation is allowed.",
+        "b": "Its contract evaluates authorization with a supplied authentication.",
+        "c": "The manager does not automatically create that boundary.",
+        "d": "The manager operates on the context selected for that rule."
+      },
+      "reason": "The authorization adapter evaluates whether this operation is allowed.",
+      "rubric": [],
+      "topics": [
+        "study-arch-manager"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-arch-evaluator",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The argument cannot establish privilege.",
+        "b": "A caller-supplied owner is not trusted evidence.",
+        "c": "The selector identifies the record, and an authoritative lookup resolves scope.",
+        "d": "The application has to supply the permission rule."
+      },
+      "reason": "The selector identifies the record, and an authoritative lookup resolves scope.",
+      "rubric": [],
+      "topics": [
+        "study-arch-evaluator"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-arch-domain",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A screen name carries no trusted target relationship.",
+        "b": "That design hides which caller the decision uses.",
+        "c": "General job eligibility lacks action and resource scope.",
+        "d": "The policy explicitly receives the scope evidence it needs."
+      },
+      "reason": "The policy explicitly receives the scope evidence it needs.",
+      "rubric": [],
+      "topics": [
+        "study-arch-domain"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-arch-policy",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That does not exercise the worker or the deny path.",
+        "b": "Pure tests prove the rule, and integration tests prove that it runs before protection matters.",
+        "c": "Independent copies can drift.",
+        "d": "Bean discovery does not prove enforcement."
+      },
+      "reason": "Pure tests prove the rule, and integration tests prove that it runs before protection matters.",
+      "rubric": [],
+      "topics": [
+        "study-arch-policy"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-arch-duplication",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "That tests equivalent allowed records without handing scope enforcement to the UI.",
+        "b": "Independent rules would continue to drift.",
+        "c": "The server would already disclose the data.",
+        "d": "This can widen access and leaves the contract unresolved."
+      },
+      "reason": "That tests equivalent allowed records without handing scope enforcement to the UI.",
+      "rubric": [],
+      "topics": [
+        "study-arch-duplication"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-arch-audit",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Those values do not belong in the event.",
+        "b": "That cannot distinguish a policy stage or operation.",
+        "c": "The event preserves decision evidence without storing secret or protected material.",
+        "d": "Public response content is separate from internal auditing."
+      },
+      "reason": "The event preserves decision evidence without storing secret or protected material.",
+      "rubric": [],
+      "topics": [
+        "study-arch-audit"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-arch-manager",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "An HTTP request container cannot own transport-independent policy.",
+        "b": "Boundary adapters can translate authoritative inputs to one domain rule.",
+        "c": "Identical names do not guarantee identical behavior.",
+        "d": "The queue path has no matching Servlet request."
+      },
+      "reason": "Boundary adapters can translate authoritative inputs to one domain rule.",
+      "rubric": [],
+      "topics": [
+        "study-arch-manager"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-arch-duplication",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Compare both permit and denial controls after placing one policy at the intended boundary.",
+        "b": "Presentation does not verify the domain decision.",
+        "c": "One positive control is insufficient for the second caller and denied inputs.",
+        "d": "Labels do not show policy equivalence."
+      },
+      "reason": "Compare both permit and denial controls after placing one policy at the intended boundary.",
+      "rubric": [],
+      "topics": [
+        "study-arch-duplication"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-arch-policy",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Wide privileges can hide missing enforcement.",
+        "b": "That does not observe which boundary decided or whether the job is scoped.",
+        "c": "The job’s authorization is applied by the server.",
+        "d": "The two cases independently exercise the route gate and the shared object guard."
+      },
+      "reason": "The two cases independently exercise the route gate and the shared object guard.",
+      "rubric": [],
+      "topics": [
+        "study-arch-policy"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-arch-audit",
+      "correct": [],
+      "feedback": {},
+      "reason": "Separate coarse ingress rules and resource-level rules. Apply a reusable domain policy immediately before the protected operation and supply authoritative identity and resource evidence from both adapters. Verify an allowed and denied request through each channel, with evidence the denied operation was withheld. Record an approved actor reference, action, outcome, rule revision and safe reason. Exclude credentials and record payloads from logs and make public error messaging a separate contract.",
+      "rubric": [
+        "Explain the responsibility of ingress, adapter and domain policy.",
+        "Place an enforcement point crossed by both callers.",
+        "Define positive, negative and state-change checks on each channel.",
+        "Design an audit receipt with bounded provenance and no sensitive payloads."
+      ],
+      "topics": [
+        "study-arch-audit"
+      ]
+    }
+  }
+}

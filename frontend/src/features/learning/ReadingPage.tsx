@@ -24,6 +24,15 @@ const tokenLaboratoryIntroductions: Partial<Record<MissionId,string>> = {
   'compare-delivered-key-capability': 'Move key material and observe which capabilities move with it.',
   'route-token-envelope': 'Route a credential to its intended consumer.',
 }
+const accessCommandIntroductions: Partial<Record<MissionId, string>> = {
+  'connect-domain-enforcement-blueprint': 'Trace both entrances to one enforcement point and record usable decision evidence.',
+  'inspect-readable-collection': 'Filter the same task set, then compare current and cached team scope.',
+  'inspect-stored-owner-lens': 'Inspect stored ownership, then prove which actions can change a record.',
+  'step-method-invocation-cutaway': 'Open the method frame and inspect where authorization can still prevent execution.',
+  'cast-effective-authorities': 'Follow the exact authorities from authenticated evidence to the rule.',
+  'explore-access-atlas': 'Move the access boundary and verify exactly which work survives.',
+  'route-request-switchyard': 'Place the winning HTTP rule and verify which requests it changes.',
+}
 
 export function ReadingPage() {
   const { sessionId = '' } = useParams()
@@ -244,7 +253,8 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
   const accountRecovery = Boolean(accountRecoveryIntro)
   const firstMission = missions[0]
   const tokenLaboratoryIntro = firstMission ? tokenLaboratoryIntroductions[firstMission] : undefined
-  const compactTools = accountRecovery || Boolean(tokenLaboratoryIntro) || missions[0] === 'stage-repository-artifacts' || missions[0] === 'assemble-boot-layer-bench'
+  const accessCommandIntro = firstMission ? accessCommandIntroductions[firstMission] : undefined
+  const compactTools = accountRecovery || Boolean(tokenLaboratoryIntro || accessCommandIntro) || missions[0] === 'stage-repository-artifacts' || missions[0] === 'assemble-boot-layer-bench'
     || missions[0] === 'send-identity-evidence' || missions[0] === 'shape-export-perimeter'
     || missions[0] === 'capture-report-exchanges' || missions[0] === 'observe-session-cookie-and-record'
     || missions[0] === 'route-access-and-renewal'
@@ -261,6 +271,7 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
     data-lab={studio ? 'onboarding-studio' : labStyle} data-west-quay={missions.includes('west-quay-connection-atlas') || undefined}
     data-account-recovery={accountRecovery || undefined}
     data-token-lab={Boolean(tokenLaboratoryIntro) || undefined}
+    data-access-command={Boolean(accessCommandIntro) || undefined}
     data-compact-tools={compactTools || undefined}>
     <nav className="rd-crumbs" aria-label="Breadcrumb">
       <Link to="/roadmap">Roadmap</Link><ChevronRight size={13} />
@@ -270,7 +281,7 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
     <header className="rd-hero">
       <div><div className="rd-kicker"><BookOpen size={16} aria-hidden="true"/> {missionMode ? 'Interactive reading · ' + sessionNumber : 'Reading workspace'}</div>
         <h1 id="reading-title" tabIndex={-1}>{title ?? session.title}</h1>
-        <p>{tokenLaboratoryIntro ?? accountRecoveryIntro ?? (
+        <p>{accessCommandIntro ?? tokenLaboratoryIntro ?? accountRecoveryIntro ?? (
           studio ? 'DataGrip connects. The service stops before its first query. Follow the evidence from each client.' : missionMode ? `${missionIntro} across ${missions.length} hands-on missions.` :
           <>{session.moduleTitle.split(' — ').at(-1)} <span> / </span> {sessionNumber}</>)}</p>
       </div>

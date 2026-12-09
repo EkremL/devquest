@@ -1,0 +1,146 @@
+{
+  "key": "team-and-manager-policies",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 5 — Authorization",
+    "sessionTitle": "Session 5.6 — Team and Manager Policies"
+  },
+  "objectives": {
+    "inspect-team-directory": "Separate verified authorities, active membership and the stored task team.",
+    "exercise-team-scope": "Compare the owner, team manager and global read branches on the same records.",
+    "observe-team-change": "Trace how role changes affect a later decision and distinguish cached evidence from current authority.",
+    "compare-team-policy-callers": "Choose one authoritative policy for each supported entry point.",
+    "verify-team-release": "Verify owner access, manager scope, global privilege and withdrawal across entry points."
+  },
+  "sections": [
+    {
+      "anchor": "inspect-team-directory",
+      "title": "Inspect the current roster",
+      "objectives": [
+        "inspect-team-directory"
+      ]
+    },
+    {
+      "anchor": "exercise-team-scope",
+      "title": "Build the readable task set",
+      "objectives": [
+        "exercise-team-scope"
+      ]
+    },
+    {
+      "anchor": "observe-team-change",
+      "title": "Replay a membership change",
+      "objectives": [
+        "observe-team-change"
+      ]
+    },
+    {
+      "anchor": "compare-team-policy-callers",
+      "title": "Align two service entry points",
+      "objectives": [
+        "compare-team-policy-callers"
+      ]
+    },
+    {
+      "anchor": "verify-team-release",
+      "title": "Sign off on the team policy",
+      "objectives": [
+        "verify-team-release"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 574,
+      "sourceLabel": "Team membership",
+      "passages": [
+        "study-team-membership"
+      ],
+      "objectives": [
+        "inspect-team-directory"
+      ]
+    },
+    {
+      "sourceLine": 575,
+      "sourceLabel": "Team manager",
+      "passages": [
+        "study-team-manager"
+      ],
+      "objectives": [
+        "inspect-team-directory"
+      ]
+    },
+    {
+      "sourceLine": 576,
+      "sourceLabel": "Manager reads team tasks",
+      "passages": [
+        "study-team-manager-read"
+      ],
+      "objectives": [
+        "exercise-team-scope"
+      ]
+    },
+    {
+      "sourceLine": 577,
+      "sourceLabel": "User reads own tasks",
+      "passages": [
+        "study-team-owner-read"
+      ],
+      "objectives": [
+        "exercise-team-scope"
+      ]
+    },
+    {
+      "sourceLine": 578,
+      "sourceLabel": "Administrator reads all tasks",
+      "passages": [
+        "study-team-admin-read"
+      ],
+      "objectives": [
+        "exercise-team-scope"
+      ]
+    },
+    {
+      "sourceLine": 579,
+      "sourceLabel": "Membership changes",
+      "passages": [
+        "study-team-membership-change"
+      ],
+      "objectives": [
+        "observe-team-change"
+      ]
+    },
+    {
+      "sourceLine": 580,
+      "sourceLabel": "Preventing stale authorization",
+      "passages": [
+        "study-team-stale"
+      ],
+      "objectives": [
+        "observe-team-change"
+      ]
+    },
+    {
+      "sourceLine": 581,
+      "sourceLabel": "Centralizing policy logic",
+      "passages": [
+        "study-team-central-policy"
+      ],
+      "objectives": [
+        "compare-team-policy-callers"
+      ]
+    },
+    {
+      "sourceLine": 582,
+      "sourceLabel": "Testing policy combinations",
+      "passages": [
+        "study-team-combinations"
+      ],
+      "objectives": [
+        "verify-team-release"
+      ]
+    }
+  ]
+}

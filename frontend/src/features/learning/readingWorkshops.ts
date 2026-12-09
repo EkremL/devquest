@@ -385,6 +385,37 @@ const byMission = {
     'reconcile-authority-sources': 'AuthoritySources',
     'release-authority-contract': 'AuthorityRelease',
   }),
+  ...workshop(() => import('./RequestSwitchyard'), {
+    'route-request-switchyard': 'RequestSwitchyard',
+    'compare-method-overlay': 'MethodOverlay',
+    'verify-request-contract-diff': 'RequestContractDiff',
+  }),
+  ...workshop(() => import('./AccessAtlas'), {
+    'explore-access-atlas': 'ResourceAccessAtlas',
+    'solve-trusted-attribute-circuit': 'AttributeCircuit',
+    'verify-least-privilege-review': 'LeastPrivilegeReview',
+  }),
+  ...workshop(() => import('./AuthorityFoundry'), {
+    'cast-effective-authorities': 'AuthorityFoundry',
+    'verify-authority-producer-contract': 'AuthorityProjectionReview',
+  }),
+  ...workshop(() => import('./MethodCutaway'), {
+    'step-method-invocation-cutaway': 'InvocationCutaway',
+    'rewire-method-proxy': 'ProxyBoundaryChallenge',
+  }),
+  ...workshop(() => import('./OwnershipLens'), {
+    'inspect-stored-owner-lens': 'OwnershipLens',
+    'trace-owned-write-ledger': 'OwnershipLedger',
+    'check-ownership-response-contract': 'OwnershipResponseReview',
+  }),
+  ...workshop(() => import('./TeamScopeSieve'), {
+    'inspect-readable-collection': 'TeamScopeSieve',
+    'compare-roster-revisions': 'TeamRosterReplay',
+  }),
+  ...workshop(() => import('./AuthorizationBlueprint'), {
+    'connect-domain-enforcement-blueprint': 'EnforcementBlueprint',
+    'project-decision-audit-receipt': 'AuditReceiptBench',
+  }),
   ...workshop(() => import('./RequestAuthorizationLab'), {
     'inspect-request-gates': 'RequestGate',
     'compare-request-methods': 'RequestMethod',

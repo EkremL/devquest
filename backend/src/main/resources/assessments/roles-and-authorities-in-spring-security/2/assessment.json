@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "roles-and-authorities-in-spring-security",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Roles and Authorities in Spring Security",
+    "context": "Diagnose a fictional Spring Security Servlet application. Unless stated otherwise, use standard Bearer responses, exact string authorities, the default ROLE_ convention, and no configured hierarchy.",
+    "objectives": {
+      "inspect-authentication-grants": "Separate the verified principal, incoming source values and effective GrantedAuthority entries.",
+      "evaluate-authority-rules": "Explain how the default role helper transforms an argument and how exact matching can deny a verified caller.",
+      "project-job-permissions": "Make role-to-grant projection explicit and test the least-privilege result.",
+      "compare-authority-sources": "Map two independently trusted producers to the same authority contract without accepting unknown inputs.",
+      "diagnose-authority-drift": "Fix naming drift at the source and verify authentication, authorization, and unknown-grant boundaries."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "inspect-authentication-grants",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two sign-in paths show the same role label on the frontend. What should an authorization review compare first?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The profile’s display name.",
+          "b": "The effective GrantedAuthority values.",
+          "c": "The DTO label sent by the client.",
+          "d": "The expiration on each session cookie."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "evaluate-authority-rules",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A default Servlet security rule uses hasRole(\"EDITOR\"). Which stored authority satisfies it?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "EDITOR",
+          "b": "SCOPE_EDITOR",
+          "c": "ROLE_ROLE_EDITOR",
+          "d": "ROLE_EDITOR"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "evaluate-authority-rules",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A reviewer has only `ROLE_REVIEWER`. A route requires `hasAuthority(\"REVIEWER\")`. Which result should a default exact check return?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Deny because the exact string REVIEWER is absent",
+          "b": "Allow after dropping ROLE_ from the grant",
+          "c": "Allow by selecting a permission from the reviewer bundle",
+          "d": "Authenticate again with the database"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "project-job-permissions",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A lead may review. Lead must be able to use the reviewer route, while review:write remains separately controlled. What configuration meets that contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Grant review:write to each lead automatically.",
+          "b": "Rename the stored lead role as ROLE_REVIEWER.",
+          "c": "Configure a lead-to-reviewer edge at the role check.",
+          "d": "Add a general access rule for any authenticated user."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "compare-authority-sources",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verified JWT contains only `scope: \"reports.read\"` and the default converter is used. Which effective grant can the route require?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "ROLE_reports.read",
+          "b": "SCOPE_reports.read",
+          "c": "reports.read",
+          "d": "reports:read"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "compare-authority-sources",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The account repository returns roles on a detached ORM object. There is no session open by the time the authentication provider needs authorities. Which design makes the resulting grant set testable?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Let the endpoint read raw account roles on demand",
+          "b": "Fall back to trusted-looking request headers",
+          "c": "Use the account's login string as its default authority",
+          "d": "Load and map the approved database authorities"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "evaluate-authority-rules",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "This Java rule is installed for a route. The default prefix is unchanged and the caller has only ROLE_EDITOR. Which revision states the check correctly?",
+        "sample": "http.authorizeHttpRequests(auth -> auth\n    .requestMatchers(\"/editor/**\").hasRole(\"ROLE_EDITOR\")\n    .anyRequest().denyAll());",
+        "language": "java",
+        "choices": {
+          "a": "hasRole(\"EDITOR\") or hasAuthority(\"ROLE_EDITOR\")",
+          "b": "Keep the prefixed value inside hasRole",
+          "c": "Use hasAuthority(\"EDITOR\")",
+          "d": "Use hasRole(\"SCOPE_EDITOR\")"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "evaluate-authority-rules",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "In a dedicated application the role helper is configured with `TEAM_` and an endpoint uses hasRole(\"EDITOR\"). A second endpoint uses hasAuthority(\"ROLE_EDITOR\"). A verified caller has only TEAM_EDITOR. What happens?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Both pass through the configured prefix",
+          "b": "Both fail because only ROLE_ is supported",
+          "c": "The role passes; the exact string check fails",
+          "d": "Only the exact ROLE_EDITOR check passes"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "diagnose-authority-drift",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A verified JWT emits SCOPE_review:write. Database login emits REVIEW_WRITE. Neither satisfies hasAuthority(\"review:write\"). Authorized reviewer accounts may use both sources. What repair preserves the policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Interpret any authority ending in write as sufficient.",
+          "b": "Replace the authority guard with authenticated().",
+          "c": "Add the same write authority to every known account.",
+          "d": "Normalize both approved grants to review:write."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "evaluate-authority-rules",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "In this fixture the bearer verifier rejects invalid evidence before the selected route checks grants. Valid evidence yields only `Work:Read`. The path matches a rule requiring `work:read`. How should the two calls differ?",
+        "sample": "auth.requestMatchers(\"/work/**\").hasAuthority(\"work:read\");",
+        "language": "java",
+        "choices": {
+          "a": "Challenge invalid evidence; deny the wrong grant",
+          "b": "Both receive 401 because neither has the grant",
+          "c": "Both receive 403 because they reach the endpoint",
+          "d": "Invalid evidence is denied and the verified request is allowed"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "compare-authority-sources",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A resource server consumes two trusted issuers. Only one issuer's custom `editor` value is approved for `work:edit`. Which contract preserves that boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use one global mapping for every `editor` value",
+          "b": "Validate first and map only approved claim values",
+          "c": "Read issuer and role from request parameters before verification",
+          "d": "Use ROLE_EDITOR for both because role prefixing enforces issuer scope"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "diagnose-authority-drift",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A lead has a configured hierarchy edge to reviewer, and the same employee may sign in by verified JWT or database credentials. A reviewer-only route works, but the edit decision differs by source. Explain what to inspect, where to repair the mapping and which independent controls protect least privilege.",
+        "sample": "Role guard: hasRole(\"REVIEWER\") · edit guard: hasAuthority(\"review:write\")",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-spring-granted-authority",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A label does not determine a grant.",
+        "b": "The actual decision manager checks effective trusted authorities.",
+        "c": "The browser’s presentation data is not a trusted authority source.",
+        "d": "Cookie expiry affects credential presentation rather than matching authority names."
+      },
+      "reason": "The actual decision manager checks effective trusted authorities.",
+      "rubric": [],
+      "topics": [
+        "study-spring-granted-authority"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-spring-role-prefix",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "This is the argument to the helper, not the expanded requirement.",
+        "b": "A scope conversion prefix is independent of the role convention.",
+        "c": "The unprefixed logical name receives one ROLE_ prefix.",
+        "d": "The default role helper adds ROLE_ to the logical role name."
+      },
+      "reason": "The default role helper adds ROLE_ to the logical role name.",
+      "rubric": [],
+      "topics": [
+        "study-spring-role-prefix"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-spring-has-authority",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "hasAuthority does not transform the argument into a role requirement.",
+        "b": "The exact comparison does not strip prefixes.",
+        "c": "The manager receives the current collection and does not infer other grants.",
+        "d": "A missing authority is evaluated after authentication."
+      },
+      "reason": "hasAuthority does not transform the argument into a role requirement.",
+      "rubric": [],
+      "topics": [
+        "study-spring-has-authority"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-spring-role-permissions",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "This adds a capability beyond the stated requirement.",
+        "b": "Renaming loses the original role distinction and does not express inheritance.",
+        "c": "An explicit applied hierarchy can derive the role without this action grant.",
+        "d": "This admits unrelated identities."
+      },
+      "reason": "An explicit applied hierarchy can derive the role without this action grant.",
+      "rubric": [],
+      "topics": [
+        "study-spring-role-permissions"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-spring-jwt-grants",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The default converter does not promote a scope to a role.",
+        "b": "The default converter prefixes each scope token with SCOPE_.",
+        "c": "An unprefixed string would require different converter configuration.",
+        "d": "The converter does not change punctuation within a scope name."
+      },
+      "reason": "The default converter prefixes each scope token with SCOPE_.",
+      "rubric": [],
+      "topics": [
+        "study-spring-jwt-grants"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-spring-db-grants",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That duplicates authority construction and bypasses the current Authentication contract.",
+        "b": "The request does not supply approved account roles.",
+        "c": "A login name identifies an account without expressing entitlement.",
+        "d": "A deliberate projection avoids deferred loads and specifies exactly which values the provider receives."
+      },
+      "reason": "A deliberate projection avoids deferred loads and specifies exactly which values the provider receives.",
+      "rubric": [],
+      "topics": [
+        "study-spring-db-grants"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-spring-has-role",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Both checks require the same prefixed authority under the stated default convention.",
+        "b": "The role helper expects the logical name and can reject prefixed input at configuration time.",
+        "c": "It checks the unprefixed value literally.",
+        "d": "The default role helper still applies the role prefix to that different logical name."
+      },
+      "reason": "Both checks require the same prefixed authority under the stated default convention.",
+      "rubric": [],
+      "topics": [
+        "study-spring-has-role"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-spring-role-prefix",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Exact authority checks do not receive the prefix.",
+        "b": "The role helper can be configured to use another prefix.",
+        "c": "The configured convention affects the helper. The literal check remains unchanged.",
+        "d": "No such literal authority is present."
+      },
+      "reason": "The configured convention affects the helper. The literal check remains unchanged.",
+      "rubric": [],
+      "topics": [
+        "study-spring-role-prefix"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-spring-authority-names",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Suffix tests collapse operation namespaces.",
+        "b": "Any established identity could pass without an operation grant.",
+        "c": "Unentitled callers would gain write ability.",
+        "d": "Both producers should honor the same exact capability contract."
+      },
+      "reason": "Both producers should honor the same exact capability contract.",
+      "rubric": [],
+      "topics": [
+        "study-spring-authority-names"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-spring-has-authority",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "With standard Bearer handlers, authentication and authorization produce distinct outcomes. The spelling mismatch survives successful verification.",
+        "b": "The second request is authenticated and fails at the grant check.",
+        "c": "The verifier stops the invalid request before authorization.",
+        "d": "The exact rule does not ignore case."
+      },
+      "reason": "With standard Bearer handlers, authentication and authorization produce distinct outcomes. The spelling mismatch survives successful verification.",
+      "rubric": [],
+      "topics": [
+        "study-spring-has-authority"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-spring-jwt-grants",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That gives a second issuer a grant its contract does not authorize.",
+        "b": "A string is meaningful only under the trusted issuer’s agreed claim contract.",
+        "c": "Those inputs do not establish cryptographic or issuer trust.",
+        "d": "A prefix only changes the authority namespace."
+      },
+      "reason": "A string is meaningful only under the trusted issuer’s agreed claim contract.",
+      "rubric": [],
+      "topics": [
+        "study-spring-jwt-grants"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-spring-authority-names",
+      "correct": [],
+      "feedback": {},
+      "reason": "Inspect direct and derived grants at each check. ROLE_REVIEWER may be derived by a decision manager that has the hierarchy, while the edit authority remains separate. Compare exact trusted strings from the JWT converter and database mapper. Normalize approved edit grants to the unchanged contract. Check an entitled and an unentitled user from each source and compare role reachability with and without the configured edge.",
+      "rubric": [
+        "Separate direct roles, derived roles and the edit capability.",
+        "Identify both trusted authority producers and the exact strings the manager receives.",
+        "Preserve the existing guard while normalizing approved grants.",
+        "Verify eligible and ineligible outcomes from both sources."
+      ],
+      "topics": [
+        "study-spring-authority-names"
+      ]
+    }
+  }
+}

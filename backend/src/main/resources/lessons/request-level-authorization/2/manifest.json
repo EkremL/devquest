@@ -1,0 +1,146 @@
+{
+  "key": "request-level-authorization",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 5 — Authorization",
+    "sessionTitle": "Session 5.3 — Request-Level Authorization"
+  },
+  "objectives": {
+    "inspect-request-gates": "Trace the selected request matcher and distinguish public from identity-only endpoints.",
+    "split-request-methods": "Distinguish method-specific grants for the same resource path.",
+    "order-request-rules": "Explain first-match behavior and preserve separate manager and administrator roles.",
+    "close-request-fallback": "Evaluate explicit default denial using an unmatched route and verb.",
+    "run-request-regression": "Verify selected matchers and negative authorization cases with a release test matrix."
+  },
+  "sections": [
+    {
+      "anchor": "inspect-request-gates",
+      "title": "Find the rule that gets the request",
+      "objectives": [
+        "inspect-request-gates"
+      ]
+    },
+    {
+      "anchor": "split-request-methods",
+      "title": "Separate reads and changes",
+      "objectives": [
+        "split-request-methods"
+      ]
+    },
+    {
+      "anchor": "order-request-rules",
+      "title": "Put specific routes first",
+      "objectives": [
+        "order-request-rules"
+      ]
+    },
+    {
+      "anchor": "close-request-fallback",
+      "title": "Close the route inventory",
+      "objectives": [
+        "close-request-fallback"
+      ]
+    },
+    {
+      "anchor": "run-request-regression",
+      "title": "Sign off the request contract",
+      "objectives": [
+        "run-request-regression"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 537,
+      "sourceLabel": "`requestMatchers`",
+      "passages": [
+        "study-request-matchers"
+      ],
+      "objectives": [
+        "inspect-request-gates"
+      ]
+    },
+    {
+      "sourceLine": 538,
+      "sourceLabel": "HTTP-method-specific rules",
+      "passages": [
+        "study-request-method"
+      ],
+      "objectives": [
+        "split-request-methods"
+      ]
+    },
+    {
+      "sourceLine": 539,
+      "sourceLabel": "Public endpoints",
+      "passages": [
+        "study-request-public"
+      ],
+      "objectives": [
+        "inspect-request-gates"
+      ]
+    },
+    {
+      "sourceLine": 540,
+      "sourceLabel": "Authenticated endpoints",
+      "passages": [
+        "study-request-authenticated"
+      ],
+      "objectives": [
+        "inspect-request-gates"
+      ]
+    },
+    {
+      "sourceLine": 541,
+      "sourceLabel": "Manager endpoints",
+      "passages": [
+        "study-request-manager"
+      ],
+      "objectives": [
+        "order-request-rules"
+      ]
+    },
+    {
+      "sourceLine": 542,
+      "sourceLabel": "Administrator endpoints",
+      "passages": [
+        "study-request-admin"
+      ],
+      "objectives": [
+        "order-request-rules"
+      ]
+    },
+    {
+      "sourceLine": 543,
+      "sourceLabel": "Rule ordering",
+      "passages": [
+        "study-request-order"
+      ],
+      "objectives": [
+        "order-request-rules"
+      ]
+    },
+    {
+      "sourceLine": 544,
+      "sourceLabel": "Fallback deny rule",
+      "passages": [
+        "study-request-fallback"
+      ],
+      "objectives": [
+        "close-request-fallback"
+      ]
+    },
+    {
+      "sourceLine": 545,
+      "sourceLabel": "Testing matcher behavior",
+      "passages": [
+        "study-request-testing"
+      ],
+      "objectives": [
+        "run-request-regression"
+      ]
+    }
+  ]
+}

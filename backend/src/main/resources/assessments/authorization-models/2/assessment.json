@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "authorization-models",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Authorization Models",
+    "context": "Review a fictional work-management API. Identity has already been established unless a question states otherwise. The application owns grants, relationships, and policy attributes.",
+    "objectives": {
+      "compare-model-policies": "Distinguish role membership from an exact action grant.",
+      "check-resource-relationships": "Combine an action grant with authoritative ownership or team scope.",
+      "evaluate-contextual-policy": "Use trusted subject, record, action and environment attributes to evaluate a rule.",
+      "trace-enforcement-boundary": "Identify who computes a policy decision and who prevents the protected action.",
+      "review-policy-rollout": "Design stable action names, narrow grants and a safe fallback without proliferating roles."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "compare-model-policies",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Every member of the same support job should start with the same capabilities. Which model grants the initial bundle by job?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An owner identifier.",
+          "b": "A support role.",
+          "c": "A time-window predicate.",
+          "d": "A resource workspace ID."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "compare-model-policies",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Reviewers and auditors may read invoices, but their other capabilities differ. What should an invoice-read operation check before applying invoice scope?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Two copies of the job-role list",
+          "b": "An invoice:write grant because it is stronger",
+          "c": "A verified subject identifier alone",
+          "d": "An exact invoice:read authority"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "check-resource-relationships",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A read-own endpoint has already validated the caller's identity and read grant. What pair should the ownership predicate compare?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verified caller ID and the stored record owner ID",
+          "b": "Verified caller ID and a request body owner field",
+          "c": "Requested record ID and the caller's team ID",
+          "d": "The role label and the record owner label"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "check-resource-relationships",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A manager moves from Team North to Team South at noon. The contract requires a grant and current membership for team reports. What should a 12:05 request evaluate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Team from the report filter form",
+          "b": "The morning team snapshot until re-login",
+          "c": "Stored team and the actor’s membership",
+          "d": "The generic manager role alone"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "evaluate-contextual-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A signed-in reviewer may export only during a service-controlled release window. The stored brief must also belong to the reviewer’s workspace. Which evidence set expresses this policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The reviewer role, a client clock and an HTTP success code.",
+          "b": "The export grant, stored workspace and service time.",
+          "c": "The read grant, a resource name and a browser timezone.",
+          "d": "An export button, a posted workspace and the bearer expiry."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "trace-enforcement-boundary",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A pure Java policy returns false for a verified request to a confidential record. What responsibility did this code perform?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Policy decision",
+          "b": "Identity verification",
+          "c": "Policy enforcement",
+          "d": "Grant provisioning"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "trace-enforcement-boundary",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A handler logs `denied` but still reads the protected record and writes the body. Where is the defect?",
+        "sample": "boolean allowed = policy.canRead(caller, record);\naudit.record(allowed);\nreturn repository.readProtectedBody(record.id());",
+        "language": "java",
+        "choices": {
+          "a": "The policy evaluator is missing proof of identity",
+          "b": "The permission name needs a more specific resource prefix",
+          "c": "The enforcement point ignores the deny decision",
+          "d": "The response mapper should log only successes"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "review-policy-rollout",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Analysts need to read work. A single scheduled service exports it. Which assignment minimizes privileges?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Give everyone export because audit can catch misuse",
+          "b": "Grant export to all analysts during working hours",
+          "c": "Bind export to a renamed analyst role",
+          "d": "Analyst read and scoped service export grants"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "review-policy-rollout",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A verified caller presents a valid read grant. A new endpoint passes `work:archive` to a policy that recognizes only `work:read`. What should the decision do?",
+        "sample": "boolean allows(String action) {\n    return \"work:read\".equals(action) && approvedRead();\n}",
+        "language": "java",
+        "choices": {
+          "a": "Deny because no positive rule covers archive",
+          "b": "Allow because no explicit deny names archive",
+          "c": "Allow because archive and read use the same resource prefix",
+          "d": "Signal authentication failed"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "review-policy-rollout",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A support platform has 20 teams and three operations. The same responsibilities apply in every team. What design reduces policy duplication while preserving scope?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "One composite role per team and operation.",
+          "b": "A global support role on every operation and record.",
+          "c": "Stable capabilities plus current team scope.",
+          "d": "Separate policy copies for every route in each team."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "review-policy-rollout",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Three services use `case:view`, `READ_CASE`, and `Case:Read` for the same audited capability. What change makes the shared contract testable without widening it?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept any variant matching case-insensitive text containing `case`",
+          "b": "Use one action name and test the legacy migration",
+          "c": "Use only the support role at enforcement time",
+          "d": "Infer a grant from the route name if no key matches"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "trace-enforcement-boundary",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "North readers must view briefs. North reviewers can export only in a service-defined window. South remains outside both groups’ current scope. Design the policy and name the test evidence that would prove least privilege without weakening the required work.",
+        "sample": "Actor: verified fixture identity · record: workspace from storage · action: read or export · window: service clock",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-authz-rbac",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Ownership relates an actor to an individual record.",
+        "b": "The role represents a job whose membership confers a bundle.",
+        "c": "A window limits decisions given environment facts.",
+        "d": "The workspace describes the resource context."
+      },
+      "reason": "The role represents a job whose membership confers a bundle.",
+      "rubric": [],
+      "topics": [
+        "study-authz-rbac"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-authz-permission",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A duplicated role list couples the operation to administrative group names.",
+        "b": "Permission names do not imply a hierarchy unless a policy explicitly defines one.",
+        "c": "Authentication establishes the subject and provides no invoice-read entitlement by itself.",
+        "d": "The shared operation grant expresses the capability without collapsing the job roles."
+      },
+      "reason": "The shared operation grant expresses the capability without collapsing the job roles.",
+      "rubric": [],
+      "topics": [
+        "study-authz-permission"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-authz-owner",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Those independent trusted inputs establish actual ownership.",
+        "b": "An owner field from the request is not authoritative.",
+        "c": "These identify different things and cannot establish ownership.",
+        "d": "A role describes responsibilities rather than a specific subject relationship."
+      },
+      "reason": "Those independent trusted inputs establish actual ownership.",
+      "rubric": [],
+      "topics": [
+        "study-authz-owner"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-authz-team",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The form is request input and does not supply the caller’s membership.",
+        "b": "The contract requires membership current at the time of the decision.",
+        "c": "A fresh membership lookup applies the relationship required by this policy.",
+        "d": "The generic role does not establish which team the manager can access."
+      },
+      "reason": "A fresh membership lookup applies the relationship required by this policy.",
+      "rubric": [],
+      "topics": [
+        "study-authz-team"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-authz-abac",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A client clock and status code cannot establish the authoritative window.",
+        "b": "These are the independent action, resource and environment inputs in the stated decision.",
+        "c": "Read capability differs from export, and the server supplies time.",
+        "d": "UI and submitted scope are not authoritative resource evidence."
+      },
+      "reason": "These are the independent action, resource and environment inputs in the stated decision.",
+      "rubric": [],
+      "topics": [
+        "study-authz-abac"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-authz-decision",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Computing allow or deny is decision-making.",
+        "b": "The caller identity was already verified.",
+        "c": "Enforcement still requires guarding the operation.",
+        "d": "A predicate evaluates existing grants rather than provisioning new ones."
+      },
+      "reason": "Computing allow or deny is decision-making.",
+      "rubric": [],
+      "topics": [
+        "study-authz-decision"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-authz-enforcement",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The stated evidence identifies a valid decision already.",
+        "b": "Changing the string cannot activate an ignored decision.",
+        "c": "The protected body was produced after a decision that should stop execution.",
+        "d": "Log changes leave the protected operation reachable."
+      },
+      "reason": "The protected body was produced after a decision that should stop execution.",
+      "rubric": [],
+      "topics": [
+        "study-authz-enforcement"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-authz-least",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Logging cannot substitute for a narrower grant.",
+        "b": "The time constraint leaves an unnecessary capability.",
+        "c": "Renaming the same over-broad bundle does not reduce access.",
+        "d": "The human and service identities receive only their individual operational requirements."
+      },
+      "reason": "The human and service identities receive only their individual operational requirements.",
+      "rubric": [],
+      "topics": [
+        "study-authz-least"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-authz-default",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A new action does not inherit a generic authenticated-user permit.",
+        "b": "That turns absent policy into a grant.",
+        "c": "A resource prefix does not imply equivalent actions.",
+        "d": "The caller was authenticated. The missing authorization rule is separate."
+      },
+      "reason": "A new action does not inherit a generic authenticated-user permit.",
+      "rubric": [],
+      "topics": [
+        "study-authz-default"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-authz-explosion",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The combinations replicate rule definitions and assignments.",
+        "b": "This discards both the operation distinction and team scope.",
+        "c": "Keep operations stable and apply the relevant current relationship once.",
+        "d": "Copies can drift without any new policy benefit."
+      },
+      "reason": "Keep operations stable and apply the relevant current relationship once.",
+      "rubric": [],
+      "topics": [
+        "study-authz-explosion"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-authz-naming",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A broad match can accept unrelated capabilities.",
+        "b": "An explicit mapping preserves authorization scope and makes the contract independently testable.",
+        "c": "That loses the distinction between the capability and the assignment.",
+        "d": "That turns an absence of authoritative grant into access."
+      },
+      "reason": "An explicit mapping preserves authorization scope and makes the contract independently testable.",
+      "rubric": [],
+      "topics": [
+        "study-authz-naming"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-authz-enforcement",
+      "correct": [],
+      "feedback": {},
+      "reason": "Keep job role and exact operation grants separate from the resource relationship. Implement a deny-by-default policy using the verified actor, trusted record scope and approved server window. Enforce before the protected work and cover both intended permits, wrong workspace, missing grant and closed window. Verify denied operations leave the data boundary unchanged.",
+      "rubric": [
+        "Separate role, capability, stored scope and the service’s environmental evidence.",
+        "Define where the policy is evaluated and where it is enforced.",
+        "Preserve each required permit and demonstrate independent refusals.",
+        "Explain deny by default and the observable effect of a refused operation."
+      ],
+      "topics": [
+        "study-authz-enforcement"
+      ]
+    }
+  }
+}

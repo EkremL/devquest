@@ -1,0 +1,15 @@
+.ts-sieve { background:radial-gradient(ellipse at 68% 8%,#234a58,transparent 80%),#14233b; }
+.ts-cascade > span { display:flex; align-items:center; gap:8px; min-height:39px; padding:8px; border-block:1px solid #5486a3; color:#c3edeb; background:#163344; }
+.ts-cascade > span svg { width:18px; height:18px; }
+.ts-cascade ol { display:grid; gap:4px; padding:0; margin:7px 0; list-style:none; position:relative; }
+.ts-cascade li { display:grid; grid-template-columns:minmax(0,1fr) minmax(16px,.24fr) minmax(70px,.32fr); gap:6px; align-items:center; }
+.ts-cascade li button { display:grid; grid-template-columns:minmax(46px,.25fr) minmax(0,1fr) auto; gap:6px; align-items:center; }
+.ts-cascade li svg { width:100%; height:17px; color:#93a9c3; }
+.ts-cascade li span { color:var(--ac-refused); border-inline-start:2px solid; padding:7px; font-size:.84rem; }
+.ts-cascade li[data-allowed=true] :is(span,svg) { color:var(--ac-allowed); }
+.ts-roster { background:linear-gradient(142deg,#214053,#1a243d 67%); }
+.ts-versions { display:grid; grid-template-columns:minmax(0,1fr) 23px minmax(0,1fr); align-items:center; gap:7px; margin-block:13px; }
+.ts-versions > div { display:grid; align-content:start; gap:6px; min-height:104px; background:#152940; padding:9px; border-block:1px solid #6c96b5; }
+.ts-versions > div[data-new=true] { background:#253c51; border-color:var(--ac-policy); }
+.ts-versions > svg { width:20px; color:#b8dbf6; }
+@container (max-width:520px){.ts-cascade li button {grid-template-columns:minmax(45px,.4fr) minmax(0,1fr)}.ts-cascade li button small{grid-column:2}}

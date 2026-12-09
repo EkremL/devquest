@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "method-level-security",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Method-Level Security",
+    "context": "Review a fictional report service using Spring Security’s standard proxy-based method authorization. Unless stated otherwise, calls go through a managed bean and trusted Authentication is already available.",
+    "objectives": {
+      "activate-method-guard": "Verify that method authorization is registered and the caller crosses a managed bean boundary.",
+      "resolve-policy-argument": "Connect a bound method argument to a trusted policy decision.",
+      "trace-before-and-after": "Explain when before-method and return-value checks can still act.",
+      "compare-entry-boundaries": "Place the business rule at the entry point shared by HTTP and a local application caller.",
+      "release-method-policy": "Replace duplicated expressions with one tested policy and verify both caller paths."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "activate-method-guard",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A Spring service has an annotated method invoked through its injected bean. The codebase uses method-security proxies. Which configuration activates these pre/post annotations?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add a web authorization matcher for the route.",
+          "b": "Give the HTTP controller a scoped bean name.",
+          "c": "Install a custom JWT claims converter.",
+          "d": "Enable method security in configuration."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "activate-method-guard",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A guarded Spring service method would enqueue a report. Its @PreAuthorize expression denies the invocation. When does the denial happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "After the report is queued and returned",
+          "b": "Before the method body runs",
+          "c": "After a controller serializes the response",
+          "d": "During database commit regardless of the method"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "trace-before-and-after",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A read method returns one report object. Which value can a post-authorization expression inspect?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "returnObject",
+          "b": "The request body under every caller path",
+          "c": "The first argument only",
+          "d": "A new value created by the caller after the method returns"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "resolve-policy-argument",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A report key appears in an expression. Which approach makes the binding explicit across build configurations?",
+        "sample": "@PreAuthorize(\"@policy.canRead(authentication, #reportKey)\")\npublic Report read(@P(\"reportKey\") String key) { /* ... */ }",
+        "language": "java",
+        "choices": {
+          "a": "Assume all Java builds retain source parameter names",
+          "b": "Read a user-supplied JSON field as proof of permission",
+          "c": "Bind @P(\"reportKey\") and test the managed bean",
+          "d": "Use authentication.name as the report key"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "trace-before-and-after",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An annotated method reads a restricted result and records a fixture audit event before returning it. A post-authorization check denies the returned value. What does the denial establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The target executed before its result was withheld.",
+          "b": "The target body was withheld by the interceptor.",
+          "c": "Every target-side effect was automatically rolled back.",
+          "d": "The return value was emitted because the target ran."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "compare-entry-boundaries",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An application exposes the same operation to a controller and a separately authenticated internal caller. Where can one guard govern both?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The controller request mapper",
+          "b": "The navigation component",
+          "c": "The HTTP exception handler",
+          "d": "The guarded managed service"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "compare-entry-boundaries",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The HTTP rule requires authentication for /reports and the service requires report:read. A verified caller lacks the grant. Which outcome fits both checks?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The service never evaluates because HTTP accepted the identity",
+          "b": "HTTP entry passes and the service denies before executing its body",
+          "c": "HTTP must deny before the service because both checks inspect the same grant",
+          "d": "The controller replaces the verified caller’s authorities"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "release-method-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Five service methods repeat a long expression for the same capability. A policy rule changes. Which design makes drift easier to prevent?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Copy the updated expression and remove tests for duplicate branches",
+          "b": "Use a generic permit rule because these methods share a service",
+          "c": "Share a tested policy at guarded entry points",
+          "d": "Move all business checks into the first controller"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "activate-method-guard",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A service test directly constructs the target and observes no method authorization decision. How should the test verify the default proxy-based behavior?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add more authorities to the manually constructed object",
+          "b": "Test the managed bean with method security active",
+          "c": "Assert only the annotation is present by reflection",
+          "d": "Run the test against an unrelated HTTP route"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "trace-before-and-after",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A read method can return null for a missing record. Which post-authorization expression states that null and non-public reports should both be withheld?",
+        "sample": "@PostAuthorize(\"returnObject != null and returnObject.isPublic()\")",
+        "language": "java",
+        "choices": {
+          "a": "returnObject != null and returnObject.isPublic()",
+          "b": "returnObject.isPublic()",
+          "c": "returnObject == null or returnObject.isPublic()",
+          "d": "authentication.name != null"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "activate-method-guard",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An unprivileged fixture is denied via the injected service bean. Inside that same target bean a call through this reaches the same annotated method. Ordinary Spring proxy advice is in use. What should the team test and repair?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Keep the local call and change its guard to @PostAuthorize.",
+          "b": "Register a route matcher for the worker’s internal method.",
+          "c": "Assert only the controller’s HTTP error and leave the receiver unchanged.",
+          "d": "Call the proxied service and assert zero body invocations."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "compare-entry-boundaries",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A review update is available through a web controller and a background worker. An unauthorized test reports a denial although its write counter increments. The worker also uses a local call inside the service bean. Plan a repair and evidence from both channels.",
+        "sample": "Assume Spring proxy advice and a separately observable write counter.",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-method-enable",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Web matchers run at a different boundary.",
+        "b": "The controller bean name does not activate service annotations.",
+        "c": "JWT conversion shapes authorities during authentication.",
+        "d": "@EnableMethodSecurity installs method authorization advisors."
+      },
+      "reason": "@EnableMethodSecurity installs method authorization advisors.",
+      "rubric": [],
+      "topics": [
+        "study-method-enable"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-method-pre",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That describes a check located after invocation.",
+        "b": "The before-method interceptor stops the call when its authorization decision denies.",
+        "c": "Method authorization happens at the proxied method boundary.",
+        "d": "The advisor evaluates at invocation rather than at a database boundary."
+      },
+      "reason": "The before-method interceptor stops the call when its authorization decision denies.",
+      "rubric": [],
+      "topics": [
+        "study-method-pre"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-method-return",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This name exposes the target invocation’s returned object.",
+        "b": "Non-HTTP callers do not necessarily have a request body.",
+        "c": "A post expression can also examine the returned value.",
+        "d": "The interceptor evaluates the original method result."
+      },
+      "reason": "This name exposes the target invocation’s returned object.",
+      "rubric": [],
+      "topics": [
+        "study-method-return"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-method-parameters",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That requires suitable compiler metadata or another discovery mechanism.",
+        "b": "Method inputs can select a resource without proving entitlement.",
+        "c": "An explicit supported parameter name makes the expression’s contract clear.",
+        "d": "The principal and the requested record are independent."
+      },
+      "reason": "An explicit supported parameter name makes the expression’s contract clear.",
+      "rubric": [],
+      "topics": [
+        "study-method-parameters"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-method-post",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The interceptor evaluates post-authorization after invocation.",
+        "b": "That describes a failed before-invocation guard.",
+        "c": "Rollback depends separately on transactions and advisor ordering.",
+        "d": "The result can be denied even though execution occurred."
+      },
+      "reason": "The interceptor evaluates post-authorization after invocation.",
+      "rubric": [],
+      "topics": [
+        "study-method-post"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-method-service",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The internal caller does not traverse that mapper.",
+        "b": "The server operation can be reached independently of the UI.",
+        "c": "That maps errors and does not protect an operation at entry.",
+        "d": "Both supported paths invoke it and the same operation-level decision is applied."
+      },
+      "reason": "Both supported paths invoke it and the same operation-level decision is applied.",
+      "rubric": [],
+      "topics": [
+        "study-method-service"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-method-controller",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Passing HTTP entry does not remove the method interceptor.",
+        "b": "The two rules answer different questions. The narrower service capability remains required.",
+        "c": "The stated HTTP rule only checks authentication.",
+        "d": "That is not a responsibility of either rule."
+      },
+      "reason": "The two rules answer different questions. The narrower service capability remains required.",
+      "rubric": [],
+      "topics": [
+        "study-method-controller"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-method-scattering",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Every copy can drift independently.",
+        "b": "A shared service alone gives no blanket entitlement.",
+        "c": "One policy owns the business conditions while the boundary of each protected call remains clear.",
+        "d": "Other application callers would no longer share the same enforcement."
+      },
+      "reason": "One policy owns the business conditions while the boundary of each protected call remains clear.",
+      "rubric": [],
+      "topics": [
+        "study-method-scattering"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-method-enable",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The target still does not pass through a Spring advisor.",
+        "b": "The test must invoke the proxy so the configured advisor can intercept.",
+        "c": "Annotation presence does not prove interception.",
+        "d": "An HTTP response alone does not prove the service boundary ran."
+      },
+      "reason": "The test must invoke the proxy so the configured advisor can intercept.",
+      "rubric": [],
+      "topics": [
+        "study-method-enable"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-method-return",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The left guard handles absence before evaluating the visibility method.",
+        "b": "That dereferences a missing return value.",
+        "c": "That permits null under the stated policy.",
+        "d": "That does not inspect the returned value."
+      },
+      "reason": "The left guard handles absence before evaluating the visibility method.",
+      "rubric": [],
+      "topics": [
+        "study-method-return"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-method-pre",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Changing the annotation does not route a local call through a proxy.",
+        "b": "An HTTP matcher does not intercept an internal method invocation.",
+        "c": "That cannot establish behavior for a different call path.",
+        "d": "A call crossing the proxy lets the pre-authorization guard prevent the target invocation."
+      },
+      "reason": "A call crossing the proxy lets the pre-authorization guard prevent the target invocation.",
+      "rubric": [],
+      "topics": [
+        "study-method-pre"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-method-service",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use a before-invocation service authorization policy based on the verified actor and trusted operation scope. Keep the controller’s coarse rule as applicable. Route the worker through the same injected proxied service. Compare an eligible call and a denied call through each channel and assert both result and invocation or write count. A post-authorization check can additionally decide about return data, but it cannot prove no side effect occurred.",
+      "rubric": [
+        "Separate route and service responsibilities.",
+        "Explain the failure of a late decision and the local call boundary.",
+        "Specify where the before-invocation check belongs.",
+        "Design matching permit and deny controls with evidence of prevented writes."
+      ],
+      "topics": [
+        "study-method-service"
+      ]
+    }
+  }
+}
