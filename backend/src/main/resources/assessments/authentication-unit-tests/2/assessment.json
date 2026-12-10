@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "authentication-unit-tests",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Authentication Unit Tests",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "registration-trace": "Verify registration outcomes and required or prohibited calls.",
+      "account-matrix": "Assert successful issuance and prevent issuance on credential or state rejection.",
+      "assertion-inspector": "Distinguish real password-encoder checks, token issuance claims and deterministic expiry tests.",
+      "refresh-observation": "Prove refresh eligibility from a stable fixture and distinguish rejected proof from verified reuse.",
+      "regression-review": "Pair unit-level expected rotation interactions with real rollback and contention tests."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "registration-trace",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An ineligible registration returns a conflict in a service unit test. Which companion assertion establishes that the service stopped before persistence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The HTTP router returned a route not found response.",
+          "b": "The password verifier ran using the stored account.",
+          "c": "The account repository received no create call.",
+          "d": "The database applied every production migration successfully."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "assertion-inspector",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What is the useful oracle for a real BCrypt test?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept one fixture and reject another",
+          "b": "Equality of independently generated hashes",
+          "c": "Hash length alone",
+          "d": "Equality with the plaintext"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "account-matrix",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What does a mocked issuer establish in a login test?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The real token signature verifies",
+          "b": "Issuance requested with expected inputs",
+          "c": "The issuer key is deployed correctly",
+          "d": "The Servlet chain authenticated the request"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "account-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A hold expires when now equals allowedAt. Which fixture detects an accidental inclusive comparison?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Check immediately after the deadline alone",
+          "b": "Run with a wall clock sleep",
+          "c": "Test only a permanently disabled account",
+          "d": "Before and exactly at allowedAt"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "account-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A disabled fictional account supplies structurally valid credentials. Which observation should a unit regression include?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Admission refused after issuing a disposable active credential.",
+          "b": "Admission refused and no credential issued.",
+          "c": "An actual unrelated account row was removed as cleanup.",
+          "d": "A deployed browser rejected the response based on CORS."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "assertion-inspector",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A signed fixture is returned by the generator. Which check catches a regression that changes an audience while signing correctly?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verify signature and audience",
+          "b": "Check the encoded size",
+          "c": "Check the signing method was called",
+          "d": "Compare the header only"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "assertion-inspector",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The verifier uses a fixed clock and zero leeway. A token expires at T. What does a test expect at T?",
+        "sample": "clock.instant().isBefore(expiry)",
+        "language": "java",
+        "choices": {
+          "a": "Accept for one additional second",
+          "b": "Accept if the signature remains valid",
+          "c": "Skip the case until real time moves past T",
+          "d": "Reject at the expiry boundary"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "refresh-observation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "What should an expired grant test observe beyond its denial?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The issuer prepared a new token anyway",
+          "b": "An unrelated family was withdrawn",
+          "c": "No replacement or rotation write requested",
+          "d": "The store mock returned a nonempty result"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "refresh-observation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A fixture resolves a retired reference but the corresponding proof fails verification. Under the strict policy, what should the test require?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reject without invoking family containment",
+          "b": "Revoke the family solely because a reference matched",
+          "c": "Issue a replacement because the reference exists",
+          "d": "Publish definite actor attribution"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "regression-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A refresh unit test recorded one request for a predecessor and successor transition. Which claim still needs integration evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The mocked collaborator received the expected transition request.",
+          "b": "The scripted service returned the branch result.",
+          "c": "The test fixture supplied the known previous grant reference.",
+          "d": "The real store commits the state change atomically."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "registration-trace",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The encoder is stubbed with one fictional output, and the test checks only that save was called. Which assertion directly strengthens it?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Compare two fresh BCrypt hash strings",
+          "b": "Remove the encoder stub to get any successful response",
+          "c": "Compare stored value with encoder output",
+          "d": "Assert lookup ordering unrelated to the save payload"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "regression-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design a service-unit regression that distinguishes a guaranteed refusal from a refused response after unintended repository or issuer work. Include one successful login and one retired-renewal decision.",
+        "sample": "Fake account repository · recording verifier · isolated issuer stub · fixed clock",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-unit-registration",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "HTTP routing is outside the unit boundary.",
+        "b": "Verification work is unrelated to the create contract.",
+        "c": "Call evidence distinguishes refusal before write from a matching return value after work.",
+        "d": "Schema deployment is separate integration evidence."
+      },
+      "reason": "Call evidence distinguishes refusal before write from a matching return value after work.",
+      "rubric": [],
+      "topics": [
+        "study-unit-registration"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-unit-hash",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Matching tolerates randomized salts and verifies the intended contract.",
+        "b": "Fresh salts ordinarily change the encoded value.",
+        "c": "Length does not demonstrate verification.",
+        "d": "A secure encoding does not preserve plaintext."
+      },
+      "reason": "Matching tolerates randomized salts and verifies the intended contract.",
+      "rubric": [],
+      "topics": [
+        "study-unit-hash"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-unit-login",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The actual signer was replaced.",
+        "b": "The interaction measures service behavior.",
+        "c": "Deployment is outside the unit.",
+        "d": "The test calls a service."
+      },
+      "reason": "The interaction measures service behavior.",
+      "rubric": [],
+      "topics": [
+        "study-unit-login"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-unit-lock",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Both predicates may allow that case.",
+        "b": "Scheduling variability obscures the boundary.",
+        "c": "That is a separate policy.",
+        "d": "The pair distinguishes exclusive expiry from an extra blocked instant."
+      },
+      "reason": "The pair distinguishes exclusive expiry from an extra blocked instant.",
+      "rubric": [],
+      "topics": [
+        "study-unit-lock"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-unit-disable",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The issuer call would violate the defined boundary.",
+        "b": "The decision and absent issuer effect establish the unit behavior.",
+        "c": "Unrelated storage changes exceed the configured scope.",
+        "d": "Browser transport is outside this unit test."
+      },
+      "reason": "The decision and absent issuer effect establish the unit behavior.",
+      "rubric": [],
+      "topics": [
+        "study-unit-disable"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-unit-generation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Signature and intended claims require distinct checks.",
+        "b": "Length cannot prove the audience.",
+        "c": "It may have received incorrect input.",
+        "d": "Audience belongs to the claims."
+      },
+      "reason": "Signature and intended claims require distinct checks.",
+      "rubric": [],
+      "topics": [
+        "study-unit-generation"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-unit-validation",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "No leeway was configured.",
+        "b": "Signature and expiry are independent.",
+        "c": "A fixed clock already reproduces the boundary.",
+        "d": "Equality is outside the stated validity interval."
+      },
+      "reason": "Equality is outside the stated validity interval.",
+      "rubric": [],
+      "topics": [
+        "study-unit-validation"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-unit-refresh",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That violates the rejected path.",
+        "b": "Expiry of one grant does not authorize this change.",
+        "c": "Denial must not leave an unintended mutation.",
+        "d": "Lookup alone does not establish the mutation contract."
+      },
+      "reason": "Denial must not leave an unintended mutation.",
+      "rubric": [],
+      "topics": [
+        "study-unit-refresh"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-unit-reuse",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The retired reference alone does not establish verified reuse.",
+        "b": "That acts without verified evidence.",
+        "c": "Verified eligibility is missing.",
+        "d": "The evidence does not identify an actor."
+      },
+      "reason": "The retired reference alone does not establish verified reuse.",
+      "rubric": [],
+      "topics": [
+        "study-unit-reuse"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-unit-rotation",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The unit interaction already observed the call.",
+        "b": "The result is directly observable in the unit harness.",
+        "c": "Fixture inputs are known without running the real store.",
+        "d": "Atomic commit is a property of the actual persistence and transaction boundary."
+      },
+      "reason": "Atomic commit is a property of the actual persistence and transaction boundary.",
+      "rubric": [],
+      "topics": [
+        "study-unit-rotation"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-unit-registration",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The test is about data flow through a stub.",
+        "b": "That reduces control over the case.",
+        "c": "This verifies correct data flowed into persistence.",
+        "d": "That does not verify the saved value."
+      },
+      "reason": "This verifies correct data flowed into persistence.",
+      "rubric": [],
+      "topics": [
+        "study-unit-registration"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-unit-rotation",
+      "correct": [],
+      "feedback": {},
+      "reason": "Arrange separate fixtures for trusted inputs and account or grant state. Check normal service success and exact collaborator calls. For refused paths verify no inappropriate issuance or mutation. Use separate real repository integration for transaction guarantees.",
+      "rubric": [
+        "Describes distinct eligible, denied and retired fixtures.",
+        "Checks both decision and collaborator side effects.",
+        "Uses safe synthetic data and reproducible boundaries.",
+        "Explains where integration evidence is still required."
+      ],
+      "topics": [
+        "study-unit-rotation"
+      ]
+    }
+  }
+}

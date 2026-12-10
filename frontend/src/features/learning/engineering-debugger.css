@@ -1,0 +1,57 @@
+.reading-page[data-engineering-debugger] .rd-hero {
+  border:0;
+  border-inline-start:3px solid #92d3db;
+  border-radius:0;
+  background:linear-gradient(98deg,#19374b,transparent 79%);
+  padding:.42rem 1rem .59rem;
+}
+.reading-page[data-engineering-debugger] .rd-hero h1 { font-size:clamp(1.5rem,3.7vw,2.94rem); letter-spacing:-.05em; }
+.reading-page[data-engineering-debugger] .rd-hero p { margin-block:.35rem 0; }
+.reading-page[data-engineering-debugger] .rd-chapter > p { max-width:68ch; }
+.engr {
+  --engr-surface:#13253b;
+  --engr-deep:#102034;
+  --engr-edge:#486482;
+  --engr-ink:#f0f7ff;
+  --engr-muted:#bdcfe3;
+  --engr-signal:#acdaf8;
+  --engr-confirm:#a0e2d2;
+  --engr-notice:#ffd59d;
+  --engr-related:#d8c9ff;
+  min-width:0;
+  padding:clamp(14px,2.6vw,27px);
+  background:var(--engr-surface);
+  border:1px solid var(--engr-edge);
+  border-radius:14px;
+  color:var(--engr-ink);
+  container-type:inline-size;
+}
+.rd-article .engr h3,.engr h3 {
+  margin:0 0 .35rem;
+  font-size:clamp(1.2rem,3.1vw,2.05rem);
+  line-height:1.14;
+  letter-spacing:-.043em;
+  color:inherit;
+}
+.engr p,.reading-page .rd-article .engr > p { margin:.42rem 0; color:var(--engr-muted); font-size:.92rem; line-height:1.42; }
+.engr small { color:var(--engr-muted); line-height:1.37; }
+.engr code { color:#d5eaff; font-size:.8rem; overflow-wrap:anywhere; }
+.engr button {
+  min-height:44px;
+  background:#203950;
+  color:inherit;
+  border:1px solid #5d7f9e;
+  border-radius:7px;
+  padding:6px 10px;
+  text-align:start;
+  line-height:1.22;
+  cursor:pointer;
+}
+.engr button:hover { border-color:#a1d9eb; }
+.engr button[aria-pressed=true] { border-color:#91dace; background:#254b55; color:#f3fffd; }
+.engr button:disabled { cursor:default; opacity:.56; }
+.engr :is(button,input):focus-visible { outline:2px solid #c6eeff; outline-offset:3px; scroll-margin-block-start:5rem; }
+.engr-controls { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:10px 0; }
+.engr-result { border-inline-start:2px solid #8bcae8; padding-inline-start:10px; margin-top:10px!important; }
+.engr-sheet { padding:11px 12px; border-block:1px solid var(--engr-edge); background:var(--engr-deep); }
+@media (prefers-reduced-motion:reduce){ .engr *,.engr *::before,.engr *::after { transition:none!important; animation:none!important; } }

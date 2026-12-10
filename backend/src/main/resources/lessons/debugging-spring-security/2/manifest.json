@@ -1,0 +1,176 @@
+{
+  "key": "debugging-spring-security",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 8 — Testing and Debugging",
+    "sessionTitle": "Session 8.7 — Debugging Spring Security"
+  },
+  "objectives": {
+    "decision-trace": "Identify the first failing boundary and the component responsible for the response.",
+    "matcher-bench": "Resolve the active chain and then the first applicable rule inside it.",
+    "observer-order": "Predict which filters execute and verify that observation never grants access.",
+    "browser-diagnostics": "Differentiate a CORS preflight from a CSRF-protected state change.",
+    "incident-review": "Correlate evidence, choose a specific repair and define safe diagnostics."
+  },
+  "sections": [
+    {
+      "anchor": "decision-trace",
+      "title": "Trace the security decision",
+      "objectives": [
+        "decision-trace"
+      ]
+    },
+    {
+      "anchor": "matcher-bench",
+      "title": "Separate the two matcher lists",
+      "objectives": [
+        "matcher-bench"
+      ]
+    },
+    {
+      "anchor": "observer-order",
+      "title": "Place a diagnostic filter",
+      "objectives": [
+        "observer-order"
+      ]
+    },
+    {
+      "anchor": "browser-diagnostics",
+      "title": "Read browser security evidence",
+      "objectives": [
+        "browser-diagnostics"
+      ]
+    },
+    {
+      "anchor": "incident-review",
+      "title": "Resolve a production-like incident safely",
+      "objectives": [
+        "incident-review"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 924,
+      "sourceLabel": "Enable Spring Security logs",
+      "passages": [
+        "study-debug-logging"
+      ],
+      "objectives": [
+        "incident-review"
+      ]
+    },
+    {
+      "sourceLine": 925,
+      "sourceLabel": "Read the filter-chain log",
+      "passages": [
+        "study-debug-chain-log"
+      ],
+      "objectives": [
+        "decision-trace"
+      ]
+    },
+    {
+      "sourceLine": 926,
+      "sourceLabel": "Identify the active filter chain",
+      "passages": [
+        "study-debug-active-chain"
+      ],
+      "objectives": [
+        "matcher-bench"
+      ]
+    },
+    {
+      "sourceLine": 927,
+      "sourceLabel": "Inspect authentication state",
+      "passages": [
+        "study-debug-authentication"
+      ],
+      "objectives": [
+        "decision-trace"
+      ]
+    },
+    {
+      "sourceLine": 928,
+      "sourceLabel": "Inspect authorities",
+      "passages": [
+        "study-debug-authorities"
+      ],
+      "objectives": [
+        "decision-trace"
+      ]
+    },
+    {
+      "sourceLine": 929,
+      "sourceLabel": "Trace authentication failure",
+      "passages": [
+        "study-debug-auth-failure"
+      ],
+      "objectives": [
+        "decision-trace"
+      ]
+    },
+    {
+      "sourceLine": 930,
+      "sourceLabel": "Trace access denial",
+      "passages": [
+        "study-debug-access-denial"
+      ],
+      "objectives": [
+        "decision-trace"
+      ]
+    },
+    {
+      "sourceLine": 931,
+      "sourceLabel": "Debug matcher ordering",
+      "passages": [
+        "study-debug-matcher-order"
+      ],
+      "objectives": [
+        "matcher-bench"
+      ]
+    },
+    {
+      "sourceLine": 932,
+      "sourceLabel": "Debug filter ordering",
+      "passages": [
+        "study-debug-filter-order"
+      ],
+      "objectives": [
+        "observer-order"
+      ]
+    },
+    {
+      "sourceLine": 933,
+      "sourceLabel": "Debug CORS preflight failures",
+      "passages": [
+        "study-debug-cors"
+      ],
+      "objectives": [
+        "browser-diagnostics"
+      ]
+    },
+    {
+      "sourceLine": 934,
+      "sourceLabel": "Debug CSRF failures",
+      "passages": [
+        "study-debug-csrf"
+      ],
+      "objectives": [
+        "browser-diagnostics"
+      ]
+    },
+    {
+      "sourceLine": 935,
+      "sourceLabel": "Avoid leaking credentials while debugging",
+      "passages": [
+        "study-debug-safe-logs"
+      ],
+      "objectives": [
+        "incident-review"
+      ]
+    }
+  ]
+}

@@ -184,7 +184,15 @@ class LearningIT {
             "Session 7.7 — Safe Error Handling and Validation, safe-error-handling-and-validation, a, study-bean-validation, trace-normalized-command",
             "Session 7.8 — Injection and Browser Threat Context, injection-and-browser-threat-context, a, study-sql-boundary, bind-query-values",
             "'Session 7.9 — Logging, Auditing, and Privacy', logging-auditing-and-privacy, a, study-auth-success, classify-security-events",
-            "Session 7.10 — Defense in Depth, defense-in-depth, a, study-network-boundary, trace-independent-layer-paths"
+            "Session 7.10 — Defense in Depth, defense-in-depth, a, study-network-boundary, trace-independent-layer-paths",
+            "Session 8.1 — Security Test Strategy, security-test-strategy, a, study-test-unit, explore-security-test-boundaries",
+            "Session 8.2 — Authentication Unit Tests, authentication-unit-tests, a, study-unit-registration, trace-registration-unit",
+            "Session 8.3 — Spring Security Test, spring-security-test, a, study-test-support, inspect-security-test-context",
+            "Session 8.4 — MockMvc Endpoint Tests, mockmvc-endpoint-tests, a, study-mvc-public, trace-mvc-endpoint-contract",
+            "Session 8.5 — JWT Security Tests, jwt-security-tests, a, study-jwt-missing, trace-bearer-resolution",
+            "Session 8.6 — Testcontainers Integration Tests, testcontainers-integration-tests, a, study-tc-postgres, trace-integration-startup",
+            "Session 8.7 — Debugging Spring Security, debugging-spring-security, b, study-debug-logging, trace-security-decision",
+            "Session 8.8 — Common Configuration Mistakes, common-configuration-mistakes, a, study-cfg-fallback, repair-request-policy"
     })
     void preservesReleaseOneDraftAndFeedbackAfterUpgrade(String title, String key, String choice,
                                                          String feedbackAnchor, String firstMission) throws Exception {
@@ -762,22 +770,22 @@ class LearningIT {
                     + "question-1, a, auth-success;auth-failure;access-denial;refresh-outcome;admin-outcome;password-exclusion;token-exclusion;privacy-minimum;record-integrity;audit-correlation;retention-policy;audit-vs-debug",
             "Session 7.10 — Defense in Depth, defense-in-depth, 2, 'Session 7.9 — Logging, Auditing, and Privacy', "
                     + "question-1, a, deny-default;independent-layers;database-invariants;domain-authorization;gateway-boundary;network-boundary;monitoring-signals;incident-handling;dependency-updates;vulnerability-triage;security-checklist",
-            "Session 8.1 — Security Test Strategy, security-test-strategy, 1, Session 7.10 — Defense in Depth, "
-                    + "question-1, a, test-unit;test-slice;test-mockmvc;test-integration;test-e2e;test-positive;test-negative;test-abuse-case;test-data",
-            "Session 8.2 — Authentication Unit Tests, authentication-unit-tests, 1, Session 8.1 — Security Test Strategy, "
-                    + "question-1, a, unit-registration;unit-hash;unit-login;unit-lock;unit-disable;unit-generation;unit-validation;unit-refresh;unit-rotation;unit-reuse",
-            "Session 8.3 — Spring Security Test, spring-security-test, 1, Session 8.2 — Authentication Unit Tests, "
-                    + "question-1, a, test-support;test-mock-user;test-factory;test-authenticated;test-anonymous;test-authorities;test-csrf;test-realistic",
-            "Session 8.4 — MockMvc Endpoint Tests, mockmvc-endpoint-tests, 1, Session 8.3 — Spring Security Test, "
+            "Session 8.1 — Security Test Strategy, security-test-strategy, 2, Session 7.10 — Defense in Depth, "
+                    + "question-1, b, test-unit;test-slice;test-mockmvc;test-integration;test-e2e;test-positive;test-negative;test-abuse-case;test-data",
+            "Session 8.2 — Authentication Unit Tests, authentication-unit-tests, 2, Session 8.1 — Security Test Strategy, "
+                    + "question-1, c, unit-registration;unit-hash;unit-login;unit-lock;unit-disable;unit-generation;unit-validation;unit-refresh;unit-rotation;unit-reuse",
+            "Session 8.3 — Spring Security Test, spring-security-test, 2, Session 8.2 — Authentication Unit Tests, "
+                    + "question-1, d, test-support;test-mock-user;test-factory;test-authenticated;test-anonymous;test-authorities;test-csrf;test-realistic",
+            "Session 8.4 — MockMvc Endpoint Tests, mockmvc-endpoint-tests, 2, Session 8.3 — Spring Security Test, "
                     + "question-1, a, mvc-public;mvc-protected;mvc-401;mvc-403;mvc-roles;mvc-permission;mvc-owner;mvc-manager;mvc-admin;mvc-errors",
-            "Session 8.5 — JWT Security Tests, jwt-security-tests, 1, Session 8.4 — MockMvc Endpoint Tests, "
-                    + "question-1, a, jwt-missing;jwt-scheme;jwt-malformed;jwt-signature;jwt-expired;jwt-not-before;jwt-issuer;jwt-audience;jwt-required;jwt-authority;jwt-valid",
-            "Session 8.6 — Testcontainers Integration Tests, testcontainers-integration-tests, 1, Session 8.5 — JWT Security Tests, "
-                    + "question-1, a, tc-postgres;tc-properties;tc-migration;tc-repository;tc-registration;tc-login;tc-protected;tc-refresh;tc-isolation;tc-ci",
-            "Session 8.7 — Debugging Spring Security, debugging-spring-security, 1, Session 8.6 — Testcontainers Integration Tests, "
-                    + "question-1, b, debug-logging;debug-chain-log;debug-active-chain;debug-authentication;debug-authorities;debug-auth-failure;debug-access-denial;debug-matcher-order;debug-filter-order;debug-cors;debug-csrf;debug-safe-logs",
-            "Session 8.8 — Common Configuration Mistakes, common-configuration-mistakes, 1, Session 8.7 — Debugging Spring Security, "
-                    + "question-1, a, cfg-fallback;cfg-match-order;cfg-role-prefix;cfg-filter-position;cfg-context-missing;cfg-context-validation;cfg-password;cfg-key;cfg-csrf;cfg-cors;cfg-status;cfg-jwt",
+            "Session 8.5 — JWT Security Tests, jwt-security-tests, 2, Session 8.4 — MockMvc Endpoint Tests, "
+                    + "question-1, b, jwt-missing;jwt-scheme;jwt-malformed;jwt-signature;jwt-expired;jwt-not-before;jwt-issuer;jwt-audience;jwt-required;jwt-authority;jwt-valid",
+            "Session 8.6 — Testcontainers Integration Tests, testcontainers-integration-tests, 2, Session 8.5 — JWT Security Tests, "
+                    + "question-1, c, tc-postgres;tc-properties;tc-migration;tc-repository;tc-registration;tc-login;tc-protected;tc-refresh;tc-isolation;tc-ci",
+            "Session 8.7 — Debugging Spring Security, debugging-spring-security, 2, Session 8.6 — Testcontainers Integration Tests, "
+                    + "question-1, c, debug-logging;debug-chain-log;debug-active-chain;debug-authentication;debug-authorities;debug-auth-failure;debug-access-denial;debug-matcher-order;debug-filter-order;debug-cors;debug-csrf;debug-safe-logs",
+            "Session 8.8 — Common Configuration Mistakes, common-configuration-mistakes, 2, Session 8.7 — Debugging Spring Security, "
+                    + "question-1, d, cfg-fallback;cfg-match-order;cfg-role-prefix;cfg-filter-position;cfg-context-missing;cfg-context-validation;cfg-password;cfg-key;cfg-csrf;cfg-cors;cfg-status;cfg-jwt",
             "Session 9.1 — Distributed Trust Model, distributed-trust-model, 1, Session 8.8 — Common Configuration Mistakes, "
                     + "question-1, c, trust-auth-service;trust-resource;trust-gateway;trust-idp;trust-client;trust-boundaries;trust-issuer;trust-consumer;trust-policy;trust-failures;trust-network",
             "Session 9.2 — Token Issuance and Validation, token-issuance-and-validation, 1, Session 9.1 — Distributed Trust Model, "
@@ -835,7 +843,7 @@ class LearningIT {
                 "jwt-foundations", "authentication-mechanism-comparison", "common-authentication-threats",
                 "what-spring-security-does", "servlet-filter-architecture", "security-context-and-authentication-model",
                 "authentication-components", "initial-secured-rest-api", "security-configuration-principles", "request-level-authorization", "authorization-models",
-                "roles-and-authorities-in-spring-security", "method-level-security", "ownership-checks", "team-and-manager-policies", "authorization-architecture", "refresh-flow", "why-refresh-tokens-exist", "refresh-token-model", "token-rotation-and-reuse-detection", "logout-and-revocation", "device-session-management", "cors", "csrf", "token-transport-and-browser-storage", "https-and-security-headers", "secret-and-key-management", "brute-force-and-abuse-protection", "safe-error-handling-and-validation", "injection-and-browser-threat-context", "logging-auditing-and-privacy", "defense-in-depth", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
+                "roles-and-authorities-in-spring-security", "method-level-security", "ownership-checks", "team-and-manager-policies", "authorization-architecture", "refresh-flow", "why-refresh-tokens-exist", "refresh-token-model", "token-rotation-and-reuse-detection", "logout-and-revocation", "device-session-management", "cors", "csrf", "token-transport-and-browser-storage", "https-and-security-headers", "secret-and-key-management", "brute-force-and-abuse-protection", "safe-error-handling-and-validation", "injection-and-browser-threat-context", "logging-auditing-and-privacy", "defense-in-depth", "debugging-spring-security", "security-test-strategy", "authentication-unit-tests", "spring-security-test", "mockmvc-endpoint-tests", "jwt-security-tests", "testcontainers-integration-tests", "common-configuration-mistakes", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
                 .contains(key) ? readingRelease : 1);
         assertThat(paper.body()).contains("\"readingRelease\":" + pinnedReading)
                 .doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"", "\"feedback\"");

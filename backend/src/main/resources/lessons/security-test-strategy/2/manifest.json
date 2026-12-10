@@ -1,0 +1,146 @@
+{
+  "key": "security-test-strategy",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 8 — Testing and Debugging",
+    "sessionTitle": "Session 8.1 — Security Test Strategy"
+  },
+  "objectives": {
+    "test-boundaries": "Choose unit, slice and integration boundaries based on what a claim requires.",
+    "evidence-gap": "Distinguish MockMvc filter behavior from real credential validation.",
+    "coverage-matrix": "Cover expected success, expected rejections and boundary cases with wire and state evidence.",
+    "isolated-fixtures": "Protect credentials, personal information and shared state throughout test setup and diagnostics.",
+    "engineering-handoff": "Combine appropriate test layers and identify remaining deployment and identity assumptions."
+  },
+  "sections": [
+    {
+      "anchor": "test-boundaries",
+      "title": "Inspect which components a test runs",
+      "objectives": [
+        "test-boundaries"
+      ]
+    },
+    {
+      "anchor": "evidence-gap",
+      "title": "Find the security behavior a green test skipped",
+      "objectives": [
+        "evidence-gap"
+      ]
+    },
+    {
+      "anchor": "coverage-matrix",
+      "title": "Build a scenario matrix with observable assertions",
+      "objectives": [
+        "coverage-matrix"
+      ]
+    },
+    {
+      "anchor": "isolated-fixtures",
+      "title": "Review fixture and diagnostic boundaries",
+      "objectives": [
+        "isolated-fixtures"
+      ]
+    },
+    {
+      "anchor": "engineering-handoff",
+      "title": "Choose a release evidence plan",
+      "objectives": [
+        "engineering-handoff"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 848,
+      "sourceLabel": "Unit tests",
+      "passages": [
+        "study-test-unit"
+      ],
+      "objectives": [
+        "test-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 849,
+      "sourceLabel": "Slice tests",
+      "passages": [
+        "study-test-slice"
+      ],
+      "objectives": [
+        "test-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 850,
+      "sourceLabel": "MockMvc security tests",
+      "passages": [
+        "study-test-mockmvc"
+      ],
+      "objectives": [
+        "evidence-gap"
+      ]
+    },
+    {
+      "sourceLine": 851,
+      "sourceLabel": "Integration tests",
+      "passages": [
+        "study-test-integration"
+      ],
+      "objectives": [
+        "test-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 852,
+      "sourceLabel": "End-to-end tests overview",
+      "passages": [
+        "study-test-e2e"
+      ],
+      "objectives": [
+        "engineering-handoff"
+      ]
+    },
+    {
+      "sourceLine": 853,
+      "sourceLabel": "Positive tests",
+      "passages": [
+        "study-test-positive"
+      ],
+      "objectives": [
+        "coverage-matrix"
+      ]
+    },
+    {
+      "sourceLine": 854,
+      "sourceLabel": "Negative tests",
+      "passages": [
+        "study-test-negative"
+      ],
+      "objectives": [
+        "coverage-matrix"
+      ]
+    },
+    {
+      "sourceLine": 855,
+      "sourceLabel": "Abuse-case tests",
+      "passages": [
+        "study-test-abuse-case"
+      ],
+      "objectives": [
+        "coverage-matrix"
+      ]
+    },
+    {
+      "sourceLine": 856,
+      "sourceLabel": "Test-data security",
+      "passages": [
+        "study-test-data"
+      ],
+      "objectives": [
+        "isolated-fixtures"
+      ]
+    }
+  ]
+}

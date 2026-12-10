@@ -1,0 +1,156 @@
+{
+  "key": "testcontainers-integration-tests",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 8 — Testing and Debugging",
+    "sessionTitle": "Session 8.6 — Testcontainers Integration Tests"
+  },
+  "objectives": {
+    "integration-startup": "Identify runtime, database and application readiness independently.",
+    "dynamic-bindings": "Compare dynamic property suppliers and Boot service connection metadata.",
+    "schema-evidence": "Distinguish migration setup from actual persistence behavior.",
+    "auth-integration-journey": "Plan accepted and rejected authentication operations with actual stored-state checks.",
+    "isolation-review": "Correct shared state and runtime gaps before trusting an integration suite."
+  },
+  "sections": [
+    {
+      "anchor": "integration-startup",
+      "title": "Separate the startup boundaries",
+      "objectives": [
+        "integration-startup"
+      ]
+    },
+    {
+      "anchor": "dynamic-bindings",
+      "title": "Resolve the correct connection at runtime",
+      "objectives": [
+        "dynamic-bindings"
+      ]
+    },
+    {
+      "anchor": "schema-evidence",
+      "title": "Verify schema and durable outcomes",
+      "objectives": [
+        "schema-evidence"
+      ]
+    },
+    {
+      "anchor": "auth-integration-journey",
+      "title": "Tie the authentication journey to data",
+      "objectives": [
+        "auth-integration-journey"
+      ]
+    },
+    {
+      "anchor": "isolation-review",
+      "title": "Design test isolation and CI evidence",
+      "objectives": [
+        "isolation-review"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 911,
+      "sourceLabel": "PostgreSQL container",
+      "passages": [
+        "study-tc-postgres"
+      ],
+      "objectives": [
+        "integration-startup"
+      ]
+    },
+    {
+      "sourceLine": 912,
+      "sourceLabel": "Dynamic properties",
+      "passages": [
+        "study-tc-properties"
+      ],
+      "objectives": [
+        "dynamic-bindings"
+      ]
+    },
+    {
+      "sourceLine": 913,
+      "sourceLabel": "Schema migration",
+      "passages": [
+        "study-tc-migration"
+      ],
+      "objectives": [
+        "schema-evidence"
+      ]
+    },
+    {
+      "sourceLine": 914,
+      "sourceLabel": "Repository integration",
+      "passages": [
+        "study-tc-repository"
+      ],
+      "objectives": [
+        "schema-evidence"
+      ]
+    },
+    {
+      "sourceLine": 915,
+      "sourceLabel": "Registration integration test",
+      "passages": [
+        "study-tc-registration"
+      ],
+      "objectives": [
+        "auth-integration-journey"
+      ]
+    },
+    {
+      "sourceLine": 916,
+      "sourceLabel": "Login integration test",
+      "passages": [
+        "study-tc-login"
+      ],
+      "objectives": [
+        "auth-integration-journey"
+      ]
+    },
+    {
+      "sourceLine": 917,
+      "sourceLabel": "Protected endpoint integration test",
+      "passages": [
+        "study-tc-protected"
+      ],
+      "objectives": [
+        "auth-integration-journey"
+      ]
+    },
+    {
+      "sourceLine": 918,
+      "sourceLabel": "Refresh integration test",
+      "passages": [
+        "study-tc-refresh"
+      ],
+      "objectives": [
+        "auth-integration-journey"
+      ]
+    },
+    {
+      "sourceLine": 919,
+      "sourceLabel": "Cleanup and isolation",
+      "passages": [
+        "study-tc-isolation"
+      ],
+      "objectives": [
+        "isolation-review"
+      ]
+    },
+    {
+      "sourceLine": 920,
+      "sourceLabel": "CI compatibility",
+      "passages": [
+        "study-tc-ci"
+      ],
+      "objectives": [
+        "isolation-review"
+      ]
+    }
+  ]
+}

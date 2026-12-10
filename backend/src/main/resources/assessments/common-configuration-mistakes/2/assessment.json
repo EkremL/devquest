@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "common-configuration-mistakes",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Common Configuration Mistakes",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "policy-repair": "Restore report reads without granting adjacent routes.",
+      "context-repair": "Trace verified authentication and context order.",
+      "credential-inspector": "Identify trusted verifier inputs and representation requirements.",
+      "browser-review": "Distinguish a scoped origin policy from CSRF proof.",
+      "release-regression": "Assert the correct outcome for permitted and forbidden cases."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "policy-repair",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A dedicated API chain covers every API request. Its policy enumerates just two allowed routes. You need reviewable guarantees for future routes. What should you add?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Rely on the fallback chain’s policy.",
+          "b": "Treat every unmapped route as an MVC concern.",
+          "c": "Infer intent solely from today’s implicit denial.",
+          "d": "Explicit deny fallback and unmapped-route check."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "policy-repair",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A broad rule is evaluated before the narrow rule for an intended report route. Which change restores documented behavior while preserving refusal elsewhere?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Make all paths inherit the report-specific permission rule.",
+          "b": "Evaluate the narrow rule before the broader fallback.",
+          "c": "Remove the final refusal to let subsequent handlers decide.",
+          "d": "Change only the status returned from the first rule."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "policy-repair",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The role policy uses hasRole(\"REVIEWER\") with the default role prefix. Which mapped granted authority satisfies it?",
+        "sample": "rules.requestMatchers(HttpMethod.GET, \"/api/reports\").hasRole(\"REVIEWER\");",
+        "language": "java",
+        "choices": {
+          "a": "REVIEWER",
+          "b": "SCOPE_REVIEWER",
+          "c": "ROLE_REVIEWER",
+          "d": "ROLE_REVIEWERS"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "context-repair",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An in-process trace shows authorization before a custom authentication component. Which correction retains the trust boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verify identity before its authorization consumer.",
+          "b": "Move the controller to a servlet with fewer filters.",
+          "c": "Run the same authentication filter twice.",
+          "d": "Only move the diagnostic observer."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "context-repair",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "In a custom authentication integration, the provider returns a verified identity but authorization reads an empty context on the same dispatch. Which evidence is most useful?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Whether the browser persisted its consent screen.",
+          "b": "Whether that account has another active session.",
+          "c": "Publication to the consumed security context.",
+          "d": "Whether a repository is configured to reuse authentication across requests."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "context-repair",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A custom identity component finds an account label in an unverified fixture. What evidence should precede setting a verified context?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A nonblank principal name in the incoming request.",
+          "b": "Verified credentials and trusted mapping.",
+          "c": "A matching response status from a downstream request.",
+          "d": "A role label that matches an expected template."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "credential-inspector",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A login migration starts rejecting existing {bcrypt} records after a change to its delegating encoder. The verifier catalog no longer has bcrypt. What is the smallest safe repair?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Restore compatible bcrypt and test both inputs.",
+          "b": "Recompute every hash from the stored representation.",
+          "c": "Remove the identifiers before comparing stored and generated text.",
+          "d": "Configure reversible encryption solely for old accounts."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "credential-inspector",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A trusted key bundle now contains an X.509 certificate instead of encoded SubjectPublicKeyInfo. A direct key-spec parser rejects the bytes. What should change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Change the signature algorithm until the parser accepts it.",
+          "b": "Apply Base64 twice.",
+          "c": "Treat successful Base64 decoding as proof of a usable key.",
+          "d": "Parse the trusted certificate and use its public key."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "browser-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A session-cookie form currently returns 403 when CSRF proof is absent. The approved cross-origin preflight succeeds. Which regression pair preserves the intended security contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Vary only the account’s role.",
+          "b": "Same write and principal, valid versus absent proof.",
+          "c": "Verify only the preflight status.",
+          "d": "Compare success after adjusting cookie branding."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "browser-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A cookie-based editor at one approved origin needs POST with two known headers. The service currently exposes several routes broadly across origins. What review evidence is required?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Scope origins, methods and headers; verify both cases.",
+          "b": "Treat every allowed preflight as an authorized write.",
+          "c": "Use only an authenticated direct server call.",
+          "d": "Test the allowed origin only."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "release-regression",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A patch now returns 403 for a browser fixture. Under the configured design, missing identity should follow a challenge and a verified caller without permission should receive denial. What verifies the repair?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Make the anonymous and verified cases reuse one configured result.",
+          "b": "Assert only the status for whichever fixture runs first.",
+          "c": "Check both causes, their handlers and their public contracts.",
+          "d": "Treat any refusal as proof the configured chain is correct."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "credential-inspector",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A proposed fix makes a report request succeed, but the original failure evidence was incomplete. Review the candidate without weakening verification, route fallback, request integrity or trusted origin policy.",
+        "sample": "Known report writer · wrong scope · unverified context · missing proof · unlisted origin",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-cfg-fallback",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The selected API chain evaluates its own rules.",
+        "b": "Authorization can stop processing before MVC.",
+        "c": "Observed denial does not specify policy or guarantee chain coverage.",
+        "d": "An explicit fallback states the intended policy and a regression proves it."
+      },
+      "reason": "An explicit fallback states the intended policy and a regression proves it.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-fallback"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-cfg-match-order",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Unrelated paths retain their own policy and fallback.",
+        "b": "The first match needs to express the intended route policy.",
+        "c": "Removing a required refusal changes the broader contract.",
+        "d": "A different status does not change selected rules."
+      },
+      "reason": "The first match needs to express the intended route policy.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-match-order"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-cfg-role-prefix",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That literal only satisfies a corresponding exact authority check.",
+        "b": "That prefix usually comes from scope mapping, not the role check.",
+        "c": "The role check expects the default ROLE_ prefix.",
+        "d": "An extra character changes the authority string."
+      },
+      "reason": "The role check expects the default ROLE_ prefix.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-role-prefix"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-cfg-filter-position",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The authorization check must see the verified identity when it runs.",
+        "b": "This does not fix identity handoff.",
+        "c": "Duplicate filtering can add side effects and does not specify the required stage.",
+        "d": "The actual verifier needs correct placement."
+      },
+      "reason": "The authorization check must see the verified identity when it runs.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-filter-position"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-cfg-context-missing",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Consent presentation does not explain the local context handoff.",
+        "b": "Other sessions do not establish this request’s identity.",
+        "c": "Provider success alone does not install the result in custom integration code.",
+        "d": "Cross-request persistence is a separate question from current-request state."
+      },
+      "reason": "Provider success alone does not install the result in custom integration code.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-context-missing"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-cfg-context-validation",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The caller’s label does not establish verified identity.",
+        "b": "Context must be produced by the defined verification and mapping path.",
+        "c": "The response occurs after the decision and supplies no verification.",
+        "d": "An expected label does not turn untrusted input into trusted identity."
+      },
+      "reason": "Context must be produced by the defined verification and mapping path.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-context-validation"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-cfg-password",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The stored representation selects a compatible verifier.",
+        "b": "The stored hash is not the original password.",
+        "c": "BCrypt salts make independent encodings unsuitable for equality comparison.",
+        "d": "Reversibility is unnecessary and weakens password storage."
+      },
+      "reason": "The stored representation selects a compatible verifier.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-password"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-cfg-key",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Algorithm negotiation does not turn a certificate structure into a key spec.",
+        "b": "Text encoding does not change ASN.1 object structure.",
+        "c": "Valid text encoding alone does not establish format or trust.",
+        "d": "Certificate structure and public-key structure have separate parsers and trust checks."
+      },
+      "reason": "Certificate structure and public-key structure have separate parsers and trust checks.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-key"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-cfg-csrf",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Changing identity does not isolate the proof check.",
+        "b": "Holding the other inputs fixed isolates CSRF enforcement.",
+        "c": "Preflight does not exercise the state change.",
+        "d": "Cookie naming does not test request proof."
+      },
+      "reason": "Holding the other inputs fixed isolates CSRF enforcement.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-csrf"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-cfg-cors",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This tests browser policy while preserving independent backend checks.",
+        "b": "Preflight does not establish identity or authority.",
+        "c": "A direct call does not exercise the cross-origin browser contract.",
+        "d": "The negative test is necessary to detect a widened policy."
+      },
+      "reason": "This tests browser policy while preserving independent backend checks.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-cors"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-cfg-status",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The endpoint intentionally distinguishes missing from insufficient authority.",
+        "b": "One status cannot establish both decision paths.",
+        "c": "Distinguish the reached mechanisms and explicit contract for each cause.",
+        "d": "A refusal can arise from an unintended earlier mechanism."
+      },
+      "reason": "Distinguish the reached mechanisms and explicit contract for each cause.",
+      "rubric": [],
+      "topics": [
+        "study-cfg-status"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-cfg-jwt",
+      "correct": [],
+      "feedback": {},
+      "reason": "Compare the candidate with the reached baseline decision. Repair the narrow authority or configuration issue, keep verified context and explicit fallback, then verify one intended allow and each independent refusal. Match handlers and preserve protected data where relevant.",
+      "rubric": [
+        "Identifies the first reached decision from trusted evidence.",
+        "Preserves intended authorization and fail-closed paths.",
+        "Checks allowed and refused behavior across the applicable boundaries.",
+        "Separates simulated evidence from verification of a real configured application."
+      ],
+      "topics": [
+        "study-cfg-jwt"
+      ]
+    }
+  }
+}

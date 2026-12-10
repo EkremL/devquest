@@ -1,0 +1,7 @@
+.mvc-receipt-strip { display:grid;grid-template-columns:.65fr 1.2fr 1fr;gap:4px;border-block:1px solid var(--engr-edge);padding:8px 0; }
+.mvc-receipt-strip button { display:grid;gap:5px;align-content:start;background:#182e4a; }
+.mvc-receipt-strip button:nth-child(2) { border-block-start:3px solid #b9a1eb; }
+.mvc-receipt-strip button:nth-child(3) { border-block-start:3px solid #91dac7; }
+.mvc-receipt-strip strong { font-size:.88rem; }
+.mvc-scope-lines > div { display:grid;grid-template-columns: minmax(0,1fr) 100px;gap:9px;border-block-start:1px solid var(--engr-edge);padding:5px 0;align-items:center; }
+@container(max-width:468px){.mvc-receipt-strip{grid-template-columns:1fr}.mvc-receipt-strip button{grid-template-columns:1fr 1.1fr;align-items:center}}

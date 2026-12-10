@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "debugging-spring-security",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Debugging Spring Security",
+    "context": "Investigate security diagnostics for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "decision-trace": "Identify the first failing boundary and the component responsible for the response.",
+      "matcher-bench": "Resolve the active chain and then the first applicable rule inside it.",
+      "observer-order": "Predict which filters execute and verify that observation never grants access.",
+      "browser-diagnostics": "Differentiate a CORS preflight from a CSRF-protected state change.",
+      "incident-review": "Correlate evidence, choose a specific repair and define safe diagnostics."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "incident-review",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A local test returns an unexpected denial, and you need a short first pass over Spring Security events. Which change best limits the investigation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Enable TRACE for the entire service.",
+          "b": "Enable the web security debug mode permanently.",
+          "c": "Enable scoped DEBUG temporarily.",
+          "d": "Raise the controller logger to TRACE."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "decision-trace",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two traces use the same filter list. One reaches authorization and the other ends at CSRF with 403. Which fact follows for the latter?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Authorization was skipped for this dispatch.",
+          "b": "Every filter in the documented list ran in order.",
+          "c": "The configured authorization rule returned the 403.",
+          "d": "An authority lookup alone identifies the failure."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "matcher-bench",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two chains are registered. The order-1 chain matches /api/** and the order-2 chain matches every request. Which policy applies to GET /api/reports at chain selection?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Both chains contribute their filters in order.",
+          "b": "The fallback chain wins because its scope is broader.",
+          "c": "The AuthorizationFilter first compares both chains’ rules.",
+          "d": "Only the order-1 API chain is selected."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "decision-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A debugger displays a non-null Authentication whose isAuthenticated() returns true. How should you establish whether it represents a verified account?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Read the flag again inside the controller.",
+          "b": "Inspect type, classification and context source.",
+          "c": "Treat any non-null principal as a verified account.",
+          "d": "Infer it from the presence of a session cookie."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "decision-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A verified principal carries ROLE_REPORT_READER. The active rule checks hasAuthority(\"report:read\"). Which repair preserves the intended permission contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verify mapping to the exact report:read capability.",
+          "b": "Treat ROLE_REPORT_READER as an exact capability through case folding.",
+          "c": "Move the controller above the authority gate.",
+          "d": "Choose a different entry-point status without changing mapping."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "decision-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A BasicAuthenticationFilter trace records provider rejection before any authorization invocation. The fixture returns a Basic challenge. Which path should you investigate first?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The endpoint’s matched authority rule.",
+          "b": "The controller mapping for the failed request.",
+          "c": "Authentication failure handling and its entry point.",
+          "d": "The AccessDeniedHandler for a verified principal’s policy failure."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "decision-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A session principal is restored. The selected authorizeHttpRequests rule denies it and throws AccessDeniedException. The fixture has no remember-me authentication. What normally selects the response handler?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The authentication provider chooses a new principal.",
+          "b": "ExceptionTranslationFilter invokes AccessDeniedHandler.",
+          "c": "The controller catches the filter exception.",
+          "d": "CsrfFilter turns the authorization exception into a Basic challenge."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "matcher-bench",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The API chain is already selected. Its first rule denies GET /api/**, followed by a rule for GET /api/reports requiring report:read. Product policy permits report readers and denies other API reads. What change implements it?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Move the fallback chain first.",
+          "b": "Add a second API chain with the same scope and lower priority.",
+          "c": "Place the report rule after another API-wide deny.",
+          "d": "Move the exact rule first and test adjacent paths."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "observer-order",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A read-only marker after AuthorizationFilter records only successful requests. Which change gives evidence for an authority refusal while retaining a verified context?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Observe after context, before authorization.",
+          "b": "Place it after the controller so it captures denied work.",
+          "c": "Move it before context initialization and infer identity.",
+          "d": "Replace authorization with the observer in the same slot."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "browser-diagnostics",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A browser shows OPTIONS rejected before the authenticated POST is sent. The intended origin and method are allowed by the application policy. The current check requires session authentication before it evaluates CORS. What should change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Require the application to attach its CSRF proof to preflight.",
+          "b": "Install a different authority mapper for OPTIONS.",
+          "c": "Run scoped CORS before session authentication.",
+          "d": "Move the endpoint controller ahead of the servlet filters."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "browser-diagnostics",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "One MockMvc write with a permitted principal and no proof ends at CSRF. What pair verifies both the deciding boundary and intended behavior?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Compare a public GET with an anonymous GET to another path.",
+          "b": "Compare same principal with current proof and without proof.",
+          "c": "Compare two denial statuses with the same missing-proof case.",
+          "d": "Replace the filter with a mock and assert the controller responds."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "incident-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "An operator sees 403 when saving a report. You have a normal trace and a redacted incident trace with partial events. Explain a bounded procedure to identify the first deciding event and prove that a narrow repair preserves required controls.",
+        "sample": "Browser delivery and response receipt, selected chain, observation position, protected write count",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-debug-logging",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That collects unrelated events and increases exposure.",
+        "b": "That is a different, broad debug facility and exceeds the incident window.",
+        "c": "A package-scoped, temporary level provides initial evidence with narrower exposure.",
+        "d": "The failure can occur before controller invocation."
+      },
+      "reason": "A package-scoped, temporary level provides initial evidence with narrower exposure.",
+      "rubric": [],
+      "topics": [
+        "study-debug-logging"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-debug-chain-log",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The integrity filter already stopped this dispatch.",
+        "b": "Configuration identifies candidates, not reached stages.",
+        "c": "The recorded refusal is attributable to the earlier filter.",
+        "d": "Authority evidence cannot establish the cause before authorization runs."
+      },
+      "reason": "The integrity filter already stopped this dispatch.",
+      "rubric": [],
+      "topics": [
+        "study-debug-chain-log"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-debug-active-chain",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Matching chains are not combined.",
+        "b": "The match is based on configured chain order.",
+        "c": "Request rules run inside the chain already selected.",
+        "d": "FilterChainProxy uses the first matching chain."
+      },
+      "reason": "FilterChainProxy uses the first matching chain.",
+      "rubric": [],
+      "topics": [
+        "study-debug-active-chain"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-debug-authentication",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The flag alone still fails to distinguish anonymous state.",
+        "b": "Anonymous tokens can still show an authenticated flag. Trace the trusted producer and classification.",
+        "c": "Anonymous authentication can provide a non-null principal representation.",
+        "d": "A cookie being present is not proof that a context was restored or verified."
+      },
+      "reason": "Anonymous tokens can still show an authenticated flag. Trace the trusted producer and classification.",
+      "rubric": [],
+      "topics": [
+        "study-debug-authentication"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-debug-authorities",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The rule compares the mapped authority string exactly.",
+        "b": "Role and capability conventions do not make unrelated values equal.",
+        "c": "The authorization check must remain in the reached path.",
+        "d": "The public response does not fix the authority input."
+      },
+      "reason": "The rule compares the mapped authority string exactly.",
+      "rubric": [],
+      "topics": [
+        "study-debug-authorities"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-debug-auth-failure",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The trace confirms authorization did not run.",
+        "b": "The controller is downstream of the failure.",
+        "c": "This provider rejection precedes authorization and follows the fixture’s configured Basic failure path.",
+        "d": "The evidenced failure happened during authentication."
+      },
+      "reason": "This provider rejection precedes authorization and follows the fixture’s configured Basic failure path.",
+      "rubric": [],
+      "topics": [
+        "study-debug-auth-failure"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-debug-access-denial",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The authentication outcome is already established.",
+        "b": "Under these assumptions, the translation filter delegates the access denial to its configured handler.",
+        "c": "The controller has not been called.",
+        "d": "The exception arose from request authorization, downstream of the CSRF decision."
+      },
+      "reason": "Under these assumptions, the translation filter delegates the access denial to its configured handler.",
+      "rubric": [],
+      "topics": [
+        "study-debug-access-denial"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-debug-matcher-order",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That changes chain selection and may shadow the API chain.",
+        "b": "The selected chain continues to own the request.",
+        "c": "The broad deny still matches before it.",
+        "d": "The first matching rule wins. Testing adjacent routes verifies the general policy still holds."
+      },
+      "reason": "The first matching rule wins. Testing adjacent routes verifies the general policy still holds.",
+      "rubric": [],
+      "topics": [
+        "study-debug-matcher-order"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-debug-filter-order",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The observer must be reached and see already established context.",
+        "b": "Denied requests skip the controller.",
+        "c": "An earlier location may not have trusted authentication evidence.",
+        "d": "Observation must preserve policy enforcement."
+      },
+      "reason": "The observer must be reached and see already established context.",
+      "rubric": [],
+      "topics": [
+        "study-debug-filter-order"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-debug-cors",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "CSRF proof belongs to the actual protected state-changing request.",
+        "b": "The evidence points to preflight order and absent session credentials.",
+        "c": "Preflight eligibility is assessed without the application session. The actual request still has its own checks.",
+        "d": "That cannot repair the filter-layer ordering and is not an appropriate architecture."
+      },
+      "reason": "Preflight eligibility is assessed without the application session. The actual request still has its own checks.",
+      "rubric": [],
+      "topics": [
+        "study-debug-cors"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-debug-csrf",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Different routes and methods cannot isolate this condition.",
+        "b": "Vary only proof while keeping the write and principal fixed. Assert the reached handler and effects.",
+        "c": "Repeating one failure does not verify the positive control.",
+        "d": "Replacing the filter bypasses the deciding boundary."
+      },
+      "reason": "Vary only proof while keeping the write and principal fixed. Assert the reached handler and effects.",
+      "rubric": [],
+      "topics": [
+        "study-debug-csrf"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-debug-safe-logs",
+      "correct": [],
+      "feedback": {},
+      "reason": "Correlate one dispatch and establish whether the actual write reached the server. Identify the first reached denial and distinguish a missing observer from an executed denial. Repair only the demonstrated policy or proof issue. Check valid and refused writes plus effects using redacted evidence.",
+      "rubric": [
+        "Separates preflight, request integrity and application authorization evidence.",
+        "Uses event order, selected chain and observer placement to explain missing evidence.",
+        "Proposes a bounded repair with allowed and refused verification.",
+        "Excludes raw headers, secrets and unnecessary principal data."
+      ],
+      "topics": [
+        "study-debug-safe-logs"
+      ]
+    }
+  }
+}

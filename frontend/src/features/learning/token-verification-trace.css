@@ -1,0 +1,8 @@
+.jwt-scope-switch,.jwt-claim-case { display:flex;flex-wrap:wrap;gap:6px; }
+.jwt-scope-layers { margin:10px 0;padding:0; }
+.jwt-scope-layers > div { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:8px;padding:9px 10px;background:#142c44;border-inline-start:3px solid #5e82a3;margin-bottom:3px; }
+.jwt-scope-layers [data-result=held] { background:#382f3f;border-color:#ddb07b; }
+.jwt-scope-layers [data-result=passed] { background:#17404a;border-color:#8ed6c6; }
+.jwt-scope-layers [data-result=skipped] { background:#252e43; }
+.jwt-scope-layers dd { margin:0;color:var(--engr-muted); }
+@container(max-width:520px){ .jwt-scope-layers > div{font-size:.84rem;} .jwt-scope-switch > button{flex:1;} }

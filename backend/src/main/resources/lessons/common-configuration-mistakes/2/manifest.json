@@ -1,0 +1,176 @@
+{
+  "key": "common-configuration-mistakes",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 8 — Testing and Debugging",
+    "sessionTitle": "Session 8.8 — Common Configuration Mistakes"
+  },
+  "objectives": {
+    "policy-repair": "Restore report reads without granting adjacent routes.",
+    "context-repair": "Trace verified authentication and context order.",
+    "credential-inspector": "Identify trusted verifier inputs and representation requirements.",
+    "browser-review": "Distinguish a scoped origin policy from CSRF proof.",
+    "release-regression": "Assert the correct outcome for permitted and forbidden cases."
+  },
+  "sections": [
+    {
+      "anchor": "policy-repair",
+      "title": "Repair the route policy",
+      "objectives": [
+        "policy-repair"
+      ]
+    },
+    {
+      "anchor": "context-repair",
+      "title": "Restore the verified context",
+      "objectives": [
+        "context-repair"
+      ]
+    },
+    {
+      "anchor": "credential-inspector",
+      "title": "Inspect credential configuration",
+      "objectives": [
+        "credential-inspector"
+      ]
+    },
+    {
+      "anchor": "browser-review",
+      "title": "Review the browser policy",
+      "objectives": [
+        "browser-review"
+      ]
+    },
+    {
+      "anchor": "release-regression",
+      "title": "Verify the patched release",
+      "objectives": [
+        "release-regression"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 939,
+      "sourceLabel": "Missing fallback authorization rule",
+      "passages": [
+        "study-cfg-fallback"
+      ],
+      "objectives": [
+        "policy-repair"
+      ]
+    },
+    {
+      "sourceLine": 940,
+      "sourceLabel": "Incorrect matcher order",
+      "passages": [
+        "study-cfg-match-order"
+      ],
+      "objectives": [
+        "policy-repair"
+      ]
+    },
+    {
+      "sourceLine": 941,
+      "sourceLabel": "Wrong role prefix",
+      "passages": [
+        "study-cfg-role-prefix"
+      ],
+      "objectives": [
+        "policy-repair"
+      ]
+    },
+    {
+      "sourceLine": 942,
+      "sourceLabel": "Filter added in the wrong position",
+      "passages": [
+        "study-cfg-filter-position"
+      ],
+      "objectives": [
+        "context-repair"
+      ]
+    },
+    {
+      "sourceLine": 943,
+      "sourceLabel": "Security context not populated",
+      "passages": [
+        "study-cfg-context-missing"
+      ],
+      "objectives": [
+        "context-repair"
+      ]
+    },
+    {
+      "sourceLine": 944,
+      "sourceLabel": "Security context populated without validation",
+      "passages": [
+        "study-cfg-context-validation"
+      ],
+      "objectives": [
+        "context-repair"
+      ]
+    },
+    {
+      "sourceLine": 945,
+      "sourceLabel": "Incorrect password encoder",
+      "passages": [
+        "study-cfg-password"
+      ],
+      "objectives": [
+        "credential-inspector"
+      ]
+    },
+    {
+      "sourceLine": 946,
+      "sourceLabel": "Incorrect key encoding",
+      "passages": [
+        "study-cfg-key"
+      ],
+      "objectives": [
+        "credential-inspector"
+      ]
+    },
+    {
+      "sourceLine": 947,
+      "sourceLabel": "Disabled CSRF without analysis",
+      "passages": [
+        "study-cfg-csrf"
+      ],
+      "objectives": [
+        "browser-review"
+      ]
+    },
+    {
+      "sourceLine": 948,
+      "sourceLabel": "Overly broad CORS configuration",
+      "passages": [
+        "study-cfg-cors"
+      ],
+      "objectives": [
+        "browser-review"
+      ]
+    },
+    {
+      "sourceLine": 949,
+      "sourceLabel": "Returning 403 instead of 401",
+      "passages": [
+        "study-cfg-status"
+      ],
+      "objectives": [
+        "release-regression"
+      ]
+    },
+    {
+      "sourceLine": 950,
+      "sourceLabel": "Trusting unvalidated JWT claims",
+      "passages": [
+        "study-cfg-jwt"
+      ],
+      "objectives": [
+        "credential-inspector"
+      ]
+    }
+  ]
+}

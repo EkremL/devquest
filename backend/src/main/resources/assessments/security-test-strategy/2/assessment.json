@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "security-test-strategy",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Security Test Strategy",
+    "context": "Build an evidence plan for a fictional browser report-write contract.",
+    "objectives": {
+      "test-boundaries": "Choose unit, slice and integration boundaries based on what a claim requires.",
+      "evidence-gap": "Distinguish MockMvc filter behavior from real credential validation.",
+      "coverage-matrix": "Cover expected success, expected rejections and boundary cases with wire and state evidence.",
+      "isolated-fixtures": "Protect credentials, personal information and shared state throughout test setup and diagnostics.",
+      "engineering-handoff": "Combine appropriate test layers and identify remaining deployment and identity assumptions."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "test-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which test most directly checks the pure ownership predicate with no MVC or database context?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An HTTP test through a random port",
+          "b": "An isolated policy or service unit test",
+          "c": "A full browser sign-in scenario",
+          "d": "A database migration test"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "test-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A controller slice includes a mocked service. The response matches the expected JSON. What can you claim from that execution?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The production database committed the intended report change.",
+          "b": "The real application service reached its configured transaction boundary.",
+          "c": "The whole deployed filter and gateway path was verified.",
+          "d": "The loaded MVC contract produced the expected response."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "evidence-gap",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A filter test supplies a user with an assigned authority through a test helper. Which claim can it support?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The selected authorization path ran",
+          "b": "A password or bearer signature was verified",
+          "c": "The live gateway admitted the request",
+          "d": "The authenticated identity exists in production"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "test-boundaries",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which setup can verify a real PostgreSQL uniqueness rule while exercising the service transaction?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A unit test whose repository always returns success",
+          "b": "A build-only validation of the schema filename",
+          "c": "Integration test against migrated PostgreSQL",
+          "d": "A controller slice without a storage dependency"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "coverage-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A new suite contains ten tests and every write is rejected. Which addition checks for a policy that blocks legitimate work?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Authorized response and expected write",
+          "b": "Add another anonymous denial",
+          "c": "Remove the status assertion on denied writes",
+          "d": "Assert only that a filter chain exists"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "coverage-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A refused browser write returns 403. A defect could still commit its report before the refusal. Which additional observation distinguishes it?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Assert the duration of the same 403 response against a fixed threshold.",
+          "b": "Repeat the same status check for the same protected route.",
+          "c": "Replace the service with a mock that always denies writes.",
+          "d": "Compare stored report state before and after the refusal."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "coverage-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two isolated fixture operations use the same revision. One creates it and one conflicts. Which assertion provides the missing invariant evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Both operations created an audit log line",
+          "b": "Both HTTP requests used the same path",
+          "c": "The stored revision exists exactly once",
+          "d": "The second response body is short"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "isolated-fixtures",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Which fixture strategy supports repeatable tests without putting personal records at risk?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Copy a current user export and rely on private CI",
+          "b": "Isolated synthetic data and redacted logs",
+          "c": "Use the owner's local database but roll back if possible",
+          "d": "Dump credentials on test failure only"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "evidence-gap",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A MockMvc security test installs an authorized test identity and checks the controller response. What coverage does that give?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Independent verification of a submitted username and password.",
+          "b": "End-to-end browser transport behavior including redirects.",
+          "c": "Persistent account lookup across the deployed application.",
+          "d": "Authorized request behavior after installing test identity."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "test-boundaries",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A random-port test annotates its client-side method @Transactional and expects automatic rollback of the server’s write. What should change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Assume the test thread shares the handler’s transaction",
+          "b": "Disable the server’s transaction so the client can roll it back",
+          "c": "Use isolated data and explicit cleanup for server-side writes",
+          "d": "Use more requests to exercise the expected rollback"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "engineering-handoff",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A browser smoke test passes through a fixture identity provider. Product needs confidence in real deployment routing and in the production provider contract. What can the team conclude?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The deployed path ran. Provider evidence is separate.",
+          "b": "The browser automatically proves the external provider's behavior",
+          "c": "The test proves only a pure service method",
+          "d": "The best next step is to perform tests against personal production accounts"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "engineering-handoff",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A browser report endpoint must accept an authorized write and refuse an unauthorized one without persisting a row. The suite currently checks only the response status. Design a small evidence plan across the components that matter.",
+        "sample": "Report-service decision · MVC filter path · durable write",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-test-unit",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "It exercises many additional components.",
+        "b": "The direct call isolates the decision logic.",
+        "c": "A browser tests a broader configured journey.",
+        "d": "The migration does not invoke the policy predicate."
+      },
+      "reason": "The direct call isolates the decision logic.",
+      "rubric": [],
+      "topics": [
+        "study-test-unit"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-test-slice",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The service is mocked and the database mutation is outside the harness.",
+        "b": "A mock does not execute the original implementation.",
+        "c": "Deployment and gateway boundaries are outside the described slice.",
+        "d": "The claim is bounded to the active slice and its collaborators."
+      },
+      "reason": "The claim is bounded to the active slice and its collaborators.",
+      "rubric": [],
+      "topics": [
+        "study-test-slice"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-test-mockmvc",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The test supplies identity and observes its use.",
+        "b": "The helper supplied the identity instead.",
+        "c": "MockMvc has no deployed gateway in this fixture.",
+        "d": "Fictional identities establish no production data facts."
+      },
+      "reason": "The test supplies identity and observes its use.",
+      "rubric": [],
+      "topics": [
+        "study-test-mockmvc"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-test-integration",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The stub cannot enforce the database invariant.",
+        "b": "Filename inspection does not execute the constraint.",
+        "c": "It runs the actual storage constraint where writes commit.",
+        "d": "It cannot exercise persistent effects."
+      },
+      "reason": "It runs the actual storage constraint where writes commit.",
+      "rubric": [],
+      "topics": [
+        "study-test-integration"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-test-positive",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A positive case confirms the viable path.",
+        "b": "It does not demonstrate legitimate access.",
+        "c": "That weakens existing evidence.",
+        "d": "Presence does not establish successful behavior."
+      },
+      "reason": "A positive case confirms the viable path.",
+      "rubric": [],
+      "topics": [
+        "study-test-positive"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-test-negative",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Timing does not establish whether the record committed.",
+        "b": "A repeated status assertion leaves the same evidence gap.",
+        "c": "Replacing the writer removes the mechanism to verify.",
+        "d": "An independent stored-state assertion catches the protected effect."
+      },
+      "reason": "An independent stored-state assertion catches the protected effect.",
+      "rubric": [],
+      "topics": [
+        "study-test-negative"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-test-abuse-case",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "An audit line does not prove uniqueness.",
+        "b": "The path does not establish a durable result.",
+        "c": "A conflict status alone cannot prove the storage state.",
+        "d": "Length is irrelevant to the invariant."
+      },
+      "reason": "A conflict status alone cannot prove the storage state.",
+      "rubric": [],
+      "topics": [
+        "study-test-abuse-case"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-test-data",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Private execution still handles the personal data.",
+        "b": "This limits effects and disclosure, and supports deterministic setup.",
+        "c": "A rollback assumption does not establish isolation.",
+        "d": "Diagnostics must still exclude credentials."
+      },
+      "reason": "This limits effects and disclosure, and supports deterministic setup.",
+      "rubric": [],
+      "topics": [
+        "study-test-data"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-test-mockmvc",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "No credential check is implied by creating a synthetic context.",
+        "b": "MockMvc is in-process and the fixture has no browser.",
+        "c": "The scenario does not execute a real account lookup.",
+        "d": "The fixture supplies authentication state so the test can exercise selected downstream behavior."
+      },
+      "reason": "The fixture supplies authentication state so the test can exercise selected downstream behavior.",
+      "rubric": [],
+      "topics": [
+        "study-test-mockmvc"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-test-integration",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "HTTP crosses the thread and transaction boundary.",
+        "b": "The client transaction still does not own those writes.",
+        "c": "Client and server typically run in separate transactions in this setup.",
+        "d": "More requests do not join the transactions."
+      },
+      "reason": "Client and server typically run in separate transactions in this setup.",
+      "rubric": [],
+      "topics": [
+        "study-test-integration"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-test-e2e",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A substitution still marks the boundary of the test.",
+        "b": "The production provider was outside the fixture.",
+        "c": "It also exercises configured browser and deployment paths.",
+        "d": "Use approved isolated fixtures and contract evidence."
+      },
+      "reason": "A substitution still marks the boundary of the test.",
+      "rubric": [],
+      "topics": [
+        "study-test-e2e"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-test-e2e",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use a unit test for the policy, MockMvc with the intended filters for the request and a database integration case for the committed outcome. Keep allowed and refused cases independent and disposable. Select only targeted end-to-end tests for actual deployment and browser concerns.",
+      "rubric": [
+        "Names each verified boundary and the limits of its harness.",
+        "Pins observable request and persistent outcomes for both decisions.",
+        "Includes a case that exposes a false green status assertion.",
+        "Uses isolated data and distinguishes broader deployment verification."
+      ],
+      "topics": [
+        "study-test-e2e"
+      ]
+    }
+  }
+}

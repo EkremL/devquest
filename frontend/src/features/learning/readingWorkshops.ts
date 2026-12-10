@@ -559,6 +559,39 @@ const byMission = {
     'inspect-independent-enforcement-path': 'EnforcementCrossSection',
     'verify-independent-release-evidence': 'DefenseReleaseBench',
   }),
+  ...workshop(() => import('./TraceComparisonWorkbench'), {
+    'pin-first-security-divergence': 'TraceComparisonWorkbench',
+    'probe-observer-visibility': 'ObserverPlacementBench',
+    'reconstruct-redacted-security-incident': 'IncidentReconstruction',
+  }),
+  ...workshop(() => import('./TestEvidencePlate'), {
+    'compare-assertion-survival': 'TestEvidencePlate',
+    'assemble-security-evidence-plan': 'EvidencePlanBoard',
+  }),
+  ...workshop(() => import('./CollaboratorLedger'), {
+    'inspect-authentication-call-receipt': 'CollaboratorLedger',
+    'audit-renewal-unit-effects': 'RenewalUnitAudit',
+  }),
+  ...workshop(() => import('./TestContextCutaway'), {
+    'inspect-installed-test-context': 'TestContextCutaway',
+    'verify-realistic-test-context-scope': 'ContextScopeSuite',
+  }),
+  ...workshop(() => import('./MvcExchangeReceipts'), {
+    'inspect-endpoint-response-and-effect': 'EndpointReceiptInspector',
+    'assert-endpoint-scope-effects': 'ScopeAssertionGrid',
+  }),
+  ...workshop(() => import('./TokenVerificationTrace'), {
+    'inspect-jwt-verification-scope': 'JwtVerificationScope',
+    'prove-complete-validator-evidence': 'ValidatorAssertionRail',
+  }),
+  ...workshop(() => import('./IntegrationReadinessBoard'), {
+    'prove-isolated-integration-readiness': 'IntegrationReadinessBoard',
+    'pair-integration-request-and-data': 'JourneyEvidenceBoard',
+  }),
+  ...workshop(() => import('./ConfigurationRevisionBench'), {
+    'stage-protected-configuration-revision': 'ConfigurationRevisionBench',
+    'verify-candidate-regression-boundaries': 'ReleaseDecisionWorkbench',
+  }),
   ...workshop(() => import('./CorsLab'), {
     'compare-cors-origins': 'CorsOrigin',
     'trace-cors-exchange': 'CorsTrace',

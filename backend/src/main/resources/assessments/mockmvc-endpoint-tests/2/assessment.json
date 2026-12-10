@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "mockmvc-endpoint-tests",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "MockMvc Endpoint Tests",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "endpoint-path": "Verify dispatch and access boundaries in the real configured chain.",
+      "authority-matrix": "Distinguish role-prefix behavior from literal permission checks.",
+      "stored-scope": "Verify owner, manager and administrator behavior against authoritative scope.",
+      "response-evidence": "Verify status, media type, challenge, safe JSON and absent sensitive fields.",
+      "endpoint-regression": "Find missing route, organizational scope and side-effect assertions."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "endpoint-path",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What demonstrates that a health endpoint intentionally allows anonymous access?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Assert the anonymous filtered response",
+          "b": "Call the controller directly",
+          "c": "Supply an administrator to the request",
+          "d": "Check that a route exists"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "endpoint-path",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A standalone MVC test opens a protected route successfully without filters. What is missing?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Any MVC evidence at all",
+          "b": "A more privileged identity",
+          "c": "The active security chain",
+          "d": "A larger payload"
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "endpoint-path",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two requests receive 401. One has no established identity, and the other is refused by the authentication component. What adds meaningful evidence to the test?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Require identical controller invocation for the two requests.",
+          "b": "Assume the response body proves both reached authorization.",
+          "c": "Run each outside the security filter chain.",
+          "d": "Assert the expected entry-point evidence for each case."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "endpoint-regression",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A signed-in caller reaches a route but the resource-level policy denies it. What assertion covers a hidden mutation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Assert only that the controller ran",
+          "b": "Verify the configured 403 and unchanged state",
+          "c": "Expect 401 because all denials are authentication failures",
+          "d": "Assert a nonempty body"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "authority-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A route requires hasRole EDITOR under default prefix rules. Which pair isolates the rule?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Two callers with ROLE_EDITOR",
+          "b": "Two anonymous callers",
+          "c": "A caller with report:write and one with report:read",
+          "d": "ROLE_EDITOR allowed and literal EDITOR denied"
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "authority-matrix",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A writer is allowed with report:write. Which fixture is a useful near miss?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A writer with the same permission",
+          "b": "An anonymous request only",
+          "c": "An editor without report:write",
+          "d": "A request to a public method"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "stored-scope",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An owner and a peer both have report:write. Only the owner should update the selected report. How do you isolate this test?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Give the peer a different route and a weaker capability.",
+          "b": "Keep the capability fixed and vary trusted ownership.",
+          "c": "Mock the report service to allow all ownership decisions.",
+          "d": "Assert the peer’s status and skip verifying persistence."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "stored-scope",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A manager can modify North team reports only. Which missing case matters most if tests cover a North write?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "South write refused without mutation",
+          "b": "A second North write",
+          "c": "An admin writes a North report",
+          "d": "A wrong password on a login form"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "stored-scope",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A policy intentionally permits cross-team administration after the write permission. Which pair establishes the intended boundary?",
+        "sample": "rules.requestMatchers(HttpMethod.POST, \"/reports/*\").hasAuthority(\"report:write\");",
+        "language": "java",
+        "choices": {
+          "a": "An editor allowed in their own team",
+          "b": "Two allowed administrator requests with all permissions",
+          "c": "Allow scoped admin; refuse admin without capability",
+          "d": "A request with the word administrator in the body"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "response-evidence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A denial test has the expected status. An accidental write and leaked diagnostics could still accompany it. Which evidence closes both gaps?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Add the entire exception and principal to the public response.",
+          "b": "Check the safe error contract and unchanged stored state.",
+          "c": "Compare only the successful fixture’s status and timing.",
+          "d": "Verify that the route could be reached without its filters."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "endpoint-regression",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A controller test stubs the authorization service to deny managers outside their team. What evidence remains missing?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Actual resolution of current manager scope",
+          "b": "Whether the controller can handle a denied result",
+          "c": "Whether the stub was invoked when tested",
+          "d": "Whether the scope policy checks actual passwords"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "response-evidence",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a MockMvc suite for a public health route and a report write restricted by capability and trusted workspace. Specify useful allowed and refused fixtures and what each assertion actually proves.",
+        "sample": "Anonymous, owner, same-capability peer, authorized manager and scoped administrator",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-mvc-public",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This exercises the actual public routing contract.",
+        "b": "It skips the chain.",
+        "c": "That cannot establish anonymous behavior.",
+        "d": "A mapping does not prove access."
+      },
+      "reason": "This exercises the actual public routing contract.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-public"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-mvc-protected",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Controller behavior can still be observed.",
+        "b": "That does not install the filters.",
+        "c": "The test has not exercised route protection.",
+        "d": "That does not exercise authentication rules."
+      },
+      "reason": "The test has not exercised route protection.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-protected"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-mvc-401",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Authentication and anonymous paths can both skip the controller.",
+        "b": "Status and body alone may leave the reached mechanism ambiguous.",
+        "c": "Removing the intended filters removes the relevant behavior.",
+        "d": "A correlated challenge and reached path distinguish causes."
+      },
+      "reason": "A correlated challenge and reached path distinguish causes.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-401"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-mvc-403",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The controller can reach policy and still deny.",
+        "b": "Status cannot establish absence of side effects.",
+        "c": "The identity exists.",
+        "d": "That does not observe state."
+      },
+      "reason": "Status cannot establish absence of side effects.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-403"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-mvc-roles",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Both exercise the same branch.",
+        "b": "Neither exercises the role comparison.",
+        "c": "Those authorities do not isolate the role match.",
+        "d": "Only the first matches the required complete authority."
+      },
+      "reason": "Only the first matches the required complete authority.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-roles"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-mvc-permission",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The supplied authority still matches.",
+        "b": "That tests the entry point.",
+        "c": "That controls authentication while omitting the exact permission.",
+        "d": "It does not exercise the write rule."
+      },
+      "reason": "That controls authentication while omitting the exact permission.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-permission"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-mvc-owner",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Changing several inputs hides the separating condition.",
+        "b": "A single policy input changes while the entry points remain comparable.",
+        "c": "A permissive mock removes the ownership decision.",
+        "d": "Status alone does not prove no protected write."
+      },
+      "reason": "A single policy input changes while the entry points remain comparable.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-owner"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-mvc-manager",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "It tests the edge of actual assigned scope.",
+        "b": "This remains within the same scope.",
+        "c": "It exercises a different policy.",
+        "d": "It does not test manager scope."
+      },
+      "reason": "It tests the edge of actual assigned scope.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-manager"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-mvc-admin",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That does not test administrative scope.",
+        "b": "Neither tests the remaining guard.",
+        "c": "The scope override does not replace the route gate.",
+        "d": "Body text cannot establish the granted identity."
+      },
+      "reason": "The scope override does not replace the route gate.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-admin"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-mvc-errors",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Raw diagnostics violate the safe response boundary.",
+        "b": "The public contract and stored effect are independently observable.",
+        "c": "Successful behavior cannot establish this negative case.",
+        "d": "Removing active filters changes the behavior under test."
+      },
+      "reason": "The public contract and stored effect are independently observable.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-errors"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-mvc-403",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The mock supplies the outcome rather than implementing policy.",
+        "b": "That was exercised through the stub.",
+        "c": "Interaction verification can already measure that.",
+        "d": "Credential verification is a different boundary."
+      },
+      "reason": "The mock supplies the outcome rather than implementing policy.",
+      "rubric": [],
+      "topics": [
+        "study-mvc-403"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-mvc-errors",
+      "correct": [],
+      "feedback": {},
+      "reason": "Load the intended filter chain. Verify public access, the configured anonymous entry point, an entitled write, and an authenticated denial holding relevant inputs constant. Check safe errors and no mutation independently. Broad claims about storage require observing the real storage boundary.",
+      "rubric": [
+        "Names the applicable request entry and filter configuration.",
+        "Includes missing identity and nonidentical authorization conditions.",
+        "Verifies stable response plus reached or skipped mechanism.",
+        "Asserts preserved stored state and identifies mocked boundaries."
+      ],
+      "topics": [
+        "study-mvc-errors"
+      ]
+    }
+  }
+}
