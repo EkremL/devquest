@@ -174,7 +174,17 @@ class LearningIT {
             "Session 6.3 — Refresh Flow, refresh-flow, a, study-flow-request, route-refresh-flow-request",
             "Session 6.4 — Token Rotation and Reuse Detection, token-rotation-and-reuse-detection, a, study-rotation-once, run-rotation-transition",
             "Session 6.5 — Logout and Revocation, logout-and-revocation, a, study-logout-session, inspect-logout-boundaries",
-            "Session 6.6 — Multiple Devices and Session Management, device-session-management, a, study-device-grant, inspect-device-directory"
+            "Session 6.6 — Multiple Devices and Session Management, device-session-management, a, study-device-grant, inspect-device-directory",
+            "Session 7.1 — CORS, cors, a, study-cors-origin, compare-cors-origins",
+            "Session 7.2 — CSRF, csrf, a, study-csrf-model, inventory-ambient-credentials",
+            "Session 7.3 — Token Transport and Browser Storage, token-transport-and-browser-storage, a, study-transport-header, inspect-credential-delivery",
+            "Session 7.4 — HTTPS and Security Headers, https-and-security-headers, a, study-tls-purpose, inspect-edge-transport",
+            "Session 7.5 — Secret and Key Management, secret-and-key-management, a, study-no-source-secrets, separate-secret-sources",
+            "Session 7.6 — Brute Force and Abuse Protection, brute-force-and-abuse-protection, a, study-login-budget, compare-login-budgets",
+            "Session 7.7 — Safe Error Handling and Validation, safe-error-handling-and-validation, a, study-bean-validation, trace-normalized-command",
+            "Session 7.8 — Injection and Browser Threat Context, injection-and-browser-threat-context, a, study-sql-boundary, bind-query-values",
+            "'Session 7.9 — Logging, Auditing, and Privacy', logging-auditing-and-privacy, a, study-auth-success, classify-security-events",
+            "Session 7.10 — Defense in Depth, defense-in-depth, a, study-network-boundary, trace-independent-layer-paths"
     })
     void preservesReleaseOneDraftAndFeedbackAfterUpgrade(String title, String key, String choice,
                                                          String feedbackAnchor, String firstMission) throws Exception {
@@ -732,25 +742,25 @@ class LearningIT {
                     + "question-1, a, logout-session;logout-stateless;logout-refresh;logout-lifetime;logout-denylist;logout-tradeoffs;logout-one-device;logout-all-devices;logout-disable;logout-password",
             "Session 6.6 — Multiple Devices and Session Management, device-session-management, 2, Session 6.5 — Logout and Revocation, "
                     + "question-1, c, device-grant;device-label;device-list;device-revoke;device-cap;device-signals;device-privacy;device-audit",
-            "Session 7.1 — CORS, cors, 1, Session 6.6 — Multiple Devices and Session Management, "
-                    + "question-1, a, cors-origin;cors-sharing;cors-boundaries;cors-simple;cors-preflight;cors-origins;cors-methods;cors-headers;cors-credentials;cors-wildcards;cors-environments;cors-order",
-            "Session 7.2 — CSRF, csrf, 1, Session 7.1 — CORS, "
-                    + "question-1, a, csrf-model;csrf-ambient;csrf-session;csrf-cookie-token;csrf-bearer;csrf-disable;csrf-synchronizer;csrf-samesite;csrf-double-submit;csrf-policy",
-            "Session 7.3 — Token Transport and Browser Storage, token-transport-and-browser-storage, 1, Session 7.2 — CSRF, "
-                    + "question-1, a, transport-header;transport-http-only;transport-local;transport-session;transport-script;transport-csrf;transport-clients;transport-bff;transport-choice",
-            "Session 7.4 — HTTPS and Security Headers, https-and-security-headers, 1, Session 7.3 — Token Transport and Browser Storage, "
-                    + "question-1, a, tls-purpose;production-https;edge-proxy;edge-forwarded;hsts-clock;declared-types;source-policy;frame-policy;referrer-policy;cache-scope;cookie-attributes",
-            "Session 7.5 — Secret and Key Management, secret-and-key-management, 1, Session 7.4 — HTTPS and Security Headers, "
-                    + "question-1, a, no-source-secrets;process-env;config-boundary;runtime-manager;private-custody;key-rotation;environment-isolation;git-exposure;repository-scanning;git-ignore;operational-controls",
-            "Session 7.6 — Brute Force and Abuse Protection, brute-force-and-abuse-protection, 1, Session 7.5 — Secret and Key Management, "
-                    + "question-1, a, login-budget;source-budgets;account-budgets;distributed-signals;lockout-policy;timed-recovery;bounded-delay;challenge-tradeoffs;stuffing-defense;login-telemetry;retry-response",
-            "Session 7.7 — Safe Error Handling and Validation, safe-error-handling-and-validation, 1, Session 7.6 — Brute Force and Abuse Protection, "
-                    + "question-1, a, bean-validation;normalize-input;mass-assignment;safe-authentication;safe-authorization;trace-exposure;correlation-id;error-schema;enumeration-resistance;secure-failure",
-            "Session 7.8 — Injection and Browser Threat Context, injection-and-browser-threat-context, 1, Session 7.7 — Safe Error Handling and Validation, "
+            "Session 7.1 — CORS, cors, 2, Session 6.6 — Multiple Devices and Session Management, "
+                    + "question-1, c, cors-origin;cors-sharing;cors-boundaries;cors-simple;cors-preflight;cors-origins;cors-methods;cors-headers;cors-credentials;cors-wildcards;cors-environments;cors-order",
+            "Session 7.2 — CSRF, csrf, 2, Session 7.1 — CORS, "
+                    + "question-1, b, csrf-model;csrf-ambient;csrf-session;csrf-cookie-token;csrf-bearer;csrf-disable;csrf-synchronizer;csrf-samesite;csrf-double-submit;csrf-policy",
+            "Session 7.3 — Token Transport and Browser Storage, token-transport-and-browser-storage, 2, Session 7.2 — CSRF, "
+                    + "question-1, b, transport-header;transport-http-only;transport-local;transport-session;transport-script;transport-csrf;transport-clients;transport-bff;transport-choice",
+            "Session 7.4 — HTTPS and Security Headers, https-and-security-headers, 2, Session 7.3 — Token Transport and Browser Storage, "
+                    + "question-1, b, tls-purpose;production-https;edge-proxy;edge-forwarded;hsts-clock;declared-types;source-policy;frame-policy;referrer-policy;cache-scope;cookie-attributes",
+            "Session 7.5 — Secret and Key Management, secret-and-key-management, 2, Session 7.4 — HTTPS and Security Headers, "
+                    + "question-1, d, no-source-secrets;process-env;config-boundary;runtime-manager;private-custody;key-rotation;environment-isolation;git-exposure;repository-scanning;git-ignore;operational-controls",
+            "Session 7.6 — Brute Force and Abuse Protection, brute-force-and-abuse-protection, 2, Session 7.5 — Secret and Key Management, "
+                    + "question-1, d, login-budget;source-budgets;account-budgets;distributed-signals;lockout-policy;timed-recovery;bounded-delay;challenge-tradeoffs;stuffing-defense;login-telemetry;retry-response",
+            "Session 7.7 — Safe Error Handling and Validation, safe-error-handling-and-validation, 2, Session 7.6 — Brute Force and Abuse Protection, "
+                    + "question-1, d, bean-validation;normalize-input;mass-assignment;safe-authentication;safe-authorization;trace-exposure;correlation-id;error-schema;enumeration-resistance;secure-failure",
+            "Session 7.8 — Injection and Browser Threat Context, injection-and-browser-threat-context, 2, Session 7.7 — Safe Error Handling and Validation, "
                     + "question-1, a, sql-boundary;bound-parameters;jpa-query-policy;native-query-policy;browser-script-boundary;output-encoding;stored-source-data;html-response;upload-policy",
-            "'Session 7.9 — Logging, Auditing, and Privacy', logging-auditing-and-privacy, 1, Session 7.8 — Injection and Browser Threat Context, "
+            "'Session 7.9 — Logging, Auditing, and Privacy', logging-auditing-and-privacy, 2, Session 7.8 — Injection and Browser Threat Context, "
                     + "question-1, a, auth-success;auth-failure;access-denial;refresh-outcome;admin-outcome;password-exclusion;token-exclusion;privacy-minimum;record-integrity;audit-correlation;retention-policy;audit-vs-debug",
-            "Session 7.10 — Defense in Depth, defense-in-depth, 1, 'Session 7.9 — Logging, Auditing, and Privacy', "
+            "Session 7.10 — Defense in Depth, defense-in-depth, 2, 'Session 7.9 — Logging, Auditing, and Privacy', "
                     + "question-1, a, deny-default;independent-layers;database-invariants;domain-authorization;gateway-boundary;network-boundary;monitoring-signals;incident-handling;dependency-updates;vulnerability-triage;security-checklist",
             "Session 8.1 — Security Test Strategy, security-test-strategy, 1, Session 7.10 — Defense in Depth, "
                     + "question-1, a, test-unit;test-slice;test-mockmvc;test-integration;test-e2e;test-positive;test-negative;test-abuse-case;test-data",
@@ -825,7 +835,7 @@ class LearningIT {
                 "jwt-foundations", "authentication-mechanism-comparison", "common-authentication-threats",
                 "what-spring-security-does", "servlet-filter-architecture", "security-context-and-authentication-model",
                 "authentication-components", "initial-secured-rest-api", "security-configuration-principles", "request-level-authorization", "authorization-models",
-                "roles-and-authorities-in-spring-security", "method-level-security", "ownership-checks", "team-and-manager-policies", "authorization-architecture", "refresh-flow", "why-refresh-tokens-exist", "refresh-token-model", "token-rotation-and-reuse-detection", "logout-and-revocation", "device-session-management", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
+                "roles-and-authorities-in-spring-security", "method-level-security", "ownership-checks", "team-and-manager-policies", "authorization-architecture", "refresh-flow", "why-refresh-tokens-exist", "refresh-token-model", "token-rotation-and-reuse-detection", "logout-and-revocation", "device-session-management", "cors", "csrf", "token-transport-and-browser-storage", "https-and-security-headers", "secret-and-key-management", "brute-force-and-abuse-protection", "safe-error-handling-and-validation", "injection-and-browser-threat-context", "logging-auditing-and-privacy", "defense-in-depth", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
                 .contains(key) ? readingRelease : 1);
         assertThat(paper.body()).contains("\"readingRelease\":" + pinnedReading)
                 .doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"", "\"feedback\"");

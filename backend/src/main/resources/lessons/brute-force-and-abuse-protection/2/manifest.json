@@ -1,0 +1,166 @@
+{
+  "key": "brute-force-and-abuse-protection",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 7 — Production Security",
+    "sessionTitle": "Session 7.6 — Brute Force and Abuse Protection"
+  },
+  "objectives": {
+    "admission-budgets": "Choose independent admission dimensions and interpret quota decisions without confusing them with authentication.",
+    "recovery-clock": "Predict the effect of bounded account holds and recovery at the exact deadline.",
+    "challenge-design": "Evaluate CAPTCHA trade-offs and preserve an accessible, controlled path.",
+    "telemetry-inbox": "Distinguish ordinary bursts, suspicious outcomes across sources, and unusable telemetry.",
+    "admission-release": "Verify an atomic admission contract, bounded recovery and a generic response that protects account identity."
+  },
+  "sections": [
+    {
+      "anchor": "admission-budgets",
+      "title": "Compare admission scopes",
+      "objectives": [
+        "admission-budgets"
+      ]
+    },
+    {
+      "anchor": "recovery-clock",
+      "title": "Trace the lockout and recovery clock",
+      "objectives": [
+        "recovery-clock"
+      ]
+    },
+    {
+      "anchor": "challenge-design",
+      "title": "Choose an available step-up path",
+      "objectives": [
+        "challenge-design"
+      ]
+    },
+    {
+      "anchor": "telemetry-inbox",
+      "title": "Triage aggregate login signals",
+      "objectives": [
+        "telemetry-inbox"
+      ]
+    },
+    {
+      "anchor": "admission-release",
+      "title": "Join shared enforcement with the public HTTP response",
+      "objectives": [
+        "admission-release"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 766,
+      "sourceLabel": "Login rate limiting",
+      "passages": [
+        "study-login-budget"
+      ],
+      "objectives": [
+        "admission-budgets"
+      ]
+    },
+    {
+      "sourceLine": 767,
+      "sourceLabel": "IP-based limits",
+      "passages": [
+        "study-source-budgets"
+      ],
+      "objectives": [
+        "admission-budgets"
+      ]
+    },
+    {
+      "sourceLine": 768,
+      "sourceLabel": "Account-based limits",
+      "passages": [
+        "study-account-budgets"
+      ],
+      "objectives": [
+        "admission-budgets"
+      ]
+    },
+    {
+      "sourceLine": 769,
+      "sourceLabel": "Distributed attacks",
+      "passages": [
+        "study-distributed-signals"
+      ],
+      "objectives": [
+        "telemetry-inbox"
+      ]
+    },
+    {
+      "sourceLine": 770,
+      "sourceLabel": "Account lockout",
+      "passages": [
+        "study-lockout-policy"
+      ],
+      "objectives": [
+        "recovery-clock"
+      ]
+    },
+    {
+      "sourceLine": 771,
+      "sourceLabel": "Temporary lockout",
+      "passages": [
+        "study-timed-recovery"
+      ],
+      "objectives": [
+        "recovery-clock"
+      ]
+    },
+    {
+      "sourceLine": 772,
+      "sourceLabel": "Exponential delays",
+      "passages": [
+        "study-bounded-delay"
+      ],
+      "objectives": [
+        "recovery-clock"
+      ]
+    },
+    {
+      "sourceLine": 773,
+      "sourceLabel": "CAPTCHA trade-offs",
+      "passages": [
+        "study-challenge-tradeoffs"
+      ],
+      "objectives": [
+        "challenge-design"
+      ]
+    },
+    {
+      "sourceLine": 774,
+      "sourceLabel": "Credential stuffing",
+      "passages": [
+        "study-stuffing-defense"
+      ],
+      "objectives": [
+        "telemetry-inbox"
+      ]
+    },
+    {
+      "sourceLine": 775,
+      "sourceLabel": "Monitoring suspicious login activity",
+      "passages": [
+        "study-login-telemetry"
+      ],
+      "objectives": [
+        "telemetry-inbox"
+      ]
+    },
+    {
+      "sourceLine": 776,
+      "sourceLabel": "429 responses",
+      "passages": [
+        "study-retry-response"
+      ],
+      "objectives": [
+        "admission-release"
+      ]
+    }
+  ]
+}

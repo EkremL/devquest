@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "brute-force-and-abuse-protection",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Brute Force and Abuse Protection",
+    "context": "Review aggregate fictional login telemetry and verify a defensive admission and recovery contract.",
+    "objectives": {
+      "admission-budgets": "Choose independent admission dimensions and interpret quota decisions without confusing them with authentication.",
+      "recovery-clock": "Predict the effect of bounded account holds and recovery at the exact deadline.",
+      "challenge-design": "Evaluate CAPTCHA trade-offs and preserve an accessible, controlled path.",
+      "telemetry-inbox": "Distinguish ordinary bursts, suspicious outcomes across sources, and unusable telemetry.",
+      "admission-release": "Verify an atomic admission contract, bounded recovery and a generic response that protects account identity."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "admission-budgets",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A login request is within the admission budget. What has the policy established?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The caller’s identity is verified",
+          "b": "The account is authorized to access every resource",
+          "c": "All other budgets can be skipped",
+          "d": "The request can proceed to normal authentication"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "admission-budgets",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A university proxy carries many legitimate logins. Its shared address reaches the source budget before account limits. Which response preserves both security and useful service?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Review source contention alongside account and service budgets.",
+          "b": "Assign every account behind the proxy a single permanent lockout.",
+          "c": "Ignore the shared source metric and remove all admission checks.",
+          "d": "Count the proxy as one account in the credential verification database."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "admission-budgets",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A defender sees a concentration of failed attempts for the same normalized account across several trusted sources. Which additional dimension measures it directly?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An individual TCP connection",
+          "b": "A per-source total alone",
+          "c": "An account-scoped counter",
+          "d": "The response content type"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "recovery-clock",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An account is listed as locked by UserDetails. Where must a policy for when and how the lock clears live?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "In every controller’s response serializer",
+          "b": "In the application’s account policy and state management",
+          "c": "Inside Retry-After as the authoritative state",
+          "d": "Automatically in DaoAuthenticationProvider with a deployment-wide timer"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "recovery-clock",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A temporary hold expires at 12:05 by the configured clock. What verifies the recovery boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A sign-in immediately after 12:05 that bypasses verification.",
+          "b": "Refusal just before 12:05 and normal verification at 12:05.",
+          "c": "A report that all account counters were erased at 12:05.",
+          "d": "A forced extension until a separate user signs in successfully."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "recovery-clock",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A wait calculation multiplies the previous interval by two. Instead of a person-facing wait of days, the team wants bounded recovery. What should change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Apply an overflow-safe cap and compute a next eligible time",
+          "b": "Block a Servlet worker during the full calculated delay",
+          "c": "Extend the timer whenever any already-blocked request arrives",
+          "d": "Reduce the password hash work factor until traffic subsides"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "challenge-design",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A browser challenge provider fails for part of the supported population. What policy allows protected access to continue?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Disable every admission check for affected clients",
+          "b": "Treat inability to complete the challenge as invalid credentials",
+          "c": "Accept the challenge alone as authentication",
+          "d": "Keep limits and offer an accessible recovery route"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "telemetry-inbox",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An identity team sees suspicious successes after an unusual spread of failures. Why may failure-only monitoring miss an important case?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A success necessarily means the person is the account owner",
+          "b": "Failures cannot be logged safely under any circumstances",
+          "c": "Exposed credentials can pass verification",
+          "d": "A success makes a rate limit irrelevant to service protection"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "telemetry-inbox",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A multi-node service uses a per-node counter. Each node enforces its own limit correctly. The product requires one global per-account threshold. Which redesign addresses the mismatch?",
+        "sample": "AtomicInteger used = new AtomicInteger();",
+        "language": "java",
+        "choices": {
+          "a": "Keep the per-node counters and average them after responses",
+          "b": "Add synchronization to each node’s local counter",
+          "c": "Use one shared atomic budget for that enforcement scope",
+          "d": "Reassign the same account key without coordinating storage"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "telemetry-inbox",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A dashboard shows a drop in failed logins at the same time a collector stops recording one cluster. What should the on-call engineer conclude?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Credential abuse definitely declined",
+          "b": "Repair collection and compare rates, successes and counters",
+          "c": "Every missing event was a successful login",
+          "d": "Increase account lockout globally from the partial measure alone"
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "admission-release",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A shared admission guard refuses a request for 30 seconds. Another account remains within budget. Which client contract fits?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Return a permission denial naming the account’s stored state.",
+          "b": "Clear all budgets and send a successful empty authentication response.",
+          "c": "Restart the global clock every time a held client retries.",
+          "d": "Return 429 with bounded advice; keep unrelated access."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "admission-release",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "An operator sees repeated refusals from a shared campus address and reports that some legitimate users cannot complete a challenge. Propose a bounded admission and recovery policy and the observations that would validate it.",
+        "sample": "Shared source budget, independent account budget, optional challenge, windowed operator telemetry",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-login-budget",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Budget state does not authenticate anyone.",
+        "b": "Authorization is evaluated separately.",
+        "c": "An application may require more than one budget before admitting work.",
+        "d": "Admission controls cost. The authenticator still evaluates credentials."
+      },
+      "reason": "Admission controls cost. The authenticator still evaluates credentials.",
+      "rubric": [],
+      "topics": [
+        "study-login-budget"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-source-budgets",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Independent budgets and shared-source evidence help tune the legitimate path without removing protection.",
+        "b": "Permanent lockout makes unrelated legitimate users lose service.",
+        "c": "The source observation still matters for resource protection.",
+        "d": "Network identity does not identify one account."
+      },
+      "reason": "Independent budgets and shared-source evidence help tune the legitimate path without removing protection.",
+      "rubric": [],
+      "topics": [
+        "study-source-budgets"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-account-budgets",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Connection identity does not capture account-wide pressure.",
+        "b": "A source-specific total does not sum across sources for an account.",
+        "c": "It aggregates by logical account across source identities.",
+        "d": "It lacks a stable attempt identity."
+      },
+      "reason": "It aggregates by logical account across source identities.",
+      "rubric": [],
+      "topics": [
+        "study-account-budgets"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-lockout-policy",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Serialization does not own lock state.",
+        "b": "The provider reads the account state. The application owns its lifecycle.",
+        "c": "The header reports a bound and does not store the account policy.",
+        "d": "The provider supplies checks rather than a distributed lockout timer."
+      },
+      "reason": "The provider reads the account state. The application owns its lifecycle.",
+      "rubric": [],
+      "topics": [
+        "study-lockout-policy"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-timed-recovery",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The deadline does not establish identity.",
+        "b": "The deadline ends admission refusal. Authentication still checks the credentials.",
+        "c": "Other accounting can remain and should be verified separately.",
+        "d": "Unrelated sign-in does not define this fixture’s recovery."
+      },
+      "reason": "The deadline ends admission refusal. Authentication still checks the credentials.",
+      "rubric": [],
+      "topics": [
+        "study-timed-recovery"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-bounded-delay",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A bounded time-based decision preserves recovery.",
+        "b": "That consumes service resources during the wait.",
+        "c": "That can prevent recovery.",
+        "d": "That changes credential protection rather than admission control."
+      },
+      "reason": "A bounded time-based decision preserves recovery.",
+      "rubric": [],
+      "topics": [
+        "study-bounded-delay"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-challenge-tradeoffs",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "That removes independent controls.",
+        "b": "The signal does not prove the credential is invalid.",
+        "c": "It does not establish the account identity.",
+        "d": "The user still gets a protected route."
+      },
+      "reason": "The user still gets a protected route.",
+      "rubric": [],
+      "topics": [
+        "study-challenge-tradeoffs"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-stuffing-defense",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Credential validation can succeed with leaked data.",
+        "b": "Restricted, redacted aggregate outcomes can support triage.",
+        "c": "Credential reuse can lead to valid authentication. Keep outcome review independent of attribution.",
+        "d": "Admission limits still protect the system’s capacity."
+      },
+      "reason": "Credential reuse can lead to valid authentication. Keep outcome review independent of attribution.",
+      "rubric": [],
+      "topics": [
+        "study-stuffing-defense"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-distributed-signals",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Accounting after admission cannot enforce the invariant.",
+        "b": "A local lock is confined to that process.",
+        "c": "A shared decision protects the deployment-wide invariant.",
+        "d": "A common key alone cannot coordinate independent stores."
+      },
+      "reason": "A shared decision protects the deployment-wide invariant.",
+      "rubric": [],
+      "topics": [
+        "study-distributed-signals"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-login-telemetry",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The data loss can explain the apparent change.",
+        "b": "A missing event is not evidence of improved security.",
+        "c": "The missing outcome cannot be inferred.",
+        "d": "The evidence does not support a blanket restriction."
+      },
+      "reason": "A missing event is not evidence of improved security.",
+      "rubric": [],
+      "topics": [
+        "study-login-telemetry"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-retry-response",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Public account detail can disclose information and 403 would misstate the temporary decision.",
+        "b": "The refusal is a decision, not successful authentication.",
+        "c": "The described guard is bounded and does not extend on every refusal.",
+        "d": "Retry advice follows the active refusal without modifying independent legitimate paths."
+      },
+      "reason": "Retry advice follows the active refusal without modifying independent legitimate paths.",
+      "rubric": [],
+      "topics": [
+        "study-retry-response"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-retry-response",
+      "correct": [],
+      "feedback": {},
+      "reason": "Distinguish aggregate pressure from account state and preserve independent shared controls. Keep holds bounded with correct retry guidance, avoid details that disclose an individual, and provide an accessible verification path. Verify normal service, refusal and recovery at the explicit deadline.",
+      "rubric": [
+        "Names independent source, account and service constraints.",
+        "Preserves legitimate shared-source and accessible recovery paths.",
+        "Separates refusal, authentication and endpoint state.",
+        "Specifies bounded retry and operator evidence without credentials."
+      ],
+      "topics": [
+        "study-retry-response"
+      ]
+    }
+  }
+}

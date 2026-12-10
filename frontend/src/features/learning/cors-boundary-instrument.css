@@ -1,0 +1,26 @@
+.origin-rulers { border-block:1px solid var(--so-line); padding:6px 0; background:#102037; }
+.origin-legends,.origin-link { display:grid; grid-template-columns:1fr 104px 1fr; align-items:center; text-align:center; }
+.origin-legends small:last-child { grid-column:3; }
+.origin-link { min-height:48px; border-top:1px solid #2d4560; }
+.origin-link code { padding:4px; }
+.origin-link span { min-width:0; font-size:.76rem; color:var(--so-muted); border-inline:1px solid #496b86; background:#243a4f; }
+.origin-link b { display:block; color:var(--so-active); font-size:.7rem; }
+.origin-link[data-different=true] span { background:#403a42; }
+.origin-link[data-different=true] b { color:var(--so-warning); }
+.cors-events,.cors-probes { list-style:none; padding:0; margin:10px 0; }
+.cors-events { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; }
+.cors-events li { padding:10px 12px; border-top:3px solid #53758c; color:var(--so-muted); background:#142640; }
+.cors-events li[data-stage=passed] { border-color:#84d6c3; background:#173d43; }
+.cors-events li[data-stage=blocked] { border-color:#d8a978; background:#362d39; }
+.cors-events b,.cors-events span { display:block; font-size:.84rem; line-height:1.34; }
+.cors-events b { color:var(--so-ink); margin-bottom:6px; }
+.cors-wiring { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.cors-wiring button { display:grid; gap:4px; }
+.cors-probes li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:8px; border-top:1px solid var(--so-line); padding:6px 0; }
+.cors-probes span { font-size:.86rem; color:var(--so-muted); }
+@container(max-width:500px) {
+  .origin-legends,.origin-link { grid-template-columns:1fr 78px 1fr; }
+  .cors-events { grid-template-columns:1fr; }
+  .cors-events li { border-top:0; border-inline-start:3px solid #53758c; }
+  .cors-wiring { grid-template-columns:1fr; }
+}

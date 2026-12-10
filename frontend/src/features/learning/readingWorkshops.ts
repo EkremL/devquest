@@ -518,6 +518,47 @@ const byMission = {
     'triage-session-evidence': 'DeviceEvidence',
     'review-device-release': 'DeviceReleaseReview',
   }),
+  ...workshop(() => import('./CorsBoundaryInstrument'), {
+    'compare-origin-territories': 'OriginComparator',
+    'follow-cors-observation-path': 'CorsExchangeScope',
+    'commission-cors-policy': 'CorsDeploymentProof',
+  }),
+  ...workshop(() => import('./IntentProofDesk'), {
+    'compare-request-intent-proof': 'IntentProofDesk',
+    'verify-browser-intent-regression': 'IntentRelease',
+  }),
+  ...workshop(() => import('./CredentialCompartments'), {
+    'compare-credential-compartments': 'CredentialCompartments',
+    'wire-separated-transport-paths': 'TransportWiring',
+  }),
+  ...workshop(() => import('./TransportCrossSection'), {
+    'commission-two-transport-hops': 'ProxyCrossSection',
+    'apply-response-header-layers': 'ResponseHeaderLab',
+  }),
+  ...workshop(() => import('./VaultCustodyLab'), {
+    'commission-vault-custody': 'VaultCustodyLab',
+    'verify-key-overlap-window': 'RotationWindow',
+  }),
+  ...workshop(() => import('./ProtectedAdmissionDesk'), {
+    'diagnose-independent-admission-budgets': 'AdmissionGauges',
+    'prove-bounded-admission-recovery': 'RecoveryWindow',
+  }),
+  ...workshop(() => import('./CommandProvenanceDesk'), {
+    'move-normalized-write-command': 'CommandProvenanceDesk',
+    'fold-public-and-private-errors': 'ErrorEvidenceFold',
+  }),
+  ...workshop(() => import('./DataBoundaryTable'), {
+    'compare-bound-query-channel': 'BoundQueryTable',
+    'assign-safe-data-consumers': 'StoredDataCutaway',
+  }),
+  ...workshop(() => import('./AuditEvidenceBoard'), {
+    'project-minimal-audit-evidence': 'AuditProjectionBoard',
+    'inspect-committed-audit-delivery': 'AuditCommitBoard',
+  }),
+  ...workshop(() => import('./EnforcementCrossSection'), {
+    'inspect-independent-enforcement-path': 'EnforcementCrossSection',
+    'verify-independent-release-evidence': 'DefenseReleaseBench',
+  }),
   ...workshop(() => import('./CorsLab'), {
     'compare-cors-origins': 'CorsOrigin',
     'trace-cors-exchange': 'CorsTrace',

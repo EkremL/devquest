@@ -1,0 +1,9 @@
+.command-lane { display:grid;grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+.command-lane > div { display:grid;align-content:start;gap:5px;border-inline-start:3px solid #6d93b2;background:#162e47;padding:10px 8px; }
+.command-lane > div:nth-child(4) { border-color:#9dddc7;background:#183d46; }
+.command-lane em { color:var(--so-warning); font-size:.79rem; font-style:normal; }
+.command-lane b { font-size:.87rem; }
+.error-fold { display:grid; grid-template-columns:1fr 1fr; border-block:1px solid var(--so-line); gap:3px; }
+.error-fold > div { display:grid;align-content:start;gap:6px;background:#192d46;padding:12px;min-width:0; }
+.error-fold > div:nth-child(2) { background:#272c46; }
+@container(max-width:600px) { .command-lane { grid-template-columns:repeat(2,minmax(0,1fr)); } }

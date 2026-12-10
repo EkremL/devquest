@@ -1,0 +1,166 @@
+{
+  "key": "defense-in-depth",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 7 — Production Security",
+    "sessionTitle": "Session 7.10 — Defense in Depth"
+  },
+  "objectives": {
+    "layered-write-path": "Explain which layer owns reachability, admission, authorization and durable invariants.",
+    "trust-independence": "Identify common-mode failure and verify separately enforced authorization and storage facts.",
+    "operations-triage": "Distinguish prevention, detection gaps, and coordinated response using scoped evidence.",
+    "dependency-inventory": "Prioritize applicability and verify remediation using the deployed artifact and relevant tests.",
+    "layered-release-review": "Review secure defaults, independent controls and the checks needed to support deployment decisions."
+  },
+  "sections": [
+    {
+      "anchor": "layered-write-path",
+      "title": "Trace enforcement across the report write",
+      "objectives": [
+        "layered-write-path"
+      ]
+    },
+    {
+      "anchor": "trust-independence",
+      "title": "Compare independent and shared decision inputs",
+      "objectives": [
+        "trust-independence"
+      ]
+    },
+    {
+      "anchor": "operations-triage",
+      "title": "Use monitoring to drive proportionate action",
+      "objectives": [
+        "operations-triage"
+      ]
+    },
+    {
+      "anchor": "dependency-inventory",
+      "title": "Review dependencies using deployment evidence",
+      "objectives": [
+        "dependency-inventory"
+      ]
+    },
+    {
+      "anchor": "layered-release-review",
+      "title": "Connect each release assertion to evidence",
+      "objectives": [
+        "layered-release-review"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 820,
+      "sourceLabel": "Secure defaults",
+      "passages": [
+        "study-deny-default"
+      ],
+      "objectives": [
+        "layered-release-review"
+      ]
+    },
+    {
+      "sourceLine": 821,
+      "sourceLabel": "Multiple independent controls",
+      "passages": [
+        "study-independent-layers"
+      ],
+      "objectives": [
+        "trust-independence"
+      ]
+    },
+    {
+      "sourceLine": 822,
+      "sourceLabel": "Database constraints",
+      "passages": [
+        "study-database-invariants"
+      ],
+      "objectives": [
+        "layered-write-path"
+      ]
+    },
+    {
+      "sourceLine": 823,
+      "sourceLabel": "Application authorization",
+      "passages": [
+        "study-domain-authorization"
+      ],
+      "objectives": [
+        "layered-write-path"
+      ]
+    },
+    {
+      "sourceLine": 824,
+      "sourceLabel": "Gateway controls",
+      "passages": [
+        "study-gateway-boundary"
+      ],
+      "objectives": [
+        "layered-write-path"
+      ]
+    },
+    {
+      "sourceLine": 825,
+      "sourceLabel": "Network controls",
+      "passages": [
+        "study-network-boundary"
+      ],
+      "objectives": [
+        "layered-write-path"
+      ]
+    },
+    {
+      "sourceLine": 826,
+      "sourceLabel": "Monitoring",
+      "passages": [
+        "study-monitoring-signals"
+      ],
+      "objectives": [
+        "operations-triage"
+      ]
+    },
+    {
+      "sourceLine": 827,
+      "sourceLabel": "Incident response overview",
+      "passages": [
+        "study-incident-handling"
+      ],
+      "objectives": [
+        "operations-triage"
+      ]
+    },
+    {
+      "sourceLine": 828,
+      "sourceLabel": "Dependency updates",
+      "passages": [
+        "study-dependency-updates"
+      ],
+      "objectives": [
+        "dependency-inventory"
+      ]
+    },
+    {
+      "sourceLine": 829,
+      "sourceLabel": "Vulnerability management",
+      "passages": [
+        "study-vulnerability-triage"
+      ],
+      "objectives": [
+        "dependency-inventory"
+      ]
+    },
+    {
+      "sourceLine": 830,
+      "sourceLabel": "Security review checklist",
+      "passages": [
+        "study-security-checklist"
+      ],
+      "objectives": [
+        "layered-release-review"
+      ]
+    }
+  ]
+}

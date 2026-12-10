@@ -1,0 +1,51 @@
+.reading-page[data-security-operations] .rd-hero {
+  border:0;
+  border-inline-start:3px solid #76d5c5;
+  border-radius:0;
+  background:linear-gradient(104deg,#17323e,transparent 80%);
+  padding:.45rem 1rem .6rem;
+}
+.reading-page[data-security-operations] .rd-hero h1 { font-size:clamp(1.52rem,3.8vw,2.95rem); letter-spacing:-.05em; }
+.reading-page[data-security-operations] .rd-hero p { margin-block:.35rem 0; }
+.reading-page[data-security-operations] .rd-chapter > p { max-width:68ch; }
+.so {
+  --so-ink:#eff7ff;
+  --so-muted:#baccdf;
+  --so-line:#415f7a;
+  --so-active:#9ee4de;
+  --so-warning:#ffdaa6;
+  --so-violet:#d7c6ff;
+  min-width:0;
+  padding:clamp(14px,2.5vw,26px);
+  color:var(--so-ink);
+  border:1px solid var(--so-line);
+  border-radius:15px;
+  background:linear-gradient(145deg,#182b41,#131e32 70%);
+  container-type:inline-size;
+}
+.rd-article .so h3,.so h3 { margin:0 0 6px; font-size:clamp(1.22rem,2.9vw,2rem); color:inherit; line-height:1.12; letter-spacing:-.037em; }
+.so p,.reading-page .rd-article .so > p { margin:.4rem 0; font-size:.92rem; color:var(--so-muted); line-height:1.47; }
+.so small { color:var(--so-muted); line-height:1.42; }
+.so code { color:#d5e9ff; overflow-wrap:anywhere; font-size:.8rem; }
+.so button {
+  min-height:44px;
+  padding:6px 10px;
+  border:1px solid #5a7997;
+  border-radius:7px;
+  background:#203a53;
+  color:inherit;
+  line-height:1.22;
+  text-align:start;
+  cursor:pointer;
+}
+.so button:hover { border-color:var(--so-active); }
+.so button[aria-pressed=true] { color:#efffff; border-color:#85cdc4; background:#254c55; }
+.so button:disabled { cursor:default; opacity:.57; }
+.so :is(button,input):focus-visible { outline:2px solid #c7f4ff; outline-offset:3px; }
+.so-controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-block:12px; }
+.so-note { border-inline-start:2px solid #81c6df; padding-inline-start:10px; }
+.so-observation { border-block:1px solid var(--so-line); background:#102036; padding:10px 12px; }
+.so .so-note strong { color:var(--so-ink); }
+@media(prefers-reduced-motion:reduce) {
+  .so *,.so *::before,.so *::after { animation:none!important; transition:none!important; }
+}

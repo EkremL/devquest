@@ -1,0 +1,156 @@
+{
+  "key": "safe-error-handling-and-validation",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 7 — Production Security",
+    "sessionTitle": "Session 7.7 — Safe Error Handling and Validation"
+  },
+  "objectives": {
+    "command-pipeline": "Separate canonicalization, Bean Validation, and domain enforcement for the value that will be stored.",
+    "writable-projection": "Choose the allowlisted update fields and preserve authoritative fields during mapping.",
+    "public-response": "Map authentication, authorization and enumeration-sensitive outcomes to an intentional public contract.",
+    "diagnostic-correlation": "Correlate sanitized diagnostics without exposing stack traces or trusting arbitrary IDs.",
+    "failure-review": "Test invalid, denied, unavailable and allowed decisions without creating unauthorized writes."
+  },
+  "sections": [
+    {
+      "anchor": "command-pipeline",
+      "title": "Follow a command from input to validation",
+      "objectives": [
+        "command-pipeline"
+      ]
+    },
+    {
+      "anchor": "writable-projection",
+      "title": "Project writable fields by purpose",
+      "objectives": [
+        "writable-projection"
+      ]
+    },
+    {
+      "anchor": "public-response",
+      "title": "Compare public outcomes across internal causes",
+      "objectives": [
+        "public-response"
+      ]
+    },
+    {
+      "anchor": "diagnostic-correlation",
+      "title": "Connect public and private diagnostics",
+      "objectives": [
+        "diagnostic-correlation"
+      ]
+    },
+    {
+      "anchor": "failure-review",
+      "title": "Prove failure leaves protected state unchanged",
+      "objectives": [
+        "failure-review"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 780,
+      "sourceLabel": "Bean Validation",
+      "passages": [
+        "study-bean-validation"
+      ],
+      "objectives": [
+        "command-pipeline"
+      ]
+    },
+    {
+      "sourceLine": 781,
+      "sourceLabel": "Input normalization",
+      "passages": [
+        "study-normalize-input"
+      ],
+      "objectives": [
+        "command-pipeline"
+      ]
+    },
+    {
+      "sourceLine": 782,
+      "sourceLabel": "Mass-assignment risks",
+      "passages": [
+        "study-mass-assignment"
+      ],
+      "objectives": [
+        "writable-projection"
+      ]
+    },
+    {
+      "sourceLine": 783,
+      "sourceLabel": "Safe authentication errors",
+      "passages": [
+        "study-safe-authentication"
+      ],
+      "objectives": [
+        "public-response"
+      ]
+    },
+    {
+      "sourceLine": 784,
+      "sourceLabel": "Safe authorization errors",
+      "passages": [
+        "study-safe-authorization"
+      ],
+      "objectives": [
+        "public-response"
+      ]
+    },
+    {
+      "sourceLine": 785,
+      "sourceLabel": "Avoiding stack-trace exposure",
+      "passages": [
+        "study-trace-exposure"
+      ],
+      "objectives": [
+        "diagnostic-correlation"
+      ]
+    },
+    {
+      "sourceLine": 786,
+      "sourceLabel": "Correlation identifiers",
+      "passages": [
+        "study-correlation-id"
+      ],
+      "objectives": [
+        "diagnostic-correlation"
+      ]
+    },
+    {
+      "sourceLine": 787,
+      "sourceLabel": "Consistent error schema",
+      "passages": [
+        "study-error-schema"
+      ],
+      "objectives": [
+        "public-response"
+      ]
+    },
+    {
+      "sourceLine": 788,
+      "sourceLabel": "Avoiding user enumeration",
+      "passages": [
+        "study-enumeration-resistance"
+      ],
+      "objectives": [
+        "public-response"
+      ]
+    },
+    {
+      "sourceLine": 789,
+      "sourceLabel": "Secure failure behavior",
+      "passages": [
+        "study-secure-failure"
+      ],
+      "objectives": [
+        "failure-review"
+      ]
+    }
+  ]
+}

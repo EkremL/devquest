@@ -33,6 +33,18 @@ const accessCommandIntroductions: Partial<Record<MissionId, string>> = {
   'explore-access-atlas': 'Move the access boundary and verify exactly which work survives.',
   'route-request-switchyard': 'Place the winning HTTP rule and verify which requests it changes.',
 }
+const securityOperationsIntroductions: Partial<Record<MissionId, string>> = {
+  "inspect-independent-enforcement-path": "Follow independent decisions and collect evidence before approving a release.",
+  "project-minimal-audit-evidence": "Follow audit provenance from the deciding component to a purpose-limited record.",
+  "compare-bound-query-channel": "Follow the same inert data across query, page and attachment boundaries.",
+  "move-normalized-write-command": "Trace the value that may be written and the evidence that may be returned.",
+  "diagnose-independent-admission-budgets": "Read admission budgets independently and preserve legitimate service through recovery.",
+  "commission-vault-custody": "Separate artifact, workload identity and key custody, then rehearse planned rotation.",
+  "commission-two-transport-hops": "Verify independent transport hops and attach each response policy to the operation it controls.",
+  "compare-credential-compartments": "Compare retained values, credential delivery and what a document can inspect.",
+  "compare-request-intent-proof": "Follow identity and intent as separate evidence across a browser write.",
+  "compare-origin-territories": "Compare browser boundaries, follow the request and verify a narrow production rule.",
+}
 const sessionLifecycleIntroductions: Partial<Record<MissionId, string>> = {
   'compare-tab-and-device-grants': 'Follow shared browser state, distinct device grants and authoritative admission.',
   'disassemble-logout-state': 'Separate browser cleanup, issuer withdrawal and remaining resource access.',
@@ -263,7 +275,8 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
   const tokenLaboratoryIntro = firstMission ? tokenLaboratoryIntroductions[firstMission] : undefined
   const accessCommandIntro = firstMission ? accessCommandIntroductions[firstMission] : undefined
   const sessionLifecycleIntro = firstMission ? sessionLifecycleIntroductions[firstMission] : undefined
-  const compactTools = accountRecovery || Boolean(tokenLaboratoryIntro || accessCommandIntro || sessionLifecycleIntro) || missions[0] === 'stage-repository-artifacts' || missions[0] === 'assemble-boot-layer-bench'
+  const securityOperationsIntro = firstMission ? securityOperationsIntroductions[firstMission] : undefined
+  const compactTools = accountRecovery || Boolean(tokenLaboratoryIntro || accessCommandIntro || sessionLifecycleIntro || securityOperationsIntro) || missions[0] === 'stage-repository-artifacts' || missions[0] === 'assemble-boot-layer-bench'
     || missions[0] === 'send-identity-evidence' || missions[0] === 'shape-export-perimeter'
     || missions[0] === 'capture-report-exchanges' || missions[0] === 'observe-session-cookie-and-record'
     || missions[0] === 'route-access-and-renewal'
@@ -281,6 +294,7 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
     data-account-recovery={accountRecovery || undefined}
     data-token-lab={Boolean(tokenLaboratoryIntro) || undefined}
     data-access-command={Boolean(accessCommandIntro) || undefined}
+    data-security-operations={Boolean(securityOperationsIntro) || undefined}
     data-session-lifecycle={Boolean(sessionLifecycleIntro) || undefined}
     data-compact-tools={compactTools || undefined}>
     <nav className="rd-crumbs" aria-label="Breadcrumb">
@@ -291,7 +305,7 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
     <header className="rd-hero">
       <div><div className="rd-kicker"><BookOpen size={16} aria-hidden="true"/> {missionMode ? 'Interactive reading · ' + sessionNumber : 'Reading workspace'}</div>
         <h1 id="reading-title" tabIndex={-1}>{title ?? session.title}</h1>
-        <p>{sessionLifecycleIntro ?? accessCommandIntro ?? tokenLaboratoryIntro ?? accountRecoveryIntro ?? (
+        <p>{securityOperationsIntro ?? sessionLifecycleIntro ?? accessCommandIntro ?? tokenLaboratoryIntro ?? accountRecoveryIntro ?? (
           studio ? 'DataGrip connects. The service stops before its first query. Follow the evidence from each client.' : missionMode ? `${missionIntro} across ${missions.length} hands-on missions.` :
           <>{session.moduleTitle.split(' — ').at(-1)} <span> / </span> {sessionNumber}</>)}</p>
       </div>

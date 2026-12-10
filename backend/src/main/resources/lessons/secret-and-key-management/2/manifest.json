@@ -1,0 +1,166 @@
+{
+  "key": "secret-and-key-management",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 7 — Production Security",
+    "sessionTitle": "Session 7.5 — Secret and Key Management"
+  },
+  "objectives": {
+    "configuration-sources": "Separate tracked configuration, environment-specific values and managed runtime access.",
+    "signer-permissions": "Explain how key custody and permission to use a key can be enforced independently.",
+    "rotation-timeline": "Coordinate version publication, signing cutover and verification retirement under explicit assumptions.",
+    "repository-incident": "Prevent secret commits and prioritize containment when history already contains sensitive material.",
+    "release-controls": "Verify environment isolation, least privilege, repository gates, and auditable operational actions."
+  },
+  "sections": [
+    {
+      "anchor": "configuration-sources",
+      "title": "Resolve runtime configuration by environment",
+      "objectives": [
+        "configuration-sources"
+      ]
+    },
+    {
+      "anchor": "signer-permissions",
+      "title": "Trace the boundary around a signing key",
+      "objectives": [
+        "signer-permissions"
+      ]
+    },
+    {
+      "anchor": "rotation-timeline",
+      "title": "Stage planned rotation before publishing new signatures",
+      "objectives": [
+        "rotation-timeline"
+      ]
+    },
+    {
+      "anchor": "repository-incident",
+      "title": "Trace what survives a repository change",
+      "objectives": [
+        "repository-incident"
+      ]
+    },
+    {
+      "anchor": "release-controls",
+      "title": "Review the whole operational boundary",
+      "objectives": [
+        "release-controls"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 752,
+      "sourceLabel": "No secrets in source control",
+      "passages": [
+        "study-no-source-secrets"
+      ],
+      "objectives": [
+        "repository-incident"
+      ]
+    },
+    {
+      "sourceLine": 753,
+      "sourceLabel": "Environment variables",
+      "passages": [
+        "study-process-env"
+      ],
+      "objectives": [
+        "configuration-sources"
+      ]
+    },
+    {
+      "sourceLine": 754,
+      "sourceLabel": "Configuration files",
+      "passages": [
+        "study-config-boundary"
+      ],
+      "objectives": [
+        "configuration-sources"
+      ]
+    },
+    {
+      "sourceLine": 755,
+      "sourceLabel": "Secret managers",
+      "passages": [
+        "study-runtime-manager"
+      ],
+      "objectives": [
+        "configuration-sources"
+      ]
+    },
+    {
+      "sourceLine": 756,
+      "sourceLabel": "Private-key protection",
+      "passages": [
+        "study-private-custody"
+      ],
+      "objectives": [
+        "signer-permissions"
+      ]
+    },
+    {
+      "sourceLine": 757,
+      "sourceLabel": "Key rotation",
+      "passages": [
+        "study-key-rotation"
+      ],
+      "objectives": [
+        "rotation-timeline"
+      ]
+    },
+    {
+      "sourceLine": 758,
+      "sourceLabel": "Separate development and production secrets",
+      "passages": [
+        "study-environment-isolation"
+      ],
+      "objectives": [
+        "configuration-sources"
+      ]
+    },
+    {
+      "sourceLine": 759,
+      "sourceLabel": "Accidental Git exposure",
+      "passages": [
+        "study-git-exposure"
+      ],
+      "objectives": [
+        "repository-incident"
+      ]
+    },
+    {
+      "sourceLine": 760,
+      "sourceLabel": "Secret scanning",
+      "passages": [
+        "study-repository-scanning"
+      ],
+      "objectives": [
+        "repository-incident"
+      ]
+    },
+    {
+      "sourceLine": 761,
+      "sourceLabel": "`.gitignore`",
+      "passages": [
+        "study-git-ignore"
+      ],
+      "objectives": [
+        "repository-incident"
+      ]
+    },
+    {
+      "sourceLine": 762,
+      "sourceLabel": "Operational access controls",
+      "passages": [
+        "study-operational-controls"
+      ],
+      "objectives": [
+        "release-controls"
+      ]
+    }
+  ]
+}

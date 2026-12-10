@@ -1,0 +1,176 @@
+{
+  "key": "logging-auditing-and-privacy",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 7 — Production Security",
+    "sessionTitle": "Session 7.9 — Logging, Auditing, and Privacy"
+  },
+  "objectives": {
+    "security-event-ledger": "Distinguish authentication outcomes, authorization denials, and the framework hooks that can supply them.",
+    "audit-commit-boundary": "Record trustworthy refresh and administrative outcomes with a commit boundary and retry semantics.",
+    "minimal-event-schema": "Project approved fields without storing secrets or unnecessary personal data.",
+    "audit-records-lifecycle": "Separate integrity controls from authorized expiry, investigation holds, and backup policy.",
+    "incident-evidence": "Correlate scoped audit evidence and operational diagnostics without broadening access."
+  },
+  "sections": [
+    {
+      "anchor": "security-event-ledger",
+      "title": "Classify the source of a security decision",
+      "objectives": [
+        "security-event-ledger"
+      ]
+    },
+    {
+      "anchor": "audit-commit-boundary",
+      "title": "Trace evidence across a transaction",
+      "objectives": [
+        "audit-commit-boundary"
+      ]
+    },
+    {
+      "anchor": "minimal-event-schema",
+      "title": "Build a deliberately small event",
+      "objectives": [
+        "minimal-event-schema"
+      ]
+    },
+    {
+      "anchor": "audit-records-lifecycle",
+      "title": "Protect records through their lifecycle",
+      "objectives": [
+        "audit-records-lifecycle"
+      ]
+    },
+    {
+      "anchor": "incident-evidence",
+      "title": "Use the correct evidence in an incident",
+      "objectives": [
+        "incident-evidence"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 805,
+      "sourceLabel": "Authentication-success events",
+      "passages": [
+        "study-auth-success"
+      ],
+      "objectives": [
+        "security-event-ledger"
+      ]
+    },
+    {
+      "sourceLine": 806,
+      "sourceLabel": "Authentication-failure events",
+      "passages": [
+        "study-auth-failure"
+      ],
+      "objectives": [
+        "security-event-ledger"
+      ]
+    },
+    {
+      "sourceLine": 807,
+      "sourceLabel": "Authorization-denial events",
+      "passages": [
+        "study-access-denial"
+      ],
+      "objectives": [
+        "security-event-ledger"
+      ]
+    },
+    {
+      "sourceLine": 808,
+      "sourceLabel": "Refresh-token events",
+      "passages": [
+        "study-refresh-outcome"
+      ],
+      "objectives": [
+        "audit-commit-boundary"
+      ]
+    },
+    {
+      "sourceLine": 809,
+      "sourceLabel": "Administrative actions",
+      "passages": [
+        "study-admin-outcome"
+      ],
+      "objectives": [
+        "audit-commit-boundary"
+      ]
+    },
+    {
+      "sourceLine": 810,
+      "sourceLabel": "Never logging passwords",
+      "passages": [
+        "study-password-exclusion"
+      ],
+      "objectives": [
+        "minimal-event-schema"
+      ]
+    },
+    {
+      "sourceLine": 811,
+      "sourceLabel": "Never logging complete tokens",
+      "passages": [
+        "study-token-exclusion"
+      ],
+      "objectives": [
+        "minimal-event-schema"
+      ]
+    },
+    {
+      "sourceLine": 812,
+      "sourceLabel": "Minimizing personal data",
+      "passages": [
+        "study-privacy-minimum"
+      ],
+      "objectives": [
+        "minimal-event-schema"
+      ]
+    },
+    {
+      "sourceLine": 813,
+      "sourceLabel": "Log integrity",
+      "passages": [
+        "study-record-integrity"
+      ],
+      "objectives": [
+        "audit-records-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 814,
+      "sourceLabel": "Correlation identifiers",
+      "passages": [
+        "study-audit-correlation"
+      ],
+      "objectives": [
+        "incident-evidence"
+      ]
+    },
+    {
+      "sourceLine": 815,
+      "sourceLabel": "Retention considerations",
+      "passages": [
+        "study-retention-policy"
+      ],
+      "objectives": [
+        "audit-records-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 816,
+      "sourceLabel": "Audit versus debug logs",
+      "passages": [
+        "study-audit-vs-debug"
+      ],
+      "objectives": [
+        "incident-evidence"
+      ]
+    }
+  ]
+}

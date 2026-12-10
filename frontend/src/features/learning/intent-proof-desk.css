@@ -1,0 +1,10 @@
+.intent-fold { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch; gap:2px; }
+.intent-fold > div { display:grid; align-content:start; gap:5px; min-width:0; border-top:3px solid #6c8eaa; padding:10px; background:#10253a; }
+.intent-fold > div[data-state=accepted] { border-color:#88d8c4; background:#153c43; }
+.intent-fold > div[data-state=refused] { border-color:#e2ae77; background:#392e3b; }
+.intent-fold strong { font-size:.91rem; }
+.intent-received .so-controls { margin:0; gap:4px; }
+.intent-received button { font-size:.8rem; padding-inline:6px; }
+.intent-regression > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:9px; padding:6px 0; border-block-start:1px solid var(--so-line); }
+.intent-regression span { color:var(--so-muted); font-size:.84rem; }
+@container(max-width:660px) { .intent-fold { grid-template-columns:repeat(2,minmax(0,1fr)); } }

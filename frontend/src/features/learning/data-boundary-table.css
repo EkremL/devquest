@@ -1,0 +1,8 @@
+.query-rail { display:grid; grid-template-columns:minmax(104px,.6fr) minmax(0,1.5fr); gap:1px; border-block:1px solid var(--so-line); }
+.query-rail > * { padding:10px 8px; background:#142b43; }
+.query-rail > span { color:var(--so-muted);font-size:.83rem; }
+.query-rail code[data-bound=true] { background:#1b454b; }
+.stored-note { display:grid; gap:3px; padding:10px 13px; margin:10px 0 2px; border-top:2px solid #d4b9ed; background:#252c49; }
+.stored-ports { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
+.stored-ports button { display:grid;gap:5px; }
+@container(max-width:500px) { .stored-ports { grid-template-columns:1fr; } }

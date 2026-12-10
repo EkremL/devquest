@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "token-transport-and-browser-storage",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Token Transport and Browser Storage",
+    "context": "Review a fictional report service with a browser dashboard, a backend-for-frontend, and a native phone app.",
+    "objectives": {
+      "credential-carriers": "Distinguish storage, transport, and server validation for two credential carriers.",
+      "storage-lifecycle": "Predict what survives a document reload or independent tab and identify why both Web Storage APIs expose values to origin scripts.",
+      "script-boundary": "Explain why JavaScript-readable credentials, HttpOnly cookies and server-held tokens have different exposure and CSRF trade-offs.",
+      "two-hop-boundary": "Identify the credential and enforcement boundary independently on each BFF hop.",
+      "choose-transport": "Choose and verify a transport policy against client capability, token custody and lifecycle requirements."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "credential-carriers",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "What produces an Authorization bearer header in an ordinary browser application that explicitly constructs API requests?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The browser sees a matching localStorage key and adds it",
+          "b": "The application sets it on the intended request",
+          "c": "The API sends a Set-Cookie header with the same name",
+          "d": "The API allows the page origin in CORS"
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "credential-carriers",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "An investigation confirms a browser cookie is HttpOnly. A script can still cause a permitted same-origin request to reach the server. Which conclusion follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The script must have recovered the raw cookie from sessionStorage.",
+          "b": "HttpOnly makes every browser action require a newly signed request.",
+          "c": "The server must be accepting the request without authentication.",
+          "d": "HttpOnly limits reading. Browser delivery still applies."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "storage-lifecycle",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A same-origin tab reloads and browser storage is available. Which store normally retains a value across that reload but gives an independent tab without an opener its own area?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "sessionStorage",
+          "b": "An ordinary JavaScript variable",
+          "c": "localStorage",
+          "d": "A cookie issued with Path=/"
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "storage-lifecycle",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A browser client moves a long-lived bearer value from memory into localStorage to survive reload. Which review finding follows?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The browser now transmits it as an ambient credential",
+          "b": "The API can skip token expiry checks",
+          "c": "Same-origin script may read it across documents",
+          "d": "The value becomes HttpOnly by default"
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "script-boundary",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A document can read a token in localStorage but cannot read its HttpOnly session cookie. Which two effects should the review keep separate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Disclosure of a script-readable credential and an authorized session action.",
+          "b": "Persistence of the HttpOnly value and storage of the server’s signing key.",
+          "c": "Isolation of localStorage by path and iframe framing policy evaluation.",
+          "d": "Visibility of the cookie value and lifetime of a separate native credential."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "script-boundary",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An API migrates from explicit header-only authentication to a session cookie used by the browser. Existing authorization policies remain. What additional check matters for writes?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Disable server authorization to avoid two checks",
+          "b": "Treat HttpOnly as an intent check",
+          "c": "Require the cookie value also appear in the request URL",
+          "d": "Reassess intent checks for the ambient credential"
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "choose-transport",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A distributed native OAuth client calls a resource server directly. Which implementation fits the client’s trust boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Ship a shared client secret in the app and rely on its confidentiality",
+          "b": "Use a browser origin’s localStorage as the native app’s platform security store",
+          "c": "Use external authorization with PKCE and OS-protected storage",
+          "d": "Persist every bearer header to debug logs for sign-out"
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "two-hop-boundary",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A BFF forwards an approved browser operation to a resource server. Which boundary is appropriate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The Browser sends the upstream token to the BFF for every request",
+          "b": "Browser cookie to BFF, server-held bearer to the resource API",
+          "c": "The BFF forwards the browser cookie as the resource credential",
+          "d": "The resource server trusts the BFF’s request after CORS alone"
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "choose-transport",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A browser dashboard must keep OAuth tokens outside JavaScript, but read and write operations require a user context on the resource API. Which design meets those requirements?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use short-lived tokens in sessionStorage",
+          "b": "Keep the refresh token in localStorage and the access token in memory",
+          "c": "Have the browser save both tokens in a plain cookie readable by a helper",
+          "d": "Same-origin BFF with cookies, held tokens and CSRF checks"
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "two-hop-boundary",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A BFF puts resource credentials server-side. An authenticated report edit still arrives at the BFF with an ambient session cookie. Which change addresses the remaining boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Pass the resource credential back to the browser for each edit.",
+          "b": "Make resource authorization depend solely on the BFF’s cookie.",
+          "c": "Require independent browser intent proof for the BFF write.",
+          "d": "Rely on HttpOnly to prove that the user intended the edit."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "choose-transport",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A user closes one tab and opens another. The Angular or React client must recover a session without putting bearer credentials into Web Storage. What should an integration test verify?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Restore an eligible session; reject expired or revoked sessions",
+          "b": "The second tab can read the previous tab’s in-memory token",
+          "c": "An expired session succeeds if the cookie still exists",
+          "d": "The application falls back to a reusable refresh token copied into localStorage"
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "choose-transport",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Review a browser dashboard and a native reporting client with different credential custody. Design their request paths and state the observations that would verify script exposure, intent requirements and legitimate delivery.",
+        "sample": "Browser → service that owns the session → report API\nNative → report API",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-transport-header",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Web Storage values are never attached automatically.",
+        "b": "The carrier is explicitly populated regardless of where the application keeps the value.",
+        "c": "Set-Cookie establishes cookie state, not an Authorization header.",
+        "d": "Permission to send or share a response does not supply credentials."
+      },
+      "reason": "The carrier is explicitly populated regardless of where the application keeps the value.",
+      "rubric": [],
+      "topics": [
+        "study-transport-header"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-transport-http-only",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The request can carry a browser-managed cookie with no script disclosure.",
+        "b": "HttpOnly sets no request-signing requirement.",
+        "c": "A cookie can still authenticate the request.",
+        "d": "Reading the value and sending an eligible cookie are separate."
+      },
+      "reason": "Reading the value and sending an eligible cookie are separate.",
+      "rubric": [],
+      "topics": [
+        "study-transport-http-only"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-transport-session",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "It is scoped by origin and top-level browsing context.",
+        "b": "Reload replaces the document and its memory state.",
+        "c": "An ordinary same-origin independent tab can use the origin storage area.",
+        "d": "Path does not scope a cookie to a tab."
+      },
+      "reason": "It is scoped by origin and top-level browsing context.",
+      "rubric": [],
+      "topics": [
+        "study-transport-session"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-transport-local",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Web Storage is not an HTTP transport.",
+        "b": "Persistence does not change the validation contract.",
+        "c": "That storage adds persistence without providing a trusted script boundary.",
+        "d": "HttpOnly applies to cookies under browser policy."
+      },
+      "reason": "That storage adds persistence without providing a trusted script boundary.",
+      "rubric": [],
+      "topics": [
+        "study-transport-local"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-transport-script",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A script can read the stored token and can use some authorized actions without reading the cookie.",
+        "b": "The scenario supplies no signing key or process-side storage.",
+        "c": "Web Storage is origin-scoped, and framing is a separate policy.",
+        "d": "The independent native lifetime does not explain the document observation."
+      },
+      "reason": "A script can read the stored token and can use some authorized actions without reading the cookie.",
+      "rubric": [],
+      "topics": [
+        "study-transport-script"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-transport-csrf",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Authorization and proof of intended submission serve different purposes.",
+        "b": "HttpOnly affects reading the value, not browser delivery.",
+        "c": "URLs are unsafe for secrets and do not establish intent.",
+        "d": "The credential’s delivery boundary has changed."
+      },
+      "reason": "The credential’s delivery boundary has changed.",
+      "rubric": [],
+      "topics": [
+        "study-transport-csrf"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-transport-clients",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "An installed public client cannot keep a distributed shared secret confidential.",
+        "b": "Web Storage has different visibility and lifecycle properties.",
+        "c": "This treats the installed app as public and protects local custody.",
+        "d": "Logs should redact credentials. They are not session state."
+      },
+      "reason": "This treats the installed app as public and protects local custody.",
+      "rubric": [],
+      "topics": [
+        "study-transport-clients"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-transport-bff",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That places the OAuth token back in browser custody.",
+        "b": "Each hop has its own credential and policy.",
+        "c": "The upstream resource accepts its bearer credential in this architecture.",
+        "d": "CORS does not establish an authenticated or authorized resource caller."
+      },
+      "reason": "Each hop has its own credential and policy.",
+      "rubric": [],
+      "topics": [
+        "study-transport-bff"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-transport-choice",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Those values are still accessible to same-origin script.",
+        "b": "Both remain in the JavaScript trust boundary.",
+        "c": "The helper requires script-visible values and does not meet the custody requirement.",
+        "d": "A user-bound BFF session can map operations to scoped server-held credentials."
+      },
+      "reason": "A user-bound BFF session can map operations to scoped server-held credentials.",
+      "rubric": [],
+      "topics": [
+        "study-transport-choice"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-transport-bff",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Exposing the server credential defeats the custody boundary.",
+        "b": "The resource server still applies its own intended policy.",
+        "c": "Protect the cookie-backed browser operation while keeping the access credential server-side.",
+        "d": "HttpOnly controls script readability and does not establish intent."
+      },
+      "reason": "Protect the cookie-backed browser operation while keeping the access credential server-side.",
+      "rubric": [],
+      "topics": [
+        "study-transport-bff"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-transport-choice",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Restore only under current authoritative server state. Upstream secrets remain server-side.",
+        "b": "The original document’s memory is not shared this way.",
+        "c": "The server must apply its session validity policy.",
+        "d": "That violates the stated Web Storage boundary."
+      },
+      "reason": "Restore only under current authoritative server state. Upstream secrets remain server-side.",
+      "rubric": [],
+      "topics": [
+        "study-transport-choice"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-transport-choice",
+      "correct": [],
+      "feedback": {},
+      "reason": "Separate the browser session, server-held resource credential and native access credential. Explain eligible cookie delivery, no direct script read for HttpOnly, and CSRF checks on cookie-backed writes. Protect the native credential through its own client custody and enforce resource authorization on each path.",
+      "rubric": [
+        "Identifies each held credential and delivery boundary.",
+        "Explains storage, visibility and lifetime under stated assumptions.",
+        "Identifies browser intent evidence and service authorization.",
+        "Proposes an allowed and refused observation for each client."
+      ],
+      "topics": [
+        "study-transport-choice"
+      ]
+    }
+  }
+}

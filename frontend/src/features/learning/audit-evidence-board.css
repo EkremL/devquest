@@ -1,0 +1,16 @@
+.audit-stations { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px; }
+.audit-stations > div { display:grid;align-content:start;gap:5px;padding:10px 8px;border-top:3px solid #7b8eab;background:#192e47; }
+.audit-stations > div:first-child { border-color:#bea1e8; }
+.audit-stations > div[data-held=true] { border-color:#8de1cb;background:#1a3f49; }
+.audit-stations b { font-size:.9rem; }
+.audit-evidence-workbench { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;margin:12px 0; }
+.audit-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start; }
+.audit-projection-doc { padding:10px 12px;border:1px solid var(--so-line);border-inline-start:4px solid #88c8dc;background:#11273d; }
+.audit-projection-doc dl { margin:5px 0; }
+.audit-projection-doc dl > div { display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #354e68;padding:5px 0;font-size:.83rem; }
+.audit-projection-doc dd { margin:0;color:var(--so-muted); }
+@container(max-width:430px) {
+  .audit-evidence-workbench { grid-template-columns:1fr; }
+  .audit-stations { grid-template-columns:1fr; }
+  .audit-stations > div { grid-template-columns:.9fr 1fr; border-top:0; border-inline-start:3px solid #7b8eab; }
+}

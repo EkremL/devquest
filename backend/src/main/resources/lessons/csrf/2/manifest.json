@@ -1,0 +1,156 @@
+{
+  "key": "csrf",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 7 — Production Security",
+    "sessionTitle": "Session 7.2 — CSRF"
+  },
+  "objectives": {
+    "credential-inventory": "Explain why ambient authentication does not by itself establish intent for a state-changing request.",
+    "proof-trace": "Trace the expected proof, submitted proof, validation decision and controller boundary.",
+    "site-policy": "Explain when SameSite constrains cookie transport and why request-level checks remain useful.",
+    "proof-sources": "Distinguish server-side synchronizer state from a signed, session-bound double-submit design.",
+    "route-review": "Choose CSRF protection per authenticated route and verify missing proof, valid proof and credential fallbacks."
+  },
+  "sections": [
+    {
+      "anchor": "credential-inventory",
+      "title": "Classify the credentials on each route",
+      "objectives": [
+        "credential-inventory"
+      ]
+    },
+    {
+      "anchor": "proof-trace",
+      "title": "Trace the synchronizer check",
+      "objectives": [
+        "proof-trace"
+      ]
+    },
+    {
+      "anchor": "site-policy",
+      "title": "Compare origin and site boundaries",
+      "objectives": [
+        "site-policy"
+      ]
+    },
+    {
+      "anchor": "proof-sources",
+      "title": "Compare locations and trust at validation time",
+      "objectives": [
+        "proof-sources"
+      ]
+    },
+    {
+      "anchor": "route-review",
+      "title": "Review a mixed authentication deployment",
+      "objectives": [
+        "route-review"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 713,
+      "sourceLabel": "CSRF attack model",
+      "passages": [
+        "study-csrf-model"
+      ],
+      "objectives": [
+        "credential-inventory"
+      ]
+    },
+    {
+      "sourceLine": 714,
+      "sourceLabel": "Ambient browser credentials",
+      "passages": [
+        "study-csrf-ambient"
+      ],
+      "objectives": [
+        "credential-inventory"
+      ]
+    },
+    {
+      "sourceLine": 715,
+      "sourceLabel": "Session cookies and CSRF",
+      "passages": [
+        "study-csrf-session"
+      ],
+      "objectives": [
+        "credential-inventory"
+      ]
+    },
+    {
+      "sourceLine": 716,
+      "sourceLabel": "Cookie-carried tokens and CSRF",
+      "passages": [
+        "study-csrf-cookie-token"
+      ],
+      "objectives": [
+        "credential-inventory"
+      ]
+    },
+    {
+      "sourceLine": 717,
+      "sourceLabel": "Authorization-header tokens and CSRF",
+      "passages": [
+        "study-csrf-bearer"
+      ],
+      "objectives": [
+        "credential-inventory"
+      ]
+    },
+    {
+      "sourceLine": 718,
+      "sourceLabel": "Why disabling CSRF blindly is dangerous",
+      "passages": [
+        "study-csrf-disable"
+      ],
+      "objectives": [
+        "route-review"
+      ]
+    },
+    {
+      "sourceLine": 719,
+      "sourceLabel": "Synchronizer tokens",
+      "passages": [
+        "study-csrf-synchronizer"
+      ],
+      "objectives": [
+        "proof-trace"
+      ]
+    },
+    {
+      "sourceLine": 720,
+      "sourceLabel": "SameSite cookies",
+      "passages": [
+        "study-csrf-samesite"
+      ],
+      "objectives": [
+        "site-policy"
+      ]
+    },
+    {
+      "sourceLine": 721,
+      "sourceLabel": "Double-submit overview",
+      "passages": [
+        "study-csrf-double-submit"
+      ],
+      "objectives": [
+        "proof-sources"
+      ]
+    },
+    {
+      "sourceLine": 722,
+      "sourceLabel": "Deciding whether protection is necessary",
+      "passages": [
+        "study-csrf-policy"
+      ],
+      "objectives": [
+        "route-review"
+      ]
+    }
+  ]
+}
