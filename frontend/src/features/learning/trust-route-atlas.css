@@ -1,0 +1,31 @@
+.trust-map {
+  position:relative;isolation:isolate;min-height:242px;overflow:clip;
+  margin-block:11px;background:radial-gradient(circle,#45618491 1px,transparent 1.4px) 0 0/19px 19px,#0a1b32;
+  border-block:1px solid #486883;
+}
+.trust-map > svg { position:absolute;inset:0;width:100%;height:100%;pointer-events:none; }
+.trust-map > svg path { fill:none;stroke:#4d6f92;stroke-width:1.5px;vector-effect:non-scaling-stroke; }
+.trust-map > svg path[data-edge] { stroke:#73c5ef;stroke-width:3px; }
+.trust-map > svg path[data-edge=active] { stroke:#a5f8da;stroke-dasharray:7 5;animation:trust-pulse 850ms linear infinite; }
+.trust-map > svg path[data-edge=held] { stroke:#ffd0a1;stroke-dasharray:2 6; }
+@keyframes trust-pulse { to { stroke-dashoffset:-12; } }
+.trust-map button.trust-node {
+  position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;gap:4px;text-align:center;
+  inline-size:clamp(65px,17%,122px);padding:5px 3px;background:#162f49;box-shadow:0 4px 16px #061524;
+}
+.trust-map button.trust-node[data-reached=true] { border-color:#9af4df;box-shadow:0 0 0 3px #82e9c62b,0 3px 24px #2effd43c; }
+.trust-map button.trust-node[aria-pressed=true] { background:#19434b; }
+.trust-map button.trust-node[data-offline=true] { background:#3b303b;border-color:#ebb985; }
+.trust-map button.trust-node[data-offline=true] small { color:#ffcf9e; }
+.trust-inspection { margin:0;display:grid;grid-template-columns:1fr 1.2fr;gap:11px; }
+.trust-inspection dt,.trust-proof-list strong { color:var(--ds-signal);font-weight:700; }
+.trust-inspection dd { margin:2px 0 0;color:var(--ds-copy);font-size:.88rem;line-height:1.4; }
+.trust-proof-list { margin:10px 0;padding:0;list-style:none; }
+.trust-proof-list li { display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px;padding:5px 0;border-block-start:1px solid #3c5975; }
+.trust-proof-list strong[data-observed=false]{color:var(--ds-copy);font-weight:450;}
+@container (max-width:390px){
+  .trust-map { min-height:221px; }
+  .trust-inspection { gap:8px; }
+  .trust-map button.trust-node { font-size:.73rem; }
+  .trust-proof-list li { font-size:.83rem;gap:6px; }
+}

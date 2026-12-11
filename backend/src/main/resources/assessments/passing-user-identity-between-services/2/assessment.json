@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "passing-user-identity-between-services",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "Passing User Identity Between Services",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "propagation-strategies": "Compare unchanged credentials, standard exchange and separate evidence contracts.",
+      "recipient-privilege": "Reject audience mismatch under the receiving service policy.",
+      "signed-delegation": "Verify context and distinguish represented user and calling service.",
+      "privacy-manifest": "Classify necessary metadata and remove unrelated identity data.",
+      "propagation-contract": "Check privilege propagation and independent resource enforcement."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "propagation-strategies",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Service A forwards the original access token to an approved downstream recipient. What happens to its issued privileges?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The recipient automatically rewrites the granted scopes.",
+          "b": "They remain unchanged.",
+          "c": "The token gains an actor claim naming Service A.",
+          "d": "The token becomes an internal credential with a new issuer."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "propagation-strategies",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Reports needs to request indexing from Archive. Its original grant identifies Reports as the only audience. Which evidence can Archive use?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The original grant because the Reports caller knows the subject.",
+          "b": "A copy of the old grant with the label changed at Reports.",
+          "c": "The trace correlation identifier from the original call.",
+          "d": "An approved exchange creates a scoped Archive grant."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "propagation-strategies",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A team introduces a proprietary internal access token for Service B. What does B need to establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A trusted issuer, type, recipient and validity contract.",
+          "b": "That every OAuth authorization server understands the format.",
+          "c": "That the user can read the subject claim.",
+          "d": "That the token was forwarded by any internal service."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "signed-delegation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "B receives correctly signed context intended for it, but its explicit acceptance window has elapsed. What should its policy do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept it because the endpoint authenticates its network peer.",
+          "b": "Expire only unsigned contexts.",
+          "c": "Refuse it outside the configured validity window.",
+          "d": "Use the correlation identifier to refresh the context."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "privacy-manifest",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Two services need to link log entries for one request. The service already has a separate verified subject. Which metadata belongs in the trace?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A validated operational correlation identifier.",
+          "b": "The complete incoming credential.",
+          "c": "The user profile for every hop.",
+          "d": "A stable subject treated as proof of request origin."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "signed-delegation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The downstream record names the person and the acting service. Which fact must local authorization still prove?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The two names are enough to prove any delegated operation.",
+          "b": "The service should silently treat the subject as the sender.",
+          "c": "The presence of a service identity makes resource scope irrelevant.",
+          "d": "Confirm that this actor can act for the subject on this record."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "recipient-privilege",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A receives a valid token whose audience is only Service A. B uses the same issuer and signing key but requires an audience of Service B. What should B do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept after verifying the common signing key.",
+          "b": "Accept if A initiated the call.",
+          "c": "Reject on audience validation.",
+          "d": "Accept when the token still has time remaining."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "signed-delegation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A recurring workflow wants a signed context to be accepted exactly once. The existing design checks only signature, recipient and a short expiration. Which change addresses the stated requirement?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Sign with a longer key.",
+          "b": "Enforce a separate replay policy at the receiver.",
+          "c": "Copy the correlation identifier into more services.",
+          "d": "Accept a second identical context if the signature is valid."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "propagation-contract",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "B’s declared read-only delegation profile rejects an otherwise valid grant carrying both read and modify. Which test isolates least-privilege enforcement?",
+        "sample": "return \"read\".equals(verified.getClaimAsString(\"scope\"));",
+        "language": "java",
+        "choices": {
+          "a": "Use an A-only audience and a different owner for the rejected case.",
+          "b": "Compare different issuers while keeping both grants equally broad.",
+          "c": "Assert only that a valid signature yields access.",
+          "d": "Compare read-only and overbroad scope with other inputs fixed."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "signed-delegation",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The signed context names Service A as the expected delegate. The connection independently authenticates Service C, and current record access otherwise passes. How should B apply its peer-binding policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Trust the actor claim and ignore the differing peer.",
+          "b": "Use the actor’s own unrelated service permissions to approve.",
+          "c": "Refuse because the verified actor and peer differ.",
+          "d": "Record the mismatch as telemetry but allow the operation."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "privacy-manifest",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An incident team asks for an easy cross-service join. Which field belongs in routine diagnostic records?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "An opaque, non-authorizing correlation ID.",
+          "b": "The complete access credential that produced the request.",
+          "c": "The user’s email when the service requires no contact data.",
+          "d": "A reusable identity assertion copied from the incoming result."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "propagation-contract",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Design a scoped Reports-to-Archive indexing workflow and its diagnostic records. Explain how you would prove user delegation, service identity and refusal independently.",
+        "sample": "Reports actor · opaque subject · Archive recipient · index scope · correlation ID",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-prop-forward",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The consumer evaluates existing scopes only.",
+        "b": "Forwarding transports the same issued and signed credential.",
+        "c": "Forwarding cannot change signed claims.",
+        "d": "Issuance is separate from transport."
+      },
+      "reason": "Forwarding transports the same issued and signed credential.",
+      "rubric": [],
+      "topics": [
+        "study-prop-forward"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-prop-exchange",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Knowing the subject does not change the original recipient.",
+        "b": "A caller cannot authoritatively change an issued claim.",
+        "c": "Correlation is diagnostic evidence.",
+        "d": "The exchange applies policy to issue a distinct downstream grant."
+      },
+      "reason": "The exchange applies policy to issue a distinct downstream grant.",
+      "rubric": [],
+      "topics": [
+        "study-prop-exchange"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-prop-internal",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The credential needs explicit context-specific verification.",
+        "b": "A local format need not implement OAuth.",
+        "c": "Readable fields do not establish trust.",
+        "d": "Network location alone does not establish issuer trust."
+      },
+      "reason": "The credential needs explicit context-specific verification.",
+      "rubric": [],
+      "topics": [
+        "study-prop-internal"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-prop-signed",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Peer authentication does not replace context validity.",
+        "b": "Signed contexts can also become invalid with time.",
+        "c": "Signature validity does not imply freshness.",
+        "d": "Correlation identifiers convey no authentication."
+      },
+      "reason": "Signature validity does not imply freshness.",
+      "rubric": [],
+      "topics": [
+        "study-prop-signed"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-prop-correlation",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "It links events without becoming an identity credential.",
+        "b": "Credentials must not be recorded in trace logs.",
+        "c": "The full profile is unnecessary and increases disclosure.",
+        "d": "An identifier is not proof."
+      },
+      "reason": "It links events without becoming an identity credential.",
+      "rubric": [],
+      "topics": [
+        "study-prop-correlation"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-prop-actor",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Fields convey asserted identity only within an established trust contract.",
+        "b": "Conflating caller and subject loses the delegation boundary.",
+        "c": "A trusted service can still be unentitled to a specific operation.",
+        "d": "Delegation permission and current resource scope are separate from identity fields."
+      },
+      "reason": "Delegation permission and current resource scope are separate from identity fields.",
+      "rubric": [],
+      "topics": [
+        "study-prop-actor"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-prop-audience",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Signature validity is only one part of the contract.",
+        "b": "A trusted calling service cannot alter signed audience.",
+        "c": "Shared issuer provenance does not change the token’s intended recipient.",
+        "d": "Expiration and audience are distinct checks."
+      },
+      "reason": "Shared issuer provenance does not change the token’s intended recipient.",
+      "rubric": [],
+      "topics": [
+        "study-prop-audience"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-prop-signed",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Key length does not make evidence single-use.",
+        "b": "A short lifetime limits exposure but allows repeated use within the window.",
+        "c": "Tracing alone does not prevent repeated use.",
+        "d": "That contradicts the one-time-use requirement."
+      },
+      "reason": "A short lifetime limits exposure but allows repeated use within the window.",
+      "rubric": [],
+      "topics": [
+        "study-prop-signed"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-prop-scope",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Those changes hide which decision rejected the request.",
+        "b": "The scope condition remains untested.",
+        "c": "Valid signatures do not establish permitted scope.",
+        "d": "Isolating scope tests the explicit profile without changing the credential recipient or actor."
+      },
+      "reason": "Isolating scope tests the explicit profile without changing the credential recipient or actor.",
+      "rubric": [],
+      "topics": [
+        "study-prop-scope"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-prop-actor",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That defeats independent peer binding.",
+        "b": "This operation is a user-scoped delegation.",
+        "c": "Both identity inputs must satisfy the declared actor-binding contract.",
+        "d": "The stated peer binding is a required security boundary."
+      },
+      "reason": "Both identity inputs must satisfy the declared actor-binding contract.",
+      "rubric": [],
+      "topics": [
+        "study-prop-actor"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-prop-privacy",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "An opaque identifier links observations while minimizing disclosure.",
+        "b": "Raw credentials create an unnecessary sensitive copy.",
+        "c": "The diagnostic requirement does not need contact details.",
+        "d": "Reusable signed evidence remains sensitive even when diagnostics seem convenient."
+      },
+      "reason": "An opaque identifier links observations while minimizing disclosure.",
+      "rubric": [],
+      "topics": [
+        "study-prop-privacy"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-prop-scope",
+      "correct": [],
+      "feedback": {},
+      "reason": "Use an approved exchange or local credential contract with separate actor and represented subject. Bind the intended audience, duration and minimal scope. Archive verifies evidence and current record authorization. Compare an allowed record, a different recipient and denied scope. Keep opaque correlation separate from credentials and contact data.",
+      "rubric": [
+        "Distinguishes subject, actor and issuer.",
+        "Maintains minimal recipient-bound authorization evidence.",
+        "Defines separate local decisions for allowed and refused cases.",
+        "Justifies the diagnostic projection and exclusions."
+      ],
+      "topics": [
+        "study-prop-scope"
+      ]
+    }
+  }
+}

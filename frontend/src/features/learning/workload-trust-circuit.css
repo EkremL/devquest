@@ -1,0 +1,10 @@
+.workload-wires{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0;background:linear-gradient(#395c7f,#395c7f) 50% 39%/80% 2px no-repeat;}
+.workload-wires > div{display:grid;gap:6px;align-content:start;background:#152b45;border:1px solid #527191;border-radius:25px 7px 7px 7px;padding:10px;min-width:0;}
+.workload-wires > div[data-step=observed]{border-color:#a3eed6;background:#173c4a;}
+.workload-wires > div[data-step=held]{border-color:#f5c392;background:#3d3044;}
+.workload-wires > div[data-step=skipped]{border-style:dashed;}
+.workload-wires svg{color:#a4caed;}
+.workload-wires small{line-height:1.4;}
+.workload-phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:9px 0;}
+.workload-results > div{border-top:1px solid #456885;padding:5px 0;display:grid;grid-template-columns:1fr 1.05fr;gap:6px;align-items:center;}
+@container(max-width:430px){.workload-wires{grid-template-columns:1fr;gap:4px;background:none;}.workload-wires > div{grid-template-columns:23px 1fr;gap:4px;padding:6px;}.workload-wires svg{width:17px;height:17px;}.workload-wires small{grid-column:2;}}

@@ -1,0 +1,36 @@
+.provider-delivery-control{display:grid;gap:8px;grid-template-columns:1fr 1.45fr;margin-block:10px}
+.provider-delivery-clock,.provider-delivery-link{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0;background:#21223d;border-inline-start:3px solid #937fc2;padding:9px}
+.provider-delivery-clock strong{font-variant-numeric:tabular-nums;color:#dfceff}
+.provider-delivery-link{border-inline-start-color:#72bdc9;background:#143345}
+.provider-delivery-link[data-phase=held]{border-inline-start-color:#dfb385;background:#352938}
+.provider-delivery-link[data-phase=held] strong{color:#ffcf9f}
+.provider-delivery-control svg,.provider-actor-states svg{color:#9ed6e8}
+.provider-actor-states{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.provider-actor-states>div{display:grid;gap:6px;grid-template-columns:auto 1fr;align-content:start;background:#132e42;border-block-start:2px solid #67a8b9;padding:9px}
+.provider-actor-states strong,.provider-actor-states button{grid-column:1/-1}
+.provider-actor-states strong{color:#bbefdf;font-size:.84rem}
+.provider-delivery-log{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
+.provider-delivery-log li{border-inline-start:1px solid #648da5;background:#14283f;color:#c7dcee;padding:5px 8px;font-size:.78rem;line-height:1.35}
+.provider-contracts,.provider-candidates{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin-block:9px}
+.provider-candidates{grid-template-columns:repeat(3,minmax(0,1fr))}
+.provider-candidates button{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:4px 6px;background:#172d47;border-block-start:3px solid #8d9fd3}
+.provider-candidates small,.provider-candidates button span{grid-column:1/-1}
+.provider-candidates button span{color:#a7eee0;font-size:.78rem}
+.provider-roster{display:grid;grid-template-columns:1fr 1fr;gap:9px;border-inline-start:2px solid #6cb3c0;padding:6px 0 6px 8px}
+.provider-roster>div{display:grid;gap:5px;align-content:start}
+.provider-roster button{display:grid;gap:3px}
+.provider-roster div:last-child button{grid-template-columns:auto 1fr;align-items:center;gap:6px}
+.provider-operations-audit{padding:0;margin:8px 0;list-style:none;display:grid;gap:4px}
+.provider-operations-audit li{padding:5px 8px;border-inline-start:2px solid #84bbc9;background:#162b43;color:#d6e8f8;font-size:.84rem}
+@container(max-width:600px){
+ .provider-delivery-control{grid-template-columns:1fr}
+ .provider-actor-states{grid-template-columns:1fr}
+ .provider-actor-states>div{grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);align-items:center}
+ .provider-actor-states strong{grid-column:3;grid-row:1}
+ .provider-actor-states button{grid-column:2/-1}
+}
+@container(max-width:385px){
+ .provider-candidates{grid-template-columns:1fr}
+ .provider-candidates button{grid-template-columns:auto 1fr;align-items:center}
+ .provider-candidates small,.provider-candidates button span{grid-column:2}
+}

@@ -718,6 +718,86 @@ const byMission = {
     'review-browser-contract': 'BrowserPolicyReview',
     'verify-configuration-repair': 'ConfigurationRegression',
   }),
+  ...workshop(() => import('./TrustDispatchRoom'), {
+    'pin-live-distributed-handoffs': 'TrustDispatchRoom',
+    'wire-independent-trust-evidence': 'TrustEvidenceWiring',
+  }),
+  ...workshop(() => import('./GrantTrustChambers'), {
+    'qualify-independent-issuer-chambers': 'GrantTrustChambers',
+    'assemble-verifier-key-custody': 'SigningCustodyWorkbench',
+  }),
+  ...workshop(() => import('./JwksRotationObservatory'), {
+    'operate-independent-jwk-caches': 'JwksRotationObservatory',
+    'qualify-trusted-jwk-candidate': 'TrustedJwkSelector',
+  }),
+  ...workshop(() => import('./GatewaySwitchboard'), {
+    'route-independent-gateway-lanes': 'GatewaySwitchboard',
+    'project-trusted-gateway-handoff': 'GatewayHandoffWorkbench',
+  }),
+  ...workshop(() => import('./DelegationWorkshop'), {
+    'assemble-delegated-dispatch': 'DelegationWorkshop',
+    'reconcile-delegated-actor': 'DelegatedActorReconciliation',
+  }),
+  ...workshop(() => import('./WorkloadIdentityBench'), {
+    'bind-workload-authorization': 'WorkloadIdentityBench',
+    'select-workload-credential-contract': 'WorkloadCredentialShelf',
+  }),
+  ...workshop(() => import('./OAuthProtocolConsole'), {
+    'route-oauth-protocol-messages': 'OAuthProtocolConsole',
+    'match-oauth-redemption-evidence': 'OAuthRedemptionDocket',
+  }),
+  ...workshop(() => import('./OidcRevisionLab'), {
+    'route-and-compare-oidc-evidence': 'OidcArtifactRouting',
+    'repair-oidc-sign-in-lane': 'OidcIncidentRepair',
+  }),
+  ...workshop(() => import('./ProviderRevisionLab'), {
+    'schedule-directory-change-delivery': 'DirectoryDeliveryLab',
+    'allocate-identity-operational-ownership': 'ProviderOperationsLab',
+  }),
+  ...workshop(() => import('./ArchitectureRevisionLab'), {
+    'correlate-architecture-evidence': 'ArchitectureTraceCorrelation',
+    'verify-revised-trust-boundary': 'ArchitectureBoundaryRepair',
+  }),
+  ...workshop(() => import('./TrustRouteAtlas'), {
+    'dispatch-distributed-trust-hops': 'TrustRouteAtlas',
+    'prove-distributed-trust-continuity': 'TrustContinuityTest',
+  }),
+  ...workshop(() => import('./GrantDeliveryBoard'), {
+    'deliver-audience-bound-grant': 'GrantDeliveryBoard',
+    'qualify-signing-rollout': 'GrantRolloutReview',
+  }),
+  ...workshop(() => import('./VerifierCacheTimeline'), {
+    'compare-publisher-and-verifier-clocks': 'VerifierCacheTimeline',
+    'stage-key-publication-window': 'VerifyKeySchedule',
+  }),
+  ...workshop(() => import('./IngressDecisionLanes'), {
+    'trace-ingress-and-record-decisions': 'IngressDecisionLanes',
+    'prove-gateway-ingress-contract': 'GatewayControlProof',
+  }),
+  ...workshop(() => import('./DelegationDispatch'), {
+    'dispatch-scoped-delegation-envelope': 'DelegationDispatch',
+    'verify-minimal-delegated-trace': 'MinimalDelegationReview',
+  }),
+  ...workshop(() => import('./WorkloadTrustCircuit'), {
+    'advance-workload-trust-circuit': 'WorkloadTrustCircuit',
+    'rotate-workload-proof-generations': 'RotateWorkloadEvidence',
+  }),
+  ...workshop(() => import('./OAuthHandoffTheater'), {
+    'choreograph-oauth-channel-handoffs': 'OAuthHandoffTheater',
+    'prove-independent-oauth-grant-paths': 'OAuthGrantDestination',
+  }),
+  ...workshop(() => import('./OidcEvidenceInbox'), {
+    'deliver-oidc-evidence-to-inboxes': 'OidcEvidenceInbox',
+    'trace-independent-oidc-verdicts': 'OidcIndependentVerdicts',
+  }),
+  ...workshop(() => import('./IdentityLifecycleGraph'), {
+    'propagate-identity-directory-change': 'IdentityLifecycleGraph',
+    'reassess-central-identity-operations': 'IdentityOperationsDecision',
+  }),
+  ...workshop(() => import('./EvidenceTopologyReview'), {
+    'pin-sanitized-architecture-receipts': 'ArchitectureEvidenceLedger',
+    'revise-architecture-from-new-evidence': 'RevisableArchitectureMap',
+  }),
   ...workshop(() => import('./DistributedTrustLab'), {
     'inspect-distributed-roles': 'DistributedRoles',
     'trace-credential-route': 'CredentialRoute',

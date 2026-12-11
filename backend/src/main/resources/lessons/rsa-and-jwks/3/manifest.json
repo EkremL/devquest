@@ -1,0 +1,166 @@
+{
+  "key": "rsa-and-jwks",
+  "release": 3,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 9 — Separate Authentication Service Architecture",
+    "sessionTitle": "Session 9.3 — RSA and JWKS"
+  },
+  "objectives": {
+    "rsa-signature": "Distinguish signing custody, integrity and signature verification.",
+    "public-key-set": "Select candidates from trusted public material.",
+    "cache-path": "Explain cache and refresh decisions and safe handling of a miss.",
+    "rotation-window": "Cover both signing generations and account for acquisition.",
+    "rotation-incident": "Preserve verified access and withhold unverified access during failure."
+  },
+  "sections": [
+    {
+      "anchor": "rsa-signature",
+      "title": "Verify signed evidence",
+      "objectives": [
+        "rsa-signature"
+      ]
+    },
+    {
+      "anchor": "public-key-set",
+      "title": "Inspect the public key set",
+      "objectives": [
+        "public-key-set"
+      ]
+    },
+    {
+      "anchor": "cache-path",
+      "title": "Trace a key lookup",
+      "objectives": [
+        "cache-path"
+      ]
+    },
+    {
+      "anchor": "rotation-window",
+      "title": "Schedule key overlap",
+      "objectives": [
+        "rotation-window"
+      ]
+    },
+    {
+      "anchor": "rotation-incident",
+      "title": "Resolve a key-availability incident",
+      "objectives": [
+        "rotation-incident"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 994,
+      "sourceLabel": "RSA public/private keys",
+      "passages": [
+        "study-jw-rsa"
+      ],
+      "objectives": [
+        "rsa-signature"
+      ]
+    },
+    {
+      "sourceLine": 995,
+      "sourceLabel": "Signing with the private key",
+      "passages": [
+        "study-jw-sign"
+      ],
+      "objectives": [
+        "rsa-signature"
+      ]
+    },
+    {
+      "sourceLine": 996,
+      "sourceLabel": "Verification with the public key",
+      "passages": [
+        "study-jw-verify"
+      ],
+      "objectives": [
+        "rsa-signature"
+      ]
+    },
+    {
+      "sourceLine": 997,
+      "sourceLabel": "JSON Web Key",
+      "passages": [
+        "study-jw-jwk"
+      ],
+      "objectives": [
+        "public-key-set"
+      ]
+    },
+    {
+      "sourceLine": 998,
+      "sourceLabel": "JSON Web Key Set",
+      "passages": [
+        "study-jw-set"
+      ],
+      "objectives": [
+        "public-key-set"
+      ]
+    },
+    {
+      "sourceLine": 999,
+      "sourceLabel": "JWKS endpoint",
+      "passages": [
+        "study-jw-endpoint"
+      ],
+      "objectives": [
+        "public-key-set"
+      ]
+    },
+    {
+      "sourceLine": 1000,
+      "sourceLabel": "`kid`",
+      "passages": [
+        "study-jw-kid"
+      ],
+      "objectives": [
+        "public-key-set"
+      ]
+    },
+    {
+      "sourceLine": 1001,
+      "sourceLabel": "Key caching",
+      "passages": [
+        "study-jw-cache"
+      ],
+      "objectives": [
+        "cache-path"
+      ]
+    },
+    {
+      "sourceLine": 1002,
+      "sourceLabel": "Key rotation",
+      "passages": [
+        "study-jw-rotation"
+      ],
+      "objectives": [
+        "rotation-window"
+      ]
+    },
+    {
+      "sourceLine": 1003,
+      "sourceLabel": "Unknown-key handling",
+      "passages": [
+        "study-jw-unknown"
+      ],
+      "objectives": [
+        "cache-path"
+      ]
+    },
+    {
+      "sourceLine": 1004,
+      "sourceLabel": "JWKS endpoint availability",
+      "passages": [
+        "study-jw-availability"
+      ],
+      "objectives": [
+        "rotation-incident"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "openid-connect",
+    "release": 2,
+    "readingRelease": 2,
+    "title": "OpenID Connect",
+    "context": "Review a fictional console login and Reports API using a confidential OpenID Connect client.",
+    "objectives": {
+      "identity-exchange": "Distinguish OAuth delegation, OpenID Connect login and JWT representation.",
+      "token-recipients": "Match credential purpose and recipient, then separate login from API authorization.",
+      "id-token-validation": "Verify identity claims and correlate the nonce to the initiating request.",
+      "provider-discovery": "Bind discovery metadata and keys to the configured issuer.",
+      "identity-review": "Require subject consistency and minimize the identity information used."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "identity-exchange",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A console already gets delegated API access. What request signals that it also wants OIDC authentication?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Include openid in the authorization request.",
+          "b": "Request a wider Reports scope.",
+          "c": "Set the resource audience to the console.",
+          "d": "Require the access token to contain a JWT header."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "token-recipients",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A token response includes a JWT for console login and an opaque resource grant. Which artifact belongs at the console’s identity validation boundary?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The access grant if it can reach a Reports endpoint.",
+          "b": "The UserInfo response before validating the token subject.",
+          "c": "The ID token under the console’s relying-party policy.",
+          "d": "The code from the callback as proof of a logged-in session."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "token-recipients",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Reports expects a valid opaque access token. What should it do when presented with an ID token?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept it if its origin is the same provider.",
+          "b": "Treat the ID token as introspection metadata.",
+          "c": "Accept any cryptographically valid JWT.",
+          "d": "Reject it as the wrong credential type."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "identity-review",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Trusted UserInfo returns a subject different from the validated ID token. How should the client handle the returned claims?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Merge only the display name.",
+          "b": "Discard the UserInfo claims.",
+          "c": "Replace the ID-token subject with UserInfo.",
+          "d": "Accept both subjects if their emails match."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "token-recipients",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A valid console login succeeds, but Reports denies access to a particular record. The access grant permits report reads. What evidence should the team inspect first?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The console ID token's display name.",
+          "b": "The nonce’s character length after login succeeded.",
+          "c": "The provider discovery endpoint’s availability only.",
+          "d": "The current report ownership decision at Reports."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "identity-review",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A client requested openid profile, but the provider released no given name. What should it do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Fabricate the value from the subject.",
+          "b": "Require the provider to return every profile field.",
+          "c": "Treat optional claims as unavailable.",
+          "d": "Infer the name from the access token format."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "identity-review",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A person is represented by subject 17 at two distinct configured issuers. An application must avoid merging the accounts. What is appropriate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use the subject alone across providers.",
+          "b": "Use verified issuer plus subject.",
+          "c": "Use only the user’s display name.",
+          "d": "Key accounts by the JWK ID."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "id-token-validation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A signed ID token reaches the correct client with a different nonce from the initiating transaction. What should the client do?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Withhold login because the nonce does not correlate.",
+          "b": "Ignore nonce after confirming the resource audience.",
+          "c": "Use the access grant’s capability as replacement correlation.",
+          "d": "Change the stored nonce to match the response."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "provider-discovery",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A deployment expected one issuer, but discovery returns another issuer value and otherwise plausible endpoints. Which action preserves the trust contract?",
+        "sample": "Expected issuer: https://login.example.test\nDiscovery issuer: https://other.example.test",
+        "language": "http",
+        "choices": {
+          "a": "Accept metadata if the TLS certificate is valid.",
+          "b": "Use the token’s metadata URL to select a new issuer.",
+          "c": "Stop and verify metadata against the configured issuer.",
+          "d": "Compare only the issuer host and ignore the rest."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "token-recipients",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The RP requires its client ID as azp for a multi-audience ID token. The API accepts an older independent grant. The new ID token names a different authorized party. Which outcome is consistent?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The accepted API response overrides the RP’s authorized-party check.",
+          "b": "The configured RP holds the new login while the independent API access still works.",
+          "c": "The RP must revoke every previously issued access grant at the resource.",
+          "d": "The resource grants every record permission because the client is in the ID-token audience."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "identity-exchange",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A vendor replaces opaque access tokens with JWTs. Its application currently has OAuth API authorization but needs standards-based client login. What additional contract is required?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "OIDC login with RP ID-token validation.",
+          "b": "A JWT access-token parser alone.",
+          "c": "A broader OAuth resource scope.",
+          "d": "A switch away from Authorization Code."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "identity-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A user can still read Reports while the console holds a new sign-in. Investigate the RP, provider and resource evidence without broadening the API permission.",
+        "sample": "Trusted provider · RP audience and azp · nonce · UserInfo subject · API grant",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-oidc-layer",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "openid requests the Connect identity profile.",
+        "b": "A resource scope does not request identity evidence.",
+        "c": "That changes the resource recipient, not the profile.",
+        "d": "Token representation alone does not request OIDC."
+      },
+      "reason": "openid requests the Connect identity profile.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-layer"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-oidc-id",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Access eligibility is a separate resource contract.",
+        "b": "Profile retrieval follows established identity and consistency checks.",
+        "c": "The ID token carries the provider identity assertion for the client.",
+        "d": "A code needs redemption and does not itself establish identity."
+      },
+      "reason": "The ID token carries the provider identity assertion for the client.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-id"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-oidc-access",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Issuer equality does not establish credential purpose.",
+        "b": "Introspection is obtained from an approved verifier under a separate contract.",
+        "c": "Signature validity alone does not establish API authority.",
+        "d": "An ID token is intended for a relying party, not Reports access."
+      },
+      "reason": "An ID token is intended for a relying party, not Reports access.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-access"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-oidc-userinfo",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A mismatched subject makes the response unusable for this login.",
+        "b": "Core requires exact subject consistency before using them.",
+        "c": "It does not automatically supersede the validated identity.",
+        "d": "Email does not meet the required subject comparison."
+      },
+      "reason": "Core requires exact subject consistency before using them.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-userinfo"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-oidc-authz",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Display claims do not establish ownership.",
+        "b": "The already verified transaction is not the observed policy boundary.",
+        "c": "The scenario shows a resource decision rather than discovery failure.",
+        "d": "Login and granted operation scope still leave resource authorization."
+      },
+      "reason": "Login and granted operation scope still leave resource authorization.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-authz"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-oidc-scopes",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "An opaque subject is not a given name.",
+        "b": "The scope does not guarantee release of every optional claim.",
+        "c": "Scope requests a claim set under provider policy and availability.",
+        "d": "Token format does not determine profile availability."
+      },
+      "reason": "Scope requests a claim set under provider policy and availability.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-scopes"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-oidc-claims",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The same string may identify unrelated accounts.",
+        "b": "Subject identity is scoped to its issuer.",
+        "c": "Display names are neither unique nor stable.",
+        "d": "A key identifier describes verification material, not an account."
+      },
+      "reason": "Subject identity is scoped to its issuer.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-claims"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-oidc-nonce",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The relying party checks the transaction’s expected nonce.",
+        "b": "Resource audience is not nonce correlation.",
+        "c": "A grant scope does not establish the initiating login transaction.",
+        "d": "The check depends on the original locally recorded value."
+      },
+      "reason": "The relying party checks the transaction’s expected nonce.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-nonce"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-oidc-discovery",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Transport alone does not establish issuer equality.",
+        "b": "Untrusted token content does not set deployment trust.",
+        "c": "Trusted discovery requires issuer consistency.",
+        "d": "The issuer identifier includes its full expected value."
+      },
+      "reason": "Trusted discovery requires issuer consistency.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-discovery"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-oidc-id",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "An independent API decision supplies no evidence for the new login.",
+        "b": "Each consumer evaluates its own policy and credential.",
+        "c": "The described policy refuses login and does not imply automatic distributed revocation.",
+        "d": "The ID token is not the API credential and does not authorize records."
+      },
+      "reason": "Each consumer evaluates its own policy and credential.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-id"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-oidc-format",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "JWT formatting does not introduce the identity protocol.",
+        "b": "Parsing access evidence does not implement OIDC.",
+        "c": "Resource permission does not define a login assertion.",
+        "d": "OIDC can use the Authorization Code flow."
+      },
+      "reason": "JWT formatting does not introduce the identity protocol.",
+      "rubric": [],
+      "topics": [
+        "study-oidc-format"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-oidc-userinfo",
+      "correct": [],
+      "feedback": {},
+      "reason": "Trace the issuer, configured audience, authorized party and nonce for the new ID token. Cross-check UserInfo subject before using its contents. Hold or repair only the login boundary that failed. Confirm the separate API credential and resource permission with an independent control.",
+      "rubric": [
+        "Separates RP login evidence from API access evidence.",
+        "Explains issuer, audience and transaction correlation.",
+        "Requires UserInfo subject consistency and minimal claims.",
+        "Verifies the resource’s own permission boundary."
+      ],
+      "topics": [
+        "study-oidc-userinfo"
+      ]
+    }
+  }
+}

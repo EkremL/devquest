@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "gateway-authentication",
+    "release": 3,
+    "readingRelease": 3,
+    "title": "Gateway Authentication",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "edge-execution": "Separate gateway authentication and route authorization.",
+      "record-policy": "Use the resource decision after the gateway contract has passed.",
+      "relay-and-provenance": "Distinguish relay and trusted enrichment from caller claims.",
+      "gateway-availability": "Keep availability separate from route trust.",
+      "gateway-boundary-review": "Combine sanitation, trusted proof and independent resource authorization."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "edge-execution",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A client reaches the public gateway. What independently establishes the caller identity for a JWT route?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Verify evidence under configured trust policy.",
+          "b": "The route matched a path predicate.",
+          "c": "The caller provided a readable subject field.",
+          "d": "The source shares the gateway network."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "edge-execution",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A gateway admitted a signed-in caller to a shared Reports route. The record belongs to a different workspace. Which component must decide?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The edge derives ownership from its successful route match.",
+          "b": "The client chooses the owning workspace during relay.",
+          "c": "Reports uses current trusted workspace policy.",
+          "d": "The issuer’s validity alone authorizes this operation."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "record-policy",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The gateway permits Reports readers. A verified caller requests a report owned by another account. Who should decide the ownership condition?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The gateway using the route name.",
+          "b": "The authorization server from the issuance event alone.",
+          "c": "The bearer credential’s transport layer.",
+          "d": "The Reports resource service using current domain data."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "record-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The standby restores an authorized owner’s successful read. Which additional observation proves that failover preserved the Reports policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The caller succeeds at the gateway health endpoint without requesting a record.",
+          "b": "The same authenticated caller reaches Reports and a colleague’s record is denied.",
+          "c": "The connection monitor confirms that both ingress replicas are available.",
+          "d": "A request for an unknown route is refused before it reaches Reports."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "relay-and-provenance",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A gateway relays an existing token intended for Reports. A route now points to Archive. Both services have the same trusted issuer. What changes in the relayed token?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The audience changes to the route destination.",
+          "b": "Scopes are recomputed using Archive’s routes.",
+          "c": "A common issuer makes audience restrictions unnecessary.",
+          "d": "Archive still refuses a Reports-only grant."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "relay-and-provenance",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A platform wants a verified user context available to Reports. Which contract is defensible?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Accept a display label as the principal.",
+          "b": "Copy arbitrary caller metadata into the context.",
+          "c": "Derive minimal evidence from a verified, approved peer.",
+          "d": "Use every claim available to avoid negotiating a schema."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "relay-and-provenance",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An ingress diagnostic reports a caller-supplied identity annotation alongside a valid independently verified subject. What should drive policy?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Choose whichever has the newer value.",
+          "b": "Drop unproven metadata and use the verified subject.",
+          "c": "Use the visible label for enrichment and authorization.",
+          "d": "Treat the annotation as equivalent if the route is internal."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "gateway-availability",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A second internal caller can contact a service that accepts edge-projected identity. What must the receiving contract establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The sending peer is the configured trusted ingress.",
+          "b": "The caller used a private address in production.",
+          "c": "The request contains a header with the expected spelling.",
+          "d": "The edge’s public health check passed recently."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "gateway-boundary-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An ingress policy only intends to forward parsed Accept metadata to a fixture. Which regression demonstrates the boundary?",
+        "sample": "var outbound = new HttpHeaders();\noutbound.setAccept(inbound.getAccept());",
+        "language": "java",
+        "choices": {
+          "a": "Assert the downstream metadata contains at least one field.",
+          "b": "Only test when the input has no annotations.",
+          "c": "Only approved fields survive case and repetition variants.",
+          "d": "Check equality of all incoming and outgoing fields."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "gateway-boundary-review",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A gateway relays a Reports grant to Archive and forwards a verified subject projection. Which conclusion is supported by those observations?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The authenticated relay peer substitutes for Archive’s token audience validation.",
+          "b": "Archive still has to validate the grant for its own intended audience.",
+          "c": "The Reports audience now follows the gateway’s selected downstream route.",
+          "d": "The verified subject proves permission to the Archive record independently of the grant."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "gateway-availability",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The gateway fails while Reports remains healthy. Which statement can an incident report justify?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The public route can fail while Reports is healthy.",
+          "b": "Reports must have lost its record authorization state.",
+          "c": "The original signed grants are now invalid everywhere.",
+          "d": "Direct access can be opened as the default recovery mechanism."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "gateway-boundary-review",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "An ingress outage was repaired using a standby. Design a small verification plan that distinguishes routing, verified handoff and Reports record authorization.",
+        "sample": "Unavailable primary · backup ingress · subject provenance · record policy",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-edge-authn",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Authentication checks the signature and configured claim constraints.",
+        "b": "Matching chooses a route and supplies no proof of identity.",
+        "c": "Only verified evidence establishes the subject.",
+        "d": "Network placement alone does not prove identity."
+      },
+      "reason": "Authentication checks the signature and configured claim constraints.",
+      "rubric": [],
+      "topics": [
+        "study-edge-authn"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-edge-resource",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Route admission cannot prove the requested record relation.",
+        "b": "User input is not authoritative ownership.",
+        "c": "The resource owns current record relationships and enforces them.",
+        "d": "Signature or issuer acceptance cannot decide resource policy."
+      },
+      "reason": "The resource owns current record relationships and enforces them.",
+      "rubric": [],
+      "topics": [
+        "study-edge-authz"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-edge-resource",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A route does not establish current ownership.",
+        "b": "Ownership may change independently of issuance.",
+        "c": "Credential transport does not enforce record policy.",
+        "d": "The destination controls authoritative record permissions."
+      },
+      "reason": "The destination controls authoritative record permissions.",
+      "rubric": [],
+      "topics": [
+        "study-edge-resource"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-edge-layers",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The health endpoint does not demonstrate independent record authorization.",
+        "b": "This repeats ingress admission while varying record ownership, so Reports must still make the decision.",
+        "c": "Readiness establishes connectivity only.",
+        "d": "An ingress refusal cannot demonstrate enforcement at a service the request never reached."
+      },
+      "reason": "This repeats ingress admission while varying record ownership, so Reports must still make the decision.",
+      "rubric": [],
+      "topics": [
+        "study-edge-layers"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-edge-relay",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Routing cannot rewrite the issued token.",
+        "b": "Token relay is not privilege transformation.",
+        "c": "Issuer and audience answer separate questions.",
+        "d": "Relay transports the selected credential without rewriting claims."
+      },
+      "reason": "Relay transports the selected credential without rewriting claims.",
+      "rubric": [],
+      "topics": [
+        "study-edge-relay"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-edge-enrich",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The display label has no authentication provenance.",
+        "b": "Caller metadata is not verified identity.",
+        "c": "Context provenance and consumer verification are separate from enrichment.",
+        "d": "Unnecessary claims increase disclosure and policy ambiguity."
+      },
+      "reason": "Context provenance and consumer verification are separate from enrichment.",
+      "rubric": [],
+      "topics": [
+        "study-edge-enrich"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-edge-spoof",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Recency cannot establish provenance.",
+        "b": "The annotation has no trusted authentication provenance.",
+        "c": "A display value cannot serve both purposes.",
+        "d": "Internal routing grants no new proof."
+      },
+      "reason": "The annotation has no trusted authentication provenance.",
+      "rubric": [],
+      "topics": [
+        "study-edge-spoof"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-edge-network",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Trusted projection requires verifiable sender provenance and admission.",
+        "b": "Network placement alone cannot establish peer identity.",
+        "c": "An ordinary header name does not grant integrity or origin.",
+        "d": "Liveness is independent of the actual request’s trust boundary."
+      },
+      "reason": "Trusted projection requires verifiable sender provenance and admission.",
+      "rubric": [],
+      "topics": [
+        "study-edge-network"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-edge-remove",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That does not identify which fields crossed the boundary.",
+        "b": "That cannot demonstrate removal.",
+        "c": "A positive and negative test verify the allowlist invariant.",
+        "d": "Copying all fields would defeat the declared boundary."
+      },
+      "reason": "A positive and negative test verify the allowlist invariant.",
+      "rubric": [],
+      "topics": [
+        "study-edge-remove"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-edge-header-trust",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Peer provenance does not establish the intended audience of a separately checked grant.",
+        "b": "Neither authenticated relaying nor verified subject metadata retargets a credential.",
+        "c": "Routing does not rewrite grant claims.",
+        "d": "Resource authorization evaluates the actual policy and resource relationship."
+      },
+      "reason": "Neither authenticated relaying nor verified subject metadata retargets a credential.",
+      "rubric": [],
+      "topics": [
+        "study-edge-header-trust"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-edge-outage",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The described request depends on the public ingress route.",
+        "b": "An upstream routing failure does not prove a resource state change.",
+        "c": "A routing outage does not invalidate grants automatically.",
+        "d": "An alternative ingress would need its own verified trust policy."
+      },
+      "reason": "The described request depends on the public ingress route.",
+      "rubric": [],
+      "topics": [
+        "study-edge-outage"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-edge-header-trust",
+      "correct": [],
+      "feedback": {},
+      "reason": "Compare the unavailable primary and ready standby using a verified caller. Check that the unchanged grant is valid for Reports, untrusted annotations stay out of the internal projection, and Reports independently allows an owned record and denies another. Archive independently refuses a Reports-only credential.",
+      "rubric": [
+        "Separates route availability from authentication and record permission.",
+        "Tests successful and refused records after reconnecting ingress.",
+        "Explains approved peer and metadata provenance.",
+        "Preserves the original audience and leaves Archive’s validation independent."
+      ],
+      "topics": [
+        "study-edge-header-trust"
+      ]
+    }
+  }
+}

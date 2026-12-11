@@ -1,0 +1,17 @@
+.oidc-artifacts,.oidc-destinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0;}
+.oidc-artifacts button{border-top:3px solid #ab9dfa;}
+.oidc-artifacts svg{vertical-align:-3px;color:#c2aef3;}
+.oidc-evidence{display:grid;grid-template-columns:1fr .9fr 1.3fr;gap:6px;margin:10px 0;padding:8px;border:1px dashed #8379a8;background:#262747;}
+.oidc-evidence dt{color:#d4c6f6;font-size:.8rem;}
+.oidc-evidence dd{margin:4px 0 0;font-size:.88rem;font-weight:660;}
+.oidc-destinations{grid-template-columns:1fr 1fr;}
+.oidc-destinations button{display:grid;gap:6px;}
+.oidc-destinations button[data-status=received]{background:#184751;border-color:#a2ead9;}
+.oidc-destinations button[data-status=refused]{background:#433447;border-color:#f5c394;}
+.oidc-verdict-comparison{display:grid;grid-template-columns:1.5fr 1fr;gap:9px;margin-block:10px;}
+.oidc-verdict-comparison ol{margin:0;padding:0;list-style:none;}
+.oidc-verdict-comparison li{display:grid;grid-template-columns:1fr auto;gap:6px;padding:5px;border-top:1px solid #4b6586;font-size:.85rem;}
+.oidc-verdict-comparison li[data-outcome=verified]{background:#15404b;}
+.oidc-verdict-comparison li[data-outcome=held]{background:#453344;}
+.oidc-verdict-comparison > div{display:grid;align-content:start;gap:6px;background:#1c2d4c;border-inline-start:2px solid #91b8e7;padding:8px;}
+@container(max-width:390px){.oidc-evidence{grid-template-columns:1fr 1fr;}.oidc-evidence>div:last-child{grid-column:1/-1;}.oidc-verdict-comparison{grid-template-columns:1fr;}.oidc-destinations button{font-size:.82rem;}}

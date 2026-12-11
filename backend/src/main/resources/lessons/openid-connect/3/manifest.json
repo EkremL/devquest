@@ -1,0 +1,156 @@
+{
+  "key": "openid-connect",
+  "release": 3,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 9 — Separate Authentication Service Architecture",
+    "sessionTitle": "Session 9.8 — OpenID Connect"
+  },
+  "objectives": {
+    "identity-exchange": "Distinguish OAuth delegation, OpenID Connect login and JWT representation.",
+    "token-recipients": "Match credential purpose and recipient, then separate login from API authorization.",
+    "id-token-validation": "Verify identity claims and correlate the nonce to the initiating request.",
+    "provider-discovery": "Bind discovery metadata and keys to the configured issuer.",
+    "identity-review": "Require subject consistency and minimize the identity information used."
+  },
+  "sections": [
+    {
+      "anchor": "identity-exchange",
+      "title": "Trace the login exchange",
+      "objectives": [
+        "identity-exchange"
+      ]
+    },
+    {
+      "anchor": "token-recipients",
+      "title": "Route the identity and access evidence",
+      "objectives": [
+        "token-recipients"
+      ]
+    },
+    {
+      "anchor": "id-token-validation",
+      "title": "Validate the authentication transaction",
+      "objectives": [
+        "id-token-validation"
+      ]
+    },
+    {
+      "anchor": "provider-discovery",
+      "title": "Inspect provider metadata",
+      "objectives": [
+        "provider-discovery"
+      ]
+    },
+    {
+      "anchor": "identity-review",
+      "title": "Review scope and UserInfo",
+      "objectives": [
+        "identity-review"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 1065,
+      "sourceLabel": "Identity layer over OAuth 2.0",
+      "passages": [
+        "study-oidc-layer"
+      ],
+      "objectives": [
+        "identity-exchange"
+      ]
+    },
+    {
+      "sourceLine": 1066,
+      "sourceLabel": "ID token",
+      "passages": [
+        "study-oidc-id"
+      ],
+      "objectives": [
+        "token-recipients"
+      ]
+    },
+    {
+      "sourceLine": 1067,
+      "sourceLabel": "Access token",
+      "passages": [
+        "study-oidc-access"
+      ],
+      "objectives": [
+        "token-recipients"
+      ]
+    },
+    {
+      "sourceLine": 1068,
+      "sourceLabel": "UserInfo endpoint",
+      "passages": [
+        "study-oidc-userinfo"
+      ],
+      "objectives": [
+        "identity-review"
+      ]
+    },
+    {
+      "sourceLine": 1069,
+      "sourceLabel": "Authentication versus API authorization",
+      "passages": [
+        "study-oidc-authz"
+      ],
+      "objectives": [
+        "token-recipients"
+      ]
+    },
+    {
+      "sourceLine": 1070,
+      "sourceLabel": "OIDC scopes",
+      "passages": [
+        "study-oidc-scopes"
+      ],
+      "objectives": [
+        "identity-review"
+      ]
+    },
+    {
+      "sourceLine": 1071,
+      "sourceLabel": "Claims",
+      "passages": [
+        "study-oidc-claims"
+      ],
+      "objectives": [
+        "identity-review"
+      ]
+    },
+    {
+      "sourceLine": 1072,
+      "sourceLabel": "Nonce",
+      "passages": [
+        "study-oidc-nonce"
+      ],
+      "objectives": [
+        "id-token-validation"
+      ]
+    },
+    {
+      "sourceLine": 1073,
+      "sourceLabel": "Discovery document",
+      "passages": [
+        "study-oidc-discovery"
+      ],
+      "objectives": [
+        "provider-discovery"
+      ]
+    },
+    {
+      "sourceLine": 1074,
+      "sourceLabel": "OIDC is not the same as JWT",
+      "passages": [
+        "study-oidc-format"
+      ],
+      "objectives": [
+        "identity-exchange"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+.ds-station {
+  --ds-field:#11253d;--ds-edge:#3b5778;--ds-copy:#c4d5e9;--ds-signal:#9af4df;
+  color:#f6faff;background:linear-gradient(145deg,#102338,#0c1b32 75%);
+  padding:clamp(14px,3cqi,30px);border:1px solid var(--ds-edge);
+  border-radius:14px;min-inline-size:0;container-type:inline-size;
+}
+.rd-article .ds-station > h3 { margin:0 0 8px;color:#f5faff;font-size:clamp(1.22rem,3.8cqi,1.95rem);line-height:1.14;font-weight:730; }
+.ds-station > p:not(.ds-readout) { margin:0 0 10px;color:var(--ds-copy);max-width:64ch;font-size:.91rem;line-height:1.5; }
+.ds-station button {
+  background:#19334e;color:#f4faff;border:1px solid #547392;border-radius:7px;min-height:44px;
+  padding:6px 10px;text-align:start;font-size:.88rem;line-height:1.22;cursor:pointer;overflow-wrap:anywhere;
+}
+.ds-station button:focus-visible { outline:2px solid #b4e4ff;outline-offset:3px;z-index:2; }
+.ds-station button:hover { border-color:#a5d4f4;background:#264763; }
+.ds-station button[aria-pressed=true] { background:#1f494f;border-color:#8fdfd2;color:#e4fff9; }
+.ds-station button:disabled { opacity:.54;cursor:default; }
+.ds-station button.ds-advance { color:#092431;background:#9ae9db;border-color:#c0fff0;font-weight:750; }
+.ds-station code { color:#a6e8ff;overflow-wrap:anywhere; }
+.ds-tools { display:flex;flex-wrap:wrap;gap:7px;margin:9px 0;align-items:center; }
+.ds-readout { border-inline-start:2px solid #89c6f1;color:#e2f3ff;line-height:1.46;margin:10px 0 0;padding:6px 9px;background:#152c44;font-size:.88rem; }
+.ds-readout[data-tone=pass] { border-color:#92f7d6;background:#143d43; }
+.ds-readout[data-tone=hold] { border-color:#ffcb9b;background:#3b303d; }
+.ds-station small { color:var(--ds-copy); }
+@media(prefers-reduced-motion:reduce){.ds-station *,.ds-station *::before,.ds-station *::after { transition:none!important;animation:none!important; }}
+.reading-page[data-distributed-studio=true] .rd-hero {
+  padding:.56rem 1rem .69rem;
+  background:radial-gradient(ellipse at 73% 0%,#1b435a,transparent 67%),linear-gradient(130deg,#171a3a,#111e34);
+}
+.reading-page[data-distributed-studio=true] .rd-hero h1 { color:#eff9ff;font-size:clamp(1.5rem,3.6vw,2.9rem); }
+.reading-page[data-distributed-studio=true] .rd-hero p { margin-block:.34rem .16rem; }

@@ -192,28 +192,79 @@ class LearningIT {
             "Session 8.5 — JWT Security Tests, jwt-security-tests, a, study-jwt-missing, trace-bearer-resolution",
             "Session 8.6 — Testcontainers Integration Tests, testcontainers-integration-tests, a, study-tc-postgres, trace-integration-startup",
             "Session 8.7 — Debugging Spring Security, debugging-spring-security, b, study-debug-logging, trace-security-decision",
-            "Session 8.8 — Common Configuration Mistakes, common-configuration-mistakes, a, study-cfg-fallback, repair-request-policy"
+            "Session 8.8 — Common Configuration Mistakes, common-configuration-mistakes, a, study-cfg-fallback, repair-request-policy",
+            "Session 9.10 — Workplace Architecture Mapping, workplace-architecture-mapping, a, study-map-external, classify-architecture-evidence",
+            "Session 9.8 — OpenID Connect, openid-connect, a, study-oidc-layer, trace-oidc-login",
+            "Session 9.9 — Centralized Identity Providers, centralized-identity-providers, b, study-idp-keycloak, trace-identity-lifecycle",
+            "Session 9.6 — Service-to-Service Authentication, service-to-service-authentication, a, study-svc-machine, inspect-workload-boundaries",
+            "Session 9.7 — OAuth 2.0 Foundations, oauth-2-0-foundations, a, study-oauth-owner, trace-oauth-code-flow",
+            "Session 9.4 — Gateway Authentication, gateway-authentication, a, study-edge-authn, trace-edge-decisions",
+            "Session 9.5 — Passing User Identity Between Services, passing-user-identity-between-services, b, study-prop-forward, inspect-propagation-strategies",
+            "Session 9.3 — RSA and JWKS, rsa-and-jwks, b, study-jw-rsa, verify-rsa-evidence",
+            "Session 9.2 — Token Issuance and Validation, token-issuance-and-validation, a, study-issue-service, trace-issued-grant",
+            "Session 9.1 — Distributed Trust Model, distributed-trust-model, c, study-trust-auth-service, inspect-distributed-roles"
     })
     void preservesReleaseOneDraftAndFeedbackAfterUpgrade(String title, String key, String choice,
                                                          String feedbackAnchor, String firstMission) throws Exception {
+        int activeRelease = MODULE_NINE_KEYS.contains(key) ? 3 : 2;
+        assertArchivedAssessment(title, key, choice, feedbackAnchor, firstMission, 1, activeRelease);
+    }
+
+    private static final Set<String> MODULE_NINE_KEYS = Set.of(
+            "distributed-trust-model", "token-issuance-and-validation", "rsa-and-jwks",
+            "gateway-authentication", "passing-user-identity-between-services", "service-to-service-authentication",
+            "oauth-2-0-foundations", "openid-connect", "centralized-identity-providers", "workplace-architecture-mapping");
+
+    @ParameterizedTest
+    @CsvSource({
+            "Session 9.1 — Distributed Trust Model, distributed-trust-model",
+            "Session 9.2 — Token Issuance and Validation, token-issuance-and-validation",
+            "Session 9.3 — RSA and JWKS, rsa-and-jwks",
+            "Session 9.4 — Gateway Authentication, gateway-authentication",
+            "Session 9.5 — Passing User Identity Between Services, passing-user-identity-between-services",
+            "Session 9.6 — Service-to-Service Authentication, service-to-service-authentication",
+            "Session 9.7 — OAuth 2.0 Foundations, oauth-2-0-foundations",
+            "Session 9.8 — OpenID Connect, openid-connect",
+            "Session 9.9 — Centralized Identity Providers, centralized-identity-providers",
+            "Session 9.10 — Workplace Architecture Mapping, workplace-architecture-mapping"
+    })
+    void preservesModuleNineReleaseTwoDraftAndFeedback(String title, String key) throws Exception {
+        var mapper = new tools.jackson.databind.ObjectMapper();
+        String choice;
+        String anchor;
+        try (var archived = getClass().getResourceAsStream("/assessments/" + key + "/2/assessment.json")) {
+            var guide = mapper.readTree(archived).at("/keys/question-1");
+            choice = guide.at("/correct/0").asString();
+            anchor = guide.get("anchor").asString();
+        }
+        String firstMission;
+        try (var archived = getClass().getResourceAsStream("/lessons/" + key + "/2/reading.md")) {
+            String reading = new String(archived.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            firstMission = reading.lines().dropWhile(line -> !line.equals("~~~mission")).skip(1).findFirst().orElseThrow();
+        }
+        assertArchivedAssessment(title, key, choice, anchor, firstMission, 2, 3);
+    }
+
+    private void assertArchivedAssessment(String title, String key, String choice, String feedbackAnchor,
+                                          String firstMission, int archivedRelease, int activeRelease) throws Exception {
         var session = session(title);
         var id = UUID.randomUUID();
         var before = progressSnapshot();
         var mapper = new tools.jackson.databind.ObjectMapper();
         assertThat(jdbc.update("""
                 INSERT INTO devquest.assessment_draft(id,session_id,source_node_id,assessment_key,release,position,answers)
-                SELECT ?,n.stable_id,n.id,?,1,'question-1',
+                SELECT ?,n.stable_id,n.id,?,?,'question-1',
                        jsonb_build_array(jsonb_build_object('question','question-1','choices',jsonb_build_array(CAST(? AS text))))
                 FROM devquest.curriculum_node n
                 JOIN devquest.curriculum c ON c.current_revision_id=n.revision_id
                 WHERE n.stable_id=? AND n.kind='SESSION'
-                """, id, key, choice, session)).isOne();
+                """, id, key, archivedRelease, choice, session)).isOne();
         var resumed = post(session, "draft", "{}");
         assertThat(resumed.statusCode()).isEqualTo(200);
         var draft = mapper.readTree(resumed.body());
         assertThat(draft.get("id").asString()).isEqualTo(id.toString());
-        assertThat(draft.get("paper").get("release").asInt()).isEqualTo(1);
-        assertThat(draft.get("paper").get("readingRelease").asInt()).isEqualTo(1);
+        assertThat(draft.get("paper").get("release").asInt()).isEqualTo(archivedRelease);
+        assertThat(draft.get("paper").get("readingRelease").asInt()).isEqualTo(archivedRelease);
         assertThat(draft.get("answers").get(0).get("choices").get(0).asString()).isEqualTo(choice);
         var submitted = post(session, "draft/submit", "{\"id\":\"" + id + "\",\"version\":0}");
         assertThat(submitted.statusCode()).isEqualTo(200);
@@ -224,8 +275,8 @@ class LearningIT {
         assertThat(result.get("summary").get("correct").asInt()).isOne();
         assertThat(result.get("snapshot").get("results").get(0).get("guide").get("anchor").asString())
                 .isEqualTo(feedbackAnchor);
-        var archivedReading = get("/sessions/" + session + "/lesson?release=1");
-        var currentReading = get("/sessions/" + session + "/lesson?release=2");
+        var archivedReading = get("/sessions/" + session + "/lesson?release=" + archivedRelease);
+        var currentReading = get("/sessions/" + session + "/lesson");
         assertThat(archivedReading.statusCode()).isEqualTo(200);
         assertThat(currentReading.statusCode()).isEqualTo(200);
         assertThat(archivedReading.body()).contains(feedbackAnchor);
@@ -235,7 +286,8 @@ class LearningIT {
         assertThat(archivedOpening.get("text").asString()).isEqualTo(firstMission);
         assertThat(currentOpening.get("kind").asString()).isEqualTo("mission");
         assertThat(currentOpening.get("text").asString()).isNotEqualTo(firstMission);
-        assertThat(get("/sessions/" + session + "/assessment").body()).contains("\"release\":2", "\"readingRelease\":2");
+        assertThat(get("/sessions/" + session + "/assessment").body())
+                .contains("\"release\":" + activeRelease, "\"readingRelease\":" + activeRelease);
         assertThat(progressSnapshot()).isEqualTo(before);
     }
 
@@ -786,26 +838,26 @@ class LearningIT {
                     + "question-1, c, debug-logging;debug-chain-log;debug-active-chain;debug-authentication;debug-authorities;debug-auth-failure;debug-access-denial;debug-matcher-order;debug-filter-order;debug-cors;debug-csrf;debug-safe-logs",
             "Session 8.8 — Common Configuration Mistakes, common-configuration-mistakes, 2, Session 8.7 — Debugging Spring Security, "
                     + "question-1, d, cfg-fallback;cfg-match-order;cfg-role-prefix;cfg-filter-position;cfg-context-missing;cfg-context-validation;cfg-password;cfg-key;cfg-csrf;cfg-cors;cfg-status;cfg-jwt",
-            "Session 9.1 — Distributed Trust Model, distributed-trust-model, 1, Session 8.8 — Common Configuration Mistakes, "
-                    + "question-1, c, trust-auth-service;trust-resource;trust-gateway;trust-idp;trust-client;trust-boundaries;trust-issuer;trust-consumer;trust-policy;trust-failures;trust-network",
-            "Session 9.2 — Token Issuance and Validation, token-issuance-and-validation, 1, Session 9.1 — Distributed Trust Model, "
-                    + "question-1, a, issue-service;issue-consumers;issue-hmac;issue-shared-risk;issue-asymmetric;issue-private;issue-public;issue-distribution;issue-rotation;issue-audience;issue-issuer",
-            "Session 9.3 — RSA and JWKS, rsa-and-jwks, 1, Session 9.2 — Token Issuance and Validation, "
-                    + "question-1, b, jw-rsa;jw-sign;jw-verify;jw-jwk;jw-set;jw-endpoint;jw-kid;jw-cache;jw-rotation;jw-unknown;jw-availability",
-            "Session 9.4 — Gateway Authentication, gateway-authentication, 1, Session 9.3 — RSA and JWKS, "
+            "Session 9.1 — Distributed Trust Model, distributed-trust-model, 3, Session 8.8 — Common Configuration Mistakes, "
+                    + "question-1, b, trust-auth-service;trust-resource;trust-gateway;trust-idp;trust-client;trust-boundaries;trust-issuer;trust-consumer;trust-policy;trust-failures;trust-network",
+            "Session 9.2 — Token Issuance and Validation, token-issuance-and-validation, 3, Session 9.1 — Distributed Trust Model, "
+                    + "question-1, c, issue-service;issue-consumers;issue-hmac;issue-shared-risk;issue-asymmetric;issue-private;issue-public;issue-distribution;issue-rotation;issue-audience;issue-issuer",
+            "Session 9.3 — RSA and JWKS, rsa-and-jwks, 3, Session 9.2 — Token Issuance and Validation, "
+                    + "question-1, d, jw-rsa;jw-sign;jw-verify;jw-jwk;jw-set;jw-endpoint;jw-kid;jw-cache;jw-rotation;jw-unknown;jw-availability",
+            "Session 9.4 — Gateway Authentication, gateway-authentication, 3, Session 9.3 — RSA and JWKS, "
                     + "question-1, a, edge-authn;edge-authz;edge-resource;edge-layers;edge-relay;edge-enrich;edge-spoof;edge-network;edge-remove;edge-header-trust;edge-outage",
-            "Session 9.5 — Passing User Identity Between Services, passing-user-identity-between-services, 1, Session 9.4 — Gateway Authentication, "
+            "Session 9.5 — Passing User Identity Between Services, passing-user-identity-between-services, 3, Session 9.4 — Gateway Authentication, "
                     + "question-1, b, prop-forward;prop-exchange;prop-internal;prop-signed;prop-correlation;prop-actor;prop-audience;prop-scope;prop-privacy",
-            "Session 9.6 — Service-to-Service Authentication, service-to-service-authentication, 1, Session 9.5 — Passing User Identity Between Services, "
-                    + "question-1, a, svc-machine;svc-client-credentials;svc-account;svc-api-key;svc-mtls;svc-signed;svc-workload;svc-rotation;svc-permissions;svc-user-context",
-            "Session 9.7 — OAuth 2.0 Foundations, oauth-2-0-foundations, 1, Session 9.6 — Service-to-Service Authentication, "
-                    + "question-1, a, oauth-owner;oauth-client;oauth-auth-server;oauth-resource-server;oauth-access;oauth-refresh;oauth-code;oauth-pkce;oauth-client-grant;oauth-scope;oauth-consent;oauth-token-endpoint;oauth-authorization-endpoint;oauth-framework;oauth-format",
-            "Session 9.8 — OpenID Connect, openid-connect, 1, Session 9.7 — OAuth 2.0 Foundations, "
+            "Session 9.6 — Service-to-Service Authentication, service-to-service-authentication, 3, Session 9.5 — Passing User Identity Between Services, "
+                    + "question-1, c, svc-machine;svc-client-credentials;svc-account;svc-api-key;svc-mtls;svc-signed;svc-workload;svc-rotation;svc-permissions;svc-user-context",
+            "Session 9.7 — OAuth 2.0 Foundations, oauth-2-0-foundations, 3, Session 9.6 — Service-to-Service Authentication, "
+                    + "question-1, d, oauth-owner;oauth-client;oauth-auth-server;oauth-resource-server;oauth-access;oauth-refresh;oauth-code;oauth-pkce;oauth-client-grant;oauth-scope;oauth-consent;oauth-token-endpoint;oauth-authorization-endpoint;oauth-framework;oauth-format",
+            "Session 9.8 — OpenID Connect, openid-connect, 3, Session 9.7 — OAuth 2.0 Foundations, "
                     + "question-1, a, oidc-layer;oidc-id;oidc-access;oidc-userinfo;oidc-authz;oidc-scopes;oidc-claims;oidc-nonce;oidc-discovery;oidc-format",
-            "Session 9.9 — Centralized Identity Providers, centralized-identity-providers, 1, Session 9.8 — OpenID Connect, "
+            "Session 9.9 — Centralized Identity Providers, centralized-identity-providers, 3, Session 9.8 — OpenID Connect, "
                     + "question-1, b, idp-keycloak;idp-managed;idp-build-buy;idp-lifecycle;idp-password;idp-mfa;idp-federation;idp-social;idp-admin;idp-patching;idp-build-boundary",
-            "Session 9.10 — Workplace Architecture Mapping, workplace-architecture-mapping, 1, Session 9.9 — Centralized Identity Providers, "
-                    + "question-1, a, map-external;map-issuer;map-validator;map-policy;map-headers;map-gateway;map-resources;map-keys;map-failure;map-safe",
+            "Session 9.10 — Workplace Architecture Mapping, workplace-architecture-mapping, 3, Session 9.9 — Centralized Identity Providers, "
+                    + "question-1, c, map-external;map-issuer;map-validator;map-policy;map-headers;map-gateway;map-resources;map-keys;map-failure;map-safe",
             "Session 10.1 — Architecture Review, architecture-review, 1, Session 9.10 — Workplace Architecture Mapping, "
                     + "question-1, a, review-trust;review-authentication;review-authorization;review-lifetime;review-refresh;review-secrets;review-logs;review-failure;review-tests;review-dependencies",
             "Session 10.2 — Documentation, documentation, 1, Session 10.1 — Architecture Review, "
@@ -843,7 +895,7 @@ class LearningIT {
                 "jwt-foundations", "authentication-mechanism-comparison", "common-authentication-threats",
                 "what-spring-security-does", "servlet-filter-architecture", "security-context-and-authentication-model",
                 "authentication-components", "initial-secured-rest-api", "security-configuration-principles", "request-level-authorization", "authorization-models",
-                "roles-and-authorities-in-spring-security", "method-level-security", "ownership-checks", "team-and-manager-policies", "authorization-architecture", "refresh-flow", "why-refresh-tokens-exist", "refresh-token-model", "token-rotation-and-reuse-detection", "logout-and-revocation", "device-session-management", "cors", "csrf", "token-transport-and-browser-storage", "https-and-security-headers", "secret-and-key-management", "brute-force-and-abuse-protection", "safe-error-handling-and-validation", "injection-and-browser-threat-context", "logging-auditing-and-privacy", "defense-in-depth", "debugging-spring-security", "security-test-strategy", "authentication-unit-tests", "spring-security-test", "mockmvc-endpoint-tests", "jwt-security-tests", "testcontainers-integration-tests", "common-configuration-mistakes", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
+                "roles-and-authorities-in-spring-security", "method-level-security", "ownership-checks", "team-and-manager-policies", "authorization-architecture", "refresh-flow", "why-refresh-tokens-exist", "refresh-token-model", "token-rotation-and-reuse-detection", "logout-and-revocation", "device-session-management", "cors", "csrf", "token-transport-and-browser-storage", "https-and-security-headers", "secret-and-key-management", "brute-force-and-abuse-protection", "safe-error-handling-and-validation", "injection-and-browser-threat-context", "logging-auditing-and-privacy", "defense-in-depth", "debugging-spring-security", "security-test-strategy", "authentication-unit-tests", "spring-security-test", "mockmvc-endpoint-tests", "jwt-security-tests", "testcontainers-integration-tests", "common-configuration-mistakes", "distributed-trust-model", "token-issuance-and-validation", "rsa-and-jwks", "gateway-authentication", "passing-user-identity-between-services", "service-to-service-authentication", "oauth-2-0-foundations", "openid-connect", "centralized-identity-providers", "workplace-architecture-mapping", "access-token-validation", "stateless-session-management", "spring-resource-server-approach", "custom-once-per-request-filter", "bearer-authentication-flow", "access-token-generation", "cryptographic-keys-and-algorithms", "token-design")
                 .contains(key) ? readingRelease : 1);
         assertThat(paper.body()).contains("\"readingRelease\":" + pinnedReading)
                 .doesNotContain("\"correct\"", "\"reason\"", "\"rubric\"", "\"feedback\"");

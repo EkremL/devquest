@@ -1,0 +1,16 @@
+.oauth-exchange{list-style:none;margin:10px 0;padding:0;display:grid;gap:3px;}
+.oauth-exchange li{display:grid;grid-template-columns:.7fr minmax(0,1fr) 17px minmax(0,1.1fr) minmax(0,1.6fr);gap:7px;align-items:center;padding:6px;background:#152946;border-inline-start:2px solid #526f96;min-width:0;font-size:.82rem;}
+.oauth-exchange li[data-frame=reached]{background:#163f4b;border-color:#99ead6;}
+.oauth-exchange li[data-frame=held]{background:#3b3042;border-color:#ffd1a0;}
+.oauth-exchange li[data-frame=skipped]{border-inline-start-style:dashed;}
+.oauth-exchange li > small{color:#bdadff;}
+.oauth-exchange li > svg{color:#a8cdff;}
+.oauth-exchange li > span{line-height:1.3;color:#d4e4fd;}
+.oauth-channel-select,.oauth-route-select{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-block:7px;}
+.oauth-channel-select button{border-top:3px solid #8da1ff;}
+.oauth-route-select button{border-top:3px solid #80cdd2;}
+.oauth-channel-select svg,.oauth-route-select svg{vertical-align:-3px;}
+@container(max-width:550px){
+ .oauth-exchange li{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:3px 6px;}
+ .oauth-exchange li > small,.oauth-exchange li > span{grid-column:1/-1;}
+}

@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "workplace-architecture-mapping",
+    "release": 3,
+    "readingRelease": 3,
+    "title": "Workplace Architecture Mapping",
+    "context": "An architecture team reconstructs the fictional Meridian Reports system from approved evidence records.",
+    "objectives": {
+      "evidence-desk": "Identify the provider and application issuer from records.",
+      "workplace-trace": "Locate authentication construction, authorization and data access.",
+      "credential-provenance": "Separate token claims, deployed verification policy and identity metadata.",
+      "failure-hypotheses": "Distinguish observed behavior from conditional availability.",
+      "safe-map": "Publish evidence-backed roles and explicitly mark unknowns."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "evidence-desk",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Which record best establishes who handles interactive authentication?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A protected API URL.",
+          "b": "An unverified token subject.",
+          "c": "Approved provider in client registration.",
+          "d": "The database connection name."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "evidence-desk",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Provider records show employee sign-in, while a distinct Auth service records a Reports grant. Who issued that application credential?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The Auth service.",
+          "b": "The external provider necessarily issued both.",
+          "c": "The gateway because it accepted the grant.",
+          "d": "Reports because it enforces permissions."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "workplace-trace",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A team has a Birch ingress receipt, an Ash gateway validation receipt with the same redacted request label, and a matching Birch Reports validation receipt. Where is verification established for the Birch request?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "At Gateway, using the matching redacted request label.",
+          "b": "At Reports, using the matching Birch verification receipt.",
+          "c": "At both actors, by merging the two deployments’ receipts.",
+          "d": "At Gateway, because it selected the route."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "workplace-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An authenticated reader passes ingress but requests a different owner's report. Which layer decides access?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The Auth issuer at sign-in alone.",
+          "b": "The gateway's route flag.",
+          "c": "The user interface's action state.",
+          "d": "Reports, using current ownership."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "credential-provenance",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The gateway retained a trace identifier and dropped unsupported identity metadata. Which value may authenticate the subject?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The retained trace identifier.",
+          "b": "The verified credential under the receiver’s policy.",
+          "c": "The oldest matching annotation.",
+          "d": "Any field carried on the internal network."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "workplace-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A trace ends at a gateway route denial. What conclusion can the review support?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The request stopped before resource policy.",
+          "b": "Reports must deny all requests on that route.",
+          "c": "The token issuer was unavailable.",
+          "d": "All resource routes are proven protected."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "workplace-trace",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A service has received verified subject evidence and current report membership. What responsibility should the map assign to Reports?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Issue a new identity assertion automatically.",
+          "b": "Render a permission check only in Console.",
+          "c": "Grant access whenever the data store is reachable.",
+          "d": "Apply record policy before reading or writing."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "credential-provenance",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A sanitized configuration confirms that the consumer has only the approved issuer’s public key. What conclusion does that support?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Every internal service can sign and issue equivalent grants.",
+          "b": "The service shares the issuer’s private secret among consumers.",
+          "c": "The service can verify without holding private signing material.",
+          "d": "The configuration confirms there is no resource authorization policy."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "failure-hypotheses",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "Gateway selects Reports, but the delivery link is unavailable and Reports records no request. Which conclusion is supported?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Delivery failed before Reports could evaluate access.",
+          "b": "Reports refused the credential before opening the record.",
+          "c": "Reports authenticated the caller and denied ownership.",
+          "d": "Gateway’s successful routing establishes downstream access."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "safe-map",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A later production-safe observation contradicts the validator edge of your fictional architecture model while leaving routing intact. How should the model change?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Discard the entire map and replace unknowns with guessed defaults.",
+          "b": "Keep the original model because the other edges are still supported.",
+          "c": "Publish original internal routes and credential details to settle the issue.",
+          "d": "Revise the verified relationship and retain unaffected edges and unknowns."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "workplace-trace",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The public route is restored after failover. An approved owner succeeds, but the team never tested a non-owner after that change. What is still unverified?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Who held the hypothetical role at the issuer.",
+          "b": "Whether the owner can resolve the route.",
+          "c": "Independent resource denial under the recovered path.",
+          "d": "Whether the failover can see the public host."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "safe-map",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A fictional release changes credential verification from Gateway to Reports. Explain how to revise a confidential-safe map without treating a routing receipt as a policy verdict.",
+        "sample": "Correlate release and request · change only the evidenced boundary · probe allowed, denied and unavailable outcomes",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-map-external",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The path says nothing about sign-in.",
+        "b": "Subject text does not establish the authenticator.",
+        "c": "The record ties client login to a configured provider.",
+        "d": "Storage configuration is unrelated."
+      },
+      "reason": "The record ties client login to a configured provider.",
+      "rubric": [],
+      "topics": [
+        "study-map-external"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-map-issuer",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The issuance event is direct evidence for this credential.",
+        "b": "The two events have different owners in the evidence.",
+        "c": "Acceptance is not issuance.",
+        "d": "Enforcement does not create the credential."
+      },
+      "reason": "The issuance event is direct evidence for this credential.",
+      "rubric": [],
+      "topics": [
+        "study-map-issuer"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-map-validator",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The matching label does not establish a result for Birch.",
+        "b": "The receipt matches both the deployed release and the request.",
+        "c": "Each deployed release has its own evidence and responsibilities.",
+        "d": "Routing evidence does not establish credential verification."
+      },
+      "reason": "The receipt matches both the deployed release and the request.",
+      "rubric": [],
+      "topics": [
+        "study-map-validator"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-map-policy",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Current ownership can change.",
+        "b": "A route admits the request, not the record.",
+        "c": "Presentation is not enforcement.",
+        "d": "The resource owns the record rule."
+      },
+      "reason": "The resource owns the record rule.",
+      "rubric": [],
+      "topics": [
+        "study-map-policy"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-map-headers",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "Its purpose is diagnostic correlation.",
+        "b": "Trace metadata has no authentication provenance.",
+        "c": "Recency is unrelated to provenance.",
+        "d": "Network position does not establish identity."
+      },
+      "reason": "Trace metadata has no authentication provenance.",
+      "rubric": [],
+      "topics": [
+        "study-map-headers"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-map-gateway",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "The downstream component was not reached for that request.",
+        "b": "No downstream policy result was observed.",
+        "c": "Route denial does not imply issuer outage.",
+        "d": "The observation covers one route and input."
+      },
+      "reason": "The downstream component was not reached for that request.",
+      "rubric": [],
+      "topics": [
+        "study-map-gateway"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-map-resources",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The issuer has that responsibility.",
+        "b": "The service must enforce the operation.",
+        "c": "Availability is separate from authorization.",
+        "d": "The resource owns the business authorization boundary."
+      },
+      "reason": "The resource owns the business authorization boundary.",
+      "rubric": [],
+      "topics": [
+        "study-map-resources"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-map-keys",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The public key is not signing material.",
+        "b": "Asymmetric verification avoids sharing the private signing key with the service.",
+        "c": "Public verification is distinct from private signing capability.",
+        "d": "Key custody evidence alone says nothing about domain policy."
+      },
+      "reason": "Public verification is distinct from private signing capability.",
+      "rubric": [],
+      "topics": [
+        "study-map-keys"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-map-failure",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "No request reached the resource, so no downstream decision is evidenced.",
+        "b": "The verifier did not receive the request in this trace.",
+        "c": "The authorization result is unevaluated.",
+        "d": "An ingress route and a resource decision are distinct."
+      },
+      "reason": "No request reached the resource, so no downstream decision is evidenced.",
+      "rubric": [],
+      "topics": [
+        "study-map-failure"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-map-safe",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Unchanged relationships and unknowns carry useful information.",
+        "b": "One reliable contradiction warrants revising the affected edge.",
+        "c": "Protect confidentiality while recording enough evidence to justify the decision.",
+        "d": "Evidence should change only the supported affected claim."
+      },
+      "reason": "Evidence should change only the supported affected claim.",
+      "rubric": [],
+      "topics": [
+        "study-map-safe"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-map-policy",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That does not verify record denial.",
+        "b": "The passing test already established that outcome.",
+        "c": "Availability and a positive request do not establish the negative policy boundary.",
+        "d": "Reachability does not prove record policy."
+      },
+      "reason": "Availability and a positive request do not establish the negative policy boundary.",
+      "rubric": [],
+      "topics": [
+        "study-map-policy"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-map-safe",
+      "correct": [],
+      "feedback": {},
+      "reason": "Correlate each verification receipt with its deployment and request. Retain the supported ingress route and Reports record policy, update the evidenced verification location, and keep unsupported custody facts unknown. Verify an eligible report read, a reached but denied record and a broken delivery link using sanitized fixtures.",
+      "rubric": [
+        "Separates archival and current receipt evidence.",
+        "Revises only the supported verification relationship.",
+        "Preserves resource-owned authorization and explicit unknowns.",
+        "Distinguishes a policy refusal from an unreached downstream actor."
+      ],
+      "topics": [
+        "study-map-safe"
+      ]
+    }
+  }
+}

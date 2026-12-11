@@ -1,0 +1,17 @@
+.delegation-compose { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:10px;margin-block:14px; }
+.delegation-counter,.delegation-dock,.delegation-proof-pair > div { display:grid;gap:6px;align-content:start;min-width:0;padding:8px;background:#1b2a49;border:1px solid #526082;border-radius:8px; }
+.delegation-counter svg,.delegation-dock svg,.delegation-proof-pair svg { color:#d3bfff;vertical-align:middle; }
+.delegation-card { position:relative;padding:10px;border:1px solid #786795;border-radius:8px;background:linear-gradient(140deg,#2b294d,#222f4b);min-width:0; }
+.delegation-card::before,.delegation-card::after { content:"";width:10px;position:absolute;top:50%;border-top:1px dashed #ad9dcf; }
+.delegation-card::before { left:-11px; }
+.delegation-card::after { right:-11px; }
+.delegation-card[data-result=allowed] { border-color:#8fdfd2; }
+.delegation-card[data-result=issuer],.delegation-card[data-result=recipient] { border-color:#e4bd98; }
+.delegation-card > div { display:flex;align-items:center;gap:6px;color:#eadfff; }
+.delegation-card dl { display:grid;grid-template-columns:auto 1fr;gap:3px 5px;font-size:.84rem;margin:7px 0 3px; }
+.delegation-card dt { color:#d3c5ec; }
+.delegation-card dd { margin:0;overflow-wrap:anywhere; }
+.delegation-proof-pair { display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin:12px 0; }
+.delegation-proof-pair .ds-tools { margin:0; }
+@container (max-width:620px) { .delegation-compose { grid-template-columns:1fr 1fr;align-items:stretch;gap:7px; } .delegation-card { grid-column:span 2;grid-row:2; } .delegation-card::before,.delegation-card::after { display:none; } }
+@container (max-width:400px) { .delegation-proof-pair { grid-template-columns:1fr; } }

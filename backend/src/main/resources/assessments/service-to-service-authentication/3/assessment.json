@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "service-to-service-authentication",
+    "release": 3,
+    "readingRelease": 3,
+    "title": "Service-to-Service Authentication",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "machine-boundaries": "Distinguish workload identity, account and user authority.",
+      "machine-mechanisms": "Identify acquisition, proof and lifecycle for service credentials.",
+      "peer-evidence": "Separate transport peer validation from resource permission.",
+      "machine-rotation": "Reason about workload issuance, renewal, stale credentials and overlap.",
+      "service-permissions": "Allow the worker’s intended operation and deny unrelated privileges."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "machine-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A scheduled Reports worker refreshes indexes overnight. No employee initiated the task. Which identity should drive the resource decision?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The administrator who last deployed the worker.",
+          "b": "The last user to view Reports.",
+          "c": "The authenticated worker’s machine identity.",
+          "d": "Any account that owns the Reports repository."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "machine-boundaries",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "Two worker deployments currently share one service account. The reports worker needs refresh rights and the other needs read rights. What change best supports isolation?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Distinct managed accounts, permissions and owners.",
+          "b": "Increase the shared account’s permissions.",
+          "c": "Rotate the shared credentials but keep the same grants.",
+          "d": "Use the same name in two separate trace streams."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "machine-mechanisms",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A confidential service authenticates with Client Credentials for a nightly job. Which identity does the resource expect under this contract?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The last user who signed in through the gateway.",
+          "b": "The service acting under its own permissions.",
+          "c": "The service account plus an implied human consent record.",
+          "d": "The resource owner chosen by the request payload."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "machine-mechanisms",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A resource accepts API keys tied to registered machine accounts. What should its verification path establish?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A readable key identifier is a sufficient credential.",
+          "b": "The credential is newer than the calling service.",
+          "c": "Every service with an active key can write the same records.",
+          "d": "Validate the registered service key, then authorize the operation."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "peer-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Scheduler and Observer both present trusted connection evidence. Observer attempts the scheduled index operation and the resource refuses it. Which separate outcome does this demonstrate?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Certificate validation failed before identifying either connection peer.",
+          "b": "Connection authentication succeeded and operation authorization refused Observer.",
+          "c": "The observer must present a user authorization for every service-owned operation.",
+          "d": "The gateway selected an invalid route because both identities were trusted."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "machine-mechanisms",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Reports receives a valid RSA signature for a token intended only for Archive. Its profile requires an explicit Reports audience. What is the correct result?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Reject it at audience validation.",
+          "b": "Accept it because the same key verifies both services’ tokens.",
+          "c": "Use the subject’s name to choose a different expected audience.",
+          "d": "Move it to service authorization without evaluating the audience."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "machine-rotation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A platform migrates from a copied workload secret to automatically renewed identity evidence. What operational responsibility remains?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "No observation is needed once renewal is configured.",
+          "b": "Every managed credential must now be a JWT.",
+          "c": "The downstream service no longer checks authority.",
+          "d": "Maintain attestation, trust, scope and renewal."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "machine-rotation",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A new workload certificate appears during rotation. Which pair of observations is needed before completing rollout?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The new credential was generated and its label appears in a log.",
+          "b": "The service accepted one old-credential call before distribution.",
+          "c": "The new peer validates and the retired peer is refused after cutover.",
+          "d": "The service trusts both generations forever to preserve availability."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "service-permissions",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A service has a valid identity, refresh privilege and an extra administrative privilege. The fixture allows only the exact refresh grant. Which regression isolates the rule?",
+        "sample": "scopes.equals(List.of(\"SCOPE_reports.refresh\"));",
+        "language": "java",
+        "choices": {
+          "a": "Vary only scope between refresh-only and refresh-plus-admin grants.",
+          "b": "Vary audience and privileges together.",
+          "c": "Compare two grants with the same extra privilege.",
+          "d": "Assert both succeed because the signature matches."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "machine-boundaries",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The approved Scheduler can index records. The same authenticated peer now requests a user-scoped account read without delegation. What minimum additional evidence does this policy require?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "A repeat of the connection authentication with the same service certificate.",
+          "b": "A newly issued service token for the same scheduled index capability.",
+          "c": "An observer credential that established a different peer on another route.",
+          "d": "A verified account-read delegation for the represented subject."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "peer-evidence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An OAuth deployment uses ordinary mutual TLS at the token endpoint. The team wants resource servers to require certificate-bound access tokens. Which additional boundary needs evidence?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The authorization endpoint displays a certificate fingerprint.",
+          "b": "The resource encrypts every response.",
+          "c": "Match the verified token binding to the trusted client certificate.",
+          "d": "The caller has any certificate from the issuer’s CA."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "service-permissions",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "A maintenance team rotates Scheduler credentials. Define connection and application evidence that proves a scheduled job and a user-scoped read still meet different authorization contracts.",
+        "sample": "New and old peer proof · scoped delegation · operation permission",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-svc-machine",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Deployment ownership is separate from request identity.",
+        "b": "There is no delegation in this execution.",
+        "c": "The worker exercises its assigned service authority in this operation.",
+        "d": "Repository ownership does not identify the request principal."
+      },
+      "reason": "The worker exercises its assigned service authority in this operation.",
+      "rubric": [],
+      "topics": [
+        "study-svc-machine"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-svc-account",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Separate identities allow narrower grants and clearer audit.",
+        "b": "This widens both services’ effective access.",
+        "c": "Rotation alone does not isolate authority.",
+        "d": "Logging separation does not change access grants."
+      },
+      "reason": "Separate identities allow narrower grants and clearer audit.",
+      "rubric": [],
+      "topics": [
+        "study-svc-account"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-svc-client-credentials",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "This grant does not refer to another user’s login.",
+        "b": "The grant represents the client’s own authorization here.",
+        "c": "A separate delegated operation needs distinct evidence.",
+        "d": "Request data cannot create an authorized subject."
+      },
+      "reason": "The grant represents the client’s own authorization here.",
+      "rubric": [],
+      "topics": [
+        "study-svc-client-credentials"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-svc-api-key",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "A label is not the bearer secret.",
+        "b": "That is not the authorization criterion.",
+        "c": "Key validity alone grants no such permission.",
+        "d": "Possession can authenticate a configured key but permissions are separately enforced."
+      },
+      "reason": "Possession can authenticate a configured key but permissions are separately enforced.",
+      "rubric": [],
+      "topics": [
+        "study-svc-api-key"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-svc-mtls",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The premise establishes successful connection authentication.",
+        "b": "The receipt can identify a trusted peer without granting its requested capability.",
+        "c": "A service-owned operation can be authorized for an assigned workload without representing a user.",
+        "d": "Routing selection does not follow from the receiving service’s operation policy."
+      },
+      "reason": "The receipt can identify a trusted peer without granting its requested capability.",
+      "rubric": [],
+      "topics": [
+        "study-svc-mtls"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-svc-signed",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "A verified signature does not satisfy recipient constraints.",
+        "b": "The audience explicitly distinguishes the destinations.",
+        "c": "The receiver configures the intended audience independently.",
+        "d": "The token profile must be checked first."
+      },
+      "reason": "A verified signature does not satisfy recipient constraints.",
+      "rubric": [],
+      "topics": [
+        "study-svc-signed"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-svc-workload",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Expiry and renewal failure can block authentication.",
+        "b": "Workload systems can use different formats.",
+        "c": "Workload authentication and resource policy remain independent.",
+        "d": "Managed issuance reduces static distribution but retains trust and lifecycle work."
+      },
+      "reason": "Managed issuance reduces static distribution but retains trust and lifecycle work.",
+      "rubric": [],
+      "topics": [
+        "study-svc-workload"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-svc-rotation",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Creation evidence does not prove peer validation.",
+        "b": "The old call says nothing about usability of the replacement.",
+        "c": "The independent controls establish successful transition and retirement.",
+        "d": "An unbounded overlap is inconsistent with retirement."
+      },
+      "reason": "The independent controls establish successful transition and retirement.",
+      "rubric": [],
+      "topics": [
+        "study-svc-rotation"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-svc-permissions",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Holding other factors constant tests the explicit least-privilege contract.",
+        "b": "Audience rejection could hide the scope behavior.",
+        "c": "Neither demonstrates the exact allowed grant.",
+        "d": "Signatures do not establish the configured operation permission."
+      },
+      "reason": "Holding other factors constant tests the explicit least-privilege contract.",
+      "rubric": [],
+      "topics": [
+        "study-svc-permissions"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-svc-user-context",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Rechecking the same peer supplies no user grant.",
+        "b": "An index capability does not cover account reads or represent a user.",
+        "c": "A different peer credential does not supply the required scoped delegation.",
+        "d": "The receiver requires independently verified user delegation for this user-scoped operation."
+      },
+      "reason": "The receiver requires independently verified user delegation for this user-scoped operation.",
+      "rubric": [],
+      "topics": [
+        "study-svc-user-context"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-svc-mtls",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "A displayed fingerprint does not enforce possession.",
+        "b": "Encryption alone does not bind the access token.",
+        "c": "Authenticating a client to the issuer does not by itself enforce the token binding at the resource.",
+        "d": "Certificate identity must match the token’s verified binding."
+      },
+      "reason": "Authenticating a client to the issuer does not by itself enforce the token binding at the resource.",
+      "rubric": [],
+      "topics": [
+        "study-svc-mtls"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-svc-permissions",
+      "correct": [],
+      "feedback": {},
+      "reason": "Test the replacement identity under the planned overlap and check retirement once remaining clients have switched. At the receiving resource verify Scheduler’s job capability, reject Observer’s unauthorized operation, and require verified account-read delegation before reading for a represented user. Report transport and application decisions separately.",
+      "rubric": [
+        "Distinguishes authenticated connection peers from application permissions.",
+        "Gives separate scheduled and delegated authorization requirements.",
+        "Verifies renewal and retirement with explicit evidence.",
+        "Includes an expected refusal with no disabled verification."
+      ],
+      "topics": [
+        "study-svc-permissions"
+      ]
+    }
+  }
+}

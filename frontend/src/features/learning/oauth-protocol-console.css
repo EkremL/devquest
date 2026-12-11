@@ -1,0 +1,33 @@
+.oauth-score { list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px; }
+.oauth-score li { display:grid;gap:4px;min-width:0;padding:7px;background:#172b46;border:1px solid #446585;border-top:3px solid #a3b6ed;border-radius:6px; }
+.oauth-score li[data-channel=violet] { border-top-color:#baa4ed; }
+.oauth-score li[data-channel=mint] { border-top-color:#8dcfca; }
+.oauth-score li[data-step=current] { background:#243c5c; }
+.oauth-score li[data-step=hold] { background:#43334b;border-color:#e9bc91; }
+.oauth-score li[data-step=pass] span { color:#9af4df; }
+.oauth-score li span { color:#c4d5e9;font-size:.8rem; }
+.oauth-console-controls h4 { margin:5px 0; }
+.oauth-console-grid,.oauth-redemption-grid { display:grid;grid-template-columns:1fr 1fr;gap:7px; }
+.oauth-console-grid > div,.oauth-redemption-grid > div { display:grid;align-content:start;gap:5px;min-width:0;background:#22334f;border-left:2px solid #8a9fd1;padding:8px; }
+.oauth-console-grid > div:nth-child(2),.oauth-redemption-grid > div:nth-child(2) { background:#2d3051;border-color:#a78fc4; }
+.oauth-console-controls h4 svg,.oauth-console-grid svg,.oauth-conductor .ds-advance svg,.oauth-redemption-grid svg { vertical-align:middle; }
+.oauth-reset { margin-top:8px; }
+.oauth-redemption-grid { margin:10px 0; }
+.oauth-redemption-grid dl { display:grid;grid-template-columns:auto 1fr;gap:4px 6px;margin:3px 0 0; }
+.oauth-redemption-grid dd { margin:0;color:#ded5f2; }
+.oauth-redemption-grid .ds-tools { margin:0; }
+@container (max-width:450px) {
+  .oauth-console-grid { grid-template-columns:1fr; }
+  .oauth-score { gap:3px;margin-block:8px; }
+  .oauth-score li { gap:2px;padding:5px 3px;line-height:1.15;overflow-wrap:anywhere; }
+  .oauth-score li small { min-height:2.3em;font-size:.68rem; }
+  .oauth-score li strong { font-size:.73rem; }
+  .oauth-score li span { font-size:.68rem; }
+}
+@container (max-width:330px) { .oauth-redemption-grid { grid-template-columns:1fr; } }
+@media (max-width:640px) {
+  .oauth-conductor { display:flex;flex-direction:column; }
+  .oauth-conductor > h3,.oauth-conductor > p:not(.ds-readout) { order:-2; }
+  .oauth-conductor > .oauth-console-controls { order:-1; }
+  .oauth-conductor > .oauth-reset { align-self:flex-start; }
+}

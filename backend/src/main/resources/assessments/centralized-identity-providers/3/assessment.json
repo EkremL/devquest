@@ -1,0 +1,397 @@
+{
+  "paper": {
+    "key": "centralized-identity-providers",
+    "release": 3,
+    "readingRelease": 3,
+    "title": "Centralized Identity Providers",
+    "context": "A fictional organization evaluates centralized identity for its Console, Support and Reports applications.",
+    "objectives": {
+      "platform-lifecycle": "Separate provider account status, existing sessions, credential lifetime and application grants.",
+      "platform-trust": "Distinguish realm data, directory federation and external-provider brokering.",
+      "platform-policy": "Configure appropriate password and MFA controls with enrollment and recovery.",
+      "platform-operations": "Evaluate custom, self-hosted and managed responsibilities under explicit requirements.",
+      "platform-decision": "Choose established infrastructure when it meets requirements and preserve separate resource policy."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "platform-trust",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A team registers Console as a Keycloak client and stores employee identities under a realm. Which component should decide access to a specific report?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The realm whenever it finds a valid account.",
+          "b": "Reports, using its current domain permission.",
+          "c": "The browser when it displays the report link.",
+          "d": "The directory by comparing names."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "platform-operations",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A hosted provider agrees to operate and patch the identity platform. What obligation should remain explicitly assigned to the customer?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Patch the provider’s infrastructure without an agreement.",
+          "b": "Assume warding off provider incidents is solely a login-screen task.",
+          "c": "Delegate current report ownership to the hosted login page.",
+          "d": "Secure tenant and client settings and enforce application policy."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "platform-lifecycle",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A provider disables an employee. Its logout notification has not reached Console. Reports verifies the employee’s existing grant locally and the grant has not expired. Which observation fits this deployment?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "New sign-in is refused while existing local access can remain.",
+          "b": "The directory change ends all local access immediately.",
+          "c": "Only Reports must refuse while the provider still allows sign-in.",
+          "d": "Console logout changes the expiry of the existing Reports grant."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "platform-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An organization adopting the NIST password profile wants fewer predictable passwords. Which control fits that guidance?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Require arbitrary character mixtures and monthly changes.",
+          "b": "Disable guessing protections because staff have passwords.",
+          "c": "Apply the length policy and check a blocklist.",
+          "d": "Evaluate only how often the password was reused by another tenant."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "platform-policy",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "Administrators use a phishing-resistant factor. A lost-factor workflow bypasses the same proof and accepts weak evidence. What should the team improve?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Test verified recovery with a named owner.",
+          "b": "Disable alerting to reduce recovery time.",
+          "c": "Skip application authorization after MFA.",
+          "d": "Treat any second password as an independent factor."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "platform-trust",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A new upstream identity shows the same email as an existing account. Which evidence supports a safe linking decision?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The email address matches a previous user profile.",
+          "b": "Both providers use the same OAuth grant types.",
+          "c": "The upstream service displays the same name.",
+          "d": "Verified issuer, subject and approved linking proof."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "platform-trust",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "An external sign-in profile arrives with the same email as an existing account but has no established link. What is the appropriate response?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Merge them because the email strings match.",
+          "b": "Use the newest display name to choose which account survives.",
+          "c": "Verify linking and bind the trusted issuer and subject.",
+          "d": "Assign the local account without checking authorization."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "platform-operations",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A central provider replaces three custom login forms. Which work should remain planned?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Only keep the old login UI available.",
+          "b": "Assign onboarding, recovery, audit and incident owners.",
+          "c": "Delete access-review tasks because accounts are centralized.",
+          "d": "Keep no privileged recovery procedure."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "platform-operations",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An organization must run its identity platform inside its own facility. It licenses an established platform and keeps a Reports domain policy. Who applies provider security updates and enforces report ownership?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The upstream vendor applies each runtime update and Reports enforces ownership.",
+          "b": "Local operators apply updates and the provider infers record ownership.",
+          "c": "The product team checks ownership through its browser and the provider updates itself.",
+          "d": "Local platform operators apply updates and Reports enforces ownership."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "platform-operations",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An organization requires identity inside its own hosting boundary and can fund a platform team. Its needs match an established platform. Which option addresses the stated constraints?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Select a managed external deployment without checking the hosting boundary.",
+          "b": "Build every protocol and lifecycle function from scratch because local hosting requires it.",
+          "c": "Adopt the platform locally and assign patch, recovery and integration owners.",
+          "d": "Assume that self-hosting transfers patching and resource policy away from the organization."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "platform-decision",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "A team proposes implementing password reset, MFA, federation, token issuance and patch response from scratch. An established identity platform already meets all needs. Where should the custom engineering go?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Integrate the provider and implement policy and account mapping.",
+          "b": "Rewrite all identity protocols to match the application language.",
+          "c": "Move ownership checks into generic login exclusively.",
+          "d": "Assume vendor adoption removes all operational work."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "platform-decision",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "An organization needs MFA and a central account lifecycle, but has a small operations team. Its hosting policy may change. Compare a managed and self-hosted design and describe how you would verify disabled-account behavior.",
+        "sample": "Provider patches · local integration recovery · application policy · notification delivery · grant expiry",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-idp-keycloak",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "A valid account alone grants no particular report.",
+        "b": "The provider establishes identity while the resource enforces record policy.",
+        "c": "Client presentation is not authorization enforcement.",
+        "d": "A directory does not own current record policy."
+      },
+      "reason": "The provider establishes identity while the resource enforces record policy.",
+      "rubric": [],
+      "topics": [
+        "study-idp-keycloak"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-idp-managed",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The service agreement allocates infrastructure responsibilities.",
+        "b": "Incidents require separate operational coordination.",
+        "c": "The login provider does not own resource records.",
+        "d": "Platform operation does not replace customer-side policy."
+      },
+      "reason": "Platform operation does not replace customer-side policy.",
+      "rubric": [],
+      "topics": [
+        "study-idp-managed"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-idp-lifecycle",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Provider status, notification delivery and local grant lifetime are separate.",
+        "b": "The modeled notification has not reached Console, and the offline verifier has no status lookup.",
+        "c": "The provider consults its own disabled-account state.",
+        "d": "A session event does not alter the signed grant’s expiration."
+      },
+      "reason": "Provider status, notification delivery and local grant lifetime are separate.",
+      "rubric": [],
+      "topics": [
+        "study-idp-lifecycle"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-idp-password",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The cited NIST profile avoids these blanket composition and rotation rules.",
+        "b": "Guessing protections are still necessary.",
+        "c": "Length and known weak-value screening are supported controls in that profile.",
+        "d": "That does not implement the declared password baseline."
+      },
+      "reason": "Length and known weak-value screening are supported controls in that profile.",
+      "rubric": [],
+      "topics": [
+        "study-idp-password"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-idp-mfa",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Recovery can undermine an otherwise strong sign-in policy.",
+        "b": "Alerting is valuable for sensitive changes.",
+        "c": "Authentication factors do not establish resource permission.",
+        "d": "Two knowledge secrets are not distinct factor categories."
+      },
+      "reason": "Recovery can undermine an otherwise strong sign-in policy.",
+      "rubric": [],
+      "topics": [
+        "study-idp-mfa"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-idp-social",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Email alone does not prove persistent identity across issuers.",
+        "b": "Protocol support does not identify the person.",
+        "c": "Display names are not stable subject evidence.",
+        "d": "Use the identity boundary and explicit linking policy."
+      },
+      "reason": "Use the identity boundary and explicit linking policy.",
+      "rubric": [],
+      "topics": [
+        "study-idp-federation"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-idp-social",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The two accounts can represent different identities.",
+        "b": "Display attributes do not prove continuity.",
+        "c": "A profile email string alone cannot establish account continuity.",
+        "d": "The linking operation requires verified evidence and permission."
+      },
+      "reason": "A profile email string alone cannot establish account continuity.",
+      "rubric": [],
+      "topics": [
+        "study-idp-social"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-idp-admin",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The operating contract needs ongoing administrative controls.",
+        "b": "Centralization changes the work rather than eliminating it.",
+        "c": "Central identity still needs permission and account reviews.",
+        "d": "Recovery and incident access should be defined and exercised."
+      },
+      "reason": "Centralization changes the work rather than eliminating it.",
+      "rubric": [],
+      "topics": [
+        "study-idp-admin"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-idp-patching",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The vendor can publish fixes, while local operators deploy and verify them.",
+        "b": "Provider identity cannot establish application-specific ownership by itself.",
+        "c": "Browser display does not perform enforceable access checks, and updates still require an owner.",
+        "d": "Self-hosting retains operational responsibility. Resource authorization uses the authoritative record policy."
+      },
+      "reason": "Self-hosting retains operational responsibility. Resource authorization uses the authoritative record policy.",
+      "rubric": [],
+      "topics": [
+        "study-idp-patching"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-idp-build-buy",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That deployment conflicts with the assumed hosting boundary.",
+        "b": "An established platform can be self-hosted.",
+        "c": "This approach satisfies hosting and operations if the platform meets documented needs.",
+        "d": "The organization retains infrastructure operations and the service retains its policy."
+      },
+      "reason": "This approach satisfies hosting and operations if the platform meets documented needs.",
+      "rubric": [],
+      "topics": [
+        "study-idp-build-buy"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-idp-build-boundary",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "This avoids taking on an unnecessary long-term issuer implementation.",
+        "b": "Language familiarity does not justify the extra security surface.",
+        "c": "Login cannot replace current resource permission.",
+        "d": "Integration, settings and incident duties still require owners."
+      },
+      "reason": "This avoids taking on an unnecessary long-term issuer implementation.",
+      "rubric": [],
+      "topics": [
+        "study-idp-build-boundary"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-idp-build-boundary",
+      "correct": [],
+      "feedback": {},
+      "reason": "Compare approved hosting, available staff and who can apply security updates for each design. Identify the local integration recovery owner and retain Reports authorization. Verify new sign-in refusal, a delayed logout notification, and the expiry of an independently verified grant in the declared deployment.",
+      "rubric": [
+        "Compares deployment options against hosting and staffing constraints.",
+        "Assigns provider patching and local recovery explicitly.",
+        "Keeps record authorization at the resource.",
+        "Distinguishes directory state, application session and token lifetime."
+      ],
+      "topics": [
+        "study-idp-build-boundary"
+      ]
+    }
+  }
+}

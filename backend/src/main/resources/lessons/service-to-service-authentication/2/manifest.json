@@ -1,0 +1,156 @@
+{
+  "key": "service-to-service-authentication",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 9 — Separate Authentication Service Architecture",
+    "sessionTitle": "Session 9.6 — Service-to-Service Authentication"
+  },
+  "objectives": {
+    "machine-boundaries": "Distinguish workload identity, account and user authority.",
+    "machine-mechanisms": "Identify acquisition, proof and lifecycle for service credentials.",
+    "peer-evidence": "Separate transport peer validation from resource permission.",
+    "machine-rotation": "Reason about workload issuance, renewal, stale credentials and overlap.",
+    "service-permissions": "Allow the worker’s intended operation and deny unrelated privileges."
+  },
+  "sections": [
+    {
+      "anchor": "machine-boundaries",
+      "title": "Trace machine identity and delegated context",
+      "objectives": [
+        "machine-boundaries"
+      ]
+    },
+    {
+      "anchor": "machine-mechanisms",
+      "title": "Compare credential mechanisms",
+      "objectives": [
+        "machine-mechanisms"
+      ]
+    },
+    {
+      "anchor": "peer-evidence",
+      "title": "Inspect mutual peer evidence",
+      "objectives": [
+        "peer-evidence"
+      ]
+    },
+    {
+      "anchor": "machine-rotation",
+      "title": "Plan issuance and credential retirement",
+      "objectives": [
+        "machine-rotation"
+      ]
+    },
+    {
+      "anchor": "service-permissions",
+      "title": "Review the service policy",
+      "objectives": [
+        "service-permissions"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 1034,
+      "sourceLabel": "Machine identities",
+      "passages": [
+        "study-svc-machine"
+      ],
+      "objectives": [
+        "machine-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 1035,
+      "sourceLabel": "Client credentials",
+      "passages": [
+        "study-svc-client-credentials"
+      ],
+      "objectives": [
+        "machine-mechanisms"
+      ]
+    },
+    {
+      "sourceLine": 1036,
+      "sourceLabel": "Service accounts",
+      "passages": [
+        "study-svc-account"
+      ],
+      "objectives": [
+        "machine-boundaries"
+      ]
+    },
+    {
+      "sourceLine": 1037,
+      "sourceLabel": "API keys",
+      "passages": [
+        "study-svc-api-key"
+      ],
+      "objectives": [
+        "machine-mechanisms"
+      ]
+    },
+    {
+      "sourceLine": 1038,
+      "sourceLabel": "Mutual TLS",
+      "passages": [
+        "study-svc-mtls"
+      ],
+      "objectives": [
+        "peer-evidence"
+      ]
+    },
+    {
+      "sourceLine": 1039,
+      "sourceLabel": "Signed service tokens",
+      "passages": [
+        "study-svc-signed"
+      ],
+      "objectives": [
+        "machine-mechanisms"
+      ]
+    },
+    {
+      "sourceLine": 1040,
+      "sourceLabel": "Workload identity overview",
+      "passages": [
+        "study-svc-workload"
+      ],
+      "objectives": [
+        "machine-rotation"
+      ]
+    },
+    {
+      "sourceLine": 1041,
+      "sourceLabel": "Secret rotation",
+      "passages": [
+        "study-svc-rotation"
+      ],
+      "objectives": [
+        "machine-rotation"
+      ]
+    },
+    {
+      "sourceLine": 1042,
+      "sourceLabel": "Service-level permissions",
+      "passages": [
+        "study-svc-permissions"
+      ],
+      "objectives": [
+        "service-permissions"
+      ]
+    },
+    {
+      "sourceLine": 1043,
+      "sourceLabel": "User context versus service context",
+      "passages": [
+        "study-svc-user-context"
+      ],
+      "objectives": [
+        "machine-boundaries"
+      ]
+    }
+  ]
+}

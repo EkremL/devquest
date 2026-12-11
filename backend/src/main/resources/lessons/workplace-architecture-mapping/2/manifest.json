@@ -1,0 +1,156 @@
+{
+  "key": "workplace-architecture-mapping",
+  "release": 2,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 9 — Separate Authentication Service Architecture",
+    "sessionTitle": "Session 9.10 — Workplace Architecture Mapping"
+  },
+  "objectives": {
+    "evidence-desk": "Identify the provider and application issuer from records.",
+    "workplace-trace": "Locate authentication construction, authorization and data access.",
+    "credential-provenance": "Separate token claims, deployed verification policy and identity metadata.",
+    "failure-hypotheses": "Distinguish observed behavior from conditional availability.",
+    "safe-map": "Publish evidence-backed roles and explicitly mark unknowns."
+  },
+  "sections": [
+    {
+      "anchor": "evidence-desk",
+      "title": "Classify architecture evidence",
+      "objectives": [
+        "evidence-desk"
+      ]
+    },
+    {
+      "anchor": "workplace-trace",
+      "title": "Trace a protected request",
+      "objectives": [
+        "workplace-trace"
+      ]
+    },
+    {
+      "anchor": "credential-provenance",
+      "title": "Review credential and metadata provenance",
+      "objectives": [
+        "credential-provenance"
+      ]
+    },
+    {
+      "anchor": "failure-hypotheses",
+      "title": "Compare failure domains",
+      "objectives": [
+        "failure-hypotheses"
+      ]
+    },
+    {
+      "anchor": "safe-map",
+      "title": "Assemble a confidentiality-safe architecture map",
+      "objectives": [
+        "safe-map"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 1092,
+      "sourceLabel": "Identify the external authentication layer",
+      "passages": [
+        "study-map-external"
+      ],
+      "objectives": [
+        "evidence-desk"
+      ]
+    },
+    {
+      "sourceLine": 1093,
+      "sourceLabel": "Identify the token or credential issuer",
+      "passages": [
+        "study-map-issuer"
+      ],
+      "objectives": [
+        "evidence-desk"
+      ]
+    },
+    {
+      "sourceLine": 1094,
+      "sourceLabel": "Identify where validation occurs",
+      "passages": [
+        "study-map-validator"
+      ],
+      "objectives": [
+        "workplace-trace"
+      ]
+    },
+    {
+      "sourceLine": 1095,
+      "sourceLabel": "Identify where authorization occurs",
+      "passages": [
+        "study-map-policy"
+      ],
+      "objectives": [
+        "workplace-trace"
+      ]
+    },
+    {
+      "sourceLine": 1096,
+      "sourceLabel": "Identify trusted headers",
+      "passages": [
+        "study-map-headers"
+      ],
+      "objectives": [
+        "credential-provenance"
+      ]
+    },
+    {
+      "sourceLine": 1097,
+      "sourceLabel": "Identify gateway responsibilities",
+      "passages": [
+        "study-map-gateway"
+      ],
+      "objectives": [
+        "workplace-trace"
+      ]
+    },
+    {
+      "sourceLine": 1098,
+      "sourceLabel": "Identify resource-service responsibilities",
+      "passages": [
+        "study-map-resources"
+      ],
+      "objectives": [
+        "workplace-trace"
+      ]
+    },
+    {
+      "sourceLine": 1099,
+      "sourceLabel": "Identify shared-secret or asymmetric validation",
+      "passages": [
+        "study-map-keys"
+      ],
+      "objectives": [
+        "credential-provenance"
+      ]
+    },
+    {
+      "sourceLine": 1100,
+      "sourceLabel": "Identify failure behavior",
+      "passages": [
+        "study-map-failure"
+      ],
+      "objectives": [
+        "failure-hypotheses"
+      ]
+    },
+    {
+      "sourceLine": 1101,
+      "sourceLabel": "Draw the workplace request flow without exposing confidential details",
+      "passages": [
+        "study-map-safe"
+      ],
+      "objectives": [
+        "safe-map"
+      ]
+    }
+  ]
+}

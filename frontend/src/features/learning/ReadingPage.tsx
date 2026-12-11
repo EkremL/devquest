@@ -33,6 +33,29 @@ const accessCommandIntroductions: Partial<Record<MissionId, string>> = {
   'explore-access-atlas': 'Move the access boundary and verify exactly which work survives.',
   'route-request-switchyard': 'Place the winning HTTP rule and verify which requests it changes.',
 }
+const distributedLaboratoryIntroductions: Partial<Record<MissionId, string>> = {
+  "correlate-architecture-evidence": "Correlate sanitized evidence, revise the affected trust boundary and prove the resulting behavior.",
+  "schedule-directory-change-delivery": "Observe an account change across independent actors, then assign the duties that keep a provider operational.",
+  "route-and-compare-oidc-evidence": "Compare what each recipient can establish, then repair a sign-in without widening resource access.",
+  "route-oauth-protocol-messages": "Build the authorization exchange by sending the right evidence to each channel.",
+  "bind-workload-authorization": "Assemble the service and user evidence required by each operation before connecting.",
+  "assemble-delegated-dispatch": "Assemble scoped evidence, select its destination and compare the peer against the signed actor.",
+  "route-independent-gateway-lanes": "Move one verified caller through a redundant ingress path and the independent record policy.",
+  "operate-independent-jwk-caches": "Move a shared publication clock while each verifier keeps its own cached state.",
+  "qualify-independent-issuer-chambers": "Give two consumers independent trust and preserve a narrower authorization boundary.",
+  "pin-live-distributed-handoffs": "Dispatch an operation and test what survives when one actor changes.",
+  "pin-sanitized-architecture-receipts": "Build a conceptual trust map from evidence that can change.",
+  "propagate-identity-directory-change": "Follow the effect of identity changes across a provider and independent consumers.",
+  "deliver-oidc-evidence-to-inboxes": "Route identity, resource access and profile evidence to the correct recipient.",
+  "choreograph-oauth-channel-handoffs": "Follow a permission request through browser, token endpoint and resource channels.",
+  "advance-workload-trust-circuit": "Follow peer authentication, workload identity and the final operation decision.",
+  "dispatch-scoped-delegation-envelope": "Inspect the actor, subject and audience before a grant leaves one service.",
+  "trace-ingress-and-record-decisions": "Trace one request through ingress admission and independent record policy.",
+  "compare-publisher-and-verifier-clocks": "Compare two verifiers as one trusted key set changes.",
+  "deliver-audience-bound-grant": "Send one grant across two independently enforcing consumers.",
+  "dispatch-distributed-trust-hops": "Replay one sign-in and two resource routes across independent trust boundaries.",
+}
+
 const engineeringDebuggerIntroductions: Partial<Record<MissionId, string>> = {
   "stage-protected-configuration-revision": "Compare a narrow candidate with its baseline and preserve explicit refusal evidence.",
   "prove-isolated-integration-readiness": "Follow startup from an available runtime to verified isolated database behavior.",
@@ -287,7 +310,8 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
   const sessionLifecycleIntro = firstMission ? sessionLifecycleIntroductions[firstMission] : undefined
   const securityOperationsIntro = firstMission ? securityOperationsIntroductions[firstMission] : undefined
   const engineeringDebuggerIntro = firstMission ? engineeringDebuggerIntroductions[firstMission] : undefined
-  const compactTools = accountRecovery || Boolean(tokenLaboratoryIntro || accessCommandIntro || sessionLifecycleIntro || securityOperationsIntro || engineeringDebuggerIntro) || missions[0] === 'stage-repository-artifacts' || missions[0] === 'assemble-boot-layer-bench'
+  const distributedLaboratoryIntro = firstMission ? distributedLaboratoryIntroductions[firstMission] : undefined
+  const compactTools = accountRecovery || Boolean(tokenLaboratoryIntro || accessCommandIntro || sessionLifecycleIntro || securityOperationsIntro || engineeringDebuggerIntro || distributedLaboratoryIntro) || missions[0] === 'stage-repository-artifacts' || missions[0] === 'assemble-boot-layer-bench'
     || missions[0] === 'send-identity-evidence' || missions[0] === 'shape-export-perimeter'
     || missions[0] === 'capture-report-exchanges' || missions[0] === 'observe-session-cookie-and-record'
     || missions[0] === 'route-access-and-renewal'
@@ -306,6 +330,7 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
     data-token-lab={Boolean(tokenLaboratoryIntro) || undefined}
     data-access-command={Boolean(accessCommandIntro) || undefined}
     data-engineering-debugger={Boolean(engineeringDebuggerIntro) || undefined}
+    data-distributed-studio={Boolean(distributedLaboratoryIntro) || undefined}
     data-security-operations={Boolean(securityOperationsIntro) || undefined}
     data-session-lifecycle={Boolean(sessionLifecycleIntro) || undefined}
     data-compact-tools={compactTools || undefined}>
@@ -317,7 +342,7 @@ function ReadingContent({ workshops, lesson, checklist, visibleAnchor, missingAn
     <header className="rd-hero">
       <div><div className="rd-kicker"><BookOpen size={16} aria-hidden="true"/> {missionMode ? 'Interactive reading · ' + sessionNumber : 'Reading workspace'}</div>
         <h1 id="reading-title" tabIndex={-1}>{title ?? session.title}</h1>
-        <p>{engineeringDebuggerIntro ?? securityOperationsIntro ?? sessionLifecycleIntro ?? accessCommandIntro ?? tokenLaboratoryIntro ?? accountRecoveryIntro ?? (
+        <p>{distributedLaboratoryIntro ?? engineeringDebuggerIntro ?? securityOperationsIntro ?? sessionLifecycleIntro ?? accessCommandIntro ?? tokenLaboratoryIntro ?? accountRecoveryIntro ?? (
           studio ? 'DataGrip connects. The service stops before its first query. Follow the evidence from each client.' : missionMode ? `${missionIntro} across ${missions.length} hands-on missions.` :
           <>{session.moduleTitle.split(' — ').at(-1)} <span> / </span> {sessionNumber}</>)}</p>
       </div>

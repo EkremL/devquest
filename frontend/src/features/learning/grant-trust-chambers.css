@@ -1,0 +1,11 @@
+.issuer-artifacts{display:flex;flex-wrap:wrap;gap:6px;margin-block:9px;}
+.issuer-artifacts svg,.signing-custody .ds-advance svg{vertical-align:-3px;margin-inline-end:4px;}
+.issuer-passport{display:grid;grid-template-columns:1fr 1.1fr auto;gap:4px 8px;padding:9px;background:#292849;border-block:1px dashed #a492d4;}
+.issuer-passport small:last-child{grid-column:1/-1;}
+.issuer-chamber-grid,.issuer-custody-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:10px;}
+.issuer-chamber-grid section,.issuer-custody-slots>div{display:grid;align-content:start;gap:6px;border-inline-start:3px solid #708caf;background:#172f49;padding:8px;}
+.issuer-chamber-grid section[data-verdict=allowed]{border-color:#a7f3d0;background:#19424b;}
+.issuer-chamber-grid section[data-verdict=issuer],.issuer-chamber-grid section[data-verdict=scope],.issuer-chamber-grid section[data-verdict=audience]{border-color:#ffc99b;background:#3c3044;}
+.issuer-chamber-grid section>div{display:flex;align-items:center;gap:6px;}
+.issuer-chamber-grid section>span,.issuer-custody-slots span{font-size:.85rem;}
+@container(max-width:420px){.issuer-passport{grid-template-columns:minmax(0,1fr) auto;}.issuer-passport small:first-child{grid-column:1/-1;}.issuer-chamber-grid{gap:6px;}.issuer-chamber-grid section{padding:6px;}}

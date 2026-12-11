@@ -1,0 +1,400 @@
+{
+  "paper": {
+    "key": "oauth-2-0-foundations",
+    "release": 3,
+    "readingRelease": 3,
+    "title": "OAuth 2.0 Foundations",
+    "context": "Review the tests for a fictional report application. Each scenario supplies its own assumptions.",
+    "objectives": {
+      "oauth-authorization-sequence": "Identify participants, redirect, callback and direct token endpoint.",
+      "oauth-pkce-evidence": "Separate PKCE, code lifetime and client authentication.",
+      "oauth-machine-token-paths": "Separate access, refresh and token format from client authentication.",
+      "oauth-scope-consent": "Compare requested, issued and resource-permitted actions.",
+      "oauth-protocol-contract": "Choose grant flows while preserving resource policy independent of token representation."
+    },
+    "questions": [
+      {
+        "id": "question-1",
+        "objective": "oauth-authorization-sequence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A reporting app requests permission to read a person’s protected report. In this scenario, who is the resource owner?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The reporting application submitting the request.",
+          "b": "The authorization endpoint handling the approval screen.",
+          "c": "The database process storing the report.",
+          "d": "The person who can grant access to that report."
+        }
+      },
+      {
+        "id": "question-2",
+        "objective": "oauth-pkce-evidence",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "A confidential web client receives a code after the browser callback. Which endpoint should receive the direct HTTPS redemption request?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The Reports resource endpoint.",
+          "b": "The authorization server token endpoint.",
+          "c": "The authorization endpoint.",
+          "d": "The browser callback at the client."
+        }
+      },
+      {
+        "id": "question-3",
+        "objective": "oauth-machine-token-paths",
+        "type": "single",
+        "difficulty": "Foundation",
+        "prompt": "The token endpoint returns an access token and an optional refresh token. Which evidence should the client present to Reports?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The original authorization code.",
+          "b": "The refresh token.",
+          "c": "The access token intended for Reports.",
+          "d": "The confidential client’s authentication secret."
+        }
+      },
+      {
+        "id": "question-4",
+        "objective": "oauth-authorization-sequence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The browser returns an authorization code and state for a confidential client. The state matches. Which checks still apply before the example receives an access token?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Redeem with registered redirect, verifier and required authentication.",
+          "b": "Send the code to Reports because the state matched.",
+          "c": "Use the state value as the PKCE verifier.",
+          "d": "Accept the code as durable user identity without redemption."
+        }
+      },
+      {
+        "id": "question-5",
+        "objective": "oauth-pkce-evidence",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "The console linked the callback to the correct browser transaction and the token endpoint already consumed the code. The original verifier still matches. Which outcome should a second redemption show?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The console may replace the scoped access token with the matching verifier.",
+          "b": "The browser should return a new state so the original code becomes usable again.",
+          "c": "The token endpoint refuses the consumed code before issuing a second grant.",
+          "d": "The resource accepts a matching verifier as proof of delegated access."
+        }
+      },
+      {
+        "id": "question-6",
+        "objective": "oauth-machine-token-paths",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A scheduled worker performs a service-owned refresh with no represented person. Which start-to-finish sequence fits this requirement?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Use Authorization Code and pick any employee account.",
+          "b": "Authenticate the client, then present its scoped grant at the API.",
+          "c": "Send the client’s provisioning secret to the Reports API.",
+          "d": "Require a refresh token to complete every machine grant."
+        }
+      },
+      {
+        "id": "question-7",
+        "objective": "oauth-scope-consent",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A client requested read and write. The issuer returned read only. The user owns the current record and asks the client to modify it. What should happen?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "Deny the modification because the issued grant does not cover write.",
+          "b": "Allow it because the original requested scope included write.",
+          "c": "Allow it because record ownership always overrides credential scope.",
+          "d": "Retry with the access token sent to the authorization endpoint."
+        }
+      },
+      {
+        "id": "question-8",
+        "objective": "oauth-machine-token-paths",
+        "type": "single",
+        "difficulty": "Intermediate",
+        "prompt": "A worker and a web client both run out of valid access evidence. The web client was issued a refresh token and the worker was not. Which distinction applies?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The worker should reuse the web client’s refresh token.",
+          "b": "Both should send their expired tokens to Reports for renewal.",
+          "c": "Both must always repeat a browser consent interaction.",
+          "d": "Refresh web access under policy and request a new worker grant."
+        }
+      },
+      {
+        "id": "question-9",
+        "objective": "oauth-authorization-sequence",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The browser returns a code with state from another console transaction. Which observed boundary shows the client prevented that exchange from proceeding?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The token endpoint issues a grant and Reports later rejects its scope.",
+          "b": "The console rejects the callback and no token request is sent.",
+          "c": "Reports rejects an authorization code after receiving it as an access token.",
+          "d": "The browser restarts the report request while the authorization code is reused."
+        }
+      },
+      {
+        "id": "question-10",
+        "objective": "oauth-machine-token-paths",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "The resource accepts a deployed opaque access token under an introspection contract. What does that establish about its format?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "The token can satisfy an OAuth contract without JWT representation.",
+          "b": "Opaque representations must be interpreted as ID tokens.",
+          "c": "The resource can decode a mandatory JSON claims section locally.",
+          "d": "An OAuth authorization server has to issue two token formats per grant."
+        }
+      },
+      {
+        "id": "question-11",
+        "objective": "oauth-protocol-contract",
+        "type": "single",
+        "difficulty": "Advanced",
+        "prompt": "An architecture review says a JWT is sufficient to implement OAuth and any OAuth token proves the user’s login to the client. Which correction applies?",
+        "sample": "",
+        "language": "text",
+        "choices": {
+          "a": "JWT parsing itself completes the OAuth grant workflow.",
+          "b": "Every OAuth token contains a universally interpretable client login identity.",
+          "c": "Delegation with a separate token format and login evidence.",
+          "d": "Opaque tokens cannot participate in authorization delegation."
+        }
+      },
+      {
+        "id": "design-review",
+        "objective": "oauth-scope-consent",
+        "type": "written",
+        "difficulty": "Advanced",
+        "prompt": "Construct an authorization sequence for a console that reads a report on someone’s behalf. Explain which actors see each artifact and how you would diagnose a refusal without confusing transaction and resource evidence.",
+        "sample": "Browser authorization · state · token endpoint · S256 · protected resource",
+        "language": "text",
+        "choices": {}
+      }
+    ]
+  },
+  "keys": {
+    "question-1": {
+      "anchor": "study-oauth-owner",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "The application is the OAuth client.",
+        "b": "That endpoint belongs to the authorization server.",
+        "c": "Storage alone does not define who may grant access.",
+        "d": "The client requests a grant on behalf of the resource owner."
+      },
+      "reason": "The client requests a grant on behalf of the resource owner.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-owner",
+        "study-oauth-client"
+      ]
+    },
+    "question-2": {
+      "anchor": "study-oauth-token-endpoint",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The resource accepts access tokens rather than authorization codes.",
+        "b": "It exchanges the code after the applicable client, redirect and PKCE checks.",
+        "c": "It handles the browser-mediated authorization step.",
+        "d": "That callback receives the code but does not redeem it at the issuer."
+      },
+      "reason": "It exchanges the code after the applicable client, redirect and PKCE checks.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-token-endpoint",
+        "study-oauth-auth-server"
+      ]
+    },
+    "question-3": {
+      "anchor": "study-oauth-access",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "That code is for redemption and has no resource-access purpose.",
+        "b": "The client uses it for renewal at the authorization server.",
+        "c": "The access token is the issued resource-access credential.",
+        "d": "The client uses that proof only under its authentication contract."
+      },
+      "reason": "The access token is the issued resource-access credential.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-access",
+        "study-oauth-resource-server"
+      ]
+    },
+    "question-4": {
+      "anchor": "study-oauth-code",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "State correlation does not replace grant evidence and client authentication.",
+        "b": "The API is not the code-redemption endpoint.",
+        "c": "The state and verifier are distinct values and purposes.",
+        "d": "The code is temporary authorization grant evidence."
+      },
+      "reason": "State correlation does not replace grant evidence and client authentication.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-code"
+      ]
+    },
+    "question-5": {
+      "anchor": "study-oauth-pkce",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "The verifier belongs in the token exchange and is not resource access evidence.",
+        "b": "Callback state does not reissue or reset an authorization code.",
+        "c": "Matching the PKCE verifier cannot make a consumed authorization code reusable.",
+        "d": "The resource needs an access grant rather than the client’s PKCE verifier."
+      },
+      "reason": "Matching the PKCE verifier cannot make a consumed authorization code reusable.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-pkce"
+      ]
+    },
+    "question-6": {
+      "anchor": "study-oauth-client-grant",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "The operation needs no user grant.",
+        "b": "Client Credentials grants client authority without a browser approval flow.",
+        "c": "Client authentication belongs at the token endpoint under this contract.",
+        "d": "Client Credentials normally does not issue refresh tokens."
+      },
+      "reason": "Client Credentials grants client authority without a browser approval flow.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-client-grant"
+      ]
+    },
+    "question-7": {
+      "anchor": "study-oauth-scope",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "Ownership cannot supply missing delegated operation scope.",
+        "b": "Requested and issued scopes are different.",
+        "c": "Both credential scope and local record policy must pass.",
+        "d": "That cannot authorize the resource operation."
+      },
+      "reason": "Ownership cannot supply missing delegated operation scope.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-scope"
+      ]
+    },
+    "question-8": {
+      "anchor": "study-oauth-refresh",
+      "correct": [
+        "d"
+      ],
+      "feedback": {
+        "a": "Credentials are not transferable between those clients or purposes.",
+        "b": "Renewal belongs at the authorization server.",
+        "c": "Neither stated renewal path requires that interaction by definition.",
+        "d": "Each client uses the grant type and evidence issued for its contract."
+      },
+      "reason": "Each client uses the grant type and evidence issued for its contract.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-refresh"
+      ]
+    },
+    "question-9": {
+      "anchor": "study-oauth-code",
+      "correct": [
+        "b"
+      ],
+      "feedback": {
+        "a": "That trace shows token issuance occurred despite the disputed callback.",
+        "b": "The initiating transaction check is performed by the client before redemption.",
+        "c": "The resource should receive an access token on the successful path.",
+        "d": "Reusing a code does not repair correlation and may also violate its single-use contract."
+      },
+      "reason": "The initiating transaction check is performed by the client before redemption.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-authorization-endpoint"
+      ]
+    },
+    "question-10": {
+      "anchor": "study-oauth-format",
+      "correct": [
+        "a"
+      ],
+      "feedback": {
+        "a": "OAuth defines authorization roles and flows without requiring JWT access tokens.",
+        "b": "An opaque grant is not an OIDC identity assertion.",
+        "c": "The described deployment validates through an authorized endpoint.",
+        "d": "OAuth has no such paired format requirement."
+      },
+      "reason": "OAuth defines authorization roles and flows without requiring JWT access tokens.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-format"
+      ]
+    },
+    "question-11": {
+      "anchor": "study-oauth-framework",
+      "correct": [
+        "c"
+      ],
+      "feedback": {
+        "a": "Parsing does not establish delegation or enforce protocol endpoints.",
+        "b": "That is not an OAuth access-token contract.",
+        "c": "These are separate protocol responsibilities and evidence types.",
+        "d": "OAuth permits opaque access evidence."
+      },
+      "reason": "These are separate protocol responsibilities and evidence types.",
+      "rubric": [],
+      "topics": [
+        "study-oauth-framework"
+      ]
+    },
+    "design-review": {
+      "anchor": "study-oauth-framework",
+      "correct": [],
+      "feedback": {},
+      "reason": "Identify the resource owner’s delegated consent, the browser callback carrying state and code, and the direct token request with the original verifier. Verify lifetime and single use at redemption. Present the resulting scoped access token to the resource, which independently decides the operation. Contrast one stopped callback with one refused resource request.",
+      "rubric": [
+        "Assigns request, callback, exchange and resource evidence to the correct actors.",
+        "Explains state and PKCE as separate controls.",
+        "Keeps codes, access tokens and refresh tokens distinct.",
+        "Uses independent allowed and refused evidence without assuming authorization implies login."
+      ],
+      "topics": [
+        "study-oauth-consent"
+      ]
+    }
+  }
+}

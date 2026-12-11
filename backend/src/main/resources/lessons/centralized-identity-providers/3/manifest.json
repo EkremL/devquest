@@ -1,0 +1,166 @@
+{
+  "key": "centralized-identity-providers",
+  "release": 3,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 9 — Separate Authentication Service Architecture",
+    "sessionTitle": "Session 9.9 — Centralized Identity Providers"
+  },
+  "objectives": {
+    "platform-lifecycle": "Separate provider account status, existing sessions, credential lifetime and application grants.",
+    "platform-trust": "Distinguish realm data, directory federation and external-provider brokering.",
+    "platform-policy": "Configure appropriate password and MFA controls with enrollment and recovery.",
+    "platform-operations": "Evaluate custom, self-hosted and managed responsibilities under explicit requirements.",
+    "platform-decision": "Choose established infrastructure when it meets requirements and preserve separate resource policy."
+  },
+  "sections": [
+    {
+      "anchor": "platform-lifecycle",
+      "title": "Trace account lifecycle",
+      "objectives": [
+        "platform-lifecycle"
+      ]
+    },
+    {
+      "anchor": "platform-trust",
+      "title": "Inspect account sources and federation",
+      "objectives": [
+        "platform-trust"
+      ]
+    },
+    {
+      "anchor": "platform-policy",
+      "title": "Evaluate authentication policy",
+      "objectives": [
+        "platform-policy"
+      ]
+    },
+    {
+      "anchor": "platform-operations",
+      "title": "Compare operating models",
+      "objectives": [
+        "platform-operations"
+      ]
+    },
+    {
+      "anchor": "platform-decision",
+      "title": "Review the integrated decision",
+      "objectives": [
+        "platform-decision"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 1078,
+      "sourceLabel": "Keycloak overview",
+      "passages": [
+        "study-idp-keycloak"
+      ],
+      "objectives": [
+        "platform-trust"
+      ]
+    },
+    {
+      "sourceLine": 1079,
+      "sourceLabel": "Managed identity providers",
+      "passages": [
+        "study-idp-managed"
+      ],
+      "objectives": [
+        "platform-operations"
+      ]
+    },
+    {
+      "sourceLine": 1080,
+      "sourceLabel": "Build-versus-buy decision",
+      "passages": [
+        "study-idp-build-buy"
+      ],
+      "objectives": [
+        "platform-operations"
+      ]
+    },
+    {
+      "sourceLine": 1081,
+      "sourceLabel": "User lifecycle",
+      "passages": [
+        "study-idp-lifecycle"
+      ],
+      "objectives": [
+        "platform-lifecycle"
+      ]
+    },
+    {
+      "sourceLine": 1082,
+      "sourceLabel": "Password policies",
+      "passages": [
+        "study-idp-password"
+      ],
+      "objectives": [
+        "platform-policy"
+      ]
+    },
+    {
+      "sourceLine": 1083,
+      "sourceLabel": "MFA",
+      "passages": [
+        "study-idp-mfa"
+      ],
+      "objectives": [
+        "platform-policy"
+      ]
+    },
+    {
+      "sourceLine": 1084,
+      "sourceLabel": "Federation",
+      "passages": [
+        "study-idp-federation"
+      ],
+      "objectives": [
+        "platform-trust"
+      ]
+    },
+    {
+      "sourceLine": 1085,
+      "sourceLabel": "Social login",
+      "passages": [
+        "study-idp-social"
+      ],
+      "objectives": [
+        "platform-trust"
+      ]
+    },
+    {
+      "sourceLine": 1086,
+      "sourceLabel": "Administrative burden",
+      "passages": [
+        "study-idp-admin"
+      ],
+      "objectives": [
+        "platform-operations"
+      ]
+    },
+    {
+      "sourceLine": 1087,
+      "sourceLabel": "Security patching",
+      "passages": [
+        "study-idp-patching"
+      ],
+      "objectives": [
+        "platform-operations"
+      ]
+    },
+    {
+      "sourceLine": 1088,
+      "sourceLabel": "When not to write authentication from scratch",
+      "passages": [
+        "study-idp-build-boundary"
+      ],
+      "objectives": [
+        "platform-decision"
+      ]
+    }
+  ]
+}

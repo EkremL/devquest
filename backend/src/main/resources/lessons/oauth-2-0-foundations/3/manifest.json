@@ -1,0 +1,206 @@
+{
+  "key": "oauth-2-0-foundations",
+  "release": 3,
+  "binding": {
+    "sourceKey": "spring-security-roadmap",
+    "sourceSha256": "a67bc6ba3d6d1cc5d0d9d54b5cb891cc21cd6b9a4002eeadcad76db28c1c1399",
+    "moduleTitle": "Module 9 — Separate Authentication Service Architecture",
+    "sessionTitle": "Session 9.7 — OAuth 2.0 Foundations"
+  },
+  "objectives": {
+    "oauth-authorization-sequence": "Identify participants, redirect, callback and direct token endpoint.",
+    "oauth-pkce-evidence": "Separate PKCE, code lifetime and client authentication.",
+    "oauth-machine-token-paths": "Separate access, refresh and token format from client authentication.",
+    "oauth-scope-consent": "Compare requested, issued and resource-permitted actions.",
+    "oauth-protocol-contract": "Choose grant flows while preserving resource policy independent of token representation."
+  },
+  "sections": [
+    {
+      "anchor": "oauth-authorization-sequence",
+      "title": "Trace the Authorization Code sequence",
+      "objectives": [
+        "oauth-authorization-sequence"
+      ]
+    },
+    {
+      "anchor": "oauth-pkce-evidence",
+      "title": "Verify code redemption evidence",
+      "objectives": [
+        "oauth-pkce-evidence"
+      ]
+    },
+    {
+      "anchor": "oauth-machine-token-paths",
+      "title": "Compare machine grant and token paths",
+      "objectives": [
+        "oauth-machine-token-paths"
+      ]
+    },
+    {
+      "anchor": "oauth-scope-consent",
+      "title": "Apply scope and consent",
+      "objectives": [
+        "oauth-scope-consent"
+      ]
+    },
+    {
+      "anchor": "oauth-protocol-contract",
+      "title": "Review the OAuth contract",
+      "objectives": [
+        "oauth-protocol-contract"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "sourceLine": 1047,
+      "sourceLabel": "Resource owner",
+      "passages": [
+        "study-oauth-owner"
+      ],
+      "objectives": [
+        "oauth-authorization-sequence"
+      ]
+    },
+    {
+      "sourceLine": 1048,
+      "sourceLabel": "Client",
+      "passages": [
+        "study-oauth-client"
+      ],
+      "objectives": [
+        "oauth-authorization-sequence"
+      ]
+    },
+    {
+      "sourceLine": 1049,
+      "sourceLabel": "Authorization server",
+      "passages": [
+        "study-oauth-auth-server"
+      ],
+      "objectives": [
+        "oauth-authorization-sequence"
+      ]
+    },
+    {
+      "sourceLine": 1050,
+      "sourceLabel": "Resource server",
+      "passages": [
+        "study-oauth-resource-server"
+      ],
+      "objectives": [
+        "oauth-authorization-sequence"
+      ]
+    },
+    {
+      "sourceLine": 1051,
+      "sourceLabel": "Access token",
+      "passages": [
+        "study-oauth-access"
+      ],
+      "objectives": [
+        "oauth-machine-token-paths"
+      ]
+    },
+    {
+      "sourceLine": 1052,
+      "sourceLabel": "Refresh token",
+      "passages": [
+        "study-oauth-refresh"
+      ],
+      "objectives": [
+        "oauth-machine-token-paths"
+      ]
+    },
+    {
+      "sourceLine": 1053,
+      "sourceLabel": "Authorization Code flow",
+      "passages": [
+        "study-oauth-code"
+      ],
+      "objectives": [
+        "oauth-authorization-sequence"
+      ]
+    },
+    {
+      "sourceLine": 1054,
+      "sourceLabel": "PKCE",
+      "passages": [
+        "study-oauth-pkce"
+      ],
+      "objectives": [
+        "oauth-pkce-evidence"
+      ]
+    },
+    {
+      "sourceLine": 1055,
+      "sourceLabel": "Client Credentials flow",
+      "passages": [
+        "study-oauth-client-grant"
+      ],
+      "objectives": [
+        "oauth-machine-token-paths"
+      ]
+    },
+    {
+      "sourceLine": 1056,
+      "sourceLabel": "Scope",
+      "passages": [
+        "study-oauth-scope"
+      ],
+      "objectives": [
+        "oauth-scope-consent"
+      ]
+    },
+    {
+      "sourceLine": 1057,
+      "sourceLabel": "Consent overview",
+      "passages": [
+        "study-oauth-consent"
+      ],
+      "objectives": [
+        "oauth-scope-consent"
+      ]
+    },
+    {
+      "sourceLine": 1058,
+      "sourceLabel": "Token endpoint",
+      "passages": [
+        "study-oauth-token-endpoint"
+      ],
+      "objectives": [
+        "oauth-pkce-evidence"
+      ]
+    },
+    {
+      "sourceLine": 1059,
+      "sourceLabel": "Authorization endpoint",
+      "passages": [
+        "study-oauth-authorization-endpoint"
+      ],
+      "objectives": [
+        "oauth-authorization-sequence"
+      ]
+    },
+    {
+      "sourceLine": 1060,
+      "sourceLabel": "OAuth 2.0 is authorization delegation, not a token format",
+      "passages": [
+        "study-oauth-framework"
+      ],
+      "objectives": [
+        "oauth-protocol-contract"
+      ]
+    },
+    {
+      "sourceLine": 1061,
+      "sourceLabel": "JWT is not required by OAuth 2.0",
+      "passages": [
+        "study-oauth-format"
+      ],
+      "objectives": [
+        "oauth-machine-token-paths"
+      ]
+    }
+  ]
+}

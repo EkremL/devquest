@@ -1,0 +1,14 @@
+.delegation-envelope{display:grid;grid-template-columns:.8fr 1.6fr;gap:8px;padding:10px;border:1px dashed #8a73a9;border-radius:9px;background:#202441;margin-block:12px;}
+.delegation-stamp{display:grid;align-content:center;gap:4px;color:#dccfff;border-inline-end:1px dashed #957faf;padding-inline-end:9px;}
+.delegation-envelope dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.delegation-envelope dt{display:flex;align-items:center;gap:4px;font-size:.8rem;color:#c8bbeb;}
+.delegation-envelope dd{margin:3px 0 0;font-weight:680;font-size:.89rem;}
+.delegation-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+.delegation-targets button{display:grid;gap:3px;}
+.delegation-targets button[data-outcome=pass]{border-color:#a5f2dd;background:#19434c;}
+.delegation-targets button[data-outcome=held]{border-color:#f6c69d;background:#3f3245;}
+.delegation-chips{display:flex;flex-wrap:wrap;gap:6px;margin-block:6px;}
+.delegation-projection{margin-block:9px;display:grid;gap:4px;border-block:1px dashed #74649b;padding:8px;background:#222b4d;}
+.delegation-projection span{font-weight:680;}
+.delegation-checks > div{display:grid;grid-template-columns:1fr 1.1fr;gap:7px;align-items:center;border-block-start:1px solid #456384;padding:5px 0;}
+@container(max-width:430px){.delegation-envelope{grid-template-columns:1fr;}.delegation-stamp{grid-template-columns:26px 1fr;align-items:center;border-inline-end:0;padding:0 0 6px;border-block-end:1px dashed #957faf;}.delegation-stamp small{grid-column:2;}}
